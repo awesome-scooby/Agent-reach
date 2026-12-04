@@ -1,0 +1,432 @@
+{
+ "lines": [
+  {
+   "id": "v1",
+   "text": "The video you're watching started out at thousands of volts.",
+   "start": 0.3,
+   "duration": 3.499,
+   "end": 3.8
+  },
+  {
+   "id": "v2",
+   "text": "It entered a switchroom through high-voltage switchgear, the gate that can cut it off.",
+   "start": 4.3,
+   "duration": 4.843,
+   "end": 9.14
+  },
+  {
+   "id": "v3",
+   "text": "A transformer stepped it down to around four hundred volts.",
+   "start": 9.64,
+   "duration": 3.691,
+   "end": 13.33
+  },
+  {
+   "id": "v4",
+   "text": "The switchboard split it into circuits, each guarded by its own breaker.",
+   "start": 13.83,
+   "duration": 4.117,
+   "end": 17.95
+  },
+  {
+   "id": "v5",
+   "text": "Then through the UPS, into a server, and onto your screen.",
+   "start": 18.45,
+   "duration": 3.861,
+   "end": 22.31
+  },
+  {
+   "id": "v6",
+   "text": "All of that starts in one room.",
+   "start": 23.21,
+   "duration": 2.069,
+   "end": 25.28
+  }
+ ],
+ "words": [
+  {
+   "text": "The",
+   "start": 0.32,
+   "end": 0.5,
+   "line": "v1"
+  },
+  {
+   "text": "video",
+   "start": 0.5,
+   "end": 0.83,
+   "line": "v1"
+  },
+  {
+   "text": "you're",
+   "start": 0.83,
+   "end": 1.23,
+   "line": "v1"
+  },
+  {
+   "text": "watching",
+   "start": 1.23,
+   "end": 1.5,
+   "line": "v1"
+  },
+  {
+   "text": "started",
+   "start": 1.8,
+   "end": 2.22,
+   "line": "v1"
+  },
+  {
+   "text": "out",
+   "start": 2.22,
+   "end": 2.46,
+   "line": "v1"
+  },
+  {
+   "text": "at",
+   "start": 2.48,
+   "end": 2.61,
+   "line": "v1"
+  },
+  {
+   "text": "thousands",
+   "start": 2.61,
+   "end": 3.27,
+   "line": "v1"
+  },
+  {
+   "text": "of",
+   "start": 3.36,
+   "end": 3.45,
+   "line": "v1"
+  },
+  {
+   "text": "volts.",
+   "start": 3.45,
+   "end": 3.9,
+   "line": "v1"
+  },
+  {
+   "text": "It",
+   "start": 4.34,
+   "end": 4.41,
+   "line": "v2"
+  },
+  {
+   "text": "entered",
+   "start": 4.41,
+   "end": 4.8,
+   "line": "v2"
+  },
+  {
+   "text": "a",
+   "start": 4.8,
+   "end": 4.85,
+   "line": "v2"
+  },
+  {
+   "text": "switchroom",
+   "start": 4.85,
+   "end": 5.4,
+   "line": "v2"
+  },
+  {
+   "text": "through",
+   "start": 5.4,
+   "end": 5.79,
+   "line": "v2"
+  },
+  {
+   "text": "high-voltage",
+   "start": 5.79,
+   "end": 6.44,
+   "line": "v2"
+  },
+  {
+   "text": "switchgear,",
+   "start": 6.44,
+   "end": 7.5,
+   "line": "v2"
+  },
+  {
+   "text": "the",
+   "start": 7.5,
+   "end": 7.69,
+   "line": "v2"
+  },
+  {
+   "text": "gate",
+   "start": 7.69,
+   "end": 7.82,
+   "line": "v2"
+  },
+  {
+   "text": "that",
+   "start": 8.11,
+   "end": 8.18,
+   "line": "v2"
+  },
+  {
+   "text": "can",
+   "start": 8.24,
+   "end": 8.37,
+   "line": "v2"
+  },
+  {
+   "text": "cut",
+   "start": 8.44,
+   "end": 8.57,
+   "line": "v2"
+  },
+  {
+   "text": "it",
+   "start": 8.57,
+   "end": 8.7,
+   "line": "v2"
+  },
+  {
+   "text": "off.",
+   "start": 8.7,
+   "end": 9,
+   "line": "v2"
+  },
+  {
+   "text": "A",
+   "start": 9.68,
+   "end": 9.71,
+   "line": "v3"
+  },
+  {
+   "text": "transformer",
+   "start": 9.71,
+   "end": 10.5,
+   "line": "v3"
+  },
+  {
+   "text": "stepped",
+   "start": 10.79,
+   "end": 11.05,
+   "line": "v3"
+  },
+  {
+   "text": "it",
+   "start": 11.12,
+   "end": 11.2,
+   "line": "v3"
+  },
+  {
+   "text": "down",
+   "start": 11.2,
+   "end": 11.48,
+   "line": "v3"
+  },
+  {
+   "text": "to",
+   "start": 11.56,
+   "end": 11.68,
+   "line": "v3"
+  },
+  {
+   "text": "around",
+   "start": 11.68,
+   "end": 12.06,
+   "line": "v3"
+  },
+  {
+   "text": "four",
+   "start": 12.21,
+   "end": 12.86,
+   "line": "v3"
+  },
+  {
+   "text": "hundred",
+   "start": 12.86,
+   "end": 13.32,
+   "line": "v3"
+  },
+  {
+   "text": "volts.",
+   "start": 13.32,
+   "end": 13.52,
+   "line": "v3"
+  },
+  {
+   "text": "The",
+   "start": 13.86,
+   "end": 14.03,
+   "line": "v4"
+  },
+  {
+   "text": "switchboard",
+   "start": 14.03,
+   "end": 14.75,
+   "line": "v4"
+  },
+  {
+   "text": "split",
+   "start": 14.75,
+   "end": 15.07,
+   "line": "v4"
+  },
+  {
+   "text": "it",
+   "start": 15.08,
+   "end": 15.2,
+   "line": "v4"
+  },
+  {
+   "text": "into",
+   "start": 15.2,
+   "end": 15.42,
+   "line": "v4"
+  },
+  {
+   "text": "circuits,",
+   "start": 15.5,
+   "end": 16.16,
+   "line": "v4"
+  },
+  {
+   "text": "each",
+   "start": 16.16,
+   "end": 16.42,
+   "line": "v4"
+  },
+  {
+   "text": "guarded",
+   "start": 16.42,
+   "end": 16.87,
+   "line": "v4"
+  },
+  {
+   "text": "by",
+   "start": 16.87,
+   "end": 17,
+   "line": "v4"
+  },
+  {
+   "text": "its",
+   "start": 17,
+   "end": 17.19,
+   "line": "v4"
+  },
+  {
+   "text": "own",
+   "start": 17.19,
+   "end": 17.38,
+   "line": "v4"
+  },
+  {
+   "text": "breaker.",
+   "start": 17.38,
+   "end": 17.87,
+   "line": "v4"
+  },
+  {
+   "text": "Then",
+   "start": 18.49,
+   "end": 18.68,
+   "line": "v5"
+  },
+  {
+   "text": "through",
+   "start": 18.77,
+   "end": 19.28,
+   "line": "v5"
+  },
+  {
+   "text": "the",
+   "start": 19.38,
+   "end": 19.58,
+   "line": "v5"
+  },
+  {
+   "text": "UPS,",
+   "start": 19.58,
+   "end": 19.83,
+   "line": "v5"
+  },
+  {
+   "text": "into",
+   "start": 20.05,
+   "end": 20.4,
+   "line": "v5"
+  },
+  {
+   "text": "a",
+   "start": 20.4,
+   "end": 20.42,
+   "line": "v5"
+  },
+  {
+   "text": "server,",
+   "start": 20.49,
+   "end": 20.86,
+   "line": "v5"
+  },
+  {
+   "text": "and",
+   "start": 21.13,
+   "end": 21.28,
+   "line": "v5"
+  },
+  {
+   "text": "onto",
+   "start": 21.28,
+   "end": 21.54,
+   "line": "v5"
+  },
+  {
+   "text": "your",
+   "start": 21.54,
+   "end": 21.78,
+   "line": "v5"
+  },
+  {
+   "text": "screen.",
+   "start": 21.87,
+   "end": 22.21,
+   "line": "v5"
+  },
+  {
+   "text": "All",
+   "start": 23.25,
+   "end": 23.46,
+   "line": "v6"
+  },
+  {
+   "text": "of",
+   "start": 23.46,
+   "end": 23.62,
+   "line": "v6"
+  },
+  {
+   "text": "that",
+   "start": 23.62,
+   "end": 23.95,
+   "line": "v6"
+  },
+  {
+   "text": "starts",
+   "start": 23.95,
+   "end": 24.44,
+   "line": "v6"
+  },
+  {
+   "text": "in",
+   "start": 24.44,
+   "end": 24.6,
+   "line": "v6"
+  },
+  {
+   "text": "one",
+   "start": 24.6,
+   "end": 24.85,
+   "line": "v6"
+  },
+  {
+   "text": "room.",
+   "start": 24.85,
+   "end": 25.21,
+   "line": "v6"
+  }
+ ]
+}

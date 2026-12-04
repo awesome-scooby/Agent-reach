@@ -196,6 +196,7 @@
 
       const L = (abs) => abs - 4.6; // narration times are absolute; this scene starts at 4.6 s
       const tl = gsap.timeline({ paused: true });
+      const T = (cx, cy, kx, ky) => `translate(${cx} ${cy}) scale(${kx} ${ky === undefined ? kx : ky}) translate(${-cx} ${-cy})`;
       const ease = "power3.out";
 
       function draw(sel, at, dur) {
@@ -276,7 +277,7 @@
       tl.to(["#dg-w-ats", "#dg-bus-l", "#dg-bus-r", ".dg-drop"], { stroke: "#9a958c", duration: 0.1 }, OUT + 0.02);
       tl.fromTo("#dg-cam", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 5 }, { x: 9, y: -4 }, { x: -4, y: 2 }, { x: 0, y: 0 }], duration: 0.3, ease: "none" }, OUT);
       // the UPS slams in and carries the racks
-      tl.fromTo("#dg-ups", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", svgOrigin: "380 885" }, OUT + 0.12);
+      tl.fromTo("#dg-ups", { opacity: 0, attr: { transform: T(380, 885, 1.25) } }, { opacity: 1, attr: { transform: T(380, 885, 1) }, duration: 0.22, ease: "back.out(2)" }, OUT + 0.12);
       tl.to("#dg-ups-body", { fill: "#FFC400", duration: 0.08 }, OUT + 0.18);
       tl.to("#dg-ups-txt", { fill: "#141414", duration: 0.08 }, OUT + 0.18);
 
@@ -293,7 +294,7 @@
       tl.to(["#dg-w-ats", "#dg-bus-l", "#dg-bus-r", ".dg-drop"], { stroke: "#141414", duration: 0.12 }, L(20.35));
       flowOn(".dg-f-mid", L(20.4));
       // "and batteries carry the servers through the gap."
-      tl.fromTo("#dg-ups", { scale: 1 }, { keyframes: [{ scale: 1.08 }, { scale: 1 }], duration: 0.4, ease: "power2.out", svgOrigin: "380 885" }, L(20.9));
+      tl.fromTo("#dg-ups", { attr: { transform: T(380, 885, 1) } }, { keyframes: [{ attr: { transform: T(380, 885, 1.08) } }, { attr: { transform: T(380, 885, 1) } }], duration: 0.4, ease: "power2.out", immediateRender: false }, L(20.9));
       tl.to("#dg-ups-body", { fill: "#141414", duration: 0.3 }, L(22.6));
       tl.to("#dg-ups-txt", { fill: "#E7E3DA", duration: 0.3 }, L(22.6));
 

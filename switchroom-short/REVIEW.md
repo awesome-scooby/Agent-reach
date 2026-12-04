@@ -18,3 +18,6 @@ Output: `renders/switchroom-short.mp4`, 1080x1920, 30 fps, 30.0 s, H.264 + AAC.
 ## Weakest shot
 - 4.6-6.0 s: only four racks on screen while the box starts drawing. With more time, the box would draw straight out of the hook's rack.
 - Diagram labels sit at 28-30 px, the legibility floor. They read at phone size, but only just.
+
+## Fix after first delivery
+The first render had the SWITCHROOM plaque on the end card about 50 px right of centre, overlapping the door frame, and the UPS BATTERIES bar about 44 px right. The cause was GSAP `svgOrigin` scale tweens starting at a scale other than 1 in scenes that mount after time 0. Both now scale about a fixed point through the `transform` attribute, and the video was re-rendered.

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fd-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #fd-q { position: absolute; left: 748px; top: 470px; font-family: "League Gothic", sans-serif; font-size: 300px; line-height: 1; color: #141414; opacity: 0; }
+    #fd-glow { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="door" data-width="1080" data-height="1920">
+    <svg id="fd-svg" viewBox="0 0 1080 1920">
+      <g id="fd-light">
+        <rect x="405" y="298" width="110" height="52" rx="10" fill="#141414" />
+        <circle cx="460" cy="324" r="17" fill="#4a4844" />
+      </g>
+      <rect x="200" y="370" width="520" height="740" fill="#141414" />
+      <!-- what is behind the door -->
+      <g id="fd-glow">
+        <rect x="222" y="392" width="476" height="718" fill="#FFC400" />
+        <g fill="#141414">
+          <rect x="262" y="520" width="84" height="560" /><rect x="364" y="520" width="84" height="560" /><rect x="466" y="520" width="84" height="560" /><rect x="568" y="520" width="84" height="560" />
+        </g>
+        <g fill="#FFC400"><rect x="286" y="600" width="36" height="50" /><rect x="388" y="600" width="36" height="50" /><rect x="490" y="600" width="36" height="50" /><rect x="592" y="600" width="36" height="50" /></g>
+      </g>
+      <!-- the door leaf: swings open from its hinge on the left -->
+      <g id="fd-leaf">
+        <rect x="222" y="392" width="476" height="718" fill="#6b6862" />
+        <rect x="246" y="416" width="428" height="670" fill="none" stroke="#5a5752" stroke-width="4" />
+        <rect x="628" y="740" width="18" height="90" rx="6" fill="#141414" />
+        <g id="fd-danger">
+          <rect x="320" y="520" width="280" height="150" fill="#F4F2EC" stroke="#141414" stroke-width="4" />
+          <rect x="322" y="522" width="276" height="54" fill="#E0312B" />
+          <text x="460" y="562" text-anchor="middle" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.12em" fill="#F4F2EC">DANGER</text>
+          <text x="460" y="636" text-anchor="middle" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 0.04em" fill="#141414">HIGH VOLTAGE</text>
+        </g>
+      </g>
+    </svg>
+    <div id="fd-q">?</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // "Every data centre has a door like this. What's behind it?"
+      tl.fromTo("#fd-leaf", { scale: 1.04 }, { scale: 1, duration: 3, ease: "power1.out", transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#fd-danger", { scale: 1 }, { keyframes: [{ scale: 1.1 }, { scale: 1 }], duration: 0.3, ease: "power2.out", transformOrigin: "50% 50%" }, 1.91);
+      tl.fromTo("#fd-q", { opacity: 0, scale: 0.5, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 3.09);
+      tl.set("#fd-glow", { opacity: 1 }, 3.7);
+      tl.to("#fd-leaf", { scaleX: 0.06, duration: 0.7, ease: "power2.in", transformOrigin: "0% 50%" }, 3.76);
+      tl.to("#fd-q", { opacity: 0, duration: 0.2 }, 4.3);
+      window.__timelines["door"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #e2-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .e-lbl { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 30px; fill: #141414; letter-spacing: 0.02em; }
+    .e-num { font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; fill: #141414; }
+    .e-w { fill: none; stroke: #141414; stroke-width: 6; }
+    .e-flow { fill: none; stroke: #FFC400; stroke-width: 8; stroke-dasharray: 14 18; opacity: 0; }
+    #e-kv, #e-direct, #e-bolt, #e-fry, #e-x, #e-box, #e-strip, #e-tx, #e-txlbl, #e-lv, #e-ats, #e-atslbl, #e-gen, #e-bus, .e-brk, #e-brklbl, #e-plug, #e-pluglbl, #e-in, #e-wash, #e-stamp { opacity: 0; }
+    #e-stamp {
+      position: absolute; left: 120px; top: 1140px; width: 660px; height: 104px;
+      display: flex; align-items: center; justify-content: center; background: #141414;
+      font-family: "League Gothic", sans-serif; font-size: 88px; color: #ffc400; letter-spacing: 0.03em;
+    }
+  </style>
+  <div id="root" data-composition-id="chain" data-width="1080" data-height="1920">
+    <svg id="e2-svg" viewBox="0 0 1080 1920">
+      <defs><pattern id="e-haz" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#141414" /></pattern></defs>
+      <!-- grid -->
+      <g id="e-pylon"><g transform="translate(253 296) scale(0.55)" fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M85 6 L22 224 M85 6 L148 224" /><path d="M20 56 H150 M36 104 H134" />
+        <path d="M66 56 L104 104 M104 56 L66 104 M52 104 L118 164 M118 104 L52 164 M40 164 L130 224 M130 164 L40 224" stroke-width="7" />
+      </g></g>
+      <text id="e-gridlbl" x="360" y="370" style="font-family: 'League Gothic', sans-serif; font-size: 60px" fill="#141414">GRID</text>
+      <text id="e-kv" class="e-num" x="360" y="410">e.g. 11,000 V</text>
+
+      <!-- what would happen if it went straight in -->
+      <path id="e-direct" d="M300 420 V936" fill="none" stroke="#E0312B" stroke-width="6" stroke-dasharray="16 12" />
+      <path id="e-bolt" d="M318 840 L282 900 L310 900 L278 960 L340 884 L312 884 L340 840 Z" fill="#E0312B" stroke="#141414" stroke-width="4" />
+      <text id="e-fry" x="380" y="1010" class="e-lbl" style="fill: #E0312B">WOULD FRY IT</text>
+
+      <!-- the switchroom -->
+      <rect id="e-wash" x="143" y="463" width="494" height="414" fill="#FFC400" />
+      <rect id="e-box" x="140" y="460" width="500" height="420" fill="none" stroke="#141414" stroke-width="6" />
+      <g id="e-strip">
+        <rect x="143" y="463" width="494" height="46" fill="#FFC400" />
+        <rect x="143" y="463" width="50" height="46" fill="url(#e-haz)" />
+        <rect x="587" y="463" width="50" height="46" fill="url(#e-haz)" />
+        <text x="430" y="500" text-anchor="middle" style="font-family: 'League Gothic', sans-serif; font-size: 42px; letter-spacing: 0.06em" fill="#141414">SWITCHROOM</text>
+      </g>
+      <g id="e-in">
+        <path class="e-w" d="M300 420 V530" /><path class="e-w" d="M300 630 V655" /><path class="e-w" d="M300 722 V760" /><path class="e-w" d="M300 760 V880 V936" />
+        <path class="e-flow" d="M300 420 V530" /><path class="e-flow" d="M300 630 V655" /><path class="e-flow" d="M300 722 V760" /><path class="e-flow" d="M300 760 V936" />
+      </g>
+      <g id="e-tx">
+        <circle cx="300" cy="556" r="27" fill="#E7E3DA" stroke="#141414" stroke-width="6" />
+        <circle cx="300" cy="603" r="27" fill="none" stroke="#141414" stroke-width="6" />
+      </g>
+      <text id="e-txlbl" class="e-lbl" x="350" y="572">TRANSFORMER</text>
+      <text id="e-lv" class="e-num" x="350" y="610">→ about 400 V</text>
+      <g id="e-ats">
+        <circle cx="300" cy="655" r="7" fill="#141414" /><circle cx="340" cy="668" r="7" fill="#141414" />
+        <line id="e-blade" x1="300" y1="722" x2="300" y2="660" stroke="#141414" stroke-width="8" stroke-linecap="round" />
+        <circle cx="300" cy="722" r="8" fill="#141414" />
+        <path d="M700 668 H346" class="e-w" stroke-dasharray="10 10" />
+      </g>
+      <text id="e-atslbl" class="e-lbl" x="358" y="716">TRANSFER SWITCH</text>
+      <g id="e-gen">
+        <rect x="700" y="620" width="170" height="92" rx="8" fill="#141414" />
+        <path d="M718 640 V692 M734 640 V692 M750 640 V692" stroke="#3a3a3a" stroke-width="6" />
+        <circle cx="834" cy="666" r="14" fill="#36D46A" />
+        <text x="700" y="606" class="e-lbl">GENERATORS</text>
+      </g>
+      <path id="e-bus" d="M210 760 H400" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+      <g class="e-brk"><path class="e-w" d="M220 760 V860" /><rect x="200" y="788" width="40" height="52" rx="4" fill="#141414" /><rect class="e-hdl" x="214" y="796" width="12" height="20" rx="3" fill="#FFC400" /></g>
+      <g class="e-brk"><rect x="280" y="788" width="40" height="52" rx="4" fill="#141414" /><rect class="e-hdl" x="294" y="796" width="12" height="20" rx="3" fill="#FFC400" /></g>
+      <g class="e-brk"><path class="e-w" d="M380 760 V860" /><rect x="360" y="788" width="40" height="52" rx="4" fill="#141414" /><rect class="e-hdl" x="374" y="796" width="12" height="20" rx="3" fill="#FFC400" /></g>
+      <text id="e-brklbl" class="e-lbl" x="430" y="826">BREAKERS</text>
+
+      <!-- the plug, last -->
+      <g id="e-plug">
+        <rect x="276" y="904" width="48" height="34" rx="6" fill="#141414" />
+        <rect x="288" y="938" width="7" height="14" fill="#141414" /><rect x="305" y="938" width="7" height="14" fill="#141414" />
+      </g>
+      <text id="e-pluglbl" class="e-lbl" x="350" y="932">THE PLUG</text>
+      <!-- rack -->
+      <g id="e-rack"><g transform="translate(246 952) scale(0.9)">
+        <rect x="2" y="2" width="116" height="156" rx="6" fill="#141414" />
+        <g fill="#2b2b2b"><rect x="10" y="12" width="100" height="18" rx="2" /><rect x="10" y="35" width="100" height="18" rx="2" /><rect x="10" y="58" width="100" height="18" rx="2" /><rect x="10" y="81" width="100" height="18" rx="2" /><rect x="10" y="104" width="100" height="18" rx="2" /><rect x="10" y="127" width="100" height="18" rx="2" /></g>
+        <g id="e-leds" fill="#36D46A"><circle cx="20" cy="21" r="3.4" /><circle cx="31" cy="21" r="3.4" /><circle cx="20" cy="44" r="3.4" /><circle cx="31" cy="44" r="3.4" /><circle cx="20" cy="67" r="3.4" /><circle cx="31" cy="67" r="3.4" /><circle cx="20" cy="90" r="3.4" /><circle cx="31" cy="90" r="3.4" /><circle cx="20" cy="113" r="3.4" /><circle cx="31" cy="113" r="3.4" /><circle cx="20" cy="136" r="3.4" /><circle cx="31" cy="136" r="3.4" /></g>
+      </g></g>
+      <path id="e-x" d="M256 966 L346 1086 M346 966 L256 1086" stroke="#E0312B" stroke-width="12" stroke-linecap="round" />
+    </svg>
+    <div id="e-stamp">NOT JUST A PLUG</div>
+  </div>
+  <script>
+    (function () {
+      const L = (abs) => abs - 5.2;
+      const tl = gsap.timeline({ paused: true });
+      const show = (sel, at) => tl.fromTo(sel, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at);
+      const pop = (sel, at, origin) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", transformOrigin: "50% 50%" }, at);
+      tl.fromTo(".e-flow", { strokeDashoffset: 0 }, { strokeDashoffset: -32 * 70, duration: 21.8, ease: "none" }, 0);
+      tl.fromTo(["#e-pylon", "#e-gridlbl", "#e-rack"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.08 }, 0);
+
+      // "Grid power arrives at thousands of volts. Enough to fry every server in the building."
+      show("#e-kv", L(6.54));
+      tl.fromTo("#e-direct", { opacity: 0, strokeDashoffset: 120 }, { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "none" }, L(7.4));
+      pop("#e-bolt", L(8.34), "310 900");
+      tl.to("#e-leds", { attr: { fill: "#E0312B" }, duration: 0.05 }, L(8.4));
+      tl.fromTo("#e-x", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", transformOrigin: "50% 50%" }, L(8.5));
+      show("#e-fry", L(9.15));
+
+      // "So it goes to the switchroom first." -> the hypothetical clears, the room drops in
+      tl.to(["#e-direct", "#e-bolt", "#e-x", "#e-fry"], { opacity: 0, duration: 0.2 }, L(10.66));
+      tl.to("#e-leds", { attr: { fill: "#36D46A" }, duration: 0.05 }, L(10.7));
+      tl.fromTo("#e-box", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, L(10.9));
+      tl.fromTo("#e-strip", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, L(11.57));
+      tl.to("#e-in", { opacity: 1, duration: 0.3 }, L(13.2));
+
+      // "Transformers step it down. Breakers stand guard. And a transfer switch waits to swap in the generators."
+      pop("#e-tx", L(13.33), "300 580");
+      show("#e-txlbl", L(13.4));
+      show("#e-lv", L(14.23));
+      tl.to(gsap.utils.toArray("#e-in .e-flow").slice(0, 2), { opacity: 1, duration: 0.2 }, L(14.7));
+      tl.fromTo("#e-bus", { opacity: 0 }, { opacity: 1, duration: 0.2 }, L(15.1));
+      pop(".e-brk", L(15.19), "300 814");
+      show("#e-brklbl", L(15.3));
+      tl.fromTo(".e-hdl", { scale: 1 }, { keyframes: [{ scale: 1.5 }, { scale: 1 }], duration: 0.35, ease: "power2.out", transformOrigin: "50% 50%", stagger: 0.08 }, L(16.2));
+      tl.fromTo("#e-ats", { opacity: 0 }, { opacity: 1, duration: 0.25 }, L(17.06));
+      show("#e-atslbl", L(17.64));
+      tl.fromTo("#e-blade", { rotation: 0 }, { keyframes: [{ rotation: 24, duration: 0.25 }, { rotation: 0, duration: 0.3, delay: 0.5 }], ease: "power2.inOut", transformOrigin: "50% 100%" }, L(18.64));
+      pop("#e-gen", L(19.19), "770 666");
+      tl.to(gsap.utils.toArray("#e-in .e-flow").slice(2), { opacity: 1, duration: 0.2 }, L(19.5));
+
+      // "The plug is the last step. The switchroom is everything before it."
+      pop("#e-plug", L(20.8), "300 925");
+      show("#e-pluglbl", L(20.85));
+      tl.fromTo("#e-wash", { opacity: 0 }, { opacity: 0.28, duration: 0.3, ease: "power2.out" }, L(22.69));
+      tl.to("#e-box", { attr: { "stroke-width": 10 }, duration: 0.2 }, L(22.69));
+      tl.fromTo("#e-stamp", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, L(24.9));
+
+      window.__timelines["chain"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,456 @@
+{
+ "lines": [
+  {
+   "id": "v1",
+   "text": "The power just cut out. Here's the next ten seconds.",
+   "start": 0.3,
+   "duration": 3.285,
+   "end": 3.59
+  },
+  {
+   "id": "v2",
+   "text": "Zero seconds. The UPS batteries are already carrying the servers. No gap.",
+   "start": 4.19,
+   "duration": 5.035,
+   "end": 9.22
+  },
+  {
+   "id": "v3",
+   "text": "Under a second. The generators get the signal to start.",
+   "start": 9.82,
+   "duration": 3.456,
+   "end": 13.28
+  },
+  {
+   "id": "v4",
+   "text": "About ten seconds. They're up to speed, and the transfer switch moves the load onto them.",
+   "start": 13.88,
+   "duration": 5.312,
+   "end": 19.19
+  },
+  {
+   "id": "v5",
+   "text": "The batteries hand over and start recharging. The servers never noticed.",
+   "start": 19.79,
+   "duration": 4.693,
+   "end": 24.48
+  },
+  {
+   "id": "v6",
+   "text": "Every one of those moves happens in the switchroom.",
+   "start": 25.28,
+   "duration": 3.029,
+   "end": 28.31
+  }
+ ],
+ "words": [
+  {
+   "text": "The",
+   "start": 0.34,
+   "end": 0.58,
+   "line": "v1"
+  },
+  {
+   "text": "power",
+   "start": 0.58,
+   "end": 1.04,
+   "line": "v1"
+  },
+  {
+   "text": "just",
+   "start": 1.04,
+   "end": 1.41,
+   "line": "v1"
+  },
+  {
+   "text": "cut",
+   "start": 1.41,
+   "end": 1.62,
+   "line": "v1"
+  },
+  {
+   "text": "out.",
+   "start": 1.62,
+   "end": 2.02,
+   "line": "v1"
+  },
+  {
+   "text": "Here's",
+   "start": 2.02,
+   "end": 2.34,
+   "line": "v1"
+  },
+  {
+   "text": "the",
+   "start": 2.34,
+   "end": 2.52,
+   "line": "v1"
+  },
+  {
+   "text": "next",
+   "start": 2.52,
+   "end": 2.72,
+   "line": "v1"
+  },
+  {
+   "text": "ten",
+   "start": 2.9,
+   "end": 3.12,
+   "line": "v1"
+  },
+  {
+   "text": "seconds.",
+   "start": 3.12,
+   "end": 3.72,
+   "line": "v1"
+  },
+  {
+   "text": "Zero",
+   "start": 4.25,
+   "end": 4.52,
+   "line": "v2"
+  },
+  {
+   "text": "seconds.",
+   "start": 4.52,
+   "end": 5.51,
+   "line": "v2"
+  },
+  {
+   "text": "The",
+   "start": 5.51,
+   "end": 5.71,
+   "line": "v2"
+  },
+  {
+   "text": "UPS",
+   "start": 5.71,
+   "end": 5.91,
+   "line": "v2"
+  },
+  {
+   "text": "batteries",
+   "start": 5.91,
+   "end": 6.53,
+   "line": "v2"
+  },
+  {
+   "text": "are",
+   "start": 6.6,
+   "end": 6.67,
+   "line": "v2"
+  },
+  {
+   "text": "already",
+   "start": 6.67,
+   "end": 7.04,
+   "line": "v2"
+  },
+  {
+   "text": "carrying",
+   "start": 7.04,
+   "end": 7.47,
+   "line": "v2"
+  },
+  {
+   "text": "the",
+   "start": 7.47,
+   "end": 7.55,
+   "line": "v2"
+  },
+  {
+   "text": "servers.",
+   "start": 7.55,
+   "end": 8.63,
+   "line": "v2"
+  },
+  {
+   "text": "No",
+   "start": 8.63,
+   "end": 8.76,
+   "line": "v2"
+  },
+  {
+   "text": "gap.",
+   "start": 8.76,
+   "end": 9,
+   "line": "v2"
+  },
+  {
+   "text": "Under",
+   "start": 9.84,
+   "end": 10.17,
+   "line": "v3"
+  },
+  {
+   "text": "a",
+   "start": 10.23,
+   "end": 10.31,
+   "line": "v3"
+  },
+  {
+   "text": "second.",
+   "start": 10.31,
+   "end": 10.98,
+   "line": "v3"
+  },
+  {
+   "text": "The",
+   "start": 10.99,
+   "end": 11.19,
+   "line": "v3"
+  },
+  {
+   "text": "generators",
+   "start": 11.19,
+   "end": 11.81,
+   "line": "v3"
+  },
+  {
+   "text": "get",
+   "start": 11.91,
+   "end": 12.09,
+   "line": "v3"
+  },
+  {
+   "text": "the",
+   "start": 12.09,
+   "end": 12.3,
+   "line": "v3"
+  },
+  {
+   "text": "signal",
+   "start": 12.3,
+   "end": 12.71,
+   "line": "v3"
+  },
+  {
+   "text": "to",
+   "start": 12.71,
+   "end": 12.79,
+   "line": "v3"
+  },
+  {
+   "text": "start.",
+   "start": 12.85,
+   "end": 13.27,
+   "line": "v3"
+  },
+  {
+   "text": "About",
+   "start": 13.92,
+   "end": 14.28,
+   "line": "v4"
+  },
+  {
+   "text": "ten",
+   "start": 14.31,
+   "end": 14.74,
+   "line": "v4"
+  },
+  {
+   "text": "seconds.",
+   "start": 14.81,
+   "end": 15.54,
+   "line": "v4"
+  },
+  {
+   "text": "They're",
+   "start": 15.54,
+   "end": 15.95,
+   "line": "v4"
+  },
+  {
+   "text": "up",
+   "start": 16.04,
+   "end": 16.17,
+   "line": "v4"
+  },
+  {
+   "text": "to",
+   "start": 16.17,
+   "end": 16.31,
+   "line": "v4"
+  },
+  {
+   "text": "speed,",
+   "start": 16.31,
+   "end": 16.39,
+   "line": "v4"
+  },
+  {
+   "text": "and",
+   "start": 16.7,
+   "end": 16.82,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 16.82,
+   "end": 16.95,
+   "line": "v4"
+  },
+  {
+   "text": "transfer",
+   "start": 16.95,
+   "end": 17.39,
+   "line": "v4"
+  },
+  {
+   "text": "switch",
+   "start": 17.39,
+   "end": 17.7,
+   "line": "v4"
+  },
+  {
+   "text": "moves",
+   "start": 17.75,
+   "end": 18.04,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 18.04,
+   "end": 18.23,
+   "line": "v4"
+  },
+  {
+   "text": "load",
+   "start": 18.23,
+   "end": 18.49,
+   "line": "v4"
+  },
+  {
+   "text": "onto",
+   "start": 18.49,
+   "end": 18.76,
+   "line": "v4"
+  },
+  {
+   "text": "them.",
+   "start": 18.76,
+   "end": 19.16,
+   "line": "v4"
+  },
+  {
+   "text": "The",
+   "start": 19.84,
+   "end": 20,
+   "line": "v5"
+  },
+  {
+   "text": "batteries",
+   "start": 20,
+   "end": 20.62,
+   "line": "v5"
+  },
+  {
+   "text": "hand",
+   "start": 20.62,
+   "end": 20.9,
+   "line": "v5"
+  },
+  {
+   "text": "over",
+   "start": 20.9,
+   "end": 21.1,
+   "line": "v5"
+  },
+  {
+   "text": "and",
+   "start": 21.23,
+   "end": 21.39,
+   "line": "v5"
+  },
+  {
+   "text": "start",
+   "start": 21.45,
+   "end": 21.89,
+   "line": "v5"
+  },
+  {
+   "text": "recharging.",
+   "start": 21.89,
+   "end": 22.92,
+   "line": "v5"
+  },
+  {
+   "text": "The",
+   "start": 22.98,
+   "end": 23.12,
+   "line": "v5"
+  },
+  {
+   "text": "servers",
+   "start": 23.12,
+   "end": 23.59,
+   "line": "v5"
+  },
+  {
+   "text": "never",
+   "start": 23.59,
+   "end": 23.93,
+   "line": "v5"
+  },
+  {
+   "text": "noticed.",
+   "start": 23.93,
+   "end": 24.43,
+   "line": "v5"
+  },
+  {
+   "text": "Every",
+   "start": 25.32,
+   "end": 25.6,
+   "line": "v6"
+  },
+  {
+   "text": "one",
+   "start": 25.6,
+   "end": 25.79,
+   "line": "v6"
+  },
+  {
+   "text": "of",
+   "start": 25.79,
+   "end": 25.92,
+   "line": "v6"
+  },
+  {
+   "text": "those",
+   "start": 25.92,
+   "end": 26.24,
+   "line": "v6"
+  },
+  {
+   "text": "moves",
+   "start": 26.24,
+   "end": 26.54,
+   "line": "v6"
+  },
+  {
+   "text": "happens",
+   "start": 26.67,
+   "end": 27.12,
+   "line": "v6"
+  },
+  {
+   "text": "in",
+   "start": 27.37,
+   "end": 27.44,
+   "line": "v6"
+  },
+  {
+   "text": "the",
+   "start": 27.44,
+   "end": 27.63,
+   "line": "v6"
+  },
+  {
+   "text": "switchroom.",
+   "start": 27.63,
+   "end": 28.3,
+   "line": "v6"
+  }
+ ]
+}

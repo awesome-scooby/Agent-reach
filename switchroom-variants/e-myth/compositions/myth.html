@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #e-q {
+      position: absolute; left: 150px; top: 324px;
+      font-family: "League Gothic", sans-serif; font-size: 190px; line-height: 0.9; color: #141414;
+    }
+    #e-strike { position: absolute; left: 140px; top: 406px; width: 650px; height: 22px; background: #e0312b; transform-origin: 0% 50%; }
+    #e-stamp {
+      position: absolute; left: 420px; top: 464px; padding: 4px 28px;
+      font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 1; color: #f4f2ec;
+      background: #e0312b; opacity: 0;
+    }
+    #e-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="myth" data-width="1080" data-height="1920">
+    <div id="e-q">JUST A PLUG?</div>
+    <div id="e-strike"></div>
+    <div id="e-stamp">MYTH</div>
+    <svg id="e-svg" viewBox="0 0 1080 1920">
+      <!-- rack -->
+      <g transform="translate(160 620) scale(1.75)">
+        <rect x="2" y="2" width="116" height="156" rx="6" fill="#141414" />
+        <g fill="#2b2b2b"><rect x="10" y="12" width="100" height="18" rx="2" /><rect x="10" y="35" width="100" height="18" rx="2" /><rect x="10" y="58" width="100" height="18" rx="2" /><rect x="10" y="81" width="100" height="18" rx="2" /><rect x="10" y="104" width="100" height="18" rx="2" /><rect x="10" y="127" width="100" height="18" rx="2" /></g>
+        <g fill="#36D46A"><circle cx="20" cy="21" r="3.2" /><circle cx="30" cy="21" r="3.2" /><circle cx="20" cy="44" r="3.2" /><circle cx="30" cy="44" r="3.2" /><circle cx="20" cy="67" r="3.2" /><circle cx="30" cy="67" r="3.2" /><circle cx="20" cy="90" r="3.2" /><circle cx="30" cy="90" r="3.2" /><circle cx="20" cy="113" r="3.2" /><circle cx="30" cy="113" r="3.2" /><circle cx="20" cy="136" r="3.2" /><circle cx="30" cy="136" r="3.2" /></g>
+      </g>
+      <!-- wall socket -->
+      <rect x="590" y="610" width="190" height="190" rx="22" fill="#F4F2EC" stroke="#141414" stroke-width="6" />
+      <circle cx="660" cy="705" r="12" fill="#141414" />
+      <circle cx="710" cy="705" r="12" fill="#141414" />
+      <!-- plug + cable -->
+      <g id="e-plug">
+        <path d="M370 860 C 450 860, 430 705, 500 705" fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+        <rect x="496" y="672" width="64" height="66" rx="10" fill="#141414" />
+        <rect x="560" y="694" width="34" height="8" fill="#141414" />
+        <rect x="560" y="708" width="34" height="8" fill="#141414" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e-strike", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+      // "...just plugs into the wall?" the plug goes in
+      tl.to("#e-plug", { x: 36, duration: 0.25, ease: "power3.in" }, 2.75);
+      // "Not even close."
+      tl.to("#e-strike", { scaleX: 1, duration: 0.18, ease: "power4.out" }, 3.97);
+      tl.fromTo("#e-stamp", { opacity: 0, scale: 1.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: "back.out(2)" }, 4.17);
+      tl.to(["#e-q", "#e-strike", "#e-stamp", "#e-svg"], { opacity: 0, y: -50, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 4.85);
+      window.__timelines["myth"] = tl;
+    })();
+  </script>
+</template>

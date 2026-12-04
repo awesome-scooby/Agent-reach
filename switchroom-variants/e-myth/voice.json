@@ -1,0 +1,425 @@
+{
+ "lines": [
+  {
+   "id": "v1",
+   "text": "You think a data centre just plugs into the wall?",
+   "start": 0.3,
+   "duration": 3.029,
+   "end": 3.33
+  },
+  {
+   "id": "v2",
+   "text": "Not even close. Grid power arrives at thousands of volts. Enough to fry every server in the building.",
+   "start": 3.93,
+   "duration": 6.165,
+   "end": 10.1
+  },
+  {
+   "id": "v3",
+   "text": "So it goes to the switchroom first.",
+   "start": 10.6,
+   "duration": 2.176,
+   "end": 12.78
+  },
+  {
+   "id": "v4",
+   "text": "Transformers step it down. Breakers stand guard. And a transfer switch waits to swap in the generators.",
+   "start": 13.28,
+   "duration": 6.571,
+   "end": 19.85
+  },
+  {
+   "id": "v5",
+   "text": "The plug is the last step. The switchroom is everything before it.",
+   "start": 20.55,
+   "duration": 4.075,
+   "end": 24.62
+  }
+ ],
+ "words": [
+  {
+   "text": "You",
+   "start": 0.34,
+   "end": 0.53,
+   "line": "v1"
+  },
+  {
+   "text": "think",
+   "start": 0.53,
+   "end": 0.89,
+   "line": "v1"
+  },
+  {
+   "text": "a",
+   "start": 0.94,
+   "end": 0.98,
+   "line": "v1"
+  },
+  {
+   "text": "data",
+   "start": 0.98,
+   "end": 1.28,
+   "line": "v1"
+  },
+  {
+   "text": "centre",
+   "start": 1.28,
+   "end": 1.5,
+   "line": "v1"
+  },
+  {
+   "text": "just",
+   "start": 1.81,
+   "end": 1.98,
+   "line": "v1"
+  },
+  {
+   "text": "plugs",
+   "start": 2.17,
+   "end": 2.45,
+   "line": "v1"
+  },
+  {
+   "text": "into",
+   "start": 2.45,
+   "end": 2.75,
+   "line": "v1"
+  },
+  {
+   "text": "the",
+   "start": 2.75,
+   "end": 2.97,
+   "line": "v1"
+  },
+  {
+   "text": "wall?",
+   "start": 2.97,
+   "end": 3.3,
+   "line": "v1"
+  },
+  {
+   "text": "Not",
+   "start": 3.97,
+   "end": 4.17,
+   "line": "v2"
+  },
+  {
+   "text": "even",
+   "start": 4.17,
+   "end": 4.37,
+   "line": "v2"
+  },
+  {
+   "text": "close.",
+   "start": 4.5,
+   "end": 4.9,
+   "line": "v2"
+  },
+  {
+   "text": "Grid",
+   "start": 5.25,
+   "end": 5.36,
+   "line": "v2"
+  },
+  {
+   "text": "power",
+   "start": 5.36,
+   "end": 5.76,
+   "line": "v2"
+  },
+  {
+   "text": "arrives",
+   "start": 5.76,
+   "end": 6.33,
+   "line": "v2"
+  },
+  {
+   "text": "at",
+   "start": 6.33,
+   "end": 6.36,
+   "line": "v2"
+  },
+  {
+   "text": "thousands",
+   "start": 6.54,
+   "end": 7.01,
+   "line": "v2"
+  },
+  {
+   "text": "of",
+   "start": 7.01,
+   "end": 7.23,
+   "line": "v2"
+  },
+  {
+   "text": "volts.",
+   "start": 7.23,
+   "end": 7.83,
+   "line": "v2"
+  },
+  {
+   "text": "Enough",
+   "start": 7.87,
+   "end": 8.2,
+   "line": "v2"
+  },
+  {
+   "text": "to",
+   "start": 8.2,
+   "end": 8.27,
+   "line": "v2"
+  },
+  {
+   "text": "fry",
+   "start": 8.34,
+   "end": 8.5,
+   "line": "v2"
+  },
+  {
+   "text": "every",
+   "start": 8.5,
+   "end": 8.78,
+   "line": "v2"
+  },
+  {
+   "text": "server",
+   "start": 9.15,
+   "end": 9.18,
+   "line": "v2"
+  },
+  {
+   "text": "in",
+   "start": 9.18,
+   "end": 9.3,
+   "line": "v2"
+  },
+  {
+   "text": "the",
+   "start": 9.3,
+   "end": 9.48,
+   "line": "v2"
+  },
+  {
+   "text": "building.",
+   "start": 9.48,
+   "end": 10.21,
+   "line": "v2"
+  },
+  {
+   "text": "So",
+   "start": 10.66,
+   "end": 10.75,
+   "line": "v3"
+  },
+  {
+   "text": "it",
+   "start": 10.75,
+   "end": 10.9,
+   "line": "v3"
+  },
+  {
+   "text": "goes",
+   "start": 10.9,
+   "end": 11.19,
+   "line": "v3"
+  },
+  {
+   "text": "to",
+   "start": 11.19,
+   "end": 11.38,
+   "line": "v3"
+  },
+  {
+   "text": "the",
+   "start": 11.38,
+   "end": 11.57,
+   "line": "v3"
+  },
+  {
+   "text": "switchroom",
+   "start": 11.57,
+   "end": 12.3,
+   "line": "v3"
+  },
+  {
+   "text": "first.",
+   "start": 12.3,
+   "end": 12.72,
+   "line": "v3"
+  },
+  {
+   "text": "Transformers",
+   "start": 13.33,
+   "end": 14.23,
+   "line": "v4"
+  },
+  {
+   "text": "step",
+   "start": 14.23,
+   "end": 14.55,
+   "line": "v4"
+  },
+  {
+   "text": "it",
+   "start": 14.55,
+   "end": 14.7,
+   "line": "v4"
+  },
+  {
+   "text": "down.",
+   "start": 14.7,
+   "end": 15.19,
+   "line": "v4"
+  },
+  {
+   "text": "Breakers",
+   "start": 15.19,
+   "end": 15.81,
+   "line": "v4"
+  },
+  {
+   "text": "stand",
+   "start": 15.81,
+   "end": 16.2,
+   "line": "v4"
+  },
+  {
+   "text": "guard.",
+   "start": 16.2,
+   "end": 16.78,
+   "line": "v4"
+  },
+  {
+   "text": "And",
+   "start": 16.83,
+   "end": 16.99,
+   "line": "v4"
+  },
+  {
+   "text": "a",
+   "start": 16.99,
+   "end": 17.06,
+   "line": "v4"
+  },
+  {
+   "text": "transfer",
+   "start": 17.06,
+   "end": 17.57,
+   "line": "v4"
+  },
+  {
+   "text": "switch",
+   "start": 17.64,
+   "end": 18.02,
+   "line": "v4"
+  },
+  {
+   "text": "waits",
+   "start": 18.02,
+   "end": 18.29,
+   "line": "v4"
+  },
+  {
+   "text": "to",
+   "start": 18.29,
+   "end": 18.64,
+   "line": "v4"
+  },
+  {
+   "text": "swap",
+   "start": 18.64,
+   "end": 18.78,
+   "line": "v4"
+  },
+  {
+   "text": "in",
+   "start": 18.78,
+   "end": 18.92,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 18.92,
+   "end": 19.11,
+   "line": "v4"
+  },
+  {
+   "text": "generators.",
+   "start": 19.19,
+   "end": 19.91,
+   "line": "v4"
+  },
+  {
+   "text": "The",
+   "start": 20.59,
+   "end": 20.8,
+   "line": "v5"
+  },
+  {
+   "text": "plug",
+   "start": 20.8,
+   "end": 21.13,
+   "line": "v5"
+  },
+  {
+   "text": "is",
+   "start": 21.23,
+   "end": 21.31,
+   "line": "v5"
+  },
+  {
+   "text": "the",
+   "start": 21.31,
+   "end": 21.56,
+   "line": "v5"
+  },
+  {
+   "text": "last",
+   "start": 21.56,
+   "end": 21.89,
+   "line": "v5"
+  },
+  {
+   "text": "step.",
+   "start": 21.96,
+   "end": 22.51,
+   "line": "v5"
+  },
+  {
+   "text": "The",
+   "start": 22.55,
+   "end": 22.63,
+   "line": "v5"
+  },
+  {
+   "text": "switchroom",
+   "start": 22.69,
+   "end": 23.3,
+   "line": "v5"
+  },
+  {
+   "text": "is",
+   "start": 23.3,
+   "end": 23.42,
+   "line": "v5"
+  },
+  {
+   "text": "everything",
+   "start": 23.42,
+   "end": 24.04,
+   "line": "v5"
+  },
+  {
+   "text": "before",
+   "start": 24.04,
+   "end": 24.07,
+   "line": "v5"
+  },
+  {
+   "text": "it.",
+   "start": 24.5,
+   "end": 24.75,
+   "line": "v5"
+  }
+ ]
+}

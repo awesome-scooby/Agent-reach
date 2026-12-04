@@ -1,0 +1,270 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #b-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 4300px;
+    }
+    #b-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 4300px;
+      overflow: visible;
+    }
+    .b-lbl {
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      fill: #141414;
+      letter-spacing: 0.02em;
+    }
+    .b-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      fill: #141414;
+    }
+    #b-hook {
+      position: absolute;
+      left: 150px;
+      top: 300px;
+      font-family: "League Gothic", sans-serif;
+      font-size: 236px;
+      line-height: 0.9;
+      color: #141414;
+      white-space: nowrap;
+    }
+    #b-hook-bg {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      top: 6px;
+      bottom: -4px;
+      background: #ffc400;
+      z-index: -1;
+    }
+    #b-hook-note {
+      position: absolute;
+      left: 470px;
+      top: 586px;
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      font-size: 32px;
+      color: #141414;
+      letter-spacing: 0.02em;
+    }
+    #b-mask {
+      position: absolute;
+      left: 0;
+      top: 1050px;
+      width: 1080px;
+      height: 870px;
+      background-color: #e7e3da;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+      background-position: 0 -150px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+    }
+    #b-stamp {
+      position: absolute;
+      left: 120px;
+      top: 1140px;
+      width: 660px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141414;
+      font-family: "League Gothic", sans-serif;
+      font-size: 92px;
+      color: #ffc400;
+      letter-spacing: 0.03em;
+      opacity: 0;
+    }
+    #b-strip, #b-swlbl, #b-txlbl, #b-hv, #b-lv, #b-sblbl, #b-brlbl, .b-brk, #b-upslbl, #b-srvlbl, #b-phlbl, #b-branch-l, #b-branch-r, .b-wifi, #b-play {
+      opacity: 0;
+    }
+    #b-roombox {
+      stroke-dasharray: 5000;
+      stroke-dashoffset: 5000;
+    }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="b-world">
+      <svg id="b-svg" viewBox="0 0 1080 4300">
+        <defs>
+          <pattern id="b-haz" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="11" height="22" fill="#141414" />
+          </pattern>
+        </defs>
+        <!-- spine wire, pylon to rack -->
+        <path d="M360 520 V3370" stroke="#141414" stroke-width="6" fill="none" />
+        <line id="b-lit" x1="360" y1="520" x2="360" y2="540" stroke="#FFC400" stroke-width="10" />
+
+        <!-- pylon -->
+        <g transform="translate(292 330) scale(0.8)" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M85 6 L22 224 M85 6 L148 224" />
+          <path d="M20 56 H150 M36 104 H134" />
+          <path d="M66 56 L104 104 M104 56 L66 104 M52 104 L118 164 M118 104 L52 164 M40 164 L130 224 M130 164 L40 224" stroke-width="5" />
+        </g>
+
+        <!-- the switchroom -->
+        <rect id="b-roombox" x="140" y="950" width="620" height="1750" fill="none" stroke="#141414" stroke-width="6" />
+        <g id="b-strip">
+          <rect x="143" y="953" width="614" height="54" fill="#FFC400" />
+          <rect x="143" y="953" width="60" height="54" fill="url(#b-haz)" />
+          <rect x="697" y="953" width="60" height="54" fill="url(#b-haz)" />
+          <text x="520" y="997" text-anchor="middle" style="font-family: 'League Gothic', sans-serif; font-size: 50px; letter-spacing: 0.06em" fill="#141414">SWITCHROOM</text>
+        </g>
+
+        <!-- HV switchgear: the gate -->
+        <rect x="290" y="1110" width="140" height="200" rx="6" fill="#141414" />
+        <circle cx="360" cy="1150" r="8" fill="#E7E3DA" />
+        <line id="b-blade" x1="360" y1="1270" x2="360" y2="1156" stroke="#E7E3DA" stroke-width="9" stroke-linecap="round" />
+        <circle cx="360" cy="1270" r="10" fill="#E7E3DA" />
+        <text id="b-swlbl" class="b-lbl" x="460" y="1196">HV SWITCHGEAR</text>
+
+        <!-- transformer -->
+        <circle cx="360" cy="1770" r="42" fill="#E7E3DA" stroke="#141414" stroke-width="7" />
+        <circle cx="360" cy="1832" r="42" fill="none" stroke="#141414" stroke-width="7" />
+        <text id="b-txlbl" class="b-lbl" x="440" y="1786">TRANSFORMER</text>
+        <g id="b-hv">
+          <text class="b-sub" x="440" y="1834">e.g. 11,000 V</text>
+          <line id="b-hv-strike" x1="436" y1="1824" x2="618" y2="1824" stroke="#E0312B" stroke-width="5" />
+        </g>
+        <text id="b-lv" class="b-sub" x="440" y="1874" style="font-size: 34px">→ about 400 V</text>
+
+        <!-- switchboard and breakers -->
+        <path d="M240 2400 H480" stroke="#141414" stroke-width="12" stroke-linecap="round" />
+        <path id="b-branch-l" d="M240 2400 V2640" stroke="#141414" stroke-width="6" />
+        <path id="b-branch-r" d="M480 2400 V2640" stroke="#141414" stroke-width="6" />
+        <text id="b-sblbl" class="b-lbl" x="510" y="2410">SWITCHBOARD</text>
+        <g class="b-brk"><rect x="217" y="2470" width="46" height="64" rx="4" fill="#141414" /><rect x="233" y="2480" width="14" height="24" rx="3" fill="#FFC400" /></g>
+        <g class="b-brk"><rect x="337" y="2470" width="46" height="64" rx="4" fill="#141414" /><rect x="353" y="2480" width="14" height="24" rx="3" fill="#FFC400" /></g>
+        <g class="b-brk"><rect x="457" y="2470" width="46" height="64" rx="4" fill="#141414" /><rect x="473" y="2480" width="14" height="24" rx="3" fill="#FFC400" /></g>
+        <text id="b-brlbl" class="b-lbl" x="530" y="2516">BREAKERS</text>
+        <circle id="b-pl" cx="240" cy="2400" r="16" fill="#FFC400" stroke="#141414" stroke-width="5" opacity="0" />
+        <circle id="b-pr" cx="480" cy="2400" r="16" fill="#FFC400" stroke="#141414" stroke-width="5" opacity="0" />
+
+        <!-- UPS -->
+        <rect x="290" y="2990" width="140" height="120" rx="6" fill="#141414" />
+        <rect x="314" y="3020" width="80" height="56" rx="4" fill="none" stroke="#E7E3DA" stroke-width="5" />
+        <rect x="394" y="3038" width="10" height="20" fill="#E7E3DA" />
+        <rect id="b-ups-fill" x="320" y="3026" width="68" height="44" fill="#FFC400" />
+        <text id="b-upslbl" class="b-lbl" x="460" y="3062">UPS</text>
+
+        <!-- server rack -->
+        <g transform="translate(300 3370)">
+          <rect x="2" y="2" width="116" height="156" rx="6" fill="#141414" />
+          <g fill="#2b2b2b"><rect x="10" y="12" width="100" height="18" rx="2" /><rect x="10" y="35" width="100" height="18" rx="2" /><rect x="10" y="58" width="100" height="18" rx="2" /><rect x="10" y="81" width="100" height="18" rx="2" /><rect x="10" y="104" width="100" height="18" rx="2" /><rect x="10" y="127" width="100" height="18" rx="2" /></g>
+          <g id="b-leds" fill="#36D46A" opacity="0.35"><circle cx="20" cy="21" r="3.2" /><circle cx="30" cy="21" r="3.2" /><circle cx="20" cy="44" r="3.2" /><circle cx="30" cy="44" r="3.2" /><circle cx="20" cy="67" r="3.2" /><circle cx="30" cy="67" r="3.2" /><circle cx="20" cy="90" r="3.2" /><circle cx="30" cy="90" r="3.2" /><circle cx="20" cy="113" r="3.2" /><circle cx="30" cy="113" r="3.2" /><circle cx="20" cy="136" r="3.2" /><circle cx="30" cy="136" r="3.2" /></g>
+        </g>
+        <text id="b-srvlbl" class="b-lbl" x="450" y="3462">SERVER</text>
+
+        <!-- to your screen: data, not power -->
+        <g fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round">
+          <path class="b-wifi" d="M330 3610 Q360 3590 390 3610" />
+          <path class="b-wifi" d="M312 3660 Q360 3630 408 3660" />
+          <path class="b-wifi" d="M294 3710 Q360 3670 426 3710" />
+        </g>
+        <rect x="285" y="3800" width="150" height="300" rx="22" fill="#141414" />
+        <rect id="b-screen" x="297" y="3826" width="126" height="244" rx="8" fill="#2b2b2b" />
+        <path id="b-play" d="M342 3912 L392 3948 L342 3984 Z" fill="#FFC400" />
+        <text id="b-phlbl" class="b-lbl" x="465" y="3960">YOUR SCREEN</text>
+
+        <!-- the power: one pulse -->
+        <circle id="b-pulse" cx="360" cy="540" r="30" fill="#FFC400" stroke="#141414" stroke-width="6" />
+      </svg>
+    </div>
+    <div id="b-mask" data-layout-ignore></div>
+    <div id="b-hook"><span id="b-hook-bg"></span>11,000 V</div>
+    <div id="b-hook-note">e.g. A GRID FEED</div>
+    <div id="b-stamp">THE SWITCHROOM</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = (cx, cy, kx, ky) => `translate(${cx} ${cy}) scale(${kx} ${ky === undefined ? kx : ky}) translate(${-cx} ${-cy})`;
+      const cam = "#b-world";
+      const camMove = (y, at, dur) => tl.to(cam, { y, duration: dur || 0.7, ease: "power3.inOut" }, at);
+      const pulseTo = (cy, at, dur) => {
+        tl.to("#b-pulse", { attr: { cy }, duration: dur, ease: "power1.inOut" }, at);
+        tl.to("#b-lit", { attr: { y2: cy }, duration: dur, ease: "power1.inOut" }, at);
+      };
+      const show = (sel, at) => tl.fromTo(sel, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at);
+
+      tl.set(cam, { y: 200 }, 0);
+      // hook: yellow block wipes behind the number on the first beat
+      tl.fromTo("#b-hook-bg", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.22, ease: "power4.out" }, 0.4);
+      tl.fromTo("#b-pulse", { attr: { r: 30 } }, { keyframes: [{ attr: { r: 40 } }, { attr: { r: 30 } }], duration: 0.4, ease: "power2.out" }, 3.45);
+      tl.to(["#b-hook", "#b-hook-note"], { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 4.0);
+
+      // "It entered a switchroom" -> follow the pulse in
+      tl.to("#b-roombox", { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 4.2);
+      pulseTo(1120, 3.9, 1.1);
+      camMove(-550, 4.3, 0.8);
+      tl.fromTo("#b-strip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.85);
+      show("#b-swlbl", 6.44);
+      // "the gate that can cut it off"
+      tl.to("#b-blade", { rotation: -38, svgOrigin: "360 1270", duration: 0.16, ease: "power3.out" }, 8.44);
+      tl.to("#b-pulse", { fill: "#9a958c", duration: 0.1 }, 8.48);
+      tl.to("#b-blade", { rotation: 0, svgOrigin: "360 1270", duration: 0.16, ease: "power3.in" }, 9.0);
+      tl.to("#b-pulse", { fill: "#FFC400", duration: 0.1 }, 9.14);
+
+      // "A transformer stepped it down to around four hundred volts."
+      pulseTo(1726, 9.3, 0.8);
+      camMove(-1150, 9.4, 0.8);
+      show("#b-txlbl", 9.71);
+      show("#b-hv", 10.0);
+      pulseTo(1880, 10.8, 0.6);
+      tl.to("#b-pulse", { attr: { r: 18 }, duration: 0.3, ease: "power2.out" }, 11.2);
+      tl.to("#b-lit", { attr: { "stroke-width": 7 }, duration: 0.3 }, 11.2);
+      tl.fromTo("#b-hv-strike", { attr: { x2: 436 } }, { attr: { x2: 618 }, duration: 0.2, ease: "power2.out" }, 12.21);
+      tl.fromTo("#b-lv", { opacity: 0, attr: { transform: T(440, 1874, 1.3) } }, { opacity: 1, attr: { transform: T(440, 1874, 1) }, duration: 0.24, ease: "back.out(2)" }, 12.21);
+
+      // "The switchboard split it into circuits, each guarded by its own breaker."
+      pulseTo(2400, 13.4, 0.8);
+      camMove(-1800, 13.6, 0.8);
+      show("#b-sblbl", 14.03);
+      tl.to(["#b-branch-l", "#b-branch-r"], { opacity: 1, duration: 0.2 }, 14.75);
+      tl.set(["#b-pl", "#b-pr"], { opacity: 1 }, 14.75);
+      tl.to("#b-pl", { attr: { cx: 240, cy: 2640 }, duration: 1.3, ease: "power1.in" }, 14.8);
+      tl.to("#b-pr", { attr: { cx: 480, cy: 2640 }, duration: 1.3, ease: "power1.in" }, 14.8);
+      tl.to(["#b-pl", "#b-pr"], { opacity: 0, duration: 0.25 }, 15.85);
+      pulseTo(2450, 14.8, 0.5);
+      tl.fromTo(".b-brk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.12, transformOrigin: "50% 50%" }, 16.42);
+      show("#b-brlbl", 17.38);
+
+      // "Then through the UPS, into a server, and onto your screen."
+      pulseTo(2990, 18.3, 0.8);
+      camMove(-2400, 18.4, 0.8);
+      show("#b-upslbl", 19.58);
+      tl.fromTo("#b-ups-fill", { attr: { width: 68 } }, { keyframes: [{ attr: { width: 30 } }, { attr: { width: 68 } }], duration: 0.6, ease: "power1.inOut" }, 19.58);
+      pulseTo(3372, 19.9, 0.6);
+      camMove(-2800, 20.0, 0.6);
+      show("#b-srvlbl", 20.49);
+      tl.to("#b-pulse", { opacity: 0, duration: 0.15 }, 20.5);
+      tl.to("#b-leds", { opacity: 1, duration: 0.2 }, 20.5);
+      camMove(-3300, 21.1, 0.7);
+      tl.fromTo(".b-wifi", { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.12 }, 21.3);
+      tl.to("#b-screen", { fill: "#E7E3DA", duration: 0.12 }, 21.87);
+      tl.fromTo("#b-play", { opacity: 0, attr: { transform: T(362, 3948, 0.5) } }, { opacity: 1, attr: { transform: T(362, 3948, 1) }, duration: 0.25, ease: "back.out(2)" }, 21.87);
+      show("#b-phlbl", 22.0);
+
+      // "All of that starts in one room." -> pull back to the whole room
+      tl.to(cam, { x: 256, y: -78, scale: 0.43, transformOrigin: "0px 0px", duration: 1.0, ease: "power3.inOut" }, 23.2);
+      tl.fromTo("#b-strip", { attr: { transform: T(450, 980, 1) } }, { attr: { transform: T(450, 980, 1.25) }, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 24.85);
+      tl.fromTo("#b-stamp", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, 25.3);
+
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

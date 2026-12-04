@@ -50,10 +50,11 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
+      const T = (cx, cy, kx, ky) => `translate(${cx} ${cy}) scale(${kx} ${ky === undefined ? kx : ky}) translate(${-cx} ${-cy})`;
       // scene starts at 25.6 s; "switchroom" at 26.03, "on." at 28.34
       tl.fromTo("#en-door", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
       tl.fromTo("#en-light", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.2);
-      tl.fromTo("#en-plaque", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", svgOrigin: "460 565" }, 0.43);
+      tl.fromTo("#en-plaque", { opacity: 0, attr: { transform: T(460, 565, 1.35) } }, { opacity: 1, attr: { transform: T(460, 565, 1) }, duration: 0.24, ease: "back.out(2)" }, 0.43);
       tl.fromTo("#en-danger", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 1.3);
       tl.to("#en-lamp", { fill: "#36D46A", duration: 0.06 }, 2.74);
       tl.fromTo("#en-lamp", { scale: 1 }, { keyframes: [{ scale: 1.35 }, { scale: 1 }], duration: 0.3, ease: "power2.out", svgOrigin: "460 324" }, 2.74);

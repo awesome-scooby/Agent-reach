@@ -1,0 +1,485 @@
+{
+ "lines": [
+  {
+   "id": "v1",
+   "text": "Every data centre has a door like this. What's behind it?",
+   "start": 0.3,
+   "duration": 3.712,
+   "end": 4.01
+  },
+  {
+   "id": "v2",
+   "text": "A switchroom. Rows of switchgear that take in grid power and send it out to the server halls.",
+   "start": 4.71,
+   "duration": 5.504,
+   "end": 10.21
+  },
+  {
+   "id": "v3",
+   "text": "Every circuit has a breaker. When something fails, it trips in a fraction of a second.",
+   "start": 10.71,
+   "duration": 5.077,
+   "end": 15.79
+  },
+  {
+   "id": "v4",
+   "text": "That cuts off only the faulty circuit, so the rest of the building stays online.",
+   "start": 16.39,
+   "duration": 4.779,
+   "end": 21.17
+  },
+  {
+   "id": "v5",
+   "text": "That's why the sign says danger. And why one fault doesn't take everything down.",
+   "start": 21.87,
+   "duration": 4.864,
+   "end": 26.73
+  }
+ ],
+ "words": [
+  {
+   "text": "Every",
+   "start": 0.34,
+   "end": 0.73,
+   "line": "v1"
+  },
+  {
+   "text": "data",
+   "start": 0.73,
+   "end": 1.07,
+   "line": "v1"
+  },
+  {
+   "text": "centre",
+   "start": 1.07,
+   "end": 1.58,
+   "line": "v1"
+  },
+  {
+   "text": "has",
+   "start": 1.58,
+   "end": 1.83,
+   "line": "v1"
+  },
+  {
+   "text": "a",
+   "start": 1.83,
+   "end": 1.91,
+   "line": "v1"
+  },
+  {
+   "text": "door",
+   "start": 1.91,
+   "end": 2.25,
+   "line": "v1"
+  },
+  {
+   "text": "like",
+   "start": 2.25,
+   "end": 2.59,
+   "line": "v1"
+  },
+  {
+   "text": "this.",
+   "start": 2.59,
+   "end": 3.09,
+   "line": "v1"
+  },
+  {
+   "text": "What's",
+   "start": 3.09,
+   "end": 3.43,
+   "line": "v1"
+  },
+  {
+   "text": "behind",
+   "start": 3.43,
+   "end": 3.76,
+   "line": "v1"
+  },
+  {
+   "text": "it?",
+   "start": 3.76,
+   "end": 3.98,
+   "line": "v1"
+  },
+  {
+   "text": "A",
+   "start": 4.75,
+   "end": 4.8,
+   "line": "v2"
+  },
+  {
+   "text": "switchroom.",
+   "start": 4.8,
+   "end": 5.77,
+   "line": "v2"
+  },
+  {
+   "text": "Rows",
+   "start": 5.79,
+   "end": 6.03,
+   "line": "v2"
+  },
+  {
+   "text": "of",
+   "start": 6.03,
+   "end": 6.16,
+   "line": "v2"
+  },
+  {
+   "text": "switchgear",
+   "start": 6.16,
+   "end": 6.83,
+   "line": "v2"
+  },
+  {
+   "text": "that",
+   "start": 6.83,
+   "end": 6.92,
+   "line": "v2"
+  },
+  {
+   "text": "take",
+   "start": 7.01,
+   "end": 7.27,
+   "line": "v2"
+  },
+  {
+   "text": "in",
+   "start": 7.27,
+   "end": 7.41,
+   "line": "v2"
+  },
+  {
+   "text": "grid",
+   "start": 7.41,
+   "end": 7.65,
+   "line": "v2"
+  },
+  {
+   "text": "power",
+   "start": 7.74,
+   "end": 8.06,
+   "line": "v2"
+  },
+  {
+   "text": "and",
+   "start": 8.38,
+   "end": 8.48,
+   "line": "v2"
+  },
+  {
+   "text": "send",
+   "start": 8.48,
+   "end": 8.71,
+   "line": "v2"
+  },
+  {
+   "text": "it",
+   "start": 8.71,
+   "end": 8.83,
+   "line": "v2"
+  },
+  {
+   "text": "out",
+   "start": 8.83,
+   "end": 9.01,
+   "line": "v2"
+  },
+  {
+   "text": "to",
+   "start": 9.01,
+   "end": 9.15,
+   "line": "v2"
+  },
+  {
+   "text": "the",
+   "start": 9.15,
+   "end": 9.28,
+   "line": "v2"
+  },
+  {
+   "text": "server",
+   "start": 9.28,
+   "end": 9.59,
+   "line": "v2"
+  },
+  {
+   "text": "halls.",
+   "start": 9.63,
+   "end": 10.15,
+   "line": "v2"
+  },
+  {
+   "text": "Every",
+   "start": 10.75,
+   "end": 11.03,
+   "line": "v3"
+  },
+  {
+   "text": "circuit",
+   "start": 11.11,
+   "end": 11.64,
+   "line": "v3"
+  },
+  {
+   "text": "has",
+   "start": 11.64,
+   "end": 11.87,
+   "line": "v3"
+  },
+  {
+   "text": "a",
+   "start": 11.87,
+   "end": 11.94,
+   "line": "v3"
+  },
+  {
+   "text": "breaker.",
+   "start": 11.94,
+   "end": 12.55,
+   "line": "v3"
+  },
+  {
+   "text": "When",
+   "start": 12.58,
+   "end": 12.84,
+   "line": "v3"
+  },
+  {
+   "text": "something",
+   "start": 12.84,
+   "end": 13.49,
+   "line": "v3"
+  },
+  {
+   "text": "fails,",
+   "start": 13.49,
+   "end": 13.63,
+   "line": "v3"
+  },
+  {
+   "text": "it",
+   "start": 13.92,
+   "end": 13.99,
+   "line": "v3"
+  },
+  {
+   "text": "trips",
+   "start": 13.99,
+   "end": 14.24,
+   "line": "v3"
+  },
+  {
+   "text": "in",
+   "start": 14.33,
+   "end": 14.4,
+   "line": "v3"
+  },
+  {
+   "text": "a",
+   "start": 14.4,
+   "end": 14.46,
+   "line": "v3"
+  },
+  {
+   "text": "fraction",
+   "start": 14.46,
+   "end": 14.95,
+   "line": "v3"
+  },
+  {
+   "text": "of",
+   "start": 14.95,
+   "end": 15.11,
+   "line": "v3"
+  },
+  {
+   "text": "a",
+   "start": 15.11,
+   "end": 15.19,
+   "line": "v3"
+  },
+  {
+   "text": "second.",
+   "start": 15.19,
+   "end": 15.71,
+   "line": "v3"
+  },
+  {
+   "text": "That",
+   "start": 16.43,
+   "end": 16.72,
+   "line": "v4"
+  },
+  {
+   "text": "cuts",
+   "start": 16.72,
+   "end": 17.05,
+   "line": "v4"
+  },
+  {
+   "text": "off",
+   "start": 17.05,
+   "end": 17.29,
+   "line": "v4"
+  },
+  {
+   "text": "only",
+   "start": 17.29,
+   "end": 17.62,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 17.62,
+   "end": 17.86,
+   "line": "v4"
+  },
+  {
+   "text": "faulty",
+   "start": 17.86,
+   "end": 18.35,
+   "line": "v4"
+  },
+  {
+   "text": "circuit,",
+   "start": 18.35,
+   "end": 19.05,
+   "line": "v4"
+  },
+  {
+   "text": "so",
+   "start": 19.05,
+   "end": 19.15,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 19.15,
+   "end": 19.31,
+   "line": "v4"
+  },
+  {
+   "text": "rest",
+   "start": 19.31,
+   "end": 19.52,
+   "line": "v4"
+  },
+  {
+   "text": "of",
+   "start": 19.52,
+   "end": 19.62,
+   "line": "v4"
+  },
+  {
+   "text": "the",
+   "start": 19.62,
+   "end": 19.78,
+   "line": "v4"
+  },
+  {
+   "text": "building",
+   "start": 19.78,
+   "end": 20.16,
+   "line": "v4"
+  },
+  {
+   "text": "stays",
+   "start": 20.23,
+   "end": 20.49,
+   "line": "v4"
+  },
+  {
+   "text": "online.",
+   "start": 20.55,
+   "end": 21.07,
+   "line": "v4"
+  },
+  {
+   "text": "That's",
+   "start": 21.91,
+   "end": 22.39,
+   "line": "v5"
+  },
+  {
+   "text": "why",
+   "start": 22.39,
+   "end": 22.65,
+   "line": "v5"
+  },
+  {
+   "text": "the",
+   "start": 22.65,
+   "end": 22.91,
+   "line": "v5"
+  },
+  {
+   "text": "sign",
+   "start": 22.91,
+   "end": 23.21,
+   "line": "v5"
+  },
+  {
+   "text": "says",
+   "start": 23.32,
+   "end": 23.61,
+   "line": "v5"
+  },
+  {
+   "text": "danger.",
+   "start": 23.61,
+   "end": 23.81,
+   "line": "v5"
+  },
+  {
+   "text": "And",
+   "start": 24.21,
+   "end": 24.36,
+   "line": "v5"
+  },
+  {
+   "text": "why",
+   "start": 24.36,
+   "end": 24.55,
+   "line": "v5"
+  },
+  {
+   "text": "one",
+   "start": 24.55,
+   "end": 24.74,
+   "line": "v5"
+  },
+  {
+   "text": "fault",
+   "start": 24.74,
+   "end": 25.05,
+   "line": "v5"
+  },
+  {
+   "text": "doesn't",
+   "start": 25.05,
+   "end": 25.48,
+   "line": "v5"
+  },
+  {
+   "text": "take",
+   "start": 25.48,
+   "end": 25.73,
+   "line": "v5"
+  },
+  {
+   "text": "everything",
+   "start": 25.73,
+   "end": 26.11,
+   "line": "v5"
+  },
+  {
+   "text": "down.",
+   "start": 26.51,
+   "end": 26.83,
+   "line": "v5"
+  }
+ ]
+}

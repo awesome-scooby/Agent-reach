@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      bottom: 690px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px 6px;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-word {
+      position: relative;
+      display: inline-block;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 60px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #141414;
+      padding: 6px 10px 8px;
+    }
+    .cap-bg {
+      position: absolute;
+      inset: 0;
+      background: #ffc400;
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      opacity: 0;
+      z-index: 0;
+    }
+    .cap-txt {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920"></div>
+  <script>
+    (function () {
+      // word timings: Kokoro voice lines transcribed with whisper small.en, offset to each line's start.
+      const G = [
+        [["You", 0.34, 0.53], ["think", 0.53, 0.89], ["a", 0.94, 0.98]],
+        [["data", 0.98, 1.28], ["centre", 1.28, 1.5]],
+        [["just", 1.81, 1.98], ["plugs", 2.17, 2.45], ["into", 2.45, 2.75]],
+        [["the", 2.75, 2.97], ["wall?", 2.97, 3.3]],
+        [["Not", 3.97, 4.17], ["even", 4.17, 4.37], ["close.", 4.5, 4.9]],
+        [["Grid", 5.25, 5.36], ["power", 5.36, 5.76], ["arrives", 5.76, 6.33]],
+        [["at", 6.33, 6.36], ["thousands", 6.54, 7.01], ["of", 7.01, 7.23]],
+        [["volts.", 7.23, 7.83]],
+        [["Enough", 7.87, 8.2], ["to", 8.2, 8.27], ["fry", 8.34, 8.5]],
+        [["every", 8.5, 8.78]],
+        [["server", 9.15, 9.18], ["in", 9.18, 9.3], ["the", 9.3, 9.48]],
+        [["building.", 9.48, 10.21]],
+        [["So", 10.66, 10.75], ["it", 10.75, 10.9], ["goes", 10.9, 11.19]],
+        [["to", 11.19, 11.38], ["the", 11.38, 11.57], ["switchroom", 11.57, 12.3]],
+        [["first.", 12.3, 12.72]],
+        [["Transformers", 13.33, 14.23], ["step", 14.23, 14.55], ["it", 14.55, 14.7]],
+        [["down.", 14.7, 15.19]],
+        [["Breakers", 15.19, 15.81], ["stand", 15.81, 16.2]],
+        [["guard.", 16.2, 16.78]],
+        [["And", 16.83, 16.99], ["a", 16.99, 17.06], ["transfer", 17.06, 17.57]],
+        [["switch", 17.64, 18.02], ["waits", 18.02, 18.29], ["to", 18.29, 18.64]],
+        [["swap", 18.64, 18.78], ["in", 18.78, 18.92], ["the", 18.92, 19.11]],
+        [["generators.", 19.19, 19.91]],
+        [["The", 20.59, 20.8], ["plug", 20.8, 21.13], ["is", 21.23, 21.31]],
+        [["the", 21.31, 21.56], ["last", 21.56, 21.89], ["step.", 21.96, 22.51]],
+        [["The", 22.55, 22.63], ["switchroom", 22.69, 23.3], ["is", 23.3, 23.42]],
+        [["everything", 23.42, 24.04], ["before", 24.04, 24.07]],
+        [["it.", 24.5, 24.75]],
+      ];
+
+      const root = document.querySelector('[data-composition-id="captions"]');
+      const tl = gsap.timeline({ paused: true });
+
+      G.forEach((words, gi) => {
+        const grp = document.createElement("div");
+        grp.className = "cap-group";
+        grp.id = "cap-g" + gi;
+        const text = words.map((w) => w[0].toUpperCase()).join(" ");
+        // one line per group: fit the text into the band minus each word's padding and gap
+        const room = 640 - 26 * words.length;
+        const fit = window.__hyperframes && window.__hyperframes.fitTextFontSize;
+        const r = fit ? fit(text, { fontFamily: "Archivo Black", fontWeight: 400, maxWidth: room, baseFontSize: 60, minFontSize: 36, step: 2 }) : null;
+        const chars = text.length;
+        let size = r && r.fontSize ? r.fontSize : Math.floor(room / (chars * 0.8));
+        size = Math.max(36, Math.min(60, size));
+        words.forEach((w, wi) => {
+          const el = document.createElement("span");
+          el.className = "cap-word";
+          el.id = `cap-w${gi}-${wi}`;
+          el.style.fontSize = size + "px";
+          el.innerHTML = `<span class="cap-bg" id="cap-b${gi}-${wi}"></span><span class="cap-txt">${w[0]}</span>`;
+          grp.appendChild(el);
+        });
+        root.appendChild(grp);
+
+        const start = Math.max(0.15, words[0][1] - 0.05);
+        const next = gi + 1 < G.length ? G[gi + 1][0][1] - 0.05 : Infinity;
+        const end = Math.min(words[words.length - 1][2] + 0.3, next);
+
+        tl.set(grp, { visibility: "visible" }, start);
+        tl.fromTo(grp, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" }, start);
+        words.forEach((w, wi) => {
+          const bg = `#cap-b${gi}-${wi}`;
+          tl.to(bg, { opacity: 1, scaleX: 1, duration: Math.min(0.12, w[2] - w[1] + 0.02), ease: "power2.out" }, w[1]);
+          tl.to(bg, { opacity: 0, duration: 0.08, ease: "power2.in" }, Math.min(w[2], end - 0.12));
+          tl.set(bg, { scaleX: 0 }, Math.min(w[2], end - 0.12) + 0.08);
+        });
+        tl.to(grp, { opacity: 0, duration: 0.1, ease: "power2.in" }, end - 0.1);
+        tl.set(grp, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
