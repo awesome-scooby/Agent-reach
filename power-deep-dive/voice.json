@@ -1,0 +1,5090 @@
+{
+ "lines": [
+  {
+   "id": "c00-1",
+   "text": "This server can't go down. Not for a second.",
+   "start": 0.4,
+   "duration": 2.752,
+   "end": 3.15
+  },
+  {
+   "id": "c00-2",
+   "text": "Every message, payment and video you stream runs on machines like it.",
+   "start": 3.5,
+   "duration": 4.331,
+   "end": 7.83
+  },
+  {
+   "id": "c00-3",
+   "text": "So how hard can it be to keep one server powered?",
+   "start": 8.18,
+   "duration": 2.901,
+   "end": 11.08
+  },
+  {
+   "id": "c00-4",
+   "text": "Let's build the power system from scratch, and break it at every step.",
+   "start": 11.43,
+   "duration": 3.989,
+   "end": 15.42
+  },
+  {
+   "id": "c01-1",
+   "text": "Step one. Plug it into the grid.",
+   "start": 16.42,
+   "duration": 2.112,
+   "end": 18.53
+  },
+  {
+   "id": "c01-2",
+   "text": "Done? Not quite. The grid blinks.",
+   "start": 18.88,
+   "duration": 2.069,
+   "end": 20.95
+  },
+  {
+   "id": "c01-3",
+   "text": "A storm, a digger through a cable, a fault miles away.",
+   "start": 21.3,
+   "duration": 3.627,
+   "end": 24.93
+  },
+  {
+   "id": "c01-4",
+   "text": "Even a dip of a fraction of a second, and the server reboots.",
+   "start": 25.28,
+   "duration": 3.797,
+   "end": 29.08
+  },
+  {
+   "id": "c01-5",
+   "text": "Whatever it was doing is gone.",
+   "start": 29.43,
+   "duration": 2.027,
+   "end": 31.46
+  },
+  {
+   "id": "c02-1",
+   "text": "Fix one: a UPS. An uninterruptible power supply.",
+   "start": 32.46,
+   "duration": 3.477,
+   "end": 35.94
+  },
+  {
+   "id": "c02-2",
+   "text": "In the common double-conversion type, incoming power is turned into DC,",
+   "start": 36.29,
+   "duration": 4.629,
+   "end": 40.92
+  },
+  {
+   "id": "c02-3",
+   "text": "batteries sit on that DC link, fully charged,",
+   "start": 41.27,
+   "duration": 3.2,
+   "end": 44.47
+  },
+  {
+   "id": "c02-4",
+   "text": "and an inverter turns it back into clean AC for the server.",
+   "start": 44.82,
+   "duration": 3.691,
+   "end": 48.51
+  },
+  {
+   "id": "c02-5",
+   "text": "When the grid drops, the batteries are already in the circuit. There's no gap at all.",
+   "start": 48.86,
+   "duration": 4.715,
+   "end": 53.57
+  },
+  {
+   "id": "c02-6",
+   "text": "Converting twice costs a few percent of the energy as heat. For a server that can't go down, it's worth it.",
+   "start": 53.92,
+   "duration": 6.421,
+   "end": 60.34
+  },
+  {
+   "id": "c03-1",
+   "text": "But batteries are expensive, and heavy.",
+   "start": 61.34,
+   "duration": 2.603,
+   "end": 63.94
+  },
+  {
+   "id": "c03-2",
+   "text": "They're usually sized for minutes, not hours. Often five to ten minutes at full load.",
+   "start": 64.29,
+   "duration": 5.12,
+   "end": 69.41
+  },
+  {
+   "id": "c03-3",
+   "text": "A long outage, and we're back in the dark.",
+   "start": 69.76,
+   "duration": 2.645,
+   "end": 72.41
+  },
+  {
+   "id": "c04-1",
+   "text": "Fix two: generators. Usually diesel.",
+   "start": 73.41,
+   "duration": 2.859,
+   "end": 76.27
+  },
+  {
+   "id": "c04-2",
+   "text": "With fuel stored on site, they can run for many hours, and they can be refuelled while they run.",
+   "start": 76.62,
+   "duration": 5.717,
+   "end": 82.34
+  },
+  {
+   "id": "c04-3",
+   "text": "But a generator can't start instantly. It needs around ten seconds to start and reach speed.",
+   "start": 82.69,
+   "duration": 5.653,
+   "end": 88.34
+  },
+  {
+   "id": "c04-4",
+   "text": "That's exactly the gap the batteries cover.",
+   "start": 88.69,
+   "duration": 2.645,
+   "end": 91.34
+  },
+  {
+   "id": "c05-1",
+   "text": "Now something has to choose between the grid and the generator.",
+   "start": 92.34,
+   "duration": 3.691,
+   "end": 96.03
+  },
+  {
+   "id": "c05-2",
+   "text": "That's the automatic transfer switch.",
+   "start": 96.38,
+   "duration": 2.219,
+   "end": 98.6
+  },
+  {
+   "id": "c05-3",
+   "text": "It watches the grid. When the grid fails, it signals the generator to start,",
+   "start": 98.95,
+   "duration": 4.8,
+   "end": 103.75
+  },
+  {
+   "id": "c05-4",
+   "text": "waits until the voltage and frequency are stable, and moves the load across.",
+   "start": 104.1,
+   "duration": 4.736,
+   "end": 108.84
+  },
+  {
+   "id": "c05-5",
+   "text": "When the grid comes back and stays steady, it moves the load back.",
+   "start": 109.19,
+   "duration": 3.691,
+   "end": 112.88
+  },
+  {
+   "id": "c06-1",
+   "text": "Now scale it up. A real data centre isn't one server. It's thousands.",
+   "start": 113.88,
+   "duration": 4.459,
+   "end": 118.34
+  },
+  {
+   "id": "c06-2",
+   "text": "A site that big takes power from the grid at high voltage. Eleven thousand volts is common in the UK, and big campuses go much higher.",
+   "start": 118.69,
+   "duration": 8.512,
+   "end": 127.2
+  },
+  {
+   "id": "c06-3",
+   "text": "That feed arrives in the switchroom.",
+   "start": 127.55,
+   "duration": 2.325,
+   "end": 129.88
+  },
+  {
+   "id": "c06-4",
+   "text": "High-voltage switchgear can connect or cut the whole feed.",
+   "start": 130.23,
+   "duration": 3.712,
+   "end": 133.94
+  },
+  {
+   "id": "c06-5",
+   "text": "Transformers step it down to around four hundred volts,",
+   "start": 134.29,
+   "duration": 3.584,
+   "end": 137.87
+  },
+  {
+   "id": "c06-6",
+   "text": "and the main switchboard splits it into circuits, each with its own breaker.",
+   "start": 138.22,
+   "duration": 4.224,
+   "end": 142.44
+  },
+  {
+   "id": "c07-1",
+   "text": "From the switchboard, power heads into the data hall.",
+   "start": 143.44,
+   "duration": 3.072,
+   "end": 146.51
+  },
+  {
+   "id": "c07-2",
+   "text": "Power distribution units, or overhead busbars, feed each row of racks.",
+   "start": 146.86,
+   "duration": 4.672,
+   "end": 151.53
+  },
+  {
+   "id": "c07-3",
+   "text": "Inside each rack, a rack PDU, a heavy-duty power strip, feeds every server.",
+   "start": 151.88,
+   "duration": 5.376,
+   "end": 157.26
+  },
+  {
+   "id": "c07-4",
+   "text": "And the server's own power supply turns that into the twelve volts its parts run on.",
+   "start": 157.61,
+   "duration": 5.184,
+   "end": 162.79
+  },
+  {
+   "id": "c08-1",
+   "text": "Step back and look at the plan.",
+   "start": 163.79,
+   "duration": 1.835,
+   "end": 165.62
+  },
+  {
+   "id": "c08-2",
+   "text": "One transformer. One UPS. One switchboard. One cable to the server.",
+   "start": 165.97,
+   "duration": 4.715,
+   "end": 170.68
+  },
+  {
+   "id": "c08-3",
+   "text": "If any one of them fails, the server still goes down.",
+   "start": 171.03,
+   "duration": 3.115,
+   "end": 174.14
+  },
+  {
+   "id": "c08-4",
+   "text": "Engineers call these single points of failure. The next fixes are all about removing them.",
+   "start": 174.49,
+   "duration": 5.803,
+   "end": 180.29
+  },
+  {
+   "id": "c09-1",
+   "text": "Fix three: N plus one.",
+   "start": 181.29,
+   "duration": 1.813,
+   "end": 183.1
+  },
+  {
+   "id": "c09-2",
+   "text": "N is what the load needs. Say, three UPS modules.",
+   "start": 183.45,
+   "duration": 3.691,
+   "end": 187.14
+  },
+  {
+   "id": "c09-3",
+   "text": "Plus one means you install four, all running and sharing the load.",
+   "start": 187.49,
+   "duration": 4.117,
+   "end": 191.61
+  },
+  {
+   "id": "c09-4",
+   "text": "If any one module fails, the other three carry on.",
+   "start": 191.96,
+   "duration": 3.115,
+   "end": 195.07
+  },
+  {
+   "id": "c09-5",
+   "text": "Sites do the same with generators and with cooling.",
+   "start": 195.42,
+   "duration": 3.221,
+   "end": 198.64
+  },
+  {
+   "id": "c10-1",
+   "text": "But N plus one still shares one path. And everything needs maintenance.",
+   "start": 199.64,
+   "duration": 4.437,
+   "end": 204.08
+  },
+  {
+   "id": "c10-2",
+   "text": "You can't safely work on a switchboard while it's live.",
+   "start": 204.43,
+   "duration": 2.795,
+   "end": 207.22
+  },
+  {
+   "id": "c10-3",
+   "text": "So critical sites build two complete, independent paths. Path A and path B.",
+   "start": 207.57,
+   "duration": 5.184,
+   "end": 212.75
+  },
+  {
+   "id": "c10-4",
+   "text": "Separate switchboards, separate UPS systems, separate generators. Where possible, separate grid feeds, too.",
+   "start": 213.1,
+   "duration": 6.955,
+   "end": 220.05
+  },
+  {
+   "id": "c10-5",
+   "text": "Two full systems, each able to carry the whole load. That's called two N.",
+   "start": 220.4,
+   "duration": 4.651,
+   "end": 225.05
+  },
+  {
+   "id": "c11-1",
+   "text": "And the server itself has two power supplies.",
+   "start": 226.05,
+   "duration": 2.923,
+   "end": 228.97
+  },
+  {
+   "id": "c11-2",
+   "text": "One cord goes to path A. One goes to path B. Either one can run it alone.",
+   "start": 229.32,
+   "duration": 5.163,
+   "end": 234.48
+  },
+  {
+   "id": "c11-3",
+   "text": "So engineers can shut down all of path A for a day of maintenance,",
+   "start": 234.83,
+   "duration": 4.224,
+   "end": 239.05
+  },
+  {
+   "id": "c11-4",
+   "text": "and the server doesn't even notice.",
+   "start": 239.4,
+   "duration": 2.283,
+   "end": 241.68
+  },
+  {
+   "id": "c12-1",
+   "text": "One last problem. Thousands of circuits share these switchboards.",
+   "start": 242.68,
+   "duration": 3.605,
+   "end": 246.29
+  },
+  {
+   "id": "c12-2",
+   "text": "If a single cable shorts, the breaker closest to the fault has to trip first. And only that one.",
+   "start": 246.64,
+   "duration": 5.909,
+   "end": 252.55
+  },
+  {
+   "id": "c12-3",
+   "text": "The breakers upstream are set to wait a fraction of a second longer.",
+   "start": 252.9,
+   "duration": 4.053,
+   "end": 256.95
+  },
+  {
+   "id": "c12-4",
+   "text": "Engineers call this selectivity, or discrimination.",
+   "start": 257.3,
+   "duration": 3.477,
+   "end": 260.78
+  },
+  {
+   "id": "c12-5",
+   "text": "Get it right, and one fault darkens one rack, not the whole building.",
+   "start": 261.13,
+   "duration": 4.053,
+   "end": 265.18
+  },
+  {
+   "id": "c13-1",
+   "text": "Here's everything we built.",
+   "start": 266.18,
+   "duration": 1.707,
+   "end": 267.89
+  },
+  {
+   "id": "c13-2",
+   "text": "Grid feeds. High-voltage switchgear. Transformers. Switchboards and breakers.",
+   "start": 268.24,
+   "duration": 5.013,
+   "end": 273.25
+  },
+  {
+   "id": "c13-3",
+   "text": "Transfer switches. Generators. UPS systems. And servers with two cords.",
+   "start": 273.6,
+   "duration": 5.312,
+   "end": 278.91
+  },
+  {
+   "id": "c13-4",
+   "text": "And none of it is trusted until it's tested. Sites start their generators regularly, and run them under real load.",
+   "start": 279.26,
+   "duration": 7.147,
+   "end": 286.41
+  },
+  {
+   "id": "c13-5",
+   "text": "Because a backup you've never tested is just a guess.",
+   "start": 286.76,
+   "duration": 3.349,
+   "end": 290.11
+  },
+  {
+   "id": "c14-1",
+   "text": "So, how hard can it be to keep one server powered?",
+   "start": 291.11,
+   "duration": 3.051,
+   "end": 294.16
+  },
+  {
+   "id": "c14-2",
+   "text": "Hard enough that every layer exists because the one before it can fail.",
+   "start": 294.51,
+   "duration": 4.267,
+   "end": 298.78
+  },
+  {
+   "id": "c14-3",
+   "text": "That's the rule of a data centre's power. Never trust a single source.",
+   "start": 299.13,
+   "duration": 4.501,
+   "end": 303.63
+  }
+ ],
+ "words": [
+  {
+   "text": "This",
+   "start": 0.43,
+   "end": 0.72,
+   "line": "c00-1"
+  },
+  {
+   "text": "server",
+   "start": 0.72,
+   "end": 1.21,
+   "line": "c00-1"
+  },
+  {
+   "text": "can't",
+   "start": 1.21,
+   "end": 1.61,
+   "line": "c00-1"
+  },
+  {
+   "text": "go",
+   "start": 1.61,
+   "end": 1.77,
+   "line": "c00-1"
+  },
+  {
+   "text": "down.",
+   "start": 1.77,
+   "end": 2.25,
+   "line": "c00-1"
+  },
+  {
+   "text": "Not",
+   "start": 2.25,
+   "end": 2.45,
+   "line": "c00-1"
+  },
+  {
+   "text": "for",
+   "start": 2.45,
+   "end": 2.65,
+   "line": "c00-1"
+  },
+  {
+   "text": "a",
+   "start": 2.65,
+   "end": 2.71,
+   "line": "c00-1"
+  },
+  {
+   "text": "second.",
+   "start": 2.71,
+   "end": 3.15,
+   "line": "c00-1"
+  },
+  {
+   "text": "Every",
+   "start": 3.54,
+   "end": 3.85,
+   "line": "c00-2"
+  },
+  {
+   "text": "message,",
+   "start": 3.85,
+   "end": 4.48,
+   "line": "c00-2"
+  },
+  {
+   "text": "payment",
+   "start": 4.62,
+   "end": 4.94,
+   "line": "c00-2"
+  },
+  {
+   "text": "and",
+   "start": 5.03,
+   "end": 5.18,
+   "line": "c00-2"
+  },
+  {
+   "text": "video",
+   "start": 5.18,
+   "end": 5.54,
+   "line": "c00-2"
+  },
+  {
+   "text": "you",
+   "start": 5.54,
+   "end": 5.77,
+   "line": "c00-2"
+  },
+  {
+   "text": "stream",
+   "start": 5.85,
+   "end": 6.18,
+   "line": "c00-2"
+  },
+  {
+   "text": "runs",
+   "start": 6.38,
+   "end": 6.62,
+   "line": "c00-2"
+  },
+  {
+   "text": "on",
+   "start": 6.62,
+   "end": 6.76,
+   "line": "c00-2"
+  },
+  {
+   "text": "machines",
+   "start": 6.76,
+   "end": 7.28,
+   "line": "c00-2"
+  },
+  {
+   "text": "like",
+   "start": 7.3,
+   "end": 7.59,
+   "line": "c00-2"
+  },
+  {
+   "text": "it.",
+   "start": 7.59,
+   "end": 7.78,
+   "line": "c00-2"
+  },
+  {
+   "text": "So",
+   "start": 8.24,
+   "end": 8.33,
+   "line": "c00-3"
+  },
+  {
+   "text": "how",
+   "start": 8.33,
+   "end": 8.55,
+   "line": "c00-3"
+  },
+  {
+   "text": "hard",
+   "start": 8.55,
+   "end": 8.85,
+   "line": "c00-3"
+  },
+  {
+   "text": "can",
+   "start": 8.85,
+   "end": 9.07,
+   "line": "c00-3"
+  },
+  {
+   "text": "it",
+   "start": 9.07,
+   "end": 9.14,
+   "line": "c00-3"
+  },
+  {
+   "text": "be",
+   "start": 9.27,
+   "end": 9.37,
+   "line": "c00-3"
+  },
+  {
+   "text": "to",
+   "start": 9.37,
+   "end": 9.48,
+   "line": "c00-3"
+  },
+  {
+   "text": "keep",
+   "start": 9.52,
+   "end": 9.81,
+   "line": "c00-3"
+  },
+  {
+   "text": "one",
+   "start": 9.9,
+   "end": 10.04,
+   "line": "c00-3"
+  },
+  {
+   "text": "server",
+   "start": 10.04,
+   "end": 10.48,
+   "line": "c00-3"
+  },
+  {
+   "text": "powered?",
+   "start": 10.48,
+   "end": 11.08,
+   "line": "c00-3"
+  },
+  {
+   "text": "Let's",
+   "start": 11.46,
+   "end": 11.76,
+   "line": "c00-4"
+  },
+  {
+   "text": "build",
+   "start": 11.76,
+   "end": 12.09,
+   "line": "c00-4"
+  },
+  {
+   "text": "the",
+   "start": 12.09,
+   "end": 12.29,
+   "line": "c00-4"
+  },
+  {
+   "text": "power",
+   "start": 12.29,
+   "end": 12.62,
+   "line": "c00-4"
+  },
+  {
+   "text": "system",
+   "start": 12.62,
+   "end": 13.02,
+   "line": "c00-4"
+  },
+  {
+   "text": "from",
+   "start": 13.02,
+   "end": 13.28,
+   "line": "c00-4"
+  },
+  {
+   "text": "scratch,",
+   "start": 13.28,
+   "end": 13.48,
+   "line": "c00-4"
+  },
+  {
+   "text": "and",
+   "start": 13.8,
+   "end": 13.99,
+   "line": "c00-4"
+  },
+  {
+   "text": "break",
+   "start": 13.99,
+   "end": 14.35,
+   "line": "c00-4"
+  },
+  {
+   "text": "it",
+   "start": 14.35,
+   "end": 14.49,
+   "line": "c00-4"
+  },
+  {
+   "text": "at",
+   "start": 14.49,
+   "end": 14.63,
+   "line": "c00-4"
+  },
+  {
+   "text": "every",
+   "start": 14.63,
+   "end": 14.99,
+   "line": "c00-4"
+  },
+  {
+   "text": "step.",
+   "start": 14.99,
+   "end": 15.53,
+   "line": "c00-4"
+  },
+  {
+   "text": "Step",
+   "start": 16.46,
+   "end": 16.73,
+   "line": "c01-1"
+  },
+  {
+   "text": "one.",
+   "start": 16.73,
+   "end": 17.12,
+   "line": "c01-1"
+  },
+  {
+   "text": "Plug",
+   "start": 17.12,
+   "end": 17.43,
+   "line": "c01-1"
+  },
+  {
+   "text": "it",
+   "start": 17.43,
+   "end": 17.57,
+   "line": "c01-1"
+  },
+  {
+   "text": "into",
+   "start": 17.59,
+   "end": 17.9,
+   "line": "c01-1"
+  },
+  {
+   "text": "the",
+   "start": 17.9,
+   "end": 18.14,
+   "line": "c01-1"
+  },
+  {
+   "text": "grid.",
+   "start": 18.14,
+   "end": 18.53,
+   "line": "c01-1"
+  },
+  {
+   "text": "Done?",
+   "start": 18.93,
+   "end": 19.28,
+   "line": "c01-2"
+  },
+  {
+   "text": "Not",
+   "start": 19.28,
+   "end": 19.35,
+   "line": "c01-2"
+  },
+  {
+   "text": "quite.",
+   "start": 19.48,
+   "end": 19.95,
+   "line": "c01-2"
+  },
+  {
+   "text": "The",
+   "start": 20.01,
+   "end": 20.15,
+   "line": "c01-2"
+  },
+  {
+   "text": "grid",
+   "start": 20.15,
+   "end": 20.42,
+   "line": "c01-2"
+  },
+  {
+   "text": "blinks.",
+   "start": 20.42,
+   "end": 20.88,
+   "line": "c01-2"
+  },
+  {
+   "text": "A",
+   "start": 21.34,
+   "end": 21.37,
+   "line": "c01-3"
+  },
+  {
+   "text": "storm,",
+   "start": 21.37,
+   "end": 21.88,
+   "line": "c01-3"
+  },
+  {
+   "text": "a",
+   "start": 21.88,
+   "end": 21.98,
+   "line": "c01-3"
+  },
+  {
+   "text": "digger",
+   "start": 21.98,
+   "end": 22.4,
+   "line": "c01-3"
+  },
+  {
+   "text": "through",
+   "start": 22.53,
+   "end": 22.96,
+   "line": "c01-3"
+  },
+  {
+   "text": "a",
+   "start": 22.96,
+   "end": 23.03,
+   "line": "c01-3"
+  },
+  {
+   "text": "cable,",
+   "start": 23.03,
+   "end": 23.56,
+   "line": "c01-3"
+  },
+  {
+   "text": "a",
+   "start": 23.56,
+   "end": 23.67,
+   "line": "c01-3"
+  },
+  {
+   "text": "fault",
+   "start": 23.67,
+   "end": 23.99,
+   "line": "c01-3"
+  },
+  {
+   "text": "miles",
+   "start": 23.99,
+   "end": 24.33,
+   "line": "c01-3"
+  },
+  {
+   "text": "away.",
+   "start": 24.33,
+   "end": 24.78,
+   "line": "c01-3"
+  },
+  {
+   "text": "Even",
+   "start": 25.32,
+   "end": 25.63,
+   "line": "c01-4"
+  },
+  {
+   "text": "a",
+   "start": 25.63,
+   "end": 25.71,
+   "line": "c01-4"
+  },
+  {
+   "text": "dip",
+   "start": 25.71,
+   "end": 25.87,
+   "line": "c01-4"
+  },
+  {
+   "text": "of",
+   "start": 26.12,
+   "end": 26.14,
+   "line": "c01-4"
+  },
+  {
+   "text": "a",
+   "start": 26.14,
+   "end": 26.22,
+   "line": "c01-4"
+  },
+  {
+   "text": "fraction",
+   "start": 26.22,
+   "end": 26.92,
+   "line": "c01-4"
+  },
+  {
+   "text": "of",
+   "start": 26.92,
+   "end": 27.03,
+   "line": "c01-4"
+  },
+  {
+   "text": "a",
+   "start": 27.09,
+   "end": 27.17,
+   "line": "c01-4"
+  },
+  {
+   "text": "second,",
+   "start": 27.17,
+   "end": 27.46,
+   "line": "c01-4"
+  },
+  {
+   "text": "and",
+   "start": 27.79,
+   "end": 27.93,
+   "line": "c01-4"
+  },
+  {
+   "text": "the",
+   "start": 27.93,
+   "end": 28.01,
+   "line": "c01-4"
+  },
+  {
+   "text": "server",
+   "start": 28.12,
+   "end": 28.44,
+   "line": "c01-4"
+  },
+  {
+   "text": "reboots.",
+   "start": 28.44,
+   "end": 28.98,
+   "line": "c01-4"
+  },
+  {
+   "text": "Whatever",
+   "start": 29.47,
+   "end": 30.09,
+   "line": "c01-5"
+  },
+  {
+   "text": "it",
+   "start": 30.09,
+   "end": 30.25,
+   "line": "c01-5"
+  },
+  {
+   "text": "was",
+   "start": 30.25,
+   "end": 30.5,
+   "line": "c01-5"
+  },
+  {
+   "text": "doing",
+   "start": 30.5,
+   "end": 30.9,
+   "line": "c01-5"
+  },
+  {
+   "text": "is",
+   "start": 30.97,
+   "end": 31.07,
+   "line": "c01-5"
+  },
+  {
+   "text": "gone.",
+   "start": 31.07,
+   "end": 31.45,
+   "line": "c01-5"
+  },
+  {
+   "text": "Fix",
+   "start": 32.53,
+   "end": 32.77,
+   "line": "c02-1"
+  },
+  {
+   "text": "one:",
+   "start": 32.77,
+   "end": 33.29,
+   "line": "c02-1"
+  },
+  {
+   "text": "a",
+   "start": 33.29,
+   "end": 34.02,
+   "line": "c02-1"
+  },
+  {
+   "text": "UPS.",
+   "start": 34.02,
+   "end": 34.11,
+   "line": "c02-1"
+  },
+  {
+   "text": "An",
+   "start": 34.18,
+   "end": 35.13,
+   "line": "c02-1"
+  },
+  {
+   "text": "uninterruptible",
+   "start": 35.13,
+   "end": 35.43,
+   "line": "c02-1"
+  },
+  {
+   "text": "power",
+   "start": 35.49,
+   "end": 35.9,
+   "line": "c02-1"
+  },
+  {
+   "text": "supply.",
+   "start": 35.9,
+   "end": 36.1,
+   "line": "c02-1"
+  },
+  {
+   "text": "In",
+   "start": 36.32,
+   "end": 36.42,
+   "line": "c02-2"
+  },
+  {
+   "text": "the",
+   "start": 36.42,
+   "end": 36.62,
+   "line": "c02-2"
+  },
+  {
+   "text": "common",
+   "start": 36.62,
+   "end": 37.03,
+   "line": "c02-2"
+  },
+  {
+   "text": "double-conversion",
+   "start": 37.03,
+   "end": 38.01,
+   "line": "c02-2"
+  },
+  {
+   "text": "type,",
+   "start": 38.41,
+   "end": 38.54,
+   "line": "c02-2"
+  },
+  {
+   "text": "incoming",
+   "start": 38.54,
+   "end": 39.09,
+   "line": "c02-2"
+  },
+  {
+   "text": "power",
+   "start": 39.09,
+   "end": 39.33,
+   "line": "c02-2"
+  },
+  {
+   "text": "is",
+   "start": 39.48,
+   "end": 39.59,
+   "line": "c02-2"
+  },
+  {
+   "text": "turned",
+   "start": 39.66,
+   "end": 40.21,
+   "line": "c02-2"
+  },
+  {
+   "text": "into",
+   "start": 40.26,
+   "end": 40.67,
+   "line": "c02-2"
+  },
+  {
+   "text": "DC,",
+   "start": 40.67,
+   "end": 40.89,
+   "line": "c02-2"
+  },
+  {
+   "text": "batteries",
+   "start": 41.31,
+   "end": 42.05,
+   "line": "c02-3"
+  },
+  {
+   "text": "sit",
+   "start": 42.05,
+   "end": 42.3,
+   "line": "c02-3"
+  },
+  {
+   "text": "on",
+   "start": 42.38,
+   "end": 42.48,
+   "line": "c02-3"
+  },
+  {
+   "text": "that",
+   "start": 42.48,
+   "end": 42.83,
+   "line": "c02-3"
+  },
+  {
+   "text": "DC",
+   "start": 42.83,
+   "end": 43,
+   "line": "c02-3"
+  },
+  {
+   "text": "link,",
+   "start": 43,
+   "end": 43.13,
+   "line": "c02-3"
+  },
+  {
+   "text": "fully",
+   "start": 43.5,
+   "end": 43.84,
+   "line": "c02-3"
+  },
+  {
+   "text": "charged,",
+   "start": 43.86,
+   "end": 44.46,
+   "line": "c02-3"
+  },
+  {
+   "text": "and",
+   "start": 44.86,
+   "end": 45.02,
+   "line": "c02-4"
+  },
+  {
+   "text": "an",
+   "start": 45.02,
+   "end": 45.15,
+   "line": "c02-4"
+  },
+  {
+   "text": "inverter",
+   "start": 45.15,
+   "end": 45.57,
+   "line": "c02-4"
+  },
+  {
+   "text": "turns",
+   "start": 45.78,
+   "end": 46.03,
+   "line": "c02-4"
+  },
+  {
+   "text": "it",
+   "start": 46.03,
+   "end": 46.09,
+   "line": "c02-4"
+  },
+  {
+   "text": "back",
+   "start": 46.19,
+   "end": 46.34,
+   "line": "c02-4"
+  },
+  {
+   "text": "into",
+   "start": 46.47,
+   "end": 46.92,
+   "line": "c02-4"
+  },
+  {
+   "text": "clean",
+   "start": 46.92,
+   "end": 47.49,
+   "line": "c02-4"
+  },
+  {
+   "text": "AC",
+   "start": 47.49,
+   "end": 47.58,
+   "line": "c02-4"
+  },
+  {
+   "text": "for",
+   "start": 47.79,
+   "end": 47.94,
+   "line": "c02-4"
+  },
+  {
+   "text": "the",
+   "start": 47.94,
+   "end": 48.14,
+   "line": "c02-4"
+  },
+  {
+   "text": "server.",
+   "start": 48.14,
+   "end": 48.51,
+   "line": "c02-4"
+  },
+  {
+   "text": "When",
+   "start": 48.89,
+   "end": 49.1,
+   "line": "c02-5"
+  },
+  {
+   "text": "the",
+   "start": 49.1,
+   "end": 49.28,
+   "line": "c02-5"
+  },
+  {
+   "text": "grid",
+   "start": 49.28,
+   "end": 49.52,
+   "line": "c02-5"
+  },
+  {
+   "text": "drops,",
+   "start": 49.52,
+   "end": 49.98,
+   "line": "c02-5"
+  },
+  {
+   "text": "the",
+   "start": 50.02,
+   "end": 50.15,
+   "line": "c02-5"
+  },
+  {
+   "text": "batteries",
+   "start": 50.15,
+   "end": 50.66,
+   "line": "c02-5"
+  },
+  {
+   "text": "are",
+   "start": 50.66,
+   "end": 50.73,
+   "line": "c02-5"
+  },
+  {
+   "text": "already",
+   "start": 50.82,
+   "end": 51.18,
+   "line": "c02-5"
+  },
+  {
+   "text": "in",
+   "start": 51.18,
+   "end": 51.35,
+   "line": "c02-5"
+  },
+  {
+   "text": "the",
+   "start": 51.35,
+   "end": 51.61,
+   "line": "c02-5"
+  },
+  {
+   "text": "circuit.",
+   "start": 51.61,
+   "end": 52.33,
+   "line": "c02-5"
+  },
+  {
+   "text": "There's",
+   "start": 52.33,
+   "end": 52.73,
+   "line": "c02-5"
+  },
+  {
+   "text": "no",
+   "start": 52.73,
+   "end": 52.84,
+   "line": "c02-5"
+  },
+  {
+   "text": "gap",
+   "start": 52.84,
+   "end": 52.93,
+   "line": "c02-5"
+  },
+  {
+   "text": "at",
+   "start": 53.03,
+   "end": 53.11,
+   "line": "c02-5"
+  },
+  {
+   "text": "all.",
+   "start": 53.12,
+   "end": 53.43,
+   "line": "c02-5"
+  },
+  {
+   "text": "Converting",
+   "start": 53.98,
+   "end": 54.71,
+   "line": "c02-6"
+  },
+  {
+   "text": "twice",
+   "start": 54.71,
+   "end": 55.11,
+   "line": "c02-6"
+  },
+  {
+   "text": "costs",
+   "start": 55.11,
+   "end": 55.34,
+   "line": "c02-6"
+  },
+  {
+   "text": "a",
+   "start": 55.54,
+   "end": 55.57,
+   "line": "c02-6"
+  },
+  {
+   "text": "few",
+   "start": 55.57,
+   "end": 55.74,
+   "line": "c02-6"
+  },
+  {
+   "text": "percent",
+   "start": 55.74,
+   "end": 56.16,
+   "line": "c02-6"
+  },
+  {
+   "text": "of",
+   "start": 56.16,
+   "end": 56.28,
+   "line": "c02-6"
+  },
+  {
+   "text": "the",
+   "start": 56.28,
+   "end": 56.46,
+   "line": "c02-6"
+  },
+  {
+   "text": "energy",
+   "start": 56.46,
+   "end": 56.81,
+   "line": "c02-6"
+  },
+  {
+   "text": "as",
+   "start": 56.86,
+   "end": 57.14,
+   "line": "c02-6"
+  },
+  {
+   "text": "heat.",
+   "start": 57.14,
+   "end": 57.76,
+   "line": "c02-6"
+  },
+  {
+   "text": "For",
+   "start": 57.83,
+   "end": 57.96,
+   "line": "c02-6"
+  },
+  {
+   "text": "a",
+   "start": 57.96,
+   "end": 58.02,
+   "line": "c02-6"
+  },
+  {
+   "text": "server",
+   "start": 58.02,
+   "end": 58.33,
+   "line": "c02-6"
+  },
+  {
+   "text": "that",
+   "start": 58.44,
+   "end": 58.67,
+   "line": "c02-6"
+  },
+  {
+   "text": "can't",
+   "start": 58.76,
+   "end": 58.99,
+   "line": "c02-6"
+  },
+  {
+   "text": "go",
+   "start": 59.08,
+   "end": 59.15,
+   "line": "c02-6"
+  },
+  {
+   "text": "down,",
+   "start": 59.15,
+   "end": 59.6,
+   "line": "c02-6"
+  },
+  {
+   "text": "it's",
+   "start": 59.6,
+   "end": 59.84,
+   "line": "c02-6"
+  },
+  {
+   "text": "worth",
+   "start": 59.86,
+   "end": 60.14,
+   "line": "c02-6"
+  },
+  {
+   "text": "it.",
+   "start": 60.14,
+   "end": 60.46,
+   "line": "c02-6"
+  },
+  {
+   "text": "But",
+   "start": 61.37,
+   "end": 61.58,
+   "line": "c03-1"
+  },
+  {
+   "text": "batteries",
+   "start": 61.58,
+   "end": 62.29,
+   "line": "c03-1"
+  },
+  {
+   "text": "are",
+   "start": 62.29,
+   "end": 62.44,
+   "line": "c03-1"
+  },
+  {
+   "text": "expensive,",
+   "start": 62.53,
+   "end": 63,
+   "line": "c03-1"
+  },
+  {
+   "text": "and",
+   "start": 63.28,
+   "end": 63.5,
+   "line": "c03-1"
+  },
+  {
+   "text": "heavy.",
+   "start": 63.5,
+   "end": 63.94,
+   "line": "c03-1"
+  },
+  {
+   "text": "They're",
+   "start": 64.33,
+   "end": 64.52,
+   "line": "c03-2"
+  },
+  {
+   "text": "usually",
+   "start": 64.52,
+   "end": 64.69,
+   "line": "c03-2"
+  },
+  {
+   "text": "sized",
+   "start": 64.69,
+   "end": 65.09,
+   "line": "c03-2"
+  },
+  {
+   "text": "for",
+   "start": 65.09,
+   "end": 65.3,
+   "line": "c03-2"
+  },
+  {
+   "text": "minutes,",
+   "start": 65.44,
+   "end": 65.55,
+   "line": "c03-2"
+  },
+  {
+   "text": "not",
+   "start": 65.55,
+   "end": 66.09,
+   "line": "c03-2"
+  },
+  {
+   "text": "hours.",
+   "start": 66.13,
+   "end": 66.48,
+   "line": "c03-2"
+  },
+  {
+   "text": "Often",
+   "start": 66.48,
+   "end": 67.17,
+   "line": "c03-2"
+  },
+  {
+   "text": "five",
+   "start": 67.17,
+   "end": 67.45,
+   "line": "c03-2"
+  },
+  {
+   "text": "to",
+   "start": 67.53,
+   "end": 67.68,
+   "line": "c03-2"
+  },
+  {
+   "text": "ten",
+   "start": 67.68,
+   "end": 67.75,
+   "line": "c03-2"
+  },
+  {
+   "text": "minutes",
+   "start": 67.84,
+   "end": 68.18,
+   "line": "c03-2"
+  },
+  {
+   "text": "at",
+   "start": 68.18,
+   "end": 68.55,
+   "line": "c03-2"
+  },
+  {
+   "text": "full",
+   "start": 68.7,
+   "end": 68.74,
+   "line": "c03-2"
+  },
+  {
+   "text": "load.",
+   "start": 68.74,
+   "end": 68.99,
+   "line": "c03-2"
+  },
+  {
+   "text": "A",
+   "start": 69.81,
+   "end": 69.86,
+   "line": "c03-3"
+  },
+  {
+   "text": "long",
+   "start": 69.86,
+   "end": 70.26,
+   "line": "c03-3"
+  },
+  {
+   "text": "outage,",
+   "start": 70.26,
+   "end": 70.74,
+   "line": "c03-3"
+  },
+  {
+   "text": "and",
+   "start": 71.02,
+   "end": 71.07,
+   "line": "c03-3"
+  },
+  {
+   "text": "we're",
+   "start": 71.07,
+   "end": 71.2,
+   "line": "c03-3"
+  },
+  {
+   "text": "back",
+   "start": 71.2,
+   "end": 71.37,
+   "line": "c03-3"
+  },
+  {
+   "text": "in",
+   "start": 71.41,
+   "end": 71.55,
+   "line": "c03-3"
+  },
+  {
+   "text": "the",
+   "start": 71.65,
+   "end": 71.78,
+   "line": "c03-3"
+  },
+  {
+   "text": "dark.",
+   "start": 71.78,
+   "end": 71.97,
+   "line": "c03-3"
+  },
+  {
+   "text": "Fix",
+   "start": 73.46,
+   "end": 73.65,
+   "line": "c04-1"
+  },
+  {
+   "text": "two:",
+   "start": 73.72,
+   "end": 73.97,
+   "line": "c04-1"
+  },
+  {
+   "text": "generators.",
+   "start": 73.97,
+   "end": 75.13,
+   "line": "c04-1"
+  },
+  {
+   "text": "Usually",
+   "start": 75.16,
+   "end": 75.75,
+   "line": "c04-1"
+  },
+  {
+   "text": "diesel.",
+   "start": 75.75,
+   "end": 76.26,
+   "line": "c04-1"
+  },
+  {
+   "text": "With",
+   "start": 76.65,
+   "end": 76.97,
+   "line": "c04-2"
+  },
+  {
+   "text": "fuel",
+   "start": 76.97,
+   "end": 77.32,
+   "line": "c04-2"
+  },
+  {
+   "text": "stored",
+   "start": 77.32,
+   "end": 77.84,
+   "line": "c04-2"
+  },
+  {
+   "text": "on",
+   "start": 77.84,
+   "end": 78.01,
+   "line": "c04-2"
+  },
+  {
+   "text": "site,",
+   "start": 78.01,
+   "end": 78.47,
+   "line": "c04-2"
+  },
+  {
+   "text": "they",
+   "start": 78.47,
+   "end": 78.67,
+   "line": "c04-2"
+  },
+  {
+   "text": "can",
+   "start": 78.67,
+   "end": 78.82,
+   "line": "c04-2"
+  },
+  {
+   "text": "run",
+   "start": 78.82,
+   "end": 78.96,
+   "line": "c04-2"
+  },
+  {
+   "text": "for",
+   "start": 79.02,
+   "end": 79.28,
+   "line": "c04-2"
+  },
+  {
+   "text": "many",
+   "start": 79.28,
+   "end": 79.68,
+   "line": "c04-2"
+  },
+  {
+   "text": "hours,",
+   "start": 79.68,
+   "end": 79.87,
+   "line": "c04-2"
+  },
+  {
+   "text": "and",
+   "start": 80.23,
+   "end": 80.34,
+   "line": "c04-2"
+  },
+  {
+   "text": "they",
+   "start": 80.47,
+   "end": 80.64,
+   "line": "c04-2"
+  },
+  {
+   "text": "can",
+   "start": 80.64,
+   "end": 80.82,
+   "line": "c04-2"
+  },
+  {
+   "text": "be",
+   "start": 80.89,
+   "end": 80.95,
+   "line": "c04-2"
+  },
+  {
+   "text": "refuelled",
+   "start": 80.95,
+   "end": 81.45,
+   "line": "c04-2"
+  },
+  {
+   "text": "while",
+   "start": 81.45,
+   "end": 81.66,
+   "line": "c04-2"
+  },
+  {
+   "text": "they",
+   "start": 81.99,
+   "end": 82.01,
+   "line": "c04-2"
+  },
+  {
+   "text": "run.",
+   "start": 82.01,
+   "end": 82.44,
+   "line": "c04-2"
+  },
+  {
+   "text": "But",
+   "start": 82.72,
+   "end": 82.94,
+   "line": "c04-3"
+  },
+  {
+   "text": "a",
+   "start": 82.94,
+   "end": 83.02,
+   "line": "c04-3"
+  },
+  {
+   "text": "generator",
+   "start": 83.02,
+   "end": 83.75,
+   "line": "c04-3"
+  },
+  {
+   "text": "can't",
+   "start": 83.93,
+   "end": 84.18,
+   "line": "c04-3"
+  },
+  {
+   "text": "start",
+   "start": 84.18,
+   "end": 84.57,
+   "line": "c04-3"
+  },
+  {
+   "text": "instantly.",
+   "start": 84.65,
+   "end": 85.39,
+   "line": "c04-3"
+  },
+  {
+   "text": "It",
+   "start": 85.42,
+   "end": 85.5,
+   "line": "c04-3"
+  },
+  {
+   "text": "needs",
+   "start": 85.5,
+   "end": 85.77,
+   "line": "c04-3"
+  },
+  {
+   "text": "around",
+   "start": 85.77,
+   "end": 86.1,
+   "line": "c04-3"
+  },
+  {
+   "text": "ten",
+   "start": 86.1,
+   "end": 86.43,
+   "line": "c04-3"
+  },
+  {
+   "text": "seconds",
+   "start": 86.43,
+   "end": 86.83,
+   "line": "c04-3"
+  },
+  {
+   "text": "to",
+   "start": 86.83,
+   "end": 86.94,
+   "line": "c04-3"
+  },
+  {
+   "text": "start",
+   "start": 87.09,
+   "end": 87.28,
+   "line": "c04-3"
+  },
+  {
+   "text": "and",
+   "start": 87.35,
+   "end": 87.54,
+   "line": "c04-3"
+  },
+  {
+   "text": "reach",
+   "start": 87.54,
+   "end": 87.7,
+   "line": "c04-3"
+  },
+  {
+   "text": "speed.",
+   "start": 88.1,
+   "end": 88.45,
+   "line": "c04-3"
+  },
+  {
+   "text": "That's",
+   "start": 88.72,
+   "end": 89.08,
+   "line": "c04-4"
+  },
+  {
+   "text": "exactly",
+   "start": 89.08,
+   "end": 89.54,
+   "line": "c04-4"
+  },
+  {
+   "text": "the",
+   "start": 89.54,
+   "end": 89.73,
+   "line": "c04-4"
+  },
+  {
+   "text": "gap",
+   "start": 89.73,
+   "end": 89.92,
+   "line": "c04-4"
+  },
+  {
+   "text": "the",
+   "start": 89.92,
+   "end": 89.95,
+   "line": "c04-4"
+  },
+  {
+   "text": "batteries",
+   "start": 90.28,
+   "end": 90.7,
+   "line": "c04-4"
+  },
+  {
+   "text": "cover.",
+   "start": 90.7,
+   "end": 91.2,
+   "line": "c04-4"
+  },
+  {
+   "text": "Now",
+   "start": 92.37,
+   "end": 92.54,
+   "line": "c05-1"
+  },
+  {
+   "text": "something",
+   "start": 92.54,
+   "end": 93.14,
+   "line": "c05-1"
+  },
+  {
+   "text": "has",
+   "start": 93.14,
+   "end": 93.34,
+   "line": "c05-1"
+  },
+  {
+   "text": "to",
+   "start": 93.34,
+   "end": 93.47,
+   "line": "c05-1"
+  },
+  {
+   "text": "choose",
+   "start": 93.47,
+   "end": 93.83,
+   "line": "c05-1"
+  },
+  {
+   "text": "between",
+   "start": 93.91,
+   "end": 94.18,
+   "line": "c05-1"
+  },
+  {
+   "text": "the",
+   "start": 94.18,
+   "end": 94.52,
+   "line": "c05-1"
+  },
+  {
+   "text": "grid",
+   "start": 94.52,
+   "end": 94.67,
+   "line": "c05-1"
+  },
+  {
+   "text": "and",
+   "start": 95.02,
+   "end": 95.18,
+   "line": "c05-1"
+  },
+  {
+   "text": "the",
+   "start": 95.18,
+   "end": 95.38,
+   "line": "c05-1"
+  },
+  {
+   "text": "generator.",
+   "start": 95.38,
+   "end": 96.03,
+   "line": "c05-1"
+  },
+  {
+   "text": "That's",
+   "start": 96.41,
+   "end": 96.74,
+   "line": "c05-2"
+  },
+  {
+   "text": "the",
+   "start": 96.8,
+   "end": 96.94,
+   "line": "c05-2"
+  },
+  {
+   "text": "automatic",
+   "start": 96.94,
+   "end": 97.52,
+   "line": "c05-2"
+  },
+  {
+   "text": "transfer",
+   "start": 97.52,
+   "end": 98.16,
+   "line": "c05-2"
+  },
+  {
+   "text": "switch.",
+   "start": 98.16,
+   "end": 98.59,
+   "line": "c05-2"
+  },
+  {
+   "text": "It",
+   "start": 98.99,
+   "end": 99.13,
+   "line": "c05-3"
+  },
+  {
+   "text": "watches",
+   "start": 99.13,
+   "end": 99.77,
+   "line": "c05-3"
+  },
+  {
+   "text": "the",
+   "start": 99.77,
+   "end": 100.04,
+   "line": "c05-3"
+  },
+  {
+   "text": "grid.",
+   "start": 100.04,
+   "end": 100.47,
+   "line": "c05-3"
+  },
+  {
+   "text": "When",
+   "start": 100.51,
+   "end": 100.73,
+   "line": "c05-3"
+  },
+  {
+   "text": "the",
+   "start": 100.73,
+   "end": 100.93,
+   "line": "c05-3"
+  },
+  {
+   "text": "grid",
+   "start": 100.93,
+   "end": 101.19,
+   "line": "c05-3"
+  },
+  {
+   "text": "fails,",
+   "start": 101.19,
+   "end": 101.61,
+   "line": "c05-3"
+  },
+  {
+   "text": "it",
+   "start": 101.61,
+   "end": 102.01,
+   "line": "c05-3"
+  },
+  {
+   "text": "signals",
+   "start": 102.01,
+   "end": 102.3,
+   "line": "c05-3"
+  },
+  {
+   "text": "the",
+   "start": 102.3,
+   "end": 102.45,
+   "line": "c05-3"
+  },
+  {
+   "text": "generator",
+   "start": 102.55,
+   "end": 102.94,
+   "line": "c05-3"
+  },
+  {
+   "text": "to",
+   "start": 103.2,
+   "end": 103.28,
+   "line": "c05-3"
+  },
+  {
+   "text": "start,",
+   "start": 103.28,
+   "end": 103.87,
+   "line": "c05-3"
+  },
+  {
+   "text": "waits",
+   "start": 104.14,
+   "end": 104.44,
+   "line": "c05-4"
+  },
+  {
+   "text": "until",
+   "start": 104.44,
+   "end": 104.78,
+   "line": "c05-4"
+  },
+  {
+   "text": "the",
+   "start": 104.78,
+   "end": 104.98,
+   "line": "c05-4"
+  },
+  {
+   "text": "voltage",
+   "start": 104.98,
+   "end": 105.46,
+   "line": "c05-4"
+  },
+  {
+   "text": "and",
+   "start": 105.46,
+   "end": 105.65,
+   "line": "c05-4"
+  },
+  {
+   "text": "frequency",
+   "start": 105.76,
+   "end": 106.27,
+   "line": "c05-4"
+  },
+  {
+   "text": "are",
+   "start": 106.3,
+   "end": 106.6,
+   "line": "c05-4"
+  },
+  {
+   "text": "stable,",
+   "start": 106.6,
+   "end": 106.9,
+   "line": "c05-4"
+  },
+  {
+   "text": "and",
+   "start": 107.24,
+   "end": 107.42,
+   "line": "c05-4"
+  },
+  {
+   "text": "moves",
+   "start": 107.42,
+   "end": 107.68,
+   "line": "c05-4"
+  },
+  {
+   "text": "the",
+   "start": 107.78,
+   "end": 107.95,
+   "line": "c05-4"
+  },
+  {
+   "text": "load",
+   "start": 107.95,
+   "end": 108.22,
+   "line": "c05-4"
+  },
+  {
+   "text": "across.",
+   "start": 108.22,
+   "end": 108.74,
+   "line": "c05-4"
+  },
+  {
+   "text": "When",
+   "start": 109.22,
+   "end": 109.45,
+   "line": "c05-5"
+  },
+  {
+   "text": "the",
+   "start": 109.45,
+   "end": 109.64,
+   "line": "c05-5"
+  },
+  {
+   "text": "grid",
+   "start": 109.64,
+   "end": 109.9,
+   "line": "c05-5"
+  },
+  {
+   "text": "comes",
+   "start": 109.9,
+   "end": 110.17,
+   "line": "c05-5"
+  },
+  {
+   "text": "back",
+   "start": 110.3,
+   "end": 110.47,
+   "line": "c05-5"
+  },
+  {
+   "text": "and",
+   "start": 110.53,
+   "end": 110.68,
+   "line": "c05-5"
+  },
+  {
+   "text": "stays",
+   "start": 110.68,
+   "end": 111.01,
+   "line": "c05-5"
+  },
+  {
+   "text": "steady,",
+   "start": 111.01,
+   "end": 111.45,
+   "line": "c05-5"
+  },
+  {
+   "text": "it",
+   "start": 111.48,
+   "end": 111.59,
+   "line": "c05-5"
+  },
+  {
+   "text": "moves",
+   "start": 111.59,
+   "end": 111.9,
+   "line": "c05-5"
+  },
+  {
+   "text": "the",
+   "start": 111.98,
+   "end": 112.18,
+   "line": "c05-5"
+  },
+  {
+   "text": "load",
+   "start": 112.18,
+   "end": 112.43,
+   "line": "c05-5"
+  },
+  {
+   "text": "back.",
+   "start": 112.56,
+   "end": 113.01,
+   "line": "c05-5"
+  },
+  {
+   "text": "Now",
+   "start": 113.91,
+   "end": 114.17,
+   "line": "c06-1"
+  },
+  {
+   "text": "scale",
+   "start": 114.18,
+   "end": 114.69,
+   "line": "c06-1"
+  },
+  {
+   "text": "it",
+   "start": 114.69,
+   "end": 114.73,
+   "line": "c06-1"
+  },
+  {
+   "text": "up.",
+   "start": 115.12,
+   "end": 115.24,
+   "line": "c06-1"
+  },
+  {
+   "text": "A",
+   "start": 115.24,
+   "end": 115.3,
+   "line": "c06-1"
+  },
+  {
+   "text": "real",
+   "start": 115.3,
+   "end": 115.55,
+   "line": "c06-1"
+  },
+  {
+   "text": "data",
+   "start": 115.55,
+   "end": 115.8,
+   "line": "c06-1"
+  },
+  {
+   "text": "centre",
+   "start": 115.8,
+   "end": 116.15,
+   "line": "c06-1"
+  },
+  {
+   "text": "isn't",
+   "start": 116.23,
+   "end": 116.6,
+   "line": "c06-1"
+  },
+  {
+   "text": "one",
+   "start": 116.6,
+   "end": 116.84,
+   "line": "c06-1"
+  },
+  {
+   "text": "server.",
+   "start": 116.84,
+   "end": 117.47,
+   "line": "c06-1"
+  },
+  {
+   "text": "It's",
+   "start": 117.5,
+   "end": 117.72,
+   "line": "c06-1"
+  },
+  {
+   "text": "thousands.",
+   "start": 117.72,
+   "end": 118.3,
+   "line": "c06-1"
+  },
+  {
+   "text": "A",
+   "start": 118.71,
+   "end": 118.76,
+   "line": "c06-2"
+  },
+  {
+   "text": "site",
+   "start": 118.76,
+   "end": 119.01,
+   "line": "c06-2"
+  },
+  {
+   "text": "that",
+   "start": 119.13,
+   "end": 119.27,
+   "line": "c06-2"
+  },
+  {
+   "text": "big",
+   "start": 119.33,
+   "end": 119.53,
+   "line": "c06-2"
+  },
+  {
+   "text": "takes",
+   "start": 119.53,
+   "end": 119.83,
+   "line": "c06-2"
+  },
+  {
+   "text": "power",
+   "start": 119.93,
+   "end": 120.23,
+   "line": "c06-2"
+  },
+  {
+   "text": "from",
+   "start": 120.3,
+   "end": 120.51,
+   "line": "c06-2"
+  },
+  {
+   "text": "the",
+   "start": 120.51,
+   "end": 120.72,
+   "line": "c06-2"
+  },
+  {
+   "text": "grid",
+   "start": 120.72,
+   "end": 120.84,
+   "line": "c06-2"
+  },
+  {
+   "text": "at",
+   "start": 121.07,
+   "end": 121.27,
+   "line": "c06-2"
+  },
+  {
+   "text": "high",
+   "start": 121.27,
+   "end": 121.71,
+   "line": "c06-2"
+  },
+  {
+   "text": "voltage.",
+   "start": 121.71,
+   "end": 122.57,
+   "line": "c06-2"
+  },
+  {
+   "text": "Eleven",
+   "start": 122.59,
+   "end": 123.7,
+   "line": "c06-2"
+  },
+  {
+   "text": "thousand",
+   "start": 123.82,
+   "end": 124.19,
+   "line": "c06-2"
+  },
+  {
+   "text": "volts",
+   "start": 124.19,
+   "end": 124.33,
+   "line": "c06-2"
+  },
+  {
+   "text": "is",
+   "start": 124.33,
+   "end": 124.72,
+   "line": "c06-2"
+  },
+  {
+   "text": "common",
+   "start": 124.72,
+   "end": 124.95,
+   "line": "c06-2"
+  },
+  {
+   "text": "in",
+   "start": 124.95,
+   "end": 125.13,
+   "line": "c06-2"
+  },
+  {
+   "text": "the",
+   "start": 125.13,
+   "end": 125.33,
+   "line": "c06-2"
+  },
+  {
+   "text": "UK,",
+   "start": 125.33,
+   "end": 125.53,
+   "line": "c06-2"
+  },
+  {
+   "text": "and",
+   "start": 125.53,
+   "end": 125.73,
+   "line": "c06-2"
+  },
+  {
+   "text": "big",
+   "start": 125.73,
+   "end": 125.96,
+   "line": "c06-2"
+  },
+  {
+   "text": "campuses",
+   "start": 126.43,
+   "end": 126.45,
+   "line": "c06-2"
+  },
+  {
+   "text": "go",
+   "start": 126.45,
+   "end": 126.78,
+   "line": "c06-2"
+  },
+  {
+   "text": "much",
+   "start": 126.85,
+   "end": 127.13,
+   "line": "c06-2"
+  },
+  {
+   "text": "higher.",
+   "start": 127.13,
+   "end": 127.33,
+   "line": "c06-2"
+  },
+  {
+   "text": "That",
+   "start": 127.58,
+   "end": 127.68,
+   "line": "c06-3"
+  },
+  {
+   "text": "feed",
+   "start": 127.84,
+   "end": 128.13,
+   "line": "c06-3"
+  },
+  {
+   "text": "arrives",
+   "start": 128.13,
+   "end": 128.64,
+   "line": "c06-3"
+  },
+  {
+   "text": "in",
+   "start": 128.64,
+   "end": 128.75,
+   "line": "c06-3"
+  },
+  {
+   "text": "the",
+   "start": 128.94,
+   "end": 129,
+   "line": "c06-3"
+  },
+  {
+   "text": "switchroom.",
+   "start": 129,
+   "end": 129.77,
+   "line": "c06-3"
+  },
+  {
+   "text": "High-voltage",
+   "start": 130.28,
+   "end": 131.04,
+   "line": "c06-4"
+  },
+  {
+   "text": "switchgear",
+   "start": 131.09,
+   "end": 131.79,
+   "line": "c06-4"
+  },
+  {
+   "text": "can",
+   "start": 131.79,
+   "end": 132,
+   "line": "c06-4"
+  },
+  {
+   "text": "connect",
+   "start": 132,
+   "end": 132.28,
+   "line": "c06-4"
+  },
+  {
+   "text": "or",
+   "start": 132.57,
+   "end": 132.68,
+   "line": "c06-4"
+  },
+  {
+   "text": "cut",
+   "start": 132.76,
+   "end": 132.88,
+   "line": "c06-4"
+  },
+  {
+   "text": "the",
+   "start": 133,
+   "end": 133.21,
+   "line": "c06-4"
+  },
+  {
+   "text": "whole",
+   "start": 133.21,
+   "end": 133.63,
+   "line": "c06-4"
+  },
+  {
+   "text": "feed.",
+   "start": 133.63,
+   "end": 133.94,
+   "line": "c06-4"
+  },
+  {
+   "text": "Transformers",
+   "start": 134.33,
+   "end": 135.07,
+   "line": "c06-5"
+  },
+  {
+   "text": "step",
+   "start": 135.36,
+   "end": 135.58,
+   "line": "c06-5"
+  },
+  {
+   "text": "it",
+   "start": 135.58,
+   "end": 135.74,
+   "line": "c06-5"
+  },
+  {
+   "text": "down",
+   "start": 135.74,
+   "end": 136.06,
+   "line": "c06-5"
+  },
+  {
+   "text": "to",
+   "start": 136.06,
+   "end": 136.22,
+   "line": "c06-5"
+  },
+  {
+   "text": "around",
+   "start": 136.22,
+   "end": 136.62,
+   "line": "c06-5"
+  },
+  {
+   "text": "four",
+   "start": 136.76,
+   "end": 137.44,
+   "line": "c06-5"
+  },
+  {
+   "text": "hundred",
+   "start": 137.44,
+   "end": 137.87,
+   "line": "c06-5"
+  },
+  {
+   "text": "volts,",
+   "start": 137.87,
+   "end": 138.07,
+   "line": "c06-5"
+  },
+  {
+   "text": "and",
+   "start": 138.25,
+   "end": 138.38,
+   "line": "c06-6"
+  },
+  {
+   "text": "the",
+   "start": 138.38,
+   "end": 138.54,
+   "line": "c06-6"
+  },
+  {
+   "text": "main",
+   "start": 138.54,
+   "end": 138.73,
+   "line": "c06-6"
+  },
+  {
+   "text": "switchboard",
+   "start": 138.76,
+   "end": 139.37,
+   "line": "c06-6"
+  },
+  {
+   "text": "splits",
+   "start": 139.37,
+   "end": 139.69,
+   "line": "c06-6"
+  },
+  {
+   "text": "it",
+   "start": 139.71,
+   "end": 139.86,
+   "line": "c06-6"
+  },
+  {
+   "text": "into",
+   "start": 139.86,
+   "end": 140.23,
+   "line": "c06-6"
+  },
+  {
+   "text": "circuits,",
+   "start": 140.23,
+   "end": 140.98,
+   "line": "c06-6"
+  },
+  {
+   "text": "each",
+   "start": 141.01,
+   "end": 141.24,
+   "line": "c06-6"
+  },
+  {
+   "text": "with",
+   "start": 141.24,
+   "end": 141.48,
+   "line": "c06-6"
+  },
+  {
+   "text": "its",
+   "start": 141.48,
+   "end": 141.68,
+   "line": "c06-6"
+  },
+  {
+   "text": "own",
+   "start": 141.71,
+   "end": 141.88,
+   "line": "c06-6"
+  },
+  {
+   "text": "breaker.",
+   "start": 141.88,
+   "end": 142.56,
+   "line": "c06-6"
+  },
+  {
+   "text": "From",
+   "start": 143.51,
+   "end": 143.67,
+   "line": "c07-1"
+  },
+  {
+   "text": "the",
+   "start": 143.67,
+   "end": 143.84,
+   "line": "c07-1"
+  },
+  {
+   "text": "switchboard,",
+   "start": 143.84,
+   "end": 144.6,
+   "line": "c07-1"
+  },
+  {
+   "text": "power",
+   "start": 144.64,
+   "end": 144.96,
+   "line": "c07-1"
+  },
+  {
+   "text": "heads",
+   "start": 144.96,
+   "end": 145.29,
+   "line": "c07-1"
+  },
+  {
+   "text": "into",
+   "start": 145.34,
+   "end": 145.61,
+   "line": "c07-1"
+  },
+  {
+   "text": "the",
+   "start": 145.61,
+   "end": 145.83,
+   "line": "c07-1"
+  },
+  {
+   "text": "data",
+   "start": 145.83,
+   "end": 146.12,
+   "line": "c07-1"
+  },
+  {
+   "text": "hall.",
+   "start": 146.12,
+   "end": 146.51,
+   "line": "c07-1"
+  },
+  {
+   "text": "Power",
+   "start": 146.89,
+   "end": 147.23,
+   "line": "c07-2"
+  },
+  {
+   "text": "distribution",
+   "start": 147.23,
+   "end": 148.11,
+   "line": "c07-2"
+  },
+  {
+   "text": "units,",
+   "start": 148.17,
+   "end": 148.25,
+   "line": "c07-2"
+  },
+  {
+   "text": "or",
+   "start": 148.53,
+   "end": 148.67,
+   "line": "c07-2"
+  },
+  {
+   "text": "overhead",
+   "start": 148.74,
+   "end": 149.36,
+   "line": "c07-2"
+  },
+  {
+   "text": "busbars,",
+   "start": 149.45,
+   "end": 149.73,
+   "line": "c07-2"
+  },
+  {
+   "text": "feed",
+   "start": 150.05,
+   "end": 150.32,
+   "line": "c07-2"
+  },
+  {
+   "text": "each",
+   "start": 150.32,
+   "end": 150.62,
+   "line": "c07-2"
+  },
+  {
+   "text": "row",
+   "start": 150.62,
+   "end": 150.85,
+   "line": "c07-2"
+  },
+  {
+   "text": "of",
+   "start": 150.85,
+   "end": 151,
+   "line": "c07-2"
+  },
+  {
+   "text": "racks.",
+   "start": 151,
+   "end": 151.42,
+   "line": "c07-2"
+  },
+  {
+   "text": "Inside",
+   "start": 151.91,
+   "end": 152.5,
+   "line": "c07-3"
+  },
+  {
+   "text": "each",
+   "start": 152.53,
+   "end": 152.85,
+   "line": "c07-3"
+  },
+  {
+   "text": "rack,",
+   "start": 153.2,
+   "end": 153.45,
+   "line": "c07-3"
+  },
+  {
+   "text": "a",
+   "start": 153.63,
+   "end": 153.69,
+   "line": "c07-3"
+  },
+  {
+   "text": "rack",
+   "start": 153.69,
+   "end": 154.12,
+   "line": "c07-3"
+  },
+  {
+   "text": "PDU,",
+   "start": 154.12,
+   "end": 154.61,
+   "line": "c07-3"
+  },
+  {
+   "text": "a",
+   "start": 154.61,
+   "end": 154.67,
+   "line": "c07-3"
+  },
+  {
+   "text": "heavy-duty",
+   "start": 154.67,
+   "end": 155.26,
+   "line": "c07-3"
+  },
+  {
+   "text": "power",
+   "start": 155.26,
+   "end": 155.53,
+   "line": "c07-3"
+  },
+  {
+   "text": "strip,",
+   "start": 155.59,
+   "end": 155.72,
+   "line": "c07-3"
+  },
+  {
+   "text": "feeds",
+   "start": 156.05,
+   "end": 156.33,
+   "line": "c07-3"
+  },
+  {
+   "text": "every",
+   "start": 156.33,
+   "end": 156.7,
+   "line": "c07-3"
+  },
+  {
+   "text": "server.",
+   "start": 156.7,
+   "end": 157.2,
+   "line": "c07-3"
+  },
+  {
+   "text": "And",
+   "start": 157.65,
+   "end": 157.79,
+   "line": "c07-4"
+  },
+  {
+   "text": "the",
+   "start": 157.79,
+   "end": 157.97,
+   "line": "c07-4"
+  },
+  {
+   "text": "server's",
+   "start": 157.97,
+   "end": 158.45,
+   "line": "c07-4"
+  },
+  {
+   "text": "own",
+   "start": 158.45,
+   "end": 158.63,
+   "line": "c07-4"
+  },
+  {
+   "text": "power",
+   "start": 158.63,
+   "end": 158.92,
+   "line": "c07-4"
+  },
+  {
+   "text": "supply",
+   "start": 158.93,
+   "end": 159.33,
+   "line": "c07-4"
+  },
+  {
+   "text": "turns",
+   "start": 159.33,
+   "end": 159.8,
+   "line": "c07-4"
+  },
+  {
+   "text": "that",
+   "start": 160.17,
+   "end": 160.25,
+   "line": "c07-4"
+  },
+  {
+   "text": "into",
+   "start": 160.25,
+   "end": 160.5,
+   "line": "c07-4"
+  },
+  {
+   "text": "the",
+   "start": 160.53,
+   "end": 160.74,
+   "line": "c07-4"
+  },
+  {
+   "text": "twelve",
+   "start": 160.74,
+   "end": 161.11,
+   "line": "c07-4"
+  },
+  {
+   "text": "volts",
+   "start": 161.19,
+   "end": 161.3,
+   "line": "c07-4"
+  },
+  {
+   "text": "its",
+   "start": 161.57,
+   "end": 161.71,
+   "line": "c07-4"
+  },
+  {
+   "text": "parts",
+   "start": 161.82,
+   "end": 162.18,
+   "line": "c07-4"
+  },
+  {
+   "text": "run",
+   "start": 162.18,
+   "end": 162.42,
+   "line": "c07-4"
+  },
+  {
+   "text": "on.",
+   "start": 162.42,
+   "end": 162.61,
+   "line": "c07-4"
+  },
+  {
+   "text": "Step",
+   "start": 163.83,
+   "end": 164.05,
+   "line": "c08-1"
+  },
+  {
+   "text": "back",
+   "start": 164.05,
+   "end": 164.31,
+   "line": "c08-1"
+  },
+  {
+   "text": "and",
+   "start": 164.31,
+   "end": 164.51,
+   "line": "c08-1"
+  },
+  {
+   "text": "look",
+   "start": 164.51,
+   "end": 164.77,
+   "line": "c08-1"
+  },
+  {
+   "text": "at",
+   "start": 164.77,
+   "end": 164.9,
+   "line": "c08-1"
+  },
+  {
+   "text": "the",
+   "start": 164.9,
+   "end": 165.1,
+   "line": "c08-1"
+  },
+  {
+   "text": "plan.",
+   "start": 165.1,
+   "end": 165.5,
+   "line": "c08-1"
+  },
+  {
+   "text": "One",
+   "start": 166.01,
+   "end": 166.2,
+   "line": "c08-2"
+  },
+  {
+   "text": "transformer.",
+   "start": 166.2,
+   "end": 167.21,
+   "line": "c08-2"
+  },
+  {
+   "text": "One",
+   "start": 167.22,
+   "end": 167.53,
+   "line": "c08-2"
+  },
+  {
+   "text": "UPS.",
+   "start": 167.53,
+   "end": 168.05,
+   "line": "c08-2"
+  },
+  {
+   "text": "One",
+   "start": 168.07,
+   "end": 168.27,
+   "line": "c08-2"
+  },
+  {
+   "text": "switchboard.",
+   "start": 168.27,
+   "end": 169.25,
+   "line": "c08-2"
+  },
+  {
+   "text": "One",
+   "start": 169.27,
+   "end": 169.47,
+   "line": "c08-2"
+  },
+  {
+   "text": "cable",
+   "start": 169.47,
+   "end": 169.83,
+   "line": "c08-2"
+  },
+  {
+   "text": "to",
+   "start": 169.83,
+   "end": 169.97,
+   "line": "c08-2"
+  },
+  {
+   "text": "the",
+   "start": 169.97,
+   "end": 170.17,
+   "line": "c08-2"
+  },
+  {
+   "text": "server.",
+   "start": 170.17,
+   "end": 170.65,
+   "line": "c08-2"
+  },
+  {
+   "text": "If",
+   "start": 171.07,
+   "end": 171.16,
+   "line": "c08-3"
+  },
+  {
+   "text": "any",
+   "start": 171.16,
+   "end": 171.36,
+   "line": "c08-3"
+  },
+  {
+   "text": "one",
+   "start": 171.36,
+   "end": 171.56,
+   "line": "c08-3"
+  },
+  {
+   "text": "of",
+   "start": 171.56,
+   "end": 171.69,
+   "line": "c08-3"
+  },
+  {
+   "text": "them",
+   "start": 171.69,
+   "end": 171.96,
+   "line": "c08-3"
+  },
+  {
+   "text": "fails,",
+   "start": 171.96,
+   "end": 172.49,
+   "line": "c08-3"
+  },
+  {
+   "text": "the",
+   "start": 172.52,
+   "end": 172.68,
+   "line": "c08-3"
+  },
+  {
+   "text": "server",
+   "start": 172.7,
+   "end": 173.04,
+   "line": "c08-3"
+  },
+  {
+   "text": "still",
+   "start": 173.13,
+   "end": 173.45,
+   "line": "c08-3"
+  },
+  {
+   "text": "goes",
+   "start": 173.45,
+   "end": 173.73,
+   "line": "c08-3"
+  },
+  {
+   "text": "down.",
+   "start": 173.73,
+   "end": 174.04,
+   "line": "c08-3"
+  },
+  {
+   "text": "Engineers",
+   "start": 174.51,
+   "end": 175.14,
+   "line": "c08-4"
+  },
+  {
+   "text": "call",
+   "start": 175.14,
+   "end": 175.44,
+   "line": "c08-4"
+  },
+  {
+   "text": "these",
+   "start": 175.44,
+   "end": 175.79,
+   "line": "c08-4"
+  },
+  {
+   "text": "single",
+   "start": 175.79,
+   "end": 176.17,
+   "line": "c08-4"
+  },
+  {
+   "text": "points",
+   "start": 176.27,
+   "end": 176.67,
+   "line": "c08-4"
+  },
+  {
+   "text": "of",
+   "start": 176.8,
+   "end": 176.82,
+   "line": "c08-4"
+  },
+  {
+   "text": "failure.",
+   "start": 176.82,
+   "end": 177.59,
+   "line": "c08-4"
+  },
+  {
+   "text": "The",
+   "start": 177.62,
+   "end": 177.81,
+   "line": "c08-4"
+  },
+  {
+   "text": "next",
+   "start": 177.81,
+   "end": 178.1,
+   "line": "c08-4"
+  },
+  {
+   "text": "fixes",
+   "start": 178.1,
+   "end": 178.45,
+   "line": "c08-4"
+  },
+  {
+   "text": "are",
+   "start": 178.47,
+   "end": 178.68,
+   "line": "c08-4"
+  },
+  {
+   "text": "all",
+   "start": 178.68,
+   "end": 178.89,
+   "line": "c08-4"
+  },
+  {
+   "text": "about",
+   "start": 178.89,
+   "end": 179.26,
+   "line": "c08-4"
+  },
+  {
+   "text": "removing",
+   "start": 179.26,
+   "end": 179.77,
+   "line": "c08-4"
+  },
+  {
+   "text": "them.",
+   "start": 179.9,
+   "end": 180.3,
+   "line": "c08-4"
+  },
+  {
+   "text": "Fix",
+   "start": 181.35,
+   "end": 181.55,
+   "line": "c09-1"
+  },
+  {
+   "text": "three:",
+   "start": 181.65,
+   "end": 181.89,
+   "line": "c09-1"
+  },
+  {
+   "text": "N",
+   "start": 181.89,
+   "end": 181.97,
+   "line": "c09-1"
+  },
+  {
+   "text": "plus",
+   "start": 182.1,
+   "end": 182.39,
+   "line": "c09-1"
+  },
+  {
+   "text": "one.",
+   "start": 182.39,
+   "end": 182.95,
+   "line": "c09-1"
+  },
+  {
+   "text": "N",
+   "start": 183.48,
+   "end": 183.69,
+   "line": "c09-2"
+  },
+  {
+   "text": "is",
+   "start": 183.69,
+   "end": 184.02,
+   "line": "c09-2"
+  },
+  {
+   "text": "what",
+   "start": 184.02,
+   "end": 184.27,
+   "line": "c09-2"
+  },
+  {
+   "text": "the",
+   "start": 184.27,
+   "end": 184.6,
+   "line": "c09-2"
+  },
+  {
+   "text": "load",
+   "start": 184.6,
+   "end": 185.21,
+   "line": "c09-2"
+  },
+  {
+   "text": "needs.",
+   "start": 185.25,
+   "end": 185.52,
+   "line": "c09-2"
+  },
+  {
+   "text": "Say,",
+   "start": 185.66,
+   "end": 186.03,
+   "line": "c09-2"
+  },
+  {
+   "text": "three",
+   "start": 186.11,
+   "end": 186.38,
+   "line": "c09-2"
+  },
+  {
+   "text": "UPS",
+   "start": 186.38,
+   "end": 187.14,
+   "line": "c09-2"
+  },
+  {
+   "text": "modules.",
+   "start": 187.14,
+   "end": 187.33999999999997,
+   "line": "c09-2"
+  },
+  {
+   "text": "Plus",
+   "start": 187.53,
+   "end": 187.81,
+   "line": "c09-3"
+  },
+  {
+   "text": "one",
+   "start": 187.81,
+   "end": 188.05,
+   "line": "c09-3"
+  },
+  {
+   "text": "means",
+   "start": 188.05,
+   "end": 188.44,
+   "line": "c09-3"
+  },
+  {
+   "text": "you",
+   "start": 188.44,
+   "end": 188.68,
+   "line": "c09-3"
+  },
+  {
+   "text": "install",
+   "start": 188.68,
+   "end": 189.23,
+   "line": "c09-3"
+  },
+  {
+   "text": "four,",
+   "start": 189.23,
+   "end": 189.57,
+   "line": "c09-3"
+  },
+  {
+   "text": "all",
+   "start": 189.61,
+   "end": 189.78,
+   "line": "c09-3"
+  },
+  {
+   "text": "running",
+   "start": 189.84,
+   "end": 190.27,
+   "line": "c09-3"
+  },
+  {
+   "text": "and",
+   "start": 190.27,
+   "end": 190.48,
+   "line": "c09-3"
+  },
+  {
+   "text": "sharing",
+   "start": 190.48,
+   "end": 190.93,
+   "line": "c09-3"
+  },
+  {
+   "text": "the",
+   "start": 191.06,
+   "end": 191.18,
+   "line": "c09-3"
+  },
+  {
+   "text": "load.",
+   "start": 191.18,
+   "end": 191.69,
+   "line": "c09-3"
+  },
+  {
+   "text": "If",
+   "start": 192,
+   "end": 192.11,
+   "line": "c09-4"
+  },
+  {
+   "text": "any",
+   "start": 192.11,
+   "end": 192.34,
+   "line": "c09-4"
+  },
+  {
+   "text": "one",
+   "start": 192.34,
+   "end": 192.57,
+   "line": "c09-4"
+  },
+  {
+   "text": "module",
+   "start": 192.57,
+   "end": 193.04,
+   "line": "c09-4"
+  },
+  {
+   "text": "fails,",
+   "start": 193.04,
+   "end": 193.62,
+   "line": "c09-4"
+  },
+  {
+   "text": "the",
+   "start": 193.66,
+   "end": 193.82,
+   "line": "c09-4"
+  },
+  {
+   "text": "other",
+   "start": 193.82,
+   "end": 194.15,
+   "line": "c09-4"
+  },
+  {
+   "text": "three",
+   "start": 194.15,
+   "end": 194.48,
+   "line": "c09-4"
+  },
+  {
+   "text": "carry",
+   "start": 194.48,
+   "end": 194.81,
+   "line": "c09-4"
+  },
+  {
+   "text": "on.",
+   "start": 194.81,
+   "end": 194.97,
+   "line": "c09-4"
+  },
+  {
+   "text": "Sites",
+   "start": 195.48,
+   "end": 195.77,
+   "line": "c09-5"
+  },
+  {
+   "text": "do",
+   "start": 195.85,
+   "end": 195.96,
+   "line": "c09-5"
+  },
+  {
+   "text": "the",
+   "start": 195.96,
+   "end": 196.19,
+   "line": "c09-5"
+  },
+  {
+   "text": "same",
+   "start": 196.19,
+   "end": 196.5,
+   "line": "c09-5"
+  },
+  {
+   "text": "with",
+   "start": 196.5,
+   "end": 196.81,
+   "line": "c09-5"
+  },
+  {
+   "text": "generators",
+   "start": 196.81,
+   "end": 197.37,
+   "line": "c09-5"
+  },
+  {
+   "text": "and",
+   "start": 197.7,
+   "end": 197.83,
+   "line": "c09-5"
+  },
+  {
+   "text": "with",
+   "start": 197.83,
+   "end": 197.96,
+   "line": "c09-5"
+  },
+  {
+   "text": "cooling.",
+   "start": 198.1,
+   "end": 198.64,
+   "line": "c09-5"
+  },
+  {
+   "text": "But",
+   "start": 199.68,
+   "end": 199.91,
+   "line": "c10-1"
+  },
+  {
+   "text": "N",
+   "start": 199.91,
+   "end": 200.36,
+   "line": "c10-1"
+  },
+  {
+   "text": "plus",
+   "start": 200.36,
+   "end": 200.62,
+   "line": "c10-1"
+  },
+  {
+   "text": "one",
+   "start": 200.63,
+   "end": 201.09,
+   "line": "c10-1"
+  },
+  {
+   "text": "still",
+   "start": 201.09,
+   "end": 201.58,
+   "line": "c10-1"
+  },
+  {
+   "text": "shares",
+   "start": 201.65,
+   "end": 201.86,
+   "line": "c10-1"
+  },
+  {
+   "text": "one",
+   "start": 201.86,
+   "end": 202.36,
+   "line": "c10-1"
+  },
+  {
+   "text": "path.",
+   "start": 202.36,
+   "end": 202.49,
+   "line": "c10-1"
+  },
+  {
+   "text": "And",
+   "start": 202.49,
+   "end": 203.07,
+   "line": "c10-1"
+  },
+  {
+   "text": "everything",
+   "start": 203.07,
+   "end": 203.35,
+   "line": "c10-1"
+  },
+  {
+   "text": "needs",
+   "start": 203.43,
+   "end": 204.2,
+   "line": "c10-1"
+  },
+  {
+   "text": "maintenance.",
+   "start": 204.2,
+   "end": 204.39999999999998,
+   "line": "c10-1"
+  },
+  {
+   "text": "You",
+   "start": 204.47,
+   "end": 204.61,
+   "line": "c10-2"
+  },
+  {
+   "text": "can't",
+   "start": 204.61,
+   "end": 204.84,
+   "line": "c10-2"
+  },
+  {
+   "text": "safely",
+   "start": 204.9,
+   "end": 205.25,
+   "line": "c10-2"
+  },
+  {
+   "text": "work",
+   "start": 205.25,
+   "end": 205.49,
+   "line": "c10-2"
+  },
+  {
+   "text": "on",
+   "start": 205.49,
+   "end": 205.61,
+   "line": "c10-2"
+  },
+  {
+   "text": "a",
+   "start": 205.61,
+   "end": 205.66,
+   "line": "c10-2"
+  },
+  {
+   "text": "switchboard",
+   "start": 205.67,
+   "end": 206.22,
+   "line": "c10-2"
+  },
+  {
+   "text": "while",
+   "start": 206.39,
+   "end": 206.63,
+   "line": "c10-2"
+  },
+  {
+   "text": "it's",
+   "start": 206.66,
+   "end": 206.89,
+   "line": "c10-2"
+  },
+  {
+   "text": "live.",
+   "start": 206.89,
+   "end": 207.21,
+   "line": "c10-2"
+  },
+  {
+   "text": "So",
+   "start": 207.62,
+   "end": 207.7,
+   "line": "c10-3"
+  },
+  {
+   "text": "critical",
+   "start": 207.7,
+   "end": 208.24,
+   "line": "c10-3"
+  },
+  {
+   "text": "sites",
+   "start": 208.24,
+   "end": 208.59,
+   "line": "c10-3"
+  },
+  {
+   "text": "build",
+   "start": 208.59,
+   "end": 208.93,
+   "line": "c10-3"
+  },
+  {
+   "text": "two",
+   "start": 208.98,
+   "end": 209.13,
+   "line": "c10-3"
+  },
+  {
+   "text": "complete,",
+   "start": 209.13,
+   "end": 209.85,
+   "line": "c10-3"
+  },
+  {
+   "text": "independent",
+   "start": 209.89,
+   "end": 210.85,
+   "line": "c10-3"
+  },
+  {
+   "text": "paths.",
+   "start": 210.85,
+   "end": 211.33,
+   "line": "c10-3"
+  },
+  {
+   "text": "Path",
+   "start": 211.38,
+   "end": 211.74,
+   "line": "c10-3"
+  },
+  {
+   "text": "A",
+   "start": 211.74,
+   "end": 211.79,
+   "line": "c10-3"
+  },
+  {
+   "text": "and",
+   "start": 211.84,
+   "end": 212.15,
+   "line": "c10-3"
+  },
+  {
+   "text": "path",
+   "start": 212.15,
+   "end": 212.56,
+   "line": "c10-3"
+  },
+  {
+   "text": "B.",
+   "start": 212.56,
+   "end": 212.85,
+   "line": "c10-3"
+  },
+  {
+   "text": "Separate",
+   "start": 213.15,
+   "end": 213.59,
+   "line": "c10-4"
+  },
+  {
+   "text": "switchboards,",
+   "start": 213.59,
+   "end": 214.34,
+   "line": "c10-4"
+  },
+  {
+   "text": "separate",
+   "start": 214.39,
+   "end": 214.98,
+   "line": "c10-4"
+  },
+  {
+   "text": "UPS",
+   "start": 215.07,
+   "end": 215.23,
+   "line": "c10-4"
+  },
+  {
+   "text": "systems,",
+   "start": 215.23,
+   "end": 215.94,
+   "line": "c10-4"
+  },
+  {
+   "text": "separate",
+   "start": 216.04,
+   "end": 216.62,
+   "line": "c10-4"
+  },
+  {
+   "text": "generators.",
+   "start": 216.71,
+   "end": 217.62,
+   "line": "c10-4"
+  },
+  {
+   "text": "Where",
+   "start": 217.67,
+   "end": 217.95,
+   "line": "c10-4"
+  },
+  {
+   "text": "possible,",
+   "start": 217.95,
+   "end": 218.48,
+   "line": "c10-4"
+  },
+  {
+   "text": "separate",
+   "start": 218.48,
+   "end": 219.05,
+   "line": "c10-4"
+  },
+  {
+   "text": "grid",
+   "start": 219.05,
+   "end": 219.33,
+   "line": "c10-4"
+  },
+  {
+   "text": "feeds,",
+   "start": 219.33,
+   "end": 219.69,
+   "line": "c10-4"
+  },
+  {
+   "text": "too.",
+   "start": 219.69,
+   "end": 220.14,
+   "line": "c10-4"
+  },
+  {
+   "text": "Two",
+   "start": 220.44,
+   "end": 220.62,
+   "line": "c10-5"
+  },
+  {
+   "text": "full",
+   "start": 220.71,
+   "end": 221.05,
+   "line": "c10-5"
+  },
+  {
+   "text": "systems,",
+   "start": 221.05,
+   "end": 221.76,
+   "line": "c10-5"
+  },
+  {
+   "text": "each",
+   "start": 221.77,
+   "end": 222.06,
+   "line": "c10-5"
+  },
+  {
+   "text": "able",
+   "start": 222.06,
+   "end": 222.3,
+   "line": "c10-5"
+  },
+  {
+   "text": "to",
+   "start": 222.38,
+   "end": 222.51,
+   "line": "c10-5"
+  },
+  {
+   "text": "carry",
+   "start": 222.51,
+   "end": 222.88,
+   "line": "c10-5"
+  },
+  {
+   "text": "the",
+   "start": 222.88,
+   "end": 223.1,
+   "line": "c10-5"
+  },
+  {
+   "text": "whole",
+   "start": 223.1,
+   "end": 223.41,
+   "line": "c10-5"
+  },
+  {
+   "text": "load.",
+   "start": 223.41,
+   "end": 223.84,
+   "line": "c10-5"
+  },
+  {
+   "text": "That's",
+   "start": 223.84,
+   "end": 224.23,
+   "line": "c10-5"
+  },
+  {
+   "text": "called",
+   "start": 224.23,
+   "end": 224.66,
+   "line": "c10-5"
+  },
+  {
+   "text": "two",
+   "start": 224.66,
+   "end": 225.18,
+   "line": "c10-5"
+  },
+  {
+   "text": "N.",
+   "start": 225.18,
+   "end": 225.38,
+   "line": "c10-5"
+  },
+  {
+   "text": "And",
+   "start": 226.09,
+   "end": 226.26,
+   "line": "c11-1"
+  },
+  {
+   "text": "the",
+   "start": 226.34,
+   "end": 226.53,
+   "line": "c11-1"
+  },
+  {
+   "text": "server",
+   "start": 226.53,
+   "end": 227,
+   "line": "c11-1"
+  },
+  {
+   "text": "itself",
+   "start": 227,
+   "end": 227.47,
+   "line": "c11-1"
+  },
+  {
+   "text": "has",
+   "start": 227.47,
+   "end": 227.71,
+   "line": "c11-1"
+  },
+  {
+   "text": "two",
+   "start": 227.71,
+   "end": 227.95,
+   "line": "c11-1"
+  },
+  {
+   "text": "power",
+   "start": 227.95,
+   "end": 228.34,
+   "line": "c11-1"
+  },
+  {
+   "text": "supplies.",
+   "start": 228.34,
+   "end": 228.97,
+   "line": "c11-1"
+  },
+  {
+   "text": "One",
+   "start": 229.36,
+   "end": 229.63,
+   "line": "c11-2"
+  },
+  {
+   "text": "cord",
+   "start": 229.63,
+   "end": 230.15,
+   "line": "c11-2"
+  },
+  {
+   "text": "goes",
+   "start": 230.15,
+   "end": 230.56,
+   "line": "c11-2"
+  },
+  {
+   "text": "to",
+   "start": 230.56,
+   "end": 230.76,
+   "line": "c11-2"
+  },
+  {
+   "text": "path",
+   "start": 230.76,
+   "end": 231,
+   "line": "c11-2"
+  },
+  {
+   "text": "A.",
+   "start": 231.3,
+   "end": 231.32,
+   "line": "c11-2"
+  },
+  {
+   "text": "One",
+   "start": 231.33,
+   "end": 231.66,
+   "line": "c11-2"
+  },
+  {
+   "text": "goes",
+   "start": 231.66,
+   "end": 232.11,
+   "line": "c11-2"
+  },
+  {
+   "text": "to",
+   "start": 232.11,
+   "end": 232.22,
+   "line": "c11-2"
+  },
+  {
+   "text": "path",
+   "start": 232.35,
+   "end": 232.6,
+   "line": "c11-2"
+  },
+  {
+   "text": "B.",
+   "start": 232.91,
+   "end": 233.04,
+   "line": "c11-2"
+  },
+  {
+   "text": "Either",
+   "start": 233.04,
+   "end": 233.39,
+   "line": "c11-2"
+  },
+  {
+   "text": "one",
+   "start": 233.46,
+   "end": 233.58,
+   "line": "c11-2"
+  },
+  {
+   "text": "can",
+   "start": 233.58,
+   "end": 233.76,
+   "line": "c11-2"
+  },
+  {
+   "text": "run",
+   "start": 233.76,
+   "end": 233.94,
+   "line": "c11-2"
+  },
+  {
+   "text": "it",
+   "start": 233.94,
+   "end": 234.06,
+   "line": "c11-2"
+  },
+  {
+   "text": "alone.",
+   "start": 234.06,
+   "end": 234.4,
+   "line": "c11-2"
+  },
+  {
+   "text": "So",
+   "start": 234.89,
+   "end": 234.99,
+   "line": "c11-3"
+  },
+  {
+   "text": "engineers",
+   "start": 234.99,
+   "end": 235.66,
+   "line": "c11-3"
+  },
+  {
+   "text": "can",
+   "start": 235.87,
+   "end": 235.94,
+   "line": "c11-3"
+  },
+  {
+   "text": "shut",
+   "start": 235.94,
+   "end": 236.17,
+   "line": "c11-3"
+  },
+  {
+   "text": "down",
+   "start": 236.31,
+   "end": 236.57,
+   "line": "c11-3"
+  },
+  {
+   "text": "all",
+   "start": 236.65,
+   "end": 236.88,
+   "line": "c11-3"
+  },
+  {
+   "text": "of",
+   "start": 236.99,
+   "end": 237.14,
+   "line": "c11-3"
+  },
+  {
+   "text": "path",
+   "start": 237.14,
+   "end": 237.19,
+   "line": "c11-3"
+  },
+  {
+   "text": "A",
+   "start": 237.63,
+   "end": 237.8,
+   "line": "c11-3"
+  },
+  {
+   "text": "for",
+   "start": 237.8,
+   "end": 237.87,
+   "line": "c11-3"
+  },
+  {
+   "text": "a",
+   "start": 237.87,
+   "end": 238.08,
+   "line": "c11-3"
+  },
+  {
+   "text": "day",
+   "start": 238.08,
+   "end": 238.22,
+   "line": "c11-3"
+  },
+  {
+   "text": "of",
+   "start": 238.22,
+   "end": 238.99,
+   "line": "c11-3"
+  },
+  {
+   "text": "maintenance,",
+   "start": 238.99,
+   "end": 239.19,
+   "line": "c11-3"
+  },
+  {
+   "text": "and",
+   "start": 239.44,
+   "end": 239.6,
+   "line": "c11-4"
+  },
+  {
+   "text": "the",
+   "start": 239.69,
+   "end": 239.86,
+   "line": "c11-4"
+  },
+  {
+   "text": "server",
+   "start": 239.86,
+   "end": 240.06,
+   "line": "c11-4"
+  },
+  {
+   "text": "doesn't",
+   "start": 240.33,
+   "end": 240.85,
+   "line": "c11-4"
+  },
+  {
+   "text": "even",
+   "start": 240.85,
+   "end": 241.15,
+   "line": "c11-4"
+  },
+  {
+   "text": "notice.",
+   "start": 241.15,
+   "end": 241.68,
+   "line": "c11-4"
+  },
+  {
+   "text": "One",
+   "start": 242.71,
+   "end": 242.96,
+   "line": "c12-1"
+  },
+  {
+   "text": "last",
+   "start": 242.96,
+   "end": 243.18,
+   "line": "c12-1"
+  },
+  {
+   "text": "problem.",
+   "start": 243.32,
+   "end": 244.02,
+   "line": "c12-1"
+  },
+  {
+   "text": "Thousands",
+   "start": 244.07,
+   "end": 244.46,
+   "line": "c12-1"
+  },
+  {
+   "text": "of",
+   "start": 244.46,
+   "end": 244.52,
+   "line": "c12-1"
+  },
+  {
+   "text": "circuits",
+   "start": 244.55,
+   "end": 244.91,
+   "line": "c12-1"
+  },
+  {
+   "text": "share",
+   "start": 244.96,
+   "end": 245.18,
+   "line": "c12-1"
+  },
+  {
+   "text": "these",
+   "start": 245.18,
+   "end": 245.42,
+   "line": "c12-1"
+  },
+  {
+   "text": "switchboards.",
+   "start": 245.42,
+   "end": 246.17,
+   "line": "c12-1"
+  },
+  {
+   "text": "If",
+   "start": 246.67,
+   "end": 246.8,
+   "line": "c12-2"
+  },
+  {
+   "text": "a",
+   "start": 246.8,
+   "end": 246.86,
+   "line": "c12-2"
+  },
+  {
+   "text": "single",
+   "start": 246.94,
+   "end": 247.38,
+   "line": "c12-2"
+  },
+  {
+   "text": "cable",
+   "start": 247.38,
+   "end": 247.79,
+   "line": "c12-2"
+  },
+  {
+   "text": "shorts,",
+   "start": 247.79,
+   "end": 248.32,
+   "line": "c12-2"
+  },
+  {
+   "text": "the",
+   "start": 248.35,
+   "end": 248.49,
+   "line": "c12-2"
+  },
+  {
+   "text": "breaker",
+   "start": 248.49,
+   "end": 248.89,
+   "line": "c12-2"
+  },
+  {
+   "text": "closest",
+   "start": 248.89,
+   "end": 249.31,
+   "line": "c12-2"
+  },
+  {
+   "text": "to",
+   "start": 249.31,
+   "end": 249.41,
+   "line": "c12-2"
+  },
+  {
+   "text": "the",
+   "start": 249.41,
+   "end": 249.59,
+   "line": "c12-2"
+  },
+  {
+   "text": "fault",
+   "start": 249.59,
+   "end": 249.77,
+   "line": "c12-2"
+  },
+  {
+   "text": "has",
+   "start": 250.03,
+   "end": 250.22,
+   "line": "c12-2"
+  },
+  {
+   "text": "to",
+   "start": 250.22,
+   "end": 250.42,
+   "line": "c12-2"
+  },
+  {
+   "text": "trip",
+   "start": 250.42,
+   "end": 250.83,
+   "line": "c12-2"
+  },
+  {
+   "text": "first.",
+   "start": 250.83,
+   "end": 251.36,
+   "line": "c12-2"
+  },
+  {
+   "text": "And",
+   "start": 251.39,
+   "end": 251.57,
+   "line": "c12-2"
+  },
+  {
+   "text": "only",
+   "start": 251.58,
+   "end": 251.88,
+   "line": "c12-2"
+  },
+  {
+   "text": "that",
+   "start": 251.88,
+   "end": 252.18,
+   "line": "c12-2"
+  },
+  {
+   "text": "one.",
+   "start": 252.18,
+   "end": 252.66,
+   "line": "c12-2"
+  },
+  {
+   "text": "The",
+   "start": 252.94,
+   "end": 253.11,
+   "line": "c12-3"
+  },
+  {
+   "text": "breakers",
+   "start": 253.11,
+   "end": 253.67,
+   "line": "c12-3"
+  },
+  {
+   "text": "upstream",
+   "start": 253.67,
+   "end": 254.13,
+   "line": "c12-3"
+  },
+  {
+   "text": "are",
+   "start": 254.26,
+   "end": 254.43,
+   "line": "c12-3"
+  },
+  {
+   "text": "set",
+   "start": 254.44,
+   "end": 254.52,
+   "line": "c12-3"
+  },
+  {
+   "text": "to",
+   "start": 254.63,
+   "end": 254.72,
+   "line": "c12-3"
+  },
+  {
+   "text": "wait",
+   "start": 254.72,
+   "end": 255.02,
+   "line": "c12-3"
+  },
+  {
+   "text": "a",
+   "start": 255.02,
+   "end": 255.05,
+   "line": "c12-3"
+  },
+  {
+   "text": "fraction",
+   "start": 255.17,
+   "end": 255.62,
+   "line": "c12-3"
+  },
+  {
+   "text": "of",
+   "start": 255.91,
+   "end": 256.03,
+   "line": "c12-3"
+  },
+  {
+   "text": "a",
+   "start": 256.03,
+   "end": 256.09,
+   "line": "c12-3"
+  },
+  {
+   "text": "second",
+   "start": 256.09,
+   "end": 256.5,
+   "line": "c12-3"
+  },
+  {
+   "text": "longer.",
+   "start": 256.5,
+   "end": 256.92,
+   "line": "c12-3"
+  },
+  {
+   "text": "Engineers",
+   "start": 257.34,
+   "end": 257.97,
+   "line": "c12-4"
+  },
+  {
+   "text": "call",
+   "start": 258.08,
+   "end": 258.31,
+   "line": "c12-4"
+  },
+  {
+   "text": "this",
+   "start": 258.31,
+   "end": 258.62,
+   "line": "c12-4"
+  },
+  {
+   "text": "selectivity,",
+   "start": 258.62,
+   "end": 259.29,
+   "line": "c12-4"
+  },
+  {
+   "text": "or",
+   "start": 259.59,
+   "end": 259.65,
+   "line": "c12-4"
+  },
+  {
+   "text": "discrimination.",
+   "start": 259.65,
+   "end": 260.74,
+   "line": "c12-4"
+  },
+  {
+   "text": "Get",
+   "start": 261.19,
+   "end": 261.34,
+   "line": "c12-5"
+  },
+  {
+   "text": "it",
+   "start": 261.4,
+   "end": 261.56,
+   "line": "c12-5"
+  },
+  {
+   "text": "right,",
+   "start": 261.56,
+   "end": 261.82,
+   "line": "c12-5"
+  },
+  {
+   "text": "and",
+   "start": 262.07,
+   "end": 262.25,
+   "line": "c12-5"
+  },
+  {
+   "text": "one",
+   "start": 262.25,
+   "end": 262.4,
+   "line": "c12-5"
+  },
+  {
+   "text": "fault",
+   "start": 262.48,
+   "end": 262.9,
+   "line": "c12-5"
+  },
+  {
+   "text": "darkens",
+   "start": 262.9,
+   "end": 263.47,
+   "line": "c12-5"
+  },
+  {
+   "text": "one",
+   "start": 263.47,
+   "end": 263.7,
+   "line": "c12-5"
+  },
+  {
+   "text": "rack,",
+   "start": 263.7,
+   "end": 264.17,
+   "line": "c12-5"
+  },
+  {
+   "text": "not",
+   "start": 264.17,
+   "end": 264.23,
+   "line": "c12-5"
+  },
+  {
+   "text": "the",
+   "start": 264.31,
+   "end": 264.41,
+   "line": "c12-5"
+  },
+  {
+   "text": "whole",
+   "start": 264.41,
+   "end": 264.61,
+   "line": "c12-5"
+  },
+  {
+   "text": "building.",
+   "start": 264.61,
+   "end": 265.06,
+   "line": "c12-5"
+  },
+  {
+   "text": "Here's",
+   "start": 266.24,
+   "end": 266.55,
+   "line": "c13-1"
+  },
+  {
+   "text": "everything",
+   "start": 266.67,
+   "end": 267.25,
+   "line": "c13-1"
+  },
+  {
+   "text": "we",
+   "start": 267.25,
+   "end": 267.37,
+   "line": "c13-1"
+  },
+  {
+   "text": "built.",
+   "start": 267.37,
+   "end": 267.77,
+   "line": "c13-1"
+  },
+  {
+   "text": "Grid",
+   "start": 268.28,
+   "end": 268.48,
+   "line": "c13-2"
+  },
+  {
+   "text": "feeds.",
+   "start": 268.57,
+   "end": 268.94,
+   "line": "c13-2"
+  },
+  {
+   "text": "High-voltage",
+   "start": 269.22,
+   "end": 269.83,
+   "line": "c13-2"
+  },
+  {
+   "text": "switchgear.",
+   "start": 269.83,
+   "end": 270.74,
+   "line": "c13-2"
+  },
+  {
+   "text": "Transformers.",
+   "start": 270.76,
+   "end": 271.84,
+   "line": "c13-2"
+  },
+  {
+   "text": "Switchboards",
+   "start": 271.85,
+   "end": 272.54,
+   "line": "c13-2"
+  },
+  {
+   "text": "and",
+   "start": 272.54,
+   "end": 272.71,
+   "line": "c13-2"
+  },
+  {
+   "text": "breakers.",
+   "start": 272.71,
+   "end": 273.2,
+   "line": "c13-2"
+  },
+  {
+   "text": "Transfer",
+   "start": 273.65,
+   "end": 274.3,
+   "line": "c13-3"
+  },
+  {
+   "text": "switches.",
+   "start": 274.3,
+   "end": 275.14,
+   "line": "c13-3"
+  },
+  {
+   "text": "Generators.",
+   "start": 275.14,
+   "end": 276.02,
+   "line": "c13-3"
+  },
+  {
+   "text": "UPS",
+   "start": 276.02,
+   "end": 276.39,
+   "line": "c13-3"
+  },
+  {
+   "text": "systems.",
+   "start": 276.39,
+   "end": 277.37,
+   "line": "c13-3"
+  },
+  {
+   "text": "And",
+   "start": 277.37,
+   "end": 277.48,
+   "line": "c13-3"
+  },
+  {
+   "text": "servers",
+   "start": 277.54,
+   "end": 277.88,
+   "line": "c13-3"
+  },
+  {
+   "text": "with",
+   "start": 277.88,
+   "end": 278.21,
+   "line": "c13-3"
+  },
+  {
+   "text": "two",
+   "start": 278.21,
+   "end": 278.46,
+   "line": "c13-3"
+  },
+  {
+   "text": "cords.",
+   "start": 278.46,
+   "end": 278.88,
+   "line": "c13-3"
+  },
+  {
+   "text": "And",
+   "start": 279.3,
+   "end": 279.47,
+   "line": "c13-4"
+  },
+  {
+   "text": "none",
+   "start": 279.47,
+   "end": 279.75,
+   "line": "c13-4"
+  },
+  {
+   "text": "of",
+   "start": 279.75,
+   "end": 279.89,
+   "line": "c13-4"
+  },
+  {
+   "text": "it",
+   "start": 279.89,
+   "end": 280.03,
+   "line": "c13-4"
+  },
+  {
+   "text": "is",
+   "start": 280.03,
+   "end": 280.17,
+   "line": "c13-4"
+  },
+  {
+   "text": "trusted",
+   "start": 280.17,
+   "end": 280.46,
+   "line": "c13-4"
+  },
+  {
+   "text": "until",
+   "start": 280.73,
+   "end": 281.19,
+   "line": "c13-4"
+  },
+  {
+   "text": "it's",
+   "start": 281.19,
+   "end": 281.5,
+   "line": "c13-4"
+  },
+  {
+   "text": "tested.",
+   "start": 281.56,
+   "end": 282.2,
+   "line": "c13-4"
+  },
+  {
+   "text": "Sites",
+   "start": 282.24,
+   "end": 282.56,
+   "line": "c13-4"
+  },
+  {
+   "text": "start",
+   "start": 282.56,
+   "end": 282.87,
+   "line": "c13-4"
+  },
+  {
+   "text": "their",
+   "start": 282.94,
+   "end": 283.28,
+   "line": "c13-4"
+  },
+  {
+   "text": "generators",
+   "start": 283.28,
+   "end": 284,
+   "line": "c13-4"
+  },
+  {
+   "text": "regularly,",
+   "start": 284,
+   "end": 284.64,
+   "line": "c13-4"
+  },
+  {
+   "text": "and",
+   "start": 284.7,
+   "end": 284.87,
+   "line": "c13-4"
+  },
+  {
+   "text": "run",
+   "start": 284.87,
+   "end": 285.08,
+   "line": "c13-4"
+  },
+  {
+   "text": "them",
+   "start": 285.08,
+   "end": 285.33,
+   "line": "c13-4"
+  },
+  {
+   "text": "under",
+   "start": 285.4,
+   "end": 285.71,
+   "line": "c13-4"
+  },
+  {
+   "text": "real",
+   "start": 285.71,
+   "end": 285.87,
+   "line": "c13-4"
+  },
+  {
+   "text": "load.",
+   "start": 286.13,
+   "end": 286.5,
+   "line": "c13-4"
+  },
+  {
+   "text": "Because",
+   "start": 286.79,
+   "end": 287.25,
+   "line": "c13-5"
+  },
+  {
+   "text": "a",
+   "start": 287.25,
+   "end": 287.32,
+   "line": "c13-5"
+  },
+  {
+   "text": "backup",
+   "start": 287.32,
+   "end": 287.6,
+   "line": "c13-5"
+  },
+  {
+   "text": "you've",
+   "start": 287.83,
+   "end": 288.16,
+   "line": "c13-5"
+  },
+  {
+   "text": "never",
+   "start": 288.16,
+   "end": 288.49,
+   "line": "c13-5"
+  },
+  {
+   "text": "tested",
+   "start": 288.58,
+   "end": 288.75,
+   "line": "c13-5"
+  },
+  {
+   "text": "is",
+   "start": 289,
+   "end": 289.12,
+   "line": "c13-5"
+  },
+  {
+   "text": "just",
+   "start": 289.12,
+   "end": 289.38,
+   "line": "c13-5"
+  },
+  {
+   "text": "a",
+   "start": 289.46,
+   "end": 289.53,
+   "line": "c13-5"
+  },
+  {
+   "text": "guess.",
+   "start": 289.53,
+   "end": 290.01,
+   "line": "c13-5"
+  },
+  {
+   "text": "So,",
+   "start": 291.15,
+   "end": 291.27,
+   "line": "c14-1"
+  },
+  {
+   "text": "how",
+   "start": 291.27,
+   "end": 291.49,
+   "line": "c14-1"
+  },
+  {
+   "text": "hard",
+   "start": 291.53,
+   "end": 291.83,
+   "line": "c14-1"
+  },
+  {
+   "text": "can",
+   "start": 291.83,
+   "end": 292,
+   "line": "c14-1"
+  },
+  {
+   "text": "it",
+   "start": 292.09,
+   "end": 292.23,
+   "line": "c14-1"
+  },
+  {
+   "text": "be",
+   "start": 292.23,
+   "end": 292.27,
+   "line": "c14-1"
+  },
+  {
+   "text": "to",
+   "start": 292.44,
+   "end": 292.55,
+   "line": "c14-1"
+  },
+  {
+   "text": "keep",
+   "start": 292.55,
+   "end": 292.87,
+   "line": "c14-1"
+  },
+  {
+   "text": "one",
+   "start": 292.87,
+   "end": 293.11,
+   "line": "c14-1"
+  },
+  {
+   "text": "server",
+   "start": 293.11,
+   "end": 293.56,
+   "line": "c14-1"
+  },
+  {
+   "text": "powered?",
+   "start": 293.65,
+   "end": 294.16,
+   "line": "c14-1"
+  },
+  {
+   "text": "Hard",
+   "start": 294.58,
+   "end": 294.81,
+   "line": "c14-2"
+  },
+  {
+   "text": "enough",
+   "start": 294.81,
+   "end": 295.24,
+   "line": "c14-2"
+  },
+  {
+   "text": "that",
+   "start": 295.38,
+   "end": 295.57,
+   "line": "c14-2"
+  },
+  {
+   "text": "every",
+   "start": 295.57,
+   "end": 295.95,
+   "line": "c14-2"
+  },
+  {
+   "text": "layer",
+   "start": 295.95,
+   "end": 296.33,
+   "line": "c14-2"
+  },
+  {
+   "text": "exists",
+   "start": 296.33,
+   "end": 296.55,
+   "line": "c14-2"
+  },
+  {
+   "text": "because",
+   "start": 296.87,
+   "end": 297.13,
+   "line": "c14-2"
+  },
+  {
+   "text": "the",
+   "start": 297.14,
+   "end": 297.3,
+   "line": "c14-2"
+  },
+  {
+   "text": "one",
+   "start": 297.3,
+   "end": 297.47,
+   "line": "c14-2"
+  },
+  {
+   "text": "before",
+   "start": 297.47,
+   "end": 297.87,
+   "line": "c14-2"
+  },
+  {
+   "text": "it",
+   "start": 297.87,
+   "end": 297.93,
+   "line": "c14-2"
+  },
+  {
+   "text": "can",
+   "start": 298.09,
+   "end": 298.23,
+   "line": "c14-2"
+  },
+  {
+   "text": "fail.",
+   "start": 298.34,
+   "end": 298.68,
+   "line": "c14-2"
+  },
+  {
+   "text": "That's",
+   "start": 299.16,
+   "end": 299.62,
+   "line": "c14-3"
+  },
+  {
+   "text": "the",
+   "start": 299.62,
+   "end": 299.86,
+   "line": "c14-3"
+  },
+  {
+   "text": "rule",
+   "start": 299.86,
+   "end": 300.19,
+   "line": "c14-3"
+  },
+  {
+   "text": "of",
+   "start": 300.19,
+   "end": 300.35,
+   "line": "c14-3"
+  },
+  {
+   "text": "a",
+   "start": 300.35,
+   "end": 300.43,
+   "line": "c14-3"
+  },
+  {
+   "text": "data",
+   "start": 300.43,
+   "end": 300.76,
+   "line": "c14-3"
+  },
+  {
+   "text": "centre's",
+   "start": 300.76,
+   "end": 301.34,
+   "line": "c14-3"
+  },
+  {
+   "text": "power.",
+   "start": 301.34,
+   "end": 301.79,
+   "line": "c14-3"
+  },
+  {
+   "text": "Never",
+   "start": 301.82,
+   "end": 302.16,
+   "line": "c14-3"
+  },
+  {
+   "text": "trust",
+   "start": 302.16,
+   "end": 302.53,
+   "line": "c14-3"
+  },
+  {
+   "text": "a",
+   "start": 302.53,
+   "end": 302.6,
+   "line": "c14-3"
+  },
+  {
+   "text": "single",
+   "start": 302.6,
+   "end": 303.04,
+   "line": "c14-3"
+  },
+  {
+   "text": "source.",
+   "start": 303.04,
+   "end": 303.68,
+   "line": "c14-3"
+  }
+ ]
+}

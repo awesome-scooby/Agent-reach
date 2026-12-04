@@ -1,619 +1,623 @@
 1
-00:00:00,400 --> 00:00:02,500
+00:00:00,430 --> 00:00:02,250
 This server can't go down.
 
 2
-00:00:02,500 --> 00:00:04,250
+00:00:02,250 --> 00:00:03,400
 Not for a second.
 
 3
-00:00:04,350 --> 00:00:07,770
+00:00:03,540 --> 00:00:06,380
 Every message, payment and video you stream
 
 4
-00:00:07,770 --> 00:00:10,120
+00:00:06,380 --> 00:00:08,030
 runs on machines like it.
 
 5
-00:00:10,220 --> 00:00:12,980
+00:00:08,240 --> 00:00:09,900
 So how hard can it be to keep
 
 6
-00:00:12,980 --> 00:00:14,730
+00:00:09,900 --> 00:00:11,330
 one server powered?
 
 7
-00:00:14,830 --> 00:00:18,130
+00:00:11,460 --> 00:00:13,730
 Let's build the power system from scratch,
 
 8
-00:00:18,130 --> 00:00:20,720
+00:00:13,800 --> 00:00:15,780
 and break it at every step.
 
 9
-00:00:21,470 --> 00:00:22,250
+00:00:16,460 --> 00:00:17,120
 Step one.
 
 10
-00:00:22,250 --> 00:00:24,420
+00:00:17,120 --> 00:00:18,780
 Plug it into the grid.
 
 11
-00:00:24,520 --> 00:00:24,940
+00:00:18,930 --> 00:00:19,280
 Done?
 
 12
-00:00:24,940 --> 00:00:25,780
+00:00:19,280 --> 00:00:20,010
 Not quite.
 
 13
-00:00:25,780 --> 00:00:27,350
+00:00:20,010 --> 00:00:21,130
 The grid blinks.
 
 14
-00:00:27,450 --> 00:00:30,270
+00:00:21,340 --> 00:00:23,560
 A storm, a digger through a cable,
 
 15
-00:00:30,270 --> 00:00:32,140
+00:00:23,560 --> 00:00:25,030
 a fault miles away.
 
 16
-00:00:32,240 --> 00:00:35,000
+00:00:25,320 --> 00:00:27,170
 Even a dip of a fraction of a
 
 17
-00:00:35,000 --> 00:00:37,650
+00:00:27,170 --> 00:00:29,230
 second, and the server reboots.
 
 18
-00:00:37,750 --> 00:00:40,520
+00:00:29,470 --> 00:00:31,700
 Whatever it was doing is gone.
 
 19
-00:00:41,270 --> 00:00:42,590
+00:00:32,530 --> 00:00:34,180
 Fix one: a UPS.
 
 20
-00:00:42,590 --> 00:00:45,240
+00:00:34,180 --> 00:00:36,320
 An uninterruptible power supply.
 
 21
-00:00:45,340 --> 00:00:48,100
+00:00:36,320 --> 00:00:38,540
 In the common double-conversion type,
 
 22
-00:00:48,100 --> 00:00:51,050
+00:00:38,540 --> 00:00:41,140
 incoming power is turned into DC,
 
 23
-00:00:51,150 --> 00:00:53,670
+00:00:41,310 --> 00:00:43,380
 batteries sit on that DC link,
 
 24
-00:00:53,670 --> 00:00:55,000
+00:00:43,500 --> 00:00:44,710
 fully charged,
 
 25
-00:00:55,100 --> 00:00:58,520
+00:00:44,860 --> 00:00:47,490
 and an inverter turns it back into clean
 
 26
-00:00:58,520 --> 00:01:00,330
+00:00:47,490 --> 00:00:48,760
 AC for the server.
 
 27
-00:01:00,430 --> 00:01:02,110
+00:00:48,890 --> 00:00:50,020
 When the grid drops,
 
 28
-00:01:02,110 --> 00:01:05,410
+00:00:50,020 --> 00:00:52,330
 the batteries are already in the circuit.
 
 29
-00:01:05,410 --> 00:01:07,520
+00:00:52,330 --> 00:00:53,680
 There's no gap at all.
 
 30
-00:01:07,620 --> 00:01:10,860
+00:00:53,980 --> 00:00:56,280
 Converting twice costs a few percent of
 
 31
-00:01:10,860 --> 00:01:12,480
+00:00:56,280 --> 00:00:57,830
 the energy as heat.
 
 32
-00:01:12,480 --> 00:01:15,180
+00:00:57,830 --> 00:00:59,600
 For a server that can't go down,
 
 33
-00:01:15,180 --> 00:01:16,570
+00:00:59,600 --> 00:01:00,710
 it's worth it.
 
 34
-00:01:17,320 --> 00:01:19,480
+00:01:01,370 --> 00:01:03,250
 But batteries are expensive,
 
 35
-00:01:19,480 --> 00:01:20,570
+00:01:03,280 --> 00:01:04,190
 and heavy.
 
 36
-00:01:20,670 --> 00:01:23,250
+00:01:04,330 --> 00:01:05,550
 They're usually sized for minutes,
 
 37
-00:01:23,250 --> 00:01:24,090
+00:01:05,550 --> 00:01:06,480
 not hours.
 
 38
-00:01:24,090 --> 00:01:27,640
+00:01:06,480 --> 00:01:09,240
 Often five to ten minutes at full load.
 
 39
-00:01:27,740 --> 00:01:30,800
+00:01:09,810 --> 00:01:11,780
 A long outage, and we're back in the
 
 40
-00:01:30,800 --> 00:01:31,470
+00:01:11,780 --> 00:01:12,220
 dark.
 
 41
-00:01:32,220 --> 00:01:33,720
+00:01:13,460 --> 00:01:15,160
 Fix two: generators.
 
 42
-00:01:33,720 --> 00:01:35,110
+00:01:15,160 --> 00:01:16,510
 Usually diesel.
 
 43
-00:01:35,210 --> 00:01:37,310
+00:01:16,650 --> 00:01:18,470
 With fuel stored on site,
 
 44
-00:01:37,310 --> 00:01:39,710
+00:01:18,470 --> 00:01:20,120
 they can run for many hours,
 
 45
-00:01:39,710 --> 00:01:43,380
+00:01:20,230 --> 00:01:22,690
 and they can be refuelled while they run.
 
 46
-00:01:43,480 --> 00:01:46,420
+00:01:22,720 --> 00:01:25,420
 But a generator can't start instantly.
 
 47
-00:01:46,420 --> 00:01:49,840
+00:01:25,420 --> 00:01:27,540
 It needs around ten seconds to start and
 
 48
-00:01:49,840 --> 00:01:51,050
+00:01:27,540 --> 00:01:28,700
 reach speed.
 
 49
-00:01:51,150 --> 00:01:54,760
+00:01:28,720 --> 00:01:31,450
 That's exactly the gap the batteries cover.
 
 50
-00:01:55,510 --> 00:01:58,750
+00:01:32,370 --> 00:01:34,520
 Now something has to choose between the
 
 51
-00:01:58,750 --> 00:02:00,860
+00:01:34,520 --> 00:01:36,280
 grid and the generator.
 
 52
-00:02:00,960 --> 00:02:03,970
+00:01:36,410 --> 00:01:38,840
 That's the automatic transfer switch.
 
 53
-00:02:04,070 --> 00:02:05,750
+00:01:38,990 --> 00:01:40,510
 It watches the grid.
 
 54
-00:02:05,750 --> 00:02:07,430
+00:01:40,510 --> 00:01:41,610
 When the grid fails,
 
 55
-00:02:07,430 --> 00:02:10,440
+00:01:41,610 --> 00:01:44,120
 it signals the generator to start,
 
 56
-00:02:10,540 --> 00:02:13,900
+00:01:44,140 --> 00:01:46,600
 waits until the voltage and frequency are
 
 57
-00:02:13,900 --> 00:02:16,850
+00:01:46,600 --> 00:01:48,990
 stable, and moves the load across.
 
 58
-00:02:16,950 --> 00:02:20,430
+00:01:49,220 --> 00:01:51,480
 When the grid comes back and stays steady,
 
 59
-00:02:20,430 --> 00:02:22,660
+00:01:51,480 --> 00:01:53,260
 it moves the load back.
 
 60
-00:02:23,410 --> 00:02:24,850
+00:01:53,910 --> 00:01:55,240
 Now scale it up.
 
 61
-00:02:24,850 --> 00:02:27,790
+00:01:55,240 --> 00:01:57,500
 A real data centre isn't one server.
 
 62
-00:02:27,790 --> 00:02:29,120
+00:01:57,500 --> 00:01:58,550
 It's thousands.
 
 63
-00:02:29,220 --> 00:02:32,400
+00:01:58,710 --> 00:02:00,720
 A site that big takes power from the
 
 64
-00:02:32,400 --> 00:02:34,140
+00:02:00,720 --> 00:02:02,590
 grid at high voltage.
 
 65
-00:02:34,140 --> 00:02:37,320
+00:02:02,590 --> 00:02:05,330
 Eleven thousand volts is common in the
 
 66
-00:02:37,320 --> 00:02:40,510
-UK, and big campuses go much higher.
+00:02:05,330 --> 00:02:06,210
+UK, and big
 
 67
-00:02:40,610 --> 00:02:43,740
-That feed arrives in the switchroom.
+00:02:06,430 --> 00:02:07,580
+campuses go much higher.
 
 68
-00:02:43,840 --> 00:02:46,720
-High-voltage switchgear can connect or
+00:02:07,580 --> 00:02:10,020
+That feed arrives in the switchroom.
 
 69
-00:02:46,720 --> 00:02:48,590
-cut the whole feed.
+00:02:10,280 --> 00:02:12,760
+High-voltage switchgear can connect or
 
 70
-00:02:48,690 --> 00:02:51,990
-Transformers step it down to around four
+00:02:12,760 --> 00:02:14,190
+cut the whole feed.
 
 71
-00:02:51,990 --> 00:02:53,320
-hundred volts,
+00:02:14,330 --> 00:02:17,440
+Transformers step it down to around four
 
 72
-00:02:53,420 --> 00:02:56,660
-and the main switchboard splits it into
+00:02:17,440 --> 00:02:19,370
+hundred volts, and the main switchboard
 
 73
-00:02:56,660 --> 00:02:59,730
-circuits, each with its own breaker.
+00:02:19,370 --> 00:02:21,010
+splits it into circuits,
 
 74
-00:03:00,480 --> 00:03:03,480
-From the switchboard, power heads into
+00:02:21,010 --> 00:02:22,810
+each with its own breaker.
 
 75
-00:03:03,480 --> 00:03:04,930
-the data hall.
+00:02:23,510 --> 00:02:25,610
+From the switchboard, power heads into
 
 76
-00:03:05,030 --> 00:03:08,450
-Power distribution units, or overhead busbars,
+00:02:25,610 --> 00:02:26,760
+the data hall.
 
 77
-00:03:08,450 --> 00:03:10,680
-feed each row of racks.
+00:02:26,890 --> 00:02:29,980
+Power distribution units, or overhead busbars,
 
 78
-00:03:10,780 --> 00:03:13,180
-Inside each rack, a rack PDU,
+00:02:30,050 --> 00:02:31,670
+feed each row of racks.
 
 79
-00:03:13,180 --> 00:03:15,100
-a heavy-duty power strip,
+00:02:31,910 --> 00:02:34,610
+Inside each rack, a rack PDU,
 
 80
-00:03:15,100 --> 00:03:16,850
-feeds every server.
+00:02:34,610 --> 00:02:35,970
+a heavy-duty power strip,
 
 81
-00:03:16,950 --> 00:03:20,130
-And the server's own power supply turns
+00:02:36,050 --> 00:02:37,450
+feeds every server.
 
 82
-00:03:20,130 --> 00:03:23,550
-that into the twelve volts its parts run
+00:02:37,650 --> 00:02:40,050
+And the server's own power supply turns
 
 83
-00:03:23,550 --> 00:03:24,100
-on.
+00:02:40,170 --> 00:02:42,420
+that into the twelve volts its parts run
 
 84
-00:03:24,850 --> 00:03:27,800
-Step back and look at the plan.
+00:02:42,420 --> 00:02:42,860
+on.
 
 85
-00:03:27,900 --> 00:03:29,100
-One transformer.
+00:02:43,830 --> 00:02:45,750
+Step back and look at the plan.
 
 86
-00:03:29,100 --> 00:03:29,820
-One UPS.
+00:02:46,010 --> 00:02:47,220
+One transformer.
 
 87
-00:03:29,820 --> 00:03:31,020
-One switchboard.
+00:02:47,220 --> 00:02:48,070
+One UPS.
 
 88
-00:03:31,020 --> 00:03:33,310
-One cable to the server.
+00:02:48,070 --> 00:02:49,270
+One switchboard.
 
 89
-00:03:33,410 --> 00:03:35,630
-If any one of them fails,
+00:02:49,270 --> 00:02:50,900
+One cable to the server.
 
 90
-00:03:35,630 --> 00:03:38,100
-the server still goes down.
+00:02:51,070 --> 00:02:52,520
+If any one of them fails,
 
 91
-00:03:38,200 --> 00:03:41,800
-Engineers call these single points of failure.
+00:02:52,520 --> 00:02:54,290
+the server still goes down.
 
 92
-00:03:41,800 --> 00:03:45,590
-The next fixes are all about removing them.
+00:02:54,510 --> 00:02:57,620
+Engineers call these single points of failure.
 
 93
-00:03:46,340 --> 00:03:48,450
-Fix three: N plus one.
+00:02:57,620 --> 00:03:00,550
+The next fixes are all about removing them.
 
 94
-00:03:48,550 --> 00:03:50,770
-N is what the load needs.
+00:03:01,350 --> 00:03:03,200
+Fix three: N plus one.
 
 95
-00:03:50,770 --> 00:03:52,820
-Say, three UPS modules.
+00:03:03,480 --> 00:03:05,660
+N is what the load needs.
 
 96
-00:03:52,920 --> 00:03:55,560
-Plus one means you install four,
+00:03:05,660 --> 00:03:07,530
+Say, three UPS modules.
 
 97
-00:03:55,560 --> 00:03:58,510
-all running and sharing the load.
+00:03:07,530 --> 00:03:09,610
+Plus one means you install four,
 
 98
-00:03:58,610 --> 00:04:00,650
-If any one module fails,
+00:03:09,610 --> 00:03:11,940
+all running and sharing the load.
 
 99
-00:04:00,650 --> 00:04:03,000
-the other three carry on.
+00:03:12,000 --> 00:03:13,660
+If any one module fails,
 
 100
-00:04:03,100 --> 00:04:06,640
-Sites do the same with generators and with
+00:03:13,660 --> 00:03:15,220
+the other three carry on.
 
 101
-00:04:06,640 --> 00:04:07,490
-cooling.
+00:03:15,480 --> 00:03:18,100
+Sites do the same with generators and with
 
 102
-00:04:08,240 --> 00:04:11,420
-But N plus one still shares one path.
+00:03:18,100 --> 00:03:18,890
+cooling.
 
 103
-00:04:11,420 --> 00:04:14,130
-And everything needs maintenance.
+00:03:19,680 --> 00:03:22,490
+But N plus one still shares one path.
 
 104
-00:04:14,230 --> 00:04:17,350
-You can't safely work on a switchboard
+00:03:22,490 --> 00:03:24,470
+And everything needs maintenance.
 
 105
-00:04:17,350 --> 00:04:18,860
-while it's live.
+00:03:24,470 --> 00:03:26,390
+You can't safely work on a switchboard
 
 106
-00:04:18,960 --> 00:04:21,900
-So critical sites build two complete,
+00:03:26,390 --> 00:03:27,460
+while it's live.
 
 107
-00:04:21,900 --> 00:04:23,220
-independent paths.
+00:03:27,620 --> 00:03:29,890
+So critical sites build two complete,
 
 108
-00:04:23,220 --> 00:04:25,150
-Path A and path B.
+00:03:29,890 --> 00:03:31,380
+independent paths.
 
 109
-00:04:25,250 --> 00:04:28,430
-Separate switchboards, separate UPS systems,
+00:03:31,380 --> 00:03:33,100
+Path A and path B.
 
 110
-00:04:28,430 --> 00:04:29,870
-separate generators.
+00:03:33,150 --> 00:03:36,040
+Separate switchboards, separate UPS systems,
 
 111
-00:04:29,870 --> 00:04:32,570
-Where possible, separate grid feeds,
+00:03:36,040 --> 00:03:37,670
+separate generators.
 
 112
-00:04:32,570 --> 00:04:33,180
-too.
+00:03:37,670 --> 00:03:39,690
+Where possible, separate grid feeds,
 
 113
-00:04:33,280 --> 00:04:36,640
-Two full systems, each able to carry the
+00:03:39,690 --> 00:03:40,390
+too.
 
 114
-00:04:36,640 --> 00:04:37,540
-whole load.
+00:03:40,440 --> 00:03:43,100
+Two full systems, each able to carry the
 
 115
-00:04:37,540 --> 00:04:39,410
-That's called two N.
+00:03:43,100 --> 00:03:43,840
+whole load.
 
 116
-00:04:40,160 --> 00:04:44,070
-And the server itself has two power supplies.
+00:03:43,840 --> 00:03:45,630
+That's called two N.
 
 117
-00:04:44,170 --> 00:04:46,330
-One cord goes to path A.
+00:03:46,090 --> 00:03:49,220
+And the server itself has two power supplies.
 
 118
-00:04:46,330 --> 00:04:48,070
-One goes to path B.
+00:03:49,360 --> 00:03:51,330
+One cord goes to path A.
 
 119
-00:04:48,070 --> 00:04:50,720
-Either one can run it alone.
+00:03:51,330 --> 00:03:53,040
+One goes to path B.
 
 120
-00:04:50,820 --> 00:04:54,120
-So engineers can shut down all of path
+00:03:53,040 --> 00:03:54,650
+Either one can run it alone.
 
 121
-00:04:54,120 --> 00:04:56,710
-A for a day of maintenance,
+00:03:54,890 --> 00:03:57,440
+So engineers can shut down all of path
 
 122
-00:04:56,810 --> 00:04:59,820
-and the server doesn't even notice.
+00:03:57,630 --> 00:03:59,440
+A for a day of maintenance,
 
 123
-00:05:00,570 --> 00:05:01,950
-One last problem.
+00:03:59,440 --> 00:04:01,930
+and the server doesn't even notice.
 
 124
-00:05:01,950 --> 00:05:05,740
-Thousands of circuits share these switchboards.
+00:04:02,710 --> 00:04:04,070
+One last problem.
 
 125
-00:05:05,840 --> 00:05:07,940
-If a single cable shorts,
+00:04:04,070 --> 00:04:06,420
+Thousands of circuits share these switchboards.
 
 126
-00:05:07,940 --> 00:05:11,300
-the breaker closest to the fault has to
+00:04:06,670 --> 00:04:08,350
+If a single cable shorts,
 
 127
-00:05:11,300 --> 00:05:12,200
-trip first.
+00:04:08,350 --> 00:04:10,420
+the breaker closest to the fault has to
 
 128
-00:05:12,200 --> 00:05:14,010
-And only that one.
+00:04:10,420 --> 00:04:11,390
+trip first.
 
 129
-00:05:14,110 --> 00:05:17,470
-The breakers upstream are set to wait a
+00:04:11,390 --> 00:04:12,910
+And only that one.
 
 130
-00:05:17,470 --> 00:05:20,000
-fraction of a second longer.
+00:04:12,940 --> 00:04:15,170
+The breakers upstream are set to wait a
 
 131
-00:05:20,100 --> 00:05:22,500
-Engineers call this selectivity,
+00:04:15,170 --> 00:04:17,170
+fraction of a second longer.
 
 132
-00:05:22,500 --> 00:05:24,070
-or discrimination.
+00:04:17,340 --> 00:04:19,540
+Engineers call this selectivity,
 
 133
-00:05:24,170 --> 00:05:27,470
-Get it right, and one fault darkens one
+00:04:19,590 --> 00:04:20,990
+or discrimination.
 
 134
-00:05:27,470 --> 00:05:30,000
-rack, not the whole building.
+00:04:21,190 --> 00:04:23,700
+Get it right, and one fault darkens one
 
 135
-00:05:30,750 --> 00:05:33,040
-Here's everything we built.
+00:04:23,700 --> 00:04:25,310
+rack, not the whole building.
 
 136
-00:05:33,140 --> 00:05:34,040
-Grid feeds.
+00:04:26,240 --> 00:04:28,020
+Here's everything we built.
 
 137
-00:05:34,040 --> 00:05:35,660
-High-voltage switchgear.
+00:04:28,280 --> 00:04:29,190
+Grid feeds.
 
 138
-00:05:35,660 --> 00:05:36,560
-Transformers.
+00:04:29,220 --> 00:04:30,760
+High-voltage switchgear.
 
 139
-00:05:36,560 --> 00:05:38,730
-Switchboards and breakers.
+00:04:30,760 --> 00:04:31,850
+Transformers.
 
 140
-00:05:38,830 --> 00:05:40,150
-Transfer switches.
+00:04:31,850 --> 00:04:33,450
+Switchboards and breakers.
 
 141
-00:05:40,150 --> 00:05:40,930
-Generators.
+00:04:33,650 --> 00:04:35,140
+Transfer switches.
 
 142
-00:05:40,930 --> 00:05:41,890
-UPS systems.
+00:04:35,140 --> 00:04:36,020
+Generators.
 
 143
-00:05:41,890 --> 00:05:44,360
-And servers with two cords.
+00:04:36,020 --> 00:04:37,370
+UPS systems.
 
 144
-00:05:44,460 --> 00:05:47,580
-And none of it is trusted until it's
+00:04:37,370 --> 00:04:39,130
+And servers with two cords.
 
 145
-00:05:47,580 --> 00:05:48,120
-tested.
+00:04:39,300 --> 00:04:41,560
+And none of it is trusted until it's
 
 146
-00:05:48,120 --> 00:05:51,060
-Sites start their generators regularly,
+00:04:41,560 --> 00:04:42,240
+tested.
 
 147
-00:05:51,060 --> 00:05:53,770
-and run them under real load.
+00:04:42,240 --> 00:04:44,700
+Sites start their generators regularly,
 
 148
-00:05:53,870 --> 00:05:57,050
-Because a backup you've never tested is
+00:04:44,700 --> 00:04:46,750
+and run them under real load.
 
 149
-00:05:57,050 --> 00:05:58,440
-just a guess.
+00:04:46,790 --> 00:04:49,120
+Because a backup you've never tested is
 
 150
-00:05:59,190 --> 00:06:01,950
-So, how hard can it be to keep
+00:04:49,120 --> 00:04:50,260
+just a guess.
 
 151
-00:06:01,950 --> 00:06:03,700
-one server powered?
+00:04:51,150 --> 00:04:52,870
+So, how hard can it be to keep
 
 152
-00:06:03,800 --> 00:06:07,280
-Hard enough that every layer exists because
+00:04:52,870 --> 00:04:54,410
+one server powered?
 
 153
-00:06:07,280 --> 00:06:09,870
-the one before it can fail.
+00:04:54,580 --> 00:04:57,140
+Hard enough that every layer exists because
 
 154
-00:06:09,970 --> 00:06:13,270
-That's the rule of a data centre's power.
+00:04:57,140 --> 00:04:58,930
+the one before it can fail.
 
 155
-00:06:13,270 --> 00:06:15,800
+00:04:59,160 --> 00:05:01,820
+That's the rule of a data centre's power.
+
+156
+00:05:01,820 --> 00:05:03,930
 Never trust a single source.

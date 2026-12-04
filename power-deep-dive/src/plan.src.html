@@ -38,7 +38,7 @@
     </svg>
     <div id="veil"></div>
     <div id="title">HOW HARD<br />CAN IT <span>BE?</span></div>
-    <div id="endcard">NEVER TRUST<br /><span>A SINGLE SOURCE</span></div>
+    <div id="endcard" data-layout-allow-overlap>NEVER TRUST<br /><span>A SINGLE SOURCE</span></div>
     <div id="tags"></div>
   </div>
   <script>
@@ -249,6 +249,16 @@
       leds("#3a3632", W("c01-2", "blinks") + 0.05);
       hide("#bolt", W("c01-2", "blinks") + 0.8);
       stroke(["#w1A", "#wbrA", "#w2A"], "#141414", W("c01-2", "blinks") + 0.8);
+      // c01-3: each named cause is a blink of the feed (storm, digger, fault)
+      ["storm", "digger", "fault"].forEach((w, i) => {
+        const t = W("c01-3", w);
+        pop("#bolt", t, 640, 172);
+        off(["#f1A", "#fbrA", "#f2aA", "#f2bA", "#hookFlow"], t);
+        leds("#3a3632", t + 0.03);
+        hide("#bolt", t + 0.35);
+        on(["#f1A", "#fbrA", "#f2aA", "#f2bA", "#hookFlow"], t + 0.3);
+        leds("#36D46A", t + 0.33);
+      });
       tl.fromTo("#reboot", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", transformOrigin: "50% 50%" }, W("c01-4", "reboots"));
       [0, 0.25, 0.5].forEach((o) => { leds("#36D46A", W("c01-4", "reboots") + o); leds("#3a3632", W("c01-4", "reboots") + o + 0.12); });
       hide("#reboot", E("c01-5") + 0.2);
@@ -343,7 +353,7 @@
       show("#kvA", W("c06-2", "eleven"));
       show("#kvBig", W("c06-2", "higher"));
       cam(S("c06-3") - 0.2, 660, 420, 2.0, 1.2);
-      hide("#kvBig", S("c06-3"));
+      hide("#kvBig", W("c06-3", "switchroom") + 0.8);
       show("#roomA", W("c06-3", "switchroom"), 0.4);
       pop("#hvA", W("c06-4", "switchgear"), 560, 315);
       show("#hvLA", W("c06-4", "switchgear") + 0.1);
@@ -382,6 +392,7 @@
       red("#wcA", W("c08-2", "cable"));
       off(["#f1A", "#f2aA", "#f2bA", "#fcA"], W("c08-3", "fails"));
       leds("#3a3632", W("c08-3", "fails"));
+      tl.fromTo(["#txA circle", "#upsBoxA", "#swbA path", "#wcA"], { opacity: 0.25 }, { opacity: 1, duration: 0.18, repeat: 2, ease: "none", immediateRender: false }, W("c08-3", "down"));
       tl.fromTo("#spof", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", transformOrigin: "50% 50%" }, W("c08-4", "single"));
       on(["#f1A", "#f2aA", "#f2bA", "#fcA"], W("c08-4", "single") + 0.4);
       leds("#36D46A", W("c08-4", "single") + 0.45);
