@@ -1,0 +1,5 @@
+.hyperframes/
+node_modules/
+assets/voice/.tmp-*
+assets/bgm/bed-raw.wav
+voice.est.json

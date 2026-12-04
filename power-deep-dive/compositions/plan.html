@@ -1,0 +1,505 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .wire { fill: none; stroke: #141414; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .flow { fill: none; stroke: #ffc400; stroke-width: 8; stroke-dasharray: 14 18; stroke-linejoin: round; opacity: 0; }
+    .box { fill: #e7e3da; stroke: #141414; stroke-width: 6; }
+    .lbl { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 28px; fill: #141414; letter-spacing: 0.02em; }
+    .num { font-family: "Inter", sans-serif; font-weight: 700; font-size: 24px; fill: #141414; }
+    .tiny { font-family: "Inter", sans-serif; font-weight: 700; font-size: 7px; fill: #141414; }
+    .gl { font-family: "League Gothic", sans-serif; fill: #141414; letter-spacing: 0.02em; }
+    .h { opacity: 0; }
+    .tag {
+      position: absolute; right: 192px; bottom: 108px; height: 92px; padding: 0 30px;
+      display: flex; align-items: center; background: #ffc400; opacity: 0;
+      font-family: "League Gothic", sans-serif; font-size: 80px; letter-spacing: 0.03em; color: #141414; white-space: nowrap;
+    }
+    #title {
+      position: absolute; left: 192px; top: 116px; font-family: "League Gothic", sans-serif;
+      font-size: 170px; line-height: 0.95; color: #141414; letter-spacing: 0.01em;
+    }
+    #title span { background: #ffc400; padding: 0 14px; }
+    #endcard { position: absolute; left: 192px; top: 330px; opacity: 0; font-family: "League Gothic", sans-serif; font-size: 168px; line-height: 1.02; color: #141414; }
+    #endcard span { background: #ffc400; padding: 0 16px; }
+    #veil { position: absolute; inset: 0; background: #e7e3da; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
+    <svg id="svg" viewBox="0 0 1920 1080">
+      <defs>
+        <pattern id="haz" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="20" fill="#141414" /></pattern>
+      </defs>
+      <g id="cam" transform="translate(960 540) scale(2) translate(-700 -720)">
+        <g id="sideA"></g>
+        <g id="sideB" class="h"></g>
+        <g id="center"></g>
+      </g>
+    </svg>
+    <div id="veil"></div>
+    <div id="title">HOW HARD<br />CAN IT <span>BE?</span></div>
+    <div id="endcard">NEVER TRUST<br /><span>A SINGLE SOURCE</span></div>
+    <div id="tags"></div>
+  </div>
+  <script>
+    (function () {
+      const V = {"lines":{"c00-1":[0.4,4],"c00-2":[4.35,9.87],"c00-3":[10.22,14.48],"c00-4":[14.83,20.47],"c01-1":[21.47,24.17],"c01-2":[24.52,27.1],"c01-3":[27.45,31.89],"c01-4":[32.24,37.4],"c01-5":[37.75,40.27],"c02-1":[41.27,44.99],"c02-2":[45.34,50.8],"c02-3":[51.15,54.75],"c02-4":[55.1,60.08],"c02-5":[60.43,67.27],"c02-6":[67.62,76.32],"c03-1":[77.32,80.32],"c03-2":[80.67,87.39],"c03-3":[87.74,91.22],"c04-1":[92.22,94.86],"c04-2":[95.21,103.13],"c04-3":[103.48,110.8],"c04-4":[111.15,114.51],"c05-1":[115.51,120.61],"c05-2":[120.96,123.72],"c05-3":[124.07,130.19],"c05-4":[130.54,136.6],"c05-5":[136.95,142.41],"c06-1":[143.41,148.87],"c06-2":[149.22,160.26],"c06-3":[160.61,163.49],"c06-4":[163.84,168.34],"c06-5":[168.69,173.07],"c06-6":[173.42,179.48],"c07-1":[180.48,184.68],"c07-2":[185.03,190.43],"c07-3":[190.78,196.6],"c07-4":[196.95,203.85],"c08-1":[204.85,207.55],"c08-2":[207.9,213.06],"c08-3":[213.41,217.85],"c08-4":[218.2,225.34],"c09-1":[226.34,228.2],"c09-2":[228.55,232.57],"c09-3":[232.92,238.26],"c09-4":[238.61,242.75],"c09-5":[243.1,247.24],"c10-1":[248.24,253.88],"c10-2":[254.23,258.61],"c10-3":[258.96,264.9],"c10-4":[265.25,272.93],"c10-5":[273.28,279.16],"c11-1":[280.16,283.82],"c11-2":[284.17,290.47],"c11-3":[290.82,296.46],"c11-4":[296.81,299.57],"c12-1":[300.57,305.49],"c12-2":[305.84,313.76],"c12-3":[314.11,319.75],"c12-4":[320.1,323.82],"c12-5":[324.17,329.75],"c13-1":[330.75,332.79],"c13-2":[333.14,338.48],"c13-3":[338.83,344.11],"c13-4":[344.46,353.52],"c13-5":[353.87,358.19],"c14-1":[359.19,363.45],"c14-2":[363.8,369.62],"c14-3":[369.97,375.55]},"words":{"c00-1":[["this",0.4],["server",0.82],["cant",1.36],["go",1.78],["down",2.08],["not",2.5],["for",2.86],["a",3.22],["second",3.46]],"c00-2":[["every",4.35],["message",4.83],["payment",5.43],["and",6.03],["video",6.39],["you",6.87],["stream",7.23],["runs",7.77],["on",8.19],["machines",8.49],["like",9.15],["it",9.57]],"c00-3":[["so",10.22],["how",10.52],["hard",10.88],["can",11.3],["it",11.66],["be",11.96],["to",12.26],["keep",12.56],["one",12.98],["server",13.34],["powered",13.88]],"c00-4":[["lets",14.83],["build",15.25],["the",15.73],["power",16.09],["system",16.57],["from",17.11],["scratch",17.53],["and",18.13],["break",18.49],["it",18.97],["at",19.27],["every",19.57],["step",20.05]],"c01-1":[["step",21.47],["one",21.89],["plug",22.25],["it",22.67],["into",22.97],["the",23.39],["grid",23.75]],"c01-2":[["done",24.52],["not",24.94],["quite",25.3],["the",25.78],["grid",26.14],["blinks",26.56]],"c01-3":[["a",27.45],["storm",27.69],["a",28.17],["digger",28.41],["through",28.95],["a",29.55],["cable",29.79],["a",30.27],["fault",30.51],["miles",30.99],["away",31.47]],"c01-4":[["even",32.24],["a",32.66],["dip",32.9],["of",33.26],["a",33.56],["fraction",33.8],["of",34.46],["a",34.76],["second",35],["and",35.54],["the",35.9],["server",36.26],["reboots",36.8]],"c01-5":[["whatever",37.75],["it",38.41],["was",38.71],["doing",39.07],["is",39.55],["gone",39.85]],"c02-1":[["fix",41.27],["one",41.63],["a",41.99],["ups",42.23],["an",42.59],["uninterruptible",42.89],["power",43.97],["supply",44.45]],"c02-2":[["in",45.34],["the",45.64],["common",46],["doubleconversion",46.54],["type",47.68],["incoming",48.1],["power",48.76],["is",49.24],["turned",49.54],["into",50.08],["dc",50.5]],"c02-3":[["batteries",51.15],["sit",51.87],["on",52.23],["that",52.53],["dc",52.95],["link",53.25],["fully",53.67],["charged",54.15]],"c02-4":[["and",55.1],["an",55.46],["inverter",55.76],["turns",56.42],["it",56.9],["back",57.2],["into",57.62],["clean",58.04],["ac",58.52],["for",58.82],["the",59.18],["server",59.54]],"c02-5":[["when",60.43],["the",60.85],["grid",61.21],["drops",61.63],["the",62.11],["batteries",62.47],["are",63.19],["already",63.55],["in",64.15],["the",64.45],["circuit",64.81],["theres",65.41],["no",65.95],["gap",66.25],["at",66.61],["all",66.91]],"c02-6":[["converting",67.62],["twice",68.4],["costs",68.88],["a",69.36],["few",69.6],["percent",69.96],["of",70.56],["the",70.86],["energy",71.22],["as",71.76],["heat",72.06],["for",72.48],["a",72.84],["server",73.08],["that",73.62],["cant",74.04],["go",74.46],["down",74.76],["its",75.18],["worth",75.54],["it",76.02]],"c03-1":[["but",77.32],["batteries",77.68],["are",78.4],["expensive",78.76],["and",79.48],["heavy",79.84]],"c03-2":[["theyre",80.67],["usually",81.21],["sized",81.81],["for",82.29],["minutes",82.65],["not",83.25],["hours",83.61],["often",84.09],["five",84.57],["to",84.99],["ten",85.29],["minutes",85.65],["at",86.25],["full",86.55],["load",86.97]],"c03-3":[["a",87.74],["long",87.98],["outage",88.4],["and",88.94],["were",89.3],["back",89.72],["in",90.14],["the",90.44],["dark",90.8]],"c04-1":[["fix",92.22],["two",92.58],["generators",92.94],["usually",93.72],["diesel",94.32]],"c04-2":[["with",95.21],["fuel",95.63],["stored",96.05],["on",96.59],["site",96.89],["they",97.31],["can",97.73],["run",98.09],["for",98.45],["many",98.81],["hours",99.23],["and",99.71],["they",100.07],["can",100.49],["be",100.85],["refuelled",101.15],["while",101.87],["they",102.35],["run",102.77]],"c04-3":[["but",103.48],["a",103.84],["generator",104.08],["cant",104.8],["start",105.22],["instantly",105.7],["it",106.42],["needs",106.72],["around",107.2],["ten",107.74],["seconds",108.1],["to",108.7],["start",109],["and",109.48],["reach",109.84],["speed",110.32]],"c04-4":[["thats",111.15],["exactly",111.63],["the",112.23],["gap",112.59],["the",112.95],["batteries",113.31],["cover",114.03]],"c05-1":[["now",115.51],["something",115.87],["has",116.59],["to",116.95],["choose",117.25],["between",117.79],["the",118.39],["grid",118.75],["and",119.17],["the",119.53],["generator",119.89]],"c05-2":[["thats",120.96],["the",121.44],["automatic",121.8],["transfer",122.52],["switch",123.18]],"c05-3":[["it",124.07],["watches",124.37],["the",124.97],["grid",125.33],["when",125.75],["the",126.17],["grid",126.53],["fails",126.95],["it",127.43],["signals",127.73],["the",128.33],["generator",128.69],["to",129.41],["start",129.71]],"c05-4":[["waits",130.54],["until",131.02],["the",131.5],["voltage",131.86],["and",132.46],["frequency",132.82],["are",133.54],["stable",133.9],["and",134.44],["moves",134.8],["the",135.28],["load",135.64],["across",136.06]],"c05-5":[["when",136.95],["the",137.37],["grid",137.73],["comes",138.15],["back",138.63],["and",139.05],["stays",139.41],["steady",139.89],["it",140.43],["moves",140.73],["the",141.21],["load",141.57],["back",141.99]],"c06-1":[["now",143.41],["scale",143.77],["it",144.25],["up",144.55],["a",144.85],["real",145.09],["data",145.51],["centre",145.93],["isnt",146.47],["one",146.89],["server",147.25],["its",147.79],["thousands",148.15]],"c06-2":[["a",149.22],["site",149.46],["that",149.88],["big",150.3],["takes",150.66],["power",151.14],["from",151.62],["the",152.04],["grid",152.4],["at",152.82],["high",153.12],["voltage",153.54],["eleven",154.14],["thousand",154.68],["volts",155.34],["is",155.82],["common",156.12],["in",156.66],["the",156.96],["uk",157.32],["and",157.62],["big",157.98],["campuses",158.34],["go",159],["much",159.3],["higher",159.72]],"c06-3":[["that",160.61],["feed",161.03],["arrives",161.45],["in",162.05],["the",162.35],["switchroom",162.71]],"c06-4":[["highvoltage",163.84],["switchgear",164.68],["can",165.46],["connect",165.82],["or",166.42],["cut",166.72],["the",167.08],["whole",167.44],["feed",167.92]],"c06-5":[["transformers",168.69],["step",169.59],["it",170.01],["down",170.31],["to",170.73],["around",171.03],["four",171.57],["hundred",171.99],["volts",172.59]],"c06-6":[["and",173.42],["the",173.78],["main",174.14],["switchboard",174.56],["splits",175.4],["it",175.94],["into",176.24],["circuits",176.66],["each",177.32],["with",177.74],["its",178.16],["own",178.52],["breaker",178.88]],"c07-1":[["from",180.48],["the",180.9],["switchboard",181.26],["power",182.1],["heads",182.58],["into",183.06],["the",183.48],["data",183.84],["hall",184.26]],"c07-2":[["power",185.03],["distribution",185.51],["units",186.41],["or",186.89],["overhead",187.19],["busbars",187.85],["feed",188.45],["each",188.87],["row",189.29],["of",189.65],["racks",189.95]],"c07-3":[["inside",190.78],["each",191.32],["rack",191.74],["a",192.16],["rack",192.4],["pdu",192.82],["a",193.18],["heavyduty",193.42],["power",194.14],["strip",194.62],["feeds",195.1],["every",195.58],["server",196.06]],"c07-4":[["and",196.95],["the",197.31],["servers",197.67],["own",198.27],["power",198.63],["supply",199.11],["turns",199.65],["that",200.13],["into",200.55],["the",200.97],["twelve",201.33],["volts",201.87],["its",202.35],["parts",202.71],["run",203.19],["on",203.55]],"c08-1":[["step",204.85],["back",205.27],["and",205.69],["look",206.05],["at",206.47],["the",206.77],["plan",207.13]],"c08-2":[["one",207.9],["transformer",208.26],["one",209.1],["ups",209.46],["one",209.82],["switchboard",210.18],["one",211.02],["cable",211.38],["to",211.86],["the",212.16],["server",212.52]],"c08-3":[["if",213.41],["any",213.71],["one",214.07],["of",214.43],["them",214.73],["fails",215.15],["the",215.63],["server",215.99],["still",216.53],["goes",217.01],["down",217.43]],"c08-4":[["engineers",218.2],["call",218.92],["these",219.34],["single",219.82],["points",220.36],["of",220.9],["failure",221.2],["the",221.8],["next",222.16],["fixes",222.58],["are",223.06],["all",223.42],["about",223.78],["removing",224.26],["them",224.92]],"c09-1":[["fix",226.34],["three",226.7],["n",227.18],["plus",227.42],["one",227.84]],"c09-2":[["n",228.55],["is",228.79],["what",229.09],["the",229.51],["load",229.87],["needs",230.29],["say",230.77],["three",231.13],["ups",231.61],["modules",231.97]],"c09-3":[["plus",232.92],["one",233.34],["means",233.7],["you",234.18],["install",234.54],["four",235.14],["all",235.56],["running",235.92],["and",236.52],["sharing",236.88],["the",237.48],["load",237.84]],"c09-4":[["if",238.61],["any",238.91],["one",239.27],["module",239.63],["fails",240.17],["the",240.65],["other",241.01],["three",241.49],["carry",241.97],["on",242.45]],"c09-5":[["sites",243.1],["do",243.58],["the",243.88],["same",244.24],["with",244.66],["generators",245.08],["and",245.86],["with",246.22],["cooling",246.64]],"c10-1":[["but",248.24],["n",248.6],["plus",248.84],["one",249.26],["still",249.62],["shares",250.1],["one",250.64],["path",251],["and",251.42],["everything",251.78],["needs",252.56],["maintenance",253.04]],"c10-2":[["you",254.23],["cant",254.59],["safely",255.01],["work",255.55],["on",255.97],["a",256.27],["switchboard",256.51],["while",257.35],["its",257.83],["live",258.19]],"c10-3":[["so",258.96],["critical",259.26],["sites",259.92],["build",260.4],["two",260.88],["complete",261.24],["independent",261.9],["paths",262.74],["path",263.22],["a",263.64],["and",263.88],["path",264.24],["b",264.66]],"c10-4":[["separate",265.25],["switchboards",265.91],["separate",266.81],["ups",267.47],["systems",267.83],["separate",268.43],["generators",269.09],["where",269.87],["possible",270.35],["separate",271.01],["grid",271.67],["feeds",272.09],["too",272.57]],"c10-5":[["two",273.28],["full",273.64],["systems",274.06],["each",274.66],["able",275.08],["to",275.5],["carry",275.8],["the",276.28],["whole",276.64],["load",277.12],["thats",277.54],["called",278.02],["two",278.56],["n",278.92]],"c11-1":[["and",280.16],["the",280.52],["server",280.88],["itself",281.42],["has",281.96],["two",282.32],["power",282.68],["supplies",283.16]],"c11-2":[["one",284.17],["cord",284.53],["goes",284.95],["to",285.37],["path",285.67],["a",286.09],["one",286.33],["goes",286.69],["to",287.11],["path",287.41],["b",287.83],["either",288.07],["one",288.61],["can",288.97],["run",289.33],["it",289.69],["alone",289.99]],"c11-3":[["so",290.82],["engineers",291.12],["can",291.84],["shut",292.2],["down",292.62],["all",293.04],["of",293.4],["path",293.7],["a",294.12],["for",294.36],["a",294.72],["day",294.96],["of",295.32],["maintenance",295.62]],"c11-4":[["and",296.81],["the",297.17],["server",297.53],["doesnt",298.07],["even",298.61],["notice",299.03]],"c12-1":[["one",300.57],["last",300.93],["problem",301.35],["thousands",301.95],["of",302.67],["circuits",302.97],["share",303.63],["these",304.11],["switchboards",304.59]],"c12-2":[["if",305.84],["a",306.14],["single",306.38],["cable",306.92],["shorts",307.4],["the",307.94],["breaker",308.3],["closest",308.9],["to",309.5],["the",309.8],["fault",310.16],["has",310.64],["to",311],["trip",311.3],["first",311.72],["and",312.2],["only",312.56],["that",312.98],["one",313.4]],"c12-3":[["the",314.11],["breakers",314.47],["upstream",315.13],["are",315.79],["set",316.15],["to",316.51],["wait",316.81],["a",317.23],["fraction",317.47],["of",318.13],["a",318.43],["second",318.67],["longer",319.21]],"c12-4":[["engineers",320.1],["call",320.82],["this",321.24],["selectivity",321.66],["or",322.5],["discrimination",322.8]],"c12-5":[["get",324.17],["it",324.53],["right",324.83],["and",325.31],["one",325.67],["fault",326.03],["darkens",326.51],["one",327.11],["rack",327.47],["not",327.89],["the",328.25],["whole",328.61],["building",329.09]],"c13-1":[["heres",330.75],["everything",331.23],["we",332.01],["built",332.31]],"c13-2":[["grid",333.14],["feeds",333.56],["highvoltage",334.04],["switchgear",334.88],["transformers",335.66],["switchboards",336.56],["and",337.46],["breakers",337.82]],"c13-3":[["transfer",338.83],["switches",339.49],["generators",340.15],["ups",340.93],["systems",341.29],["and",341.89],["servers",342.25],["with",342.85],["two",343.27],["cords",343.63]],"c13-4":[["and",344.46],["none",344.82],["of",345.24],["it",345.54],["is",345.84],["trusted",346.14],["until",346.74],["its",347.22],["tested",347.58],["sites",348.12],["start",348.6],["their",349.08],["generators",349.56],["regularly",350.34],["and",351.06],["run",351.42],["them",351.78],["under",352.2],["real",352.68],["load",353.1]],"c13-5":[["because",353.87],["a",354.47],["backup",354.71],["youve",355.25],["never",355.73],["tested",356.21],["is",356.75],["just",357.05],["a",357.47],["guess",357.71]],"c14-1":[["so",359.19],["how",359.49],["hard",359.85],["can",360.27],["it",360.63],["be",360.93],["to",361.23],["keep",361.53],["one",361.95],["server",362.31],["powered",362.85]],"c14-2":[["hard",363.8],["enough",364.22],["that",364.76],["every",365.18],["layer",365.66],["exists",366.14],["because",366.68],["the",367.28],["one",367.64],["before",368],["it",368.54],["can",368.84],["fail",369.2]],"c14-3":[["thats",369.97],["the",370.45],["rule",370.81],["of",371.23],["a",371.53],["data",371.77],["centres",372.19],["power",372.79],["never",373.27],["trust",373.75],["a",374.23],["single",374.47],["source",375.01]]},"total":379.6};
+      // ---------- anchors: every beat keys off a spoken word ----------
+      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const S = (id) => V.lines[id][0];
+      const E = (id) => V.lines[id][1];
+      const W = (id, w, n) => {
+        let c = 0;
+        for (const [x, s] of V.words[id] || []) if (x === norm(w) && ++c === (n || 1)) return s;
+        console.warn("anchor missing", id, w);
+        return S(id);
+      };
+
+      // ---------- world: two mirrored paths built from one description ----------
+      const PYLON = '<path d="M85 6 L22 224 M85 6 L148 224"/><path d="M20 56 H150 M36 104 H134"/><path d="M66 56 L104 104 M104 56 L66 104 M52 104 L118 164 M118 104 L52 164 M40 164 L130 224 M130 164 L40 224" stroke-width="7"/>';
+      function side(s) {
+        const X = s === "A" ? 560 : 1360, d = s === "A" ? 1 : -1, lx = X + 80 * d, an = d > 0 ? "start" : "end";
+        const gx = s === "A" ? 210 : 1590, gIn = s === "A" ? 330 : 1590, gC = X - 16 * d;
+        const rackX = s === "A" ? 900 : 1020;
+        const L = (id, y, t, cls) => `<text id="${id}${s}" class="${cls || "lbl"} h" x="${lx}" y="${y}" text-anchor="${an}">${t}</text>`;
+        return `
+        <g id="room${s}" class="h">
+          <rect x="${s === "A" ? 466 : 1024}" y="262" width="430" height="300" fill="none" stroke="#141414" stroke-width="5" stroke-dasharray="18 10"/>
+          <rect x="${s === "A" ? 466 : 1024}" y="262" width="430" height="30" fill="#FFC400"/>
+          <rect x="${s === "A" ? 466 : 1024}" y="262" width="34" height="30" fill="url(#haz)"/>
+          <rect x="${s === "A" ? 862 : 1420}" y="262" width="34" height="30" fill="url(#haz)"/>
+          <text x="${s === "A" ? 681 : 1239}" y="286" text-anchor="middle" class="gl" style="font-size: 26px; letter-spacing: 0.08em">SWITCHROOM</text>
+        </g>
+        <path id="w1${s}" class="wire draw" pathLength="1" d="M${X} 244 V432"/>
+        <path id="wbr${s}" class="wire h" d="M${X} 432 V476"/>
+        <path id="w2${s}" class="wire draw" pathLength="1" d="M${X} 476 V720"/>
+        <path id="wc${s}" class="wire draw" pathLength="1" d="M${X} 760 V923 H${rackX}"/>
+        <path id="wg${s}" class="wire draw" pathLength="1" d="M${gIn} 438 H${gC + 6 * d * -1}"/>
+        <path id="f1${s}" class="flow" d="M${X} 244 V432"/>
+        <path id="fbr${s}" class="flow" d="M${X} 432 V476"/>
+        <path id="f2a${s}" class="flow" d="M${X} 476 V625"/>
+        <path id="f2b${s}" class="flow" d="M${X} 625 V760"/>
+        <path id="fc${s}" class="flow" d="M${X} 760 V923 H${rackX}"/>
+        <path id="fg${s}" class="flow" d="M${gIn} 438 H${gC}"/>
+        <g id="py${s}" class="h"><g transform="translate(${X - 47} 118) scale(0.55)" fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">${PYLON}</g></g>
+        <text id="pyl${s}" class="gl h" x="${X + 62 * d}" y="182" text-anchor="${an}" style="font-size: 48px">GRID</text>
+        <text id="kv${s}" class="num h" x="${X + 62 * d}" y="216" text-anchor="${an}">e.g. 11,000 V</text>
+        <path id="gx${s}" class="h" d="M${X - 26} 300 L${X + 26} 360 M${X + 26} 300 L${X - 26} 360" stroke="#E0312B" stroke-width="10" stroke-linecap="round"/>
+        <g id="hv${s}" class="h"><rect class="box" x="${X - 60}" y="298" width="120" height="34"/><path d="M${X - 30} 315 H${X - 10} L${X + 12} 304 M${X + 14} 315 H${X + 30}" stroke="#141414" stroke-width="4" fill="none"/></g>
+        ${L("hvL", 324, "HV SWITCHGEAR")}
+        <g id="tx${s}" class="h"><circle class="box" cx="${X}" cy="356" r="15"/><circle class="box" cx="${X}" cy="381" r="15" style="fill: none"/></g>
+        ${L("txL", 378, "TRANSFORMER")}
+        ${L("txN", 408, "→ about 400 V", "num")}
+        <g id="ats${s}" class="h">
+          <circle cx="${X}" cy="432" r="6" fill="#141414"/><circle cx="${gC}" cy="438" r="6" fill="#141414"/>
+          <line id="blade${s}" x1="${X}" y1="476" x2="${X}" y2="436" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="${X}" cy="476" r="7" fill="#141414"/>
+        </g>
+        ${L("atsL", 466, "TRANSFER SWITCH")}
+        <g id="swb${s}" class="h">
+          <path d="M${X - 60} 516 H${X + 60}" stroke="#141414" stroke-width="10" stroke-linecap="round"/>
+          <path d="M${X - 40} 516 V552 M${X + 40} 516 V552" stroke="#141414" stroke-width="4"/>
+          <rect class="brk${s}" x="${X - 47}" y="524" width="14" height="20" rx="2" fill="#141414"/>
+          <rect class="brk${s}" x="${X - 7}" y="524" width="14" height="20" rx="2" fill="#141414"/>
+          <rect class="brk${s}" x="${X + 33}" y="524" width="14" height="20" rx="2" fill="#141414"/>
+        </g>
+        ${L("swbL", 542, "SWITCHBOARD")}
+        <g id="ups${s}" class="h"><rect id="upsBox${s}" class="box" x="${X - 75}" y="595" width="150" height="60"/></g>
+        ${L("upsL", 636, "UPS")}
+        <g id="pdu${s}" class="h"><rect id="pduBox${s}" class="box" x="${X - 70}" y="695" width="140" height="65"/>
+          <g fill="#141414"><rect x="${X - 50}" y="716" width="12" height="22" rx="2"/><rect x="${X - 24}" y="716" width="12" height="22" rx="2"/><rect x="${X + 2}" y="716" width="12" height="22" rx="2"/><rect x="${X + 28}" y="716" width="12" height="22" rx="2"/></g></g>
+        ${L("pduL", 738, "PDU")}
+        <g id="gen${s}" class="h">
+          <rect x="${gx}" y="418" width="120" height="60" rx="6" fill="#141414"/>
+          <path d="M${gx + 14} 432 V464 M${gx + 26} 432 V464 M${gx + 38} 432 V464" stroke="#3a3a3a" stroke-width="5"/>
+          <circle id="lamp${s}" cx="${gx + 92}" cy="448" r="10" style="fill: #4a4844"/>
+        </g>
+        <text id="genL${s}" class="lbl h" x="${s === "A" ? gx : gx + 120}" y="404" text-anchor="${an}">GENERATOR</text>
+        <g id="tank${s}" class="h"><rect x="${gx + 6}" y="490" width="108" height="26" rx="4" fill="#E7E3DA" stroke="#141414" stroke-width="4"/>
+          <rect id="fuel${s}" x="${gx + 10}" y="494" width="100" height="18" fill="#141414"/></g>
+        <text id="tankL${s}" class="num h" x="${s === "A" ? gx : gx + 120}" y="546" text-anchor="${an}">fuel on site</text>
+        <text id="pathL${s}" class="gl h" x="${s === "A" ? 410 : 1510}" y="208" text-anchor="middle" style="font-size: 96px; fill: #141414">${s}</text>`;
+      }
+      document.getElementById("sideA").innerHTML = side("A");
+      document.getElementById("sideB").innerHTML = side("B");
+
+      // centre: rack, socket, UPS internals, notes, selectivity tree
+      const slots = [0, 1, 2, 3, 4].map((i) => `<rect x="908" y="${790 + i * 23}" width="104" height="18" rx="2" fill="#2b2b2b"/><circle class="led" cx="918" cy="${799 + i * 23}" r="3.4" style="fill: #36D46A"/><circle class="led" cx="929" cy="${799 + i * 23}" r="3.4" style="fill: #36D46A"/>`).join("");
+      let tree = "";
+      // selectivity tree: main -> 3 boards -> 3 rack breakers each (left of path A)
+      const bx = (x, y, id, cls) => `<g id="${id}" class="${cls || ""}"><rect x="${x - 9}" y="${y - 13}" width="18" height="26" rx="3" fill="#141414"/><rect class="hdl" x="${x - 3}" y="${y - 9}" width="6" height="9" rx="1.5" style="fill: #FFC400"/></g>`;
+      tree += `<path class="wire" style="stroke-width: 3" d="M310 612 V640 M200 640 H420 M200 640 V668 M310 640 V668 M420 640 V668"/>`;
+      tree += bx(310, 600, "tMain");
+      [200, 310, 420].forEach((x, i) => {
+        tree += `<path class="wire" style="stroke-width: 3" d="M${x} 693 V710 M${x - 30} 710 H${x + 30} M${x - 30} 710 V738 M${x} 710 V738 M${x + 30} 710 V738"/>`;
+        tree += bx(x, 680, "tSub" + i);
+        [-30, 0, 30].forEach((o, j) => {
+          tree += bx(x + o, 750, `tLeaf${i}${j}`);
+          tree += `<g id="tRack${i}${j}"><rect x="${x + o - 9}" y="770" width="18" height="24" rx="2" fill="#141414"/><circle class="tled" cx="${x + o - 3}" cy="777" r="2.2" style="fill: #36D46A"/><circle class="tled" cx="${x + o - 3}" cy="786" r="2.2" style="fill: #36D46A"/></g>`;
+        });
+      });
+      document.getElementById("center").innerHTML = `
+        <g id="sock"><rect x="520" y="690" width="80" height="70" rx="12" fill="#F4F2EC" stroke="#141414" stroke-width="5"/><circle cx="545" cy="725" r="7" fill="#141414"/><circle cx="575" cy="725" r="7" fill="#141414"/></g>
+        <path id="hookCord" class="wire" d="M560 760 V923 H900"/>
+        <path id="hookFlow" class="flow" style="opacity: 1" d="M560 760 V923 H900"/>
+        <g id="rack"><rect x="900" y="780" width="120" height="160" rx="6" fill="#141414"/>${slots}
+          <g id="rpdu" class="h"><rect x="1003" y="788" width="11" height="110" rx="2" fill="#5a5752"/><g fill="#141414"><rect x="1006" y="796" width="5" height="6"/><rect x="1006" y="818" width="5" height="6"/><rect x="1006" y="840" width="5" height="6"/><rect x="1006" y="862" width="5" height="6"/><rect x="1006" y="884" width="5" height="6"/></g></g>
+          <g id="psuA" class="h"><rect x="906" y="912" width="50" height="22" rx="2" fill="#E7E3DA"/><text x="931" y="926" text-anchor="middle" class="tiny">PSU A</text></g>
+          <g id="psuB" class="h"><rect x="964" y="912" width="50" height="22" rx="2" fill="#E7E3DA"/><text x="989" y="926" text-anchor="middle" class="tiny">PSU B</text></g>
+        </g>
+        <text id="rackL" class="lbl h" x="960" y="770" text-anchor="middle">SERVER</text>
+        <text id="rpduL" class="num h" x="1030" y="850" style="font-size: 12px">rack PDU</text>
+        <text id="v12" class="num h" x="1030" y="928" style="font-size: 12px">→ 12 V inside</text>
+        <text id="busL" class="num h" x="640" y="770">or overhead busway</text>
+        <path id="bolt" class="h" d="M650 120 L620 172 L642 172 L612 226 L668 160 L646 160 L668 120 Z" fill="#E0312B" stroke="#141414" stroke-width="4"/>
+        <text id="reboot" class="gl h" x="1040" y="870" style="font-size: 64px; fill: #E0312B">REBOOT</text>
+        <g id="thousands" class="h"><rect x="1040" y="806" width="260" height="78" fill="#FFC400"/><text x="1170" y="866" text-anchor="middle" class="gl" style="font-size: 64px">× THOUSANDS</text></g>
+        <text id="nogap" class="gl h" x="1040" y="870" style="font-size: 64px; fill: #1f8a43">0 s GAP</text>
+        <text id="kvBig" class="num h" x="622" y="244">big campuses: 33–132 kV</text>
+        <!-- UPS internals, read at ~6.5x zoom -->
+        <g id="upsIn" class="h">
+          <rect x="492" y="606" width="34" height="38" rx="2" fill="#E7E3DA" stroke="#141414" stroke-width="1.5"/><text x="509" y="622" text-anchor="middle" class="tiny">AC</text><text x="509" y="632" text-anchor="middle" class="tiny">→ DC</text>
+          <text id="rectL" x="509" y="651" text-anchor="middle" class="tiny" style="font-size: 5px">RECTIFIER</text>
+          <path d="M526 618 H594" stroke="#141414" stroke-width="1.5"/>
+          <path id="fDc" d="M526 618 H594" stroke="#FFC400" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+          <g id="batt"><rect x="546" y="626" width="28" height="18" rx="2" fill="#E7E3DA" stroke="#141414" stroke-width="1.5"/><rect x="574" y="631" width="3" height="8" fill="#141414"/>
+            <rect id="battLvl" x="549" y="629" width="22" height="12" style="fill: #36D46A"/></g>
+          <path d="M560 618 V626" stroke="#141414" stroke-width="1.5"/>
+          <text x="560" y="651" text-anchor="middle" class="tiny" style="font-size: 5px">BATTERIES</text>
+          <rect x="594" y="606" width="34" height="38" rx="2" fill="#E7E3DA" stroke="#141414" stroke-width="1.5"/><text x="611" y="622" text-anchor="middle" class="tiny">DC</text><text x="611" y="632" text-anchor="middle" class="tiny">→ AC</text>
+          <text x="611" y="651" text-anchor="middle" class="tiny" style="font-size: 5px">INVERTER</text>
+        </g>
+        <g id="heat" class="h" stroke="#E0312B" stroke-width="1.5" fill="none"><path d="M600 600 q3 -4 0 -8 q-3 -4 0 -8"/><path d="M610 600 q3 -4 0 -8 q-3 -4 0 -8"/><path d="M620 600 q3 -4 0 -8 q-3 -4 0 -8"/></g>
+        <text id="heatL" class="tiny h" x="636" y="592" style="fill: #E0312B">a few % as heat</text>
+        <text id="battT" class="num h" x="580" y="582" style="font-size: 9px">typically 5–10 min at full load</text>
+        <!-- N+1 modules -->
+        <g id="mods" class="h">${[0, 1, 2, 3].map((i) => `<g id="mod${i}" class="h"><rect x="${494 + i * 34}" y="604" width="28" height="42" rx="2" fill="#141414"/><circle class="mled" cx="${508 + i * 34}" cy="614" r="3" style="fill: #36D46A"/><text x="${508 + i * 34}" y="636" text-anchor="middle" class="tiny" style="fill: #E7E3DA">M${i + 1}</text></g>`).join("")}
+          <path id="modX" class="h" d="M532 608 L552 642 M552 608 L532 642" stroke="#E0312B" stroke-width="3" stroke-linecap="round"/></g>
+        <text id="nL" class="num h" x="494" y="664" style="font-size: 8px">N = 3 needed</text>
+        <text id="plusL" class="num h" x="596" y="664" style="font-size: 8px; fill: #1f8a43">+1 spare</text>
+        <text id="genN1" class="num h" x="210" y="380">N+1 here too</text>
+        <!-- generator start counter and battery-to-generator bar -->
+        <text id="cnt" class="gl h" x="345" y="380" style="font-size: 44px">0 s</text>
+        <g id="gapBar" class="h">
+          <rect x="150" y="590" width="110" height="34" style="fill: #36D46A"/><text x="205" y="613" text-anchor="middle" class="num" style="font-size: 16px">UPS 0–10 s</text>
+          <rect x="260" y="590" width="210" height="34" fill="#141414"/><text x="365" y="613" text-anchor="middle" class="num" style="font-size: 16px; fill: #FFC400">GENERATOR 10 s →</text>
+        </g>
+        <!-- ATS checks -->
+        <path id="sig" class="h" d="M540 470 H360 V478" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="6 6"/>
+        <text id="vhz" class="num h" x="210" y="552" style="font-size: 18px; fill: #1f8a43">voltage ✓  frequency ✓</text>
+        <!-- maintenance -->
+        <g id="maint" class="h"><rect x="400" y="440" width="320" height="76" fill="#E7E3DA" stroke="#E0312B" stroke-width="6"/><text x="560" y="498" text-anchor="middle" class="gl" style="font-size: 60px; fill: #E0312B">MAINTENANCE</text></g>
+        <g id="spof" class="h"><rect x="1090" y="430" width="380" height="80" fill="#E7E3DA" stroke="#E0312B" stroke-width="6"/><text x="1280" y="490" text-anchor="middle" class="gl" style="font-size: 52px; fill: #E0312B">SINGLE POINTS OF FAILURE</text></g>
+        <g id="twoN" class="h"><rect x="880" y="150" width="160" height="110" fill="#FFC400"/><text x="960" y="240" text-anchor="middle" class="gl" style="font-size: 110px">2N</text></g>
+        <text id="liveL" class="num h" x="640" y="572" style="fill: #E0312B">live = unsafe to work on</text>
+        <!-- selectivity -->
+        <g id="tree" class="h">${tree}
+          <path id="spark" class="h" d="M315 742 L304 756 L312 756 L302 770 L322 752 L314 752 L322 742 Z" fill="#E0312B" stroke="#141414" stroke-width="1.5"/>
+          <text id="waitL" class="num h" x="340" y="604" style="font-size: 9px">waits a fraction of a second</text>
+          <text id="waitL2" class="num h" x="440" y="684" style="font-size: 9px">waits</text>
+          <text id="tripL" class="num h" x="312" y="806" text-anchor="middle" style="font-size: 9px; fill: #E0312B">trips first</text>
+          <text id="selL" class="lbl h" x="160" y="822" style="font-size: 16px">SELECTIVITY (DISCRIMINATION)</text>
+        </g>
+        <text id="testL" class="num h" x="210" y="560">test run under load</text>`;
+
+      // chapter tags
+      const TAGS = ["", "STEP 1 · THE GRID", "FIX 1 · UPS", "THE CATCH · BATTERY TIME", "FIX 2 · GENERATORS", "THE TRANSFER SWITCH",
+        "SCALE UP · THE SWITCHROOM", "THE LAST METRE", "SINGLE POINTS OF FAILURE", "FIX 3 · N+1", "FIX 4 · 2N", "DUAL-CORDED SERVERS",
+        "SELECTIVITY", "TEST EVERYTHING", ""];
+      document.getElementById("tags").innerHTML = TAGS.map((t, i) => (t ? `<div class="tag" id="tag${i}">${t}</div>` : "")).join("");
+
+      // ---------- helpers ----------
+      const tl = gsap.timeline({ paused: true });
+      const T = (cx, cy, k) => `translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`;
+      const C = (cx, cy, k) => `translate(960 540) scale(${k}) translate(${-cx} ${-cy})`;
+      const cam = (at, cx, cy, k, dur) => tl.to("#cam", { attr: { transform: C(cx, cy, k) }, duration: dur || 1.2, ease: "power3.inOut" }, at);
+      const pop = (sel, at, cx, cy) => tl.fromTo(sel, { opacity: 0, attr: { transform: T(cx, cy, 0.7) } }, { opacity: 1, attr: { transform: T(cx, cy, 1) }, duration: 0.3, ease: "back.out(1.8)" }, at);
+      const show = (sel, at, dur) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: dur || 0.25, ease: "power2.out" }, at);
+      const hide = (sel, at, dur) => tl.to(sel, { opacity: 0, duration: dur || 0.25, ease: "power2.in" }, at);
+      const draw = (sel, at, dur) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur || 0.5, ease: "power2.inOut" }, at);
+      const on = (sel, at) => tl.to(sel, { opacity: 1, duration: 0.15 }, at);
+      const off = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.1 }, at);
+      const fill = (sel, c, at, dur) => tl.to(sel, { fill: c, duration: dur || 0.08 }, at);
+      const stroke = (sel, c, at) => tl.to(sel, { stroke: c, duration: 0.1 }, at);
+      const pulse = (sel, at, cx, cy, k) => tl.fromTo(sel, { attr: { transform: T(cx, cy, 1) } }, { keyframes: [{ attr: { transform: T(cx, cy, k || 1.12) } }, { attr: { transform: T(cx, cy, 1) } }], duration: 0.4, ease: "power2.out", immediateRender: false }, at);
+      const tag = (i) => {
+        const at = S(`c${String(i).padStart(2, "0")}-1`) - 0.1;
+        tl.fromTo(`#tag${i}`, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, at);
+        tl.to(`#tag${i}`, { opacity: 0, duration: 0.3 }, at + 3.6);
+      };
+      const leds = (c, at) => fill("#rack .led", c, at);
+
+      // power flows march for the whole film
+      tl.fromTo(".flow, #fDc", { strokeDashoffset: 0 }, { strokeDashoffset: -32 * 400, duration: V.total, ease: "none" }, 0);
+
+      // ===== 0 HOOK: one server, one plug =====
+      tl.to("#title", { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, S("c01-1") - 0.4);
+
+      // ===== 1 THE GRID =====
+      tag(1);
+      cam(S("c01-1") - 0.2, 760, 530, 1.15);
+      pop("#pyA", W("c01-1", "grid"), 560, 180);
+      show("#pylA", W("c01-1", "grid") + 0.1);
+      tl.set("#wbrA", { opacity: 1 }, W("c01-1", "grid"));
+      draw(["#w2A", "#w1A"], W("c01-1", "grid"), 0.6);
+      on(["#f1A", "#fbrA", "#f2aA", "#f2bA"], W("c01-1", "grid") + 0.6);
+      pop("#bolt", W("c01-2", "blinks"), 640, 172);
+      off(["#f1A", "#fbrA", "#f2aA", "#f2bA", "#hookFlow"], W("c01-2", "blinks"));
+      stroke(["#w1A", "#wbrA", "#w2A"], "#E0312B", W("c01-2", "blinks"));
+      leds("#3a3632", W("c01-2", "blinks") + 0.05);
+      hide("#bolt", W("c01-2", "blinks") + 0.8);
+      stroke(["#w1A", "#wbrA", "#w2A"], "#141414", W("c01-2", "blinks") + 0.8);
+      tl.fromTo("#reboot", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", transformOrigin: "50% 50%" }, W("c01-4", "reboots"));
+      [0, 0.25, 0.5].forEach((o) => { leds("#36D46A", W("c01-4", "reboots") + o); leds("#3a3632", W("c01-4", "reboots") + o + 0.12); });
+      hide("#reboot", E("c01-5") + 0.2);
+      on(["#f1A", "#fbrA", "#f2aA", "#f2bA", "#hookFlow"], E("c01-5") + 0.3);
+      leds("#36D46A", E("c01-5") + 0.35);
+
+      // ===== 2 FIX 1: UPS =====
+      tag(2);
+      pop("#upsA", W("c02-1", "UPS"), 560, 625);
+      show("#upsLA", W("c02-1", "UPS") + 0.1);
+      cam(S("c02-2") - 0.1, 560, 625, 6.5, 1.3);
+      show("#upsIn", S("c02-2") + 0.6, 0.4);
+      tl.fromTo("#fDc", { opacity: 0 }, { opacity: 1, duration: 0.2 }, W("c02-2", "DC"));
+      pulse("#batt", W("c02-3", "batteries"), 560, 635, 1.3);
+      // grid drops: zoom out, cut above the UPS, batteries carry on
+      cam(S("c02-5") - 0.1, 760, 530, 1.15, 1.2);
+      off(["#f1A", "#fbrA", "#f2aA"], W("c02-5", "drops"));
+      pop("#gxA", W("c02-5", "drops"), 560, 330);
+      tl.fromTo("#nogap", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", transformOrigin: "50% 50%" }, W("c02-5", "gap"));
+      // efficiency cost
+      cam(S("c02-6") - 0.1, 590, 610, 5, 1.0);
+      show(["#heat", "#heatL"], W("c02-6", "heat"));
+      hide(["#nogap", "#gxA"], S("c02-6"));
+      on(["#f1A", "#fbrA", "#f2aA"], S("c02-6") + 0.2);
+
+      // ===== 3 THE CATCH: battery time =====
+      tag(3);
+      hide(["#heat", "#heatL"], S("c03-1"));
+      cam(S("c03-1") - 0.1, 590, 610, 4.2, 1.0);
+      show("#battT", W("c03-2", "five"));
+      off(["#f1A", "#fbrA", "#f2aA"], W("c03-2", "minutes"));
+      tl.to("#battLvl", { attr: { width: 0 }, duration: Math.max(1.5, W("c03-3", "dark") - W("c03-2", "minutes")), ease: "none" }, W("c03-2", "minutes"));
+      tl.to("#battLvl", { fill: "#E0312B", duration: 0.2 }, W("c03-3", "dark") - 1.0);
+      off(["#f2bA", "#hookFlow", "#fDc"], W("c03-3", "dark"));
+      cam(W("c03-3", "outage"), 760, 640, 1.6, 1.0);
+      leds("#3a3632", W("c03-3", "dark"));
+
+      // ===== 4 FIX 2: generators =====
+      tag(4);
+      hide(["#battT", "#upsIn"], S("c04-1"));
+      tl.to("#battLvl", { attr: { width: 22 }, fill: "#36D46A", duration: 0.3 }, S("c04-1"));
+      on(["#f1A", "#fbrA", "#f2aA", "#f2bA", "#hookFlow", "#fDc"], S("c04-1") + 0.1);
+      leds("#36D46A", S("c04-1") + 0.15);
+      cam(S("c04-1"), 470, 520, 1.7, 1.2);
+      pop("#genA", W("c04-1", "generators"), 270, 448);
+      show("#genLA", W("c04-1", "generators") + 0.1);
+      pop("#tankA", W("c04-2", "fuel"), 270, 503);
+      show("#tankLA", W("c04-2", "hours"));
+      tl.to("#fuelA", { attr: { width: 40 }, duration: 0.01 }, W("c04-2", "refuelled") - 0.4);
+      tl.to("#fuelA", { attr: { width: 100 }, duration: 0.8, ease: "power2.out" }, W("c04-2", "refuelled"));
+      show("#cnt", W("c04-3", "ten") - 0.2, 0.15);
+      const c0 = W("c04-3", "ten");
+      for (let i = 1; i <= 10; i++) tl.set("#cnt", { textContent: i + " s" }, c0 + i * 0.12);
+      [0, 0.3, 0.6, 0.9].forEach((o) => { fill("#lampA", "#FFC400", c0 + o); fill("#lampA", "#4a4844", c0 + o + 0.15); });
+      fill("#lampA", "#36D46A", c0 + 1.25);
+      tl.fromTo("#gapBar", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, W("c04-4", "gap"));
+      hide(["#cnt", "#gapBar", "#tankLA"], E("c04-4") + 0.5);
+      fill("#lampA", "#4a4844", E("c04-4") + 0.5, 0.2);
+
+      // ===== 5 the transfer switch =====
+      tag(5);
+      cam(S("c05-1") - 0.1, 520, 455, 2.3, 1.2);
+      hide("#wbrA", W("c05-2", "transfer"));
+      off("#fbrA", W("c05-2", "transfer"));
+      pop("#atsA", W("c05-2", "transfer"), 560, 454);
+      show("#atsLA", W("c05-2", "switch"));
+      draw("#wgA", W("c05-2", "switch"), 0.5);
+      // grid fails -> signal -> start
+      off(["#f1A"], W("c05-3", "fails"));
+      pop("#gxA", W("c05-3", "fails"), 560, 330);
+      tl.fromTo("#sig", { opacity: 0, strokeDashoffset: 60 }, { opacity: 1, strokeDashoffset: 0, duration: 0.4, ease: "none" }, W("c05-3", "signals"));
+      const s5 = W("c05-3", "start");
+      [0, 0.3, 0.6, 0.9, 1.2].forEach((o) => { fill("#lampA", "#FFC400", s5 + o); fill("#lampA", "#4a4844", s5 + o + 0.15); });
+      show("#vhz", W("c05-4", "stable"));
+      fill("#lampA", "#36D46A", W("c05-4", "stable"));
+      tl.to("#bladeA", { attr: { x2: 547, y2: 440 }, duration: 0.15, ease: "back.out(2.5)" }, W("c05-4", "moves"));
+      on("#fgA", W("c05-4", "moves") + 0.1);
+      hide("#sig", W("c05-4", "moves"));
+      // grid back -> retransfer
+      hide("#gxA", W("c05-5", "comes"));
+      on("#f1A", W("c05-5", "comes"));
+      tl.to("#bladeA", { attr: { x2: 560, y2: 436 }, duration: 0.15, ease: "back.out(2.5)" }, W("c05-5", "moves"));
+      off("#fgA", W("c05-5", "moves"));
+      fill("#lampA", "#4a4844", W("c05-5", "moves") + 0.6, 0.2);
+      hide("#vhz", E("c05-5"));
+
+      // ===== 6 SCALE UP: the switchroom =====
+      tag(6);
+      cam(S("c06-1") - 0.1, 760, 530, 1.15, 1.2);
+      tl.fromTo("#thousands", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, W("c06-1", "thousands"));
+      hide("#thousands", S("c06-2") + 0.5);
+      show("#kvA", W("c06-2", "eleven"));
+      show("#kvBig", W("c06-2", "higher"));
+      cam(S("c06-3") - 0.2, 660, 420, 2.0, 1.2);
+      hide("#kvBig", S("c06-3"));
+      show("#roomA", W("c06-3", "switchroom"), 0.4);
+      pop("#hvA", W("c06-4", "switchgear"), 560, 315);
+      show("#hvLA", W("c06-4", "switchgear") + 0.1);
+      pop("#txA", W("c06-5", "Transformers"), 560, 368);
+      show("#txLA", W("c06-5", "Transformers") + 0.1);
+      show("#txNA", W("c06-5", "four"));
+      pop("#swbA", W("c06-6", "switchboard"), 560, 530);
+      show("#swbLA", W("c06-6", "switchboard") + 0.1);
+      tl.fromTo(".brkA", { fill: "#141414" }, { keyframes: [{ fill: "#FFC400" }, { fill: "#141414" }], duration: 0.6, stagger: 0.12 }, W("c06-6", "breaker"));
+
+      // ===== 7 THE LAST METRE =====
+      tag(7);
+      hide("#txNA", S("c07-1"));
+      cam(S("c07-1") - 0.1, 820, 780, 2.0, 1.2);
+      hide(["#sock", "#hookCord", "#hookFlow"], W("c07-2", "distribution"));
+      draw("#wcA", W("c07-2", "distribution") - 0.05, 0.01);
+      on("#fcA", W("c07-2", "distribution"));
+      pop("#pduA", W("c07-2", "distribution"), 560, 727);
+      show("#pduLA", W("c07-2", "distribution") + 0.1);
+      show("#busL", W("c07-2", "busbars"));
+      cam(S("c07-3") - 0.1, 985, 860, 4.2, 1.2);
+      hide("#busL", S("c07-3"));
+      show("#rpdu", W("c07-3", "rack"));
+      show("#rpduL", W("c07-3", "PDU"));
+      show("#psuA", W("c07-4", "power"));
+      show("#v12", W("c07-4", "twelve"));
+
+      // ===== 8 SINGLE POINTS OF FAILURE =====
+      tag(8);
+      hide(["#busL", "#rpduL", "#v12"], S("c08-1"));
+      cam(S("c08-1") - 0.1, 760, 530, 1.15, 1.3);
+      const red = (sel, at) => tl.to(sel, { stroke: "#E0312B", duration: 0.08 }, at);
+      red("#txA circle", W("c08-2", "transformer"));
+      red("#upsBoxA", W("c08-2", "UPS"));
+      tl.to("#swbA path", { stroke: "#E0312B", duration: 0.08 }, W("c08-2", "switchboard"));
+      red("#wcA", W("c08-2", "cable"));
+      off(["#f1A", "#f2aA", "#f2bA", "#fcA"], W("c08-3", "fails"));
+      leds("#3a3632", W("c08-3", "fails"));
+      tl.fromTo("#spof", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", transformOrigin: "50% 50%" }, W("c08-4", "single"));
+      on(["#f1A", "#f2aA", "#f2bA", "#fcA"], W("c08-4", "single") + 0.4);
+      leds("#36D46A", W("c08-4", "single") + 0.45);
+      hide("#spof", E("c08-4") + 0.4);
+      tl.to(["#txA circle", "#upsBoxA", "#swbA path", "#wcA"], { stroke: "#141414", duration: 0.2 }, E("c08-4") + 0.4);
+
+      // ===== 9 FIX 3: N+1 =====
+      tag(9);
+      cam(S("c09-1") - 0.1, 560, 628, 6.5, 1.3);
+      show("#mods", S("c09-2") - 0.2, 0.01);
+      [0, 1, 2].forEach((i) => pop(`#mod${i}`, W("c09-2", "three") + i * 0.12, 508 + i * 34, 625));
+      show("#nL", W("c09-2", "three") + 0.3);
+      pop("#mod3", W("c09-3", "four"), 610, 625);
+      show("#plusL", W("c09-3", "four") + 0.2);
+      tl.to("#mod1 .mled", { fill: "#E0312B", duration: 0.05 }, W("c09-4", "fails"));
+      pop("#modX", W("c09-4", "fails"), 542, 625);
+      [0, 2, 3].forEach((i, k) => pulse(`#mod${i}`, W("c09-4", "carry") + k * 0.1, 508 + i * 34, 625, 1.1));
+      cam(S("c09-5") - 0.1, 470, 520, 1.7, 1.2);
+      show("#genN1", W("c09-5", "generators"));
+      hide(["#mods", "#nL", "#plusL", "#genN1"], E("c09-5") + 0.3);
+
+      // ===== 10 FIX 4: 2N =====
+      tag(10);
+      cam(S("c10-1") - 0.1, 960, 540, 1.0, 1.4);
+      show("#liveL", W("c10-2", "live"));
+      tl.to("#swbA path", { stroke: "#E0312B", duration: 0.1 }, W("c10-2", "live"));
+      tl.to("#swbA path", { stroke: "#141414", duration: 0.2 }, E("c10-2") + 0.3);
+      hide("#liveL", E("c10-2") + 0.3);
+      show("#pathLA", W("c10-3", "path"));
+      // path B builds top to bottom
+      const b0 = W("c10-3", "path", 2);
+      tl.set("#sideB", { opacity: 1 }, b0);
+      tl.set("#bladeB", { attr: { x2: 1360, y2: 436 } }, b0);
+      pop("#pyB", b0, 1360, 180); show("#pylB", b0 + 0.05); show("#pathLB", b0 + 0.05);
+      draw(["#w1B", "#w2B"], b0 + 0.1, 0.7); tl.set("#wbrB", { opacity: 0 }, b0);
+      show("#roomB", b0 + 0.2, 0.3);
+      pop("#hvB", b0 + 0.25, 1360, 315); pop("#txB", b0 + 0.35, 1360, 368); pop("#atsB", b0 + 0.45, 1360, 454);
+      pop("#swbB", b0 + 0.55, 1360, 530); pop("#upsB", b0 + 0.65, 1360, 625); pop("#pduB", b0 + 0.75, 1360, 727);
+      draw("#wcB", b0 + 0.8, 0.5);
+      pop("#genB", W("c10-4", "generators"), 1650, 448);
+      draw("#wgB", W("c10-4", "generators") + 0.1, 0.4);
+      show(["#hvLB", "#txLB", "#atsLB", "#swbLB", "#upsLB", "#pduLB", "#genLB"], b0 + 0.9, 0.4);
+      on(["#f1B", "#f2aB", "#f2bB", "#fcB"], b0 + 1.3);
+      pulse("#swbB", W("c10-4", "switchboards"), 1360, 530, 1.25);
+      pulse("#upsB", W("c10-4", "UPS"), 1360, 625, 1.2);
+      pulse("#pyB", W("c10-4", "grid"), 1360, 180, 1.15);
+      pulse("#pyA", W("c10-4", "grid"), 560, 180, 1.15);
+      show(["#kvB"], W("c10-4", "grid"));
+      tl.fromTo("#twoN", { opacity: 0, attr: { transform: T(960, 205, 1.3) } }, { opacity: 1, attr: { transform: T(960, 205, 1) }, duration: 0.25, ease: "back.out(2)" }, W("c10-5", "two"));
+
+      // ===== 11 DUAL-CORDED SERVERS =====
+      tag(11);
+      hide("#twoN", S("c11-1"));
+      cam(S("c11-1") - 0.1, 960, 880, 3.4, 1.3);
+      show("#psuB", W("c11-1", "two"));
+      pulse("#psuA", W("c11-2", "A"), 931, 923, 1.25);
+      pulse("#psuB", W("c11-2", "B"), 989, 923, 1.25);
+      cam(S("c11-3") - 0.1, 960, 540, 1.0, 1.3);
+      const pathA = ["#pyA", "#pylA", "#kvA", "#roomA", "#hvA", "#txA", "#atsA", "#swbA", "#upsA", "#pduA", "#genA", "#tankA", "#w1A", "#w2A", "#wcA", "#wgA", "#hvLA", "#txLA", "#atsLA", "#swbLA", "#upsLA", "#pduLA", "#genLA", "#pathLA"];
+      tl.to(pathA, { opacity: 0.25, duration: 0.4 }, W("c11-3", "shut"));
+      off(["#f1A", "#f2aA", "#f2bA", "#fcA"], W("c11-3", "shut"));
+      tl.fromTo("#maint", { opacity: 0, attr: { transform: T(560, 478, 1.25) } }, { opacity: 1, attr: { transform: T(560, 478, 1) }, duration: 0.25, ease: "back.out(2)" }, W("c11-3", "maintenance"));
+      pulse("#rack", W("c11-4", "notice"), 960, 860, 1.08);
+      hide("#maint", E("c11-4") + 0.5);
+      tl.to(pathA, { opacity: 1, duration: 0.4 }, E("c11-4") + 0.5);
+      on(["#f1A", "#f2aA", "#f2bA", "#fcA"], E("c11-4") + 0.7);
+
+      // ===== 12 SELECTIVITY =====
+      tag(12);
+      cam(S("c12-1") - 0.1, 315, 700, 3.4, 1.3);
+      show("#tree", S("c12-1") + 0.6, 0.4);
+      pop("#spark", W("c12-2", "shorts"), 312, 756);
+      tl.to("#tLeaf11 .hdl", { y: 7, fill: "#E0312B", duration: 0.1, ease: "power4.in" }, W("c12-2", "trip"));
+      tl.to("#tRack11 .tled", { fill: "#3a3632", duration: 0.05 }, W("c12-2", "trip") + 0.05);
+      hide("#spark", W("c12-2", "trip") + 0.3);
+      show("#tripL", W("c12-2", "trip"));
+      show(["#waitL", "#waitL2"], W("c12-3", "upstream"));
+      tl.fromTo(["#tSub1 .hdl", "#tMain .hdl"], { fill: "#FFC400" }, { keyframes: [{ fill: "#36D46A" }, { fill: "#FFC400" }], duration: 0.8, stagger: 0.2 }, W("c12-3", "upstream"));
+      show("#selL", W("c12-4", "selectivity"));
+      tl.fromTo("#tree .tled", { opacity: 1 }, { keyframes: [{ opacity: 0.4 }, { opacity: 1 }], duration: 0.5, stagger: 0.02 }, W("c12-5", "building"));
+      hide("#tree", E("c12-5") + 0.6, 0.4);
+
+      // ===== 13 TEST EVERYTHING (recap) =====
+      tag(13);
+      cam(S("c13-1") - 0.1, 960, 540, 1.0, 1.3);
+      const both = (a) => [a + "A", a + "B"];
+      const lit = (sels, at) => sels.forEach(([sel, cx, cy, k]) => pulse(sel, at, cx, cy, k || 1.15));
+      lit([["#pyA", 560, 180], ["#pyB", 1360, 180]], W("c13-2", "grid"));
+      lit([["#hvA", 560, 315, 1.25], ["#hvB", 1360, 315, 1.25]], W("c13-2", "switchgear"));
+      lit([["#txA", 560, 368, 1.25], ["#txB", 1360, 368, 1.25]], W("c13-2", "transformers"));
+      lit([["#swbA", 560, 530, 1.25], ["#swbB", 1360, 530, 1.25]], W("c13-2", "switchboards"));
+      lit([["#atsA", 560, 454, 1.3], ["#atsB", 1360, 454, 1.3]], W("c13-3", "transfer"));
+      lit([["#genA", 270, 448], ["#genB", 1650, 448]], W("c13-3", "generators"));
+      lit([["#upsA", 560, 625, 1.2], ["#upsB", 1360, 625, 1.2]], W("c13-3", "UPS"));
+      lit([["#rack", 960, 860, 1.1]], W("c13-3", "cords"));
+      // test run: generators start and carry load
+      const t13 = W("c13-4", "generators");
+      [0, 0.3, 0.6].forEach((o) => { fill(both("#lamp"), "#FFC400", t13 + o); fill(both("#lamp"), "#4a4844", t13 + o + 0.15); });
+      fill(both("#lamp"), "#36D46A", t13 + 0.9);
+      show("#testL", t13 + 0.9);
+      tl.set(["#bladeA"], { attr: { x2: 547, y2: 440 } }, W("c13-4", "load"));
+      tl.set(["#bladeB"], { attr: { x2: 1373, y2: 440 } }, W("c13-4", "load"));
+      on(["#fgA", "#fgB"], W("c13-4", "load"));
+      off(["#f1A", "#f1B"], W("c13-4", "load"));
+      tl.set(["#bladeA"], { attr: { x2: 560, y2: 436 } }, E("c13-5") + 0.3);
+      tl.set(["#bladeB"], { attr: { x2: 1360, y2: 436 } }, E("c13-5") + 0.3);
+      off(["#fgA", "#fgB"], E("c13-5") + 0.3);
+      on(["#f1A", "#f1B"], E("c13-5") + 0.3);
+      fill(both("#lamp"), "#4a4844", E("c13-5") + 0.3, 0.2);
+      hide("#testL", E("c13-5") + 0.3);
+
+      // ===== 14 THE RULE =====
+      show("#veil", W("c14-3", "never") - 0.3, 0.5);
+      tl.to("#veil", { opacity: 0.85, duration: 0.5 }, W("c14-3", "never") - 0.3);
+      tl.fromTo("#endcard", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, W("c14-3", "never"));
+      cam(S("c14-1"), 960, 560, 0.94, 6);
+
+      window.__timelines["plan"] = tl;
+    })();
+  </script>
+</template>

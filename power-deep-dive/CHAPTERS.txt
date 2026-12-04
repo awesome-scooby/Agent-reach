@@ -1,0 +1,15 @@
+0:00 How hard can it be?
+0:20 Step 1: the grid
+0:40 Fix 1: the UPS
+1:16 The catch: battery time
+1:31 Fix 2: generators
+1:54 The transfer switch
+2:22 Scale up: the switchroom
+2:59 The last metre
+3:24 Single points of failure
+3:45 Fix 3: N+1
+4:07 Fix 4: 2N
+4:39 Dual-corded servers
+4:59 Selectivity
+5:30 Test everything
+5:58 The rule

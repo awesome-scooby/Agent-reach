@@ -1,0 +1,345 @@
+{
+ "lead": 0.4,
+ "lines": [
+  {
+   "id": "c00-1",
+   "text": "This server can't go down. Not for a second.",
+   "pause": 0.35
+  },
+  {
+   "id": "c00-2",
+   "text": "Every message, payment and video you stream runs on machines like it.",
+   "pause": 0.35
+  },
+  {
+   "id": "c00-3",
+   "text": "So how hard can it be to keep one server powered?",
+   "pause": 0.35
+  },
+  {
+   "id": "c00-4",
+   "text": "Let's build the power system from scratch, and break it at every step.",
+   "pause": 0.35
+  },
+  {
+   "id": "c01-1",
+   "text": "Step one. Plug it into the grid.",
+   "pause": 1.0
+  },
+  {
+   "id": "c01-2",
+   "text": "Done? Not quite. The grid blinks.",
+   "pause": 0.35
+  },
+  {
+   "id": "c01-3",
+   "text": "A storm, a digger through a cable, a fault miles away.",
+   "pause": 0.35
+  },
+  {
+   "id": "c01-4",
+   "text": "Even a dip of a fraction of a second, and the server reboots.",
+   "pause": 0.35
+  },
+  {
+   "id": "c01-5",
+   "text": "Whatever it was doing is gone.",
+   "pause": 0.35
+  },
+  {
+   "id": "c02-1",
+   "text": "Fix one: a UPS. An uninterruptible power supply.",
+   "pause": 1.0
+  },
+  {
+   "id": "c02-2",
+   "text": "In the common double-conversion type, incoming power is turned into DC,",
+   "pause": 0.35
+  },
+  {
+   "id": "c02-3",
+   "text": "batteries sit on that DC link, fully charged,",
+   "pause": 0.35
+  },
+  {
+   "id": "c02-4",
+   "text": "and an inverter turns it back into clean AC for the server.",
+   "pause": 0.35
+  },
+  {
+   "id": "c02-5",
+   "text": "When the grid drops, the batteries are already in the circuit. There's no gap at all.",
+   "pause": 0.35
+  },
+  {
+   "id": "c02-6",
+   "text": "Converting twice costs a few percent of the energy as heat. For a server that can't go down, it's worth it.",
+   "pause": 0.35
+  },
+  {
+   "id": "c03-1",
+   "text": "But batteries are expensive, and heavy.",
+   "pause": 1.0
+  },
+  {
+   "id": "c03-2",
+   "text": "They're usually sized for minutes, not hours. Often five to ten minutes at full load.",
+   "pause": 0.35
+  },
+  {
+   "id": "c03-3",
+   "text": "A long outage, and we're back in the dark.",
+   "pause": 0.35
+  },
+  {
+   "id": "c04-1",
+   "text": "Fix two: generators. Usually diesel.",
+   "pause": 1.0
+  },
+  {
+   "id": "c04-2",
+   "text": "With fuel stored on site, they can run for many hours, and they can be refuelled while they run.",
+   "pause": 0.35
+  },
+  {
+   "id": "c04-3",
+   "text": "But a generator can't start instantly. It needs around ten seconds to start and reach speed.",
+   "pause": 0.35
+  },
+  {
+   "id": "c04-4",
+   "text": "That's exactly the gap the batteries cover.",
+   "pause": 0.35
+  },
+  {
+   "id": "c05-1",
+   "text": "Now something has to choose between the grid and the generator.",
+   "pause": 1.0
+  },
+  {
+   "id": "c05-2",
+   "text": "That's the automatic transfer switch.",
+   "pause": 0.35
+  },
+  {
+   "id": "c05-3",
+   "text": "It watches the grid. When the grid fails, it signals the generator to start,",
+   "pause": 0.35
+  },
+  {
+   "id": "c05-4",
+   "text": "waits until the voltage and frequency are stable, and moves the load across.",
+   "pause": 0.35
+  },
+  {
+   "id": "c05-5",
+   "text": "When the grid comes back and stays steady, it moves the load back.",
+   "pause": 0.35
+  },
+  {
+   "id": "c06-1",
+   "text": "Now scale it up. A real data centre isn't one server. It's thousands.",
+   "pause": 1.0
+  },
+  {
+   "id": "c06-2",
+   "text": "A site that big takes power from the grid at high voltage. Eleven thousand volts is common in the UK, and big campuses go much higher.",
+   "pause": 0.35
+  },
+  {
+   "id": "c06-3",
+   "text": "That feed arrives in the switchroom.",
+   "pause": 0.35
+  },
+  {
+   "id": "c06-4",
+   "text": "High-voltage switchgear can connect or cut the whole feed.",
+   "pause": 0.35
+  },
+  {
+   "id": "c06-5",
+   "text": "Transformers step it down to around four hundred volts,",
+   "pause": 0.35
+  },
+  {
+   "id": "c06-6",
+   "text": "and the main switchboard splits it into circuits, each with its own breaker.",
+   "pause": 0.35
+  },
+  {
+   "id": "c07-1",
+   "text": "From the switchboard, power heads into the data hall.",
+   "pause": 1.0
+  },
+  {
+   "id": "c07-2",
+   "text": "Power distribution units, or overhead busbars, feed each row of racks.",
+   "pause": 0.35
+  },
+  {
+   "id": "c07-3",
+   "text": "Inside each rack, a rack PDU, a heavy-duty power strip, feeds every server.",
+   "pause": 0.35
+  },
+  {
+   "id": "c07-4",
+   "text": "And the server's own power supply turns that into the twelve volts its parts run on.",
+   "pause": 0.35
+  },
+  {
+   "id": "c08-1",
+   "text": "Step back and look at the plan.",
+   "pause": 1.0
+  },
+  {
+   "id": "c08-2",
+   "text": "One transformer. One UPS. One switchboard. One cable to the server.",
+   "pause": 0.35
+  },
+  {
+   "id": "c08-3",
+   "text": "If any one of them fails, the server still goes down.",
+   "pause": 0.35
+  },
+  {
+   "id": "c08-4",
+   "text": "Engineers call these single points of failure. The next fixes are all about removing them.",
+   "pause": 0.35
+  },
+  {
+   "id": "c09-1",
+   "text": "Fix three: N plus one.",
+   "pause": 1.0
+  },
+  {
+   "id": "c09-2",
+   "text": "N is what the load needs. Say, three UPS modules.",
+   "pause": 0.35
+  },
+  {
+   "id": "c09-3",
+   "text": "Plus one means you install four, all running and sharing the load.",
+   "pause": 0.35
+  },
+  {
+   "id": "c09-4",
+   "text": "If any one module fails, the other three carry on.",
+   "pause": 0.35
+  },
+  {
+   "id": "c09-5",
+   "text": "Sites do the same with generators and with cooling.",
+   "pause": 0.35
+  },
+  {
+   "id": "c10-1",
+   "text": "But N plus one still shares one path. And everything needs maintenance.",
+   "pause": 1.0
+  },
+  {
+   "id": "c10-2",
+   "text": "You can't safely work on a switchboard while it's live.",
+   "pause": 0.35
+  },
+  {
+   "id": "c10-3",
+   "text": "So critical sites build two complete, independent paths. Path A and path B.",
+   "pause": 0.35
+  },
+  {
+   "id": "c10-4",
+   "text": "Separate switchboards, separate UPS systems, separate generators. Where possible, separate grid feeds, too.",
+   "pause": 0.35
+  },
+  {
+   "id": "c10-5",
+   "text": "Two full systems, each able to carry the whole load. That's called two N.",
+   "pause": 0.35
+  },
+  {
+   "id": "c11-1",
+   "text": "And the server itself has two power supplies.",
+   "pause": 1.0
+  },
+  {
+   "id": "c11-2",
+   "text": "One cord goes to path A. One goes to path B. Either one can run it alone.",
+   "pause": 0.35
+  },
+  {
+   "id": "c11-3",
+   "text": "So engineers can shut down all of path A for a day of maintenance,",
+   "pause": 0.35
+  },
+  {
+   "id": "c11-4",
+   "text": "and the server doesn't even notice.",
+   "pause": 0.35
+  },
+  {
+   "id": "c12-1",
+   "text": "One last problem. Thousands of circuits share these switchboards.",
+   "pause": 1.0
+  },
+  {
+   "id": "c12-2",
+   "text": "If a single cable shorts, the breaker closest to the fault has to trip first. And only that one.",
+   "pause": 0.35
+  },
+  {
+   "id": "c12-3",
+   "text": "The breakers upstream are set to wait a fraction of a second longer.",
+   "pause": 0.35
+  },
+  {
+   "id": "c12-4",
+   "text": "Engineers call this selectivity, or discrimination.",
+   "pause": 0.35
+  },
+  {
+   "id": "c12-5",
+   "text": "Get it right, and one fault darkens one rack, not the whole building.",
+   "pause": 0.35
+  },
+  {
+   "id": "c13-1",
+   "text": "Here's everything we built.",
+   "pause": 1.0
+  },
+  {
+   "id": "c13-2",
+   "text": "Grid feeds. High-voltage switchgear. Transformers. Switchboards and breakers.",
+   "pause": 0.35
+  },
+  {
+   "id": "c13-3",
+   "text": "Transfer switches. Generators. UPS systems. And servers with two cords.",
+   "pause": 0.35
+  },
+  {
+   "id": "c13-4",
+   "text": "And none of it is trusted until it's tested. Sites start their generators regularly, and run them under real load.",
+   "pause": 0.35
+  },
+  {
+   "id": "c13-5",
+   "text": "Because a backup you've never tested is just a guess.",
+   "pause": 0.35
+  },
+  {
+   "id": "c14-1",
+   "text": "So, how hard can it be to keep one server powered?",
+   "pause": 1.0
+  },
+  {
+   "id": "c14-2",
+   "text": "Hard enough that every layer exists because the one before it can fail.",
+   "pause": 0.35
+  },
+  {
+   "id": "c14-3",
+   "text": "That's the rule of a data centre's power. Never trust a single source.",
+   "pause": 0.35
+  }
+ ]
+}
