@@ -60,3 +60,11 @@ $L render -q delivery -o renders/my-short.mp4
 - **Pinned skills don't auto-update.** To update, run `npx hyperframes skills update` in a session, then copy the new folders from `~/.claude/skills/` into `.claude/skills/` and commit.
 - **No desktop preview from the cloud.** The HyperFrames desktop app / Studio link only works on your own machine. In the cloud you review snapshots and the rendered MP4.
 - **GSAP in sub-compositions.** Don't scale an SVG element with `svgOrigin` starting from a scale other than 1. It drifts sideways in scenes that mount after time 0. Use the `transform`-attribute pattern in `switchroom-short/compositions/ending.html` (`T(cx, cy, k)`).
+
+## Long-form (power-deep-dive) extras
+- Music bed made locally with MusicGen. It isn't in the env setup script because it's ~1 GB of installs. Install it only when you need it:
+  `pip install torch --index-url https://download.pytorch.org/whl/cpu "transformers<5"`
+  Then generate (the model downloads on first use, ~2.5× slower than real time on 4 CPUs) and loop the steady part:
+  `python3 power-deep-dive/tools/make-bed.py <raw.wav> assets/bgm/bed.wav <seconds> <trim_start> <trim_end>`
+- Don't run MusicGen and Kokoro at the same time: they fight for CPU and MusicGen stalls.
+- `power-deep-dive/build.mjs` turns `voice.json` into the composition timings, `index.html`, the `.srt` and the YouTube chapters. Re-run it after any script or voice change.
