@@ -1,0 +1,7 @@
+{"lead":0.3,"lines":[
+{"id":"v1","text":"The video you're watching started out at thousands of volts."},
+{"id":"v2","text":"It entered a switchroom through high-voltage switchgear, the gate that can cut it off.","pause":0.5},
+{"id":"v3","text":"A transformer stepped it down to around four hundred volts.","pause":0.5},
+{"id":"v4","text":"The switchboard split it into circuits, each guarded by its own breaker.","pause":0.5},
+{"id":"v5","text":"Then through the UPS, into a server, and onto your screen.","pause":0.5},
+{"id":"v6","text":"All of that starts in one room.","pause":0.9}]}

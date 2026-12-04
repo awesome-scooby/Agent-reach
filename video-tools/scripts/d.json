@@ -1,0 +1,7 @@
+{"lead":0.3,"lines":[
+{"id":"v1","text":"The power just cut out. Here's the next ten seconds."},
+{"id":"v2","text":"Zero seconds. The UPS batteries are already carrying the servers. No gap.","pause":0.6},
+{"id":"v3","text":"Under a second. The generators get the signal to start.","pause":0.6},
+{"id":"v4","text":"About ten seconds. They're up to speed, and the transfer switch moves the load onto them.","pause":0.6},
+{"id":"v5","text":"The batteries hand over and start recharging. The servers never noticed.","pause":0.6},
+{"id":"v6","text":"Every one of those moves happens in the switchroom.","pause":0.8}]}

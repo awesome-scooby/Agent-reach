@@ -1,0 +1,7 @@
+{"lead":0.3,"lines":[
+{"id":"v1","text":"This room never lets the internet blink."},
+{"id":"v2","text":"Think of power as trains. They arrive from the grid, far too fast.","pause":0.5},
+{"id":"v3","text":"The switchroom slows them down, and sends each one down its own track.","pause":0.5},
+{"id":"v4","text":"If one train crashes, a signal stops that track, and the rest keep running.","pause":0.6},
+{"id":"v5","text":"If the main line closes, everything reroutes to the backup station.","pause":0.6},
+{"id":"v6","text":"The switchroom. The signal box of the data centre.","pause":0.9}]}

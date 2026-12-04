@@ -1,0 +1,6 @@
+{"lead":0.3,"lines":[
+{"id":"v1","text":"You think a data centre just plugs into the wall?"},
+{"id":"v2","text":"Not even close. Grid power arrives at thousands of volts. Enough to fry every server in the building.","pause":0.6},
+{"id":"v3","text":"So it goes to the switchroom first.","pause":0.5},
+{"id":"v4","text":"Transformers step it down. Breakers stand guard. And a transfer switch waits to swap in the generators.","pause":0.5},
+{"id":"v5","text":"The plug is the last step. The switchroom is everything before it.","pause":0.7}]}

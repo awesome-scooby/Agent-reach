@@ -1,0 +1,6 @@
+{"lead":0.3,"lines":[
+{"id":"v1","text":"Every data centre has a door like this. What's behind it?"},
+{"id":"v2","text":"A switchroom. Rows of switchgear that take in grid power and send it out to the server halls.","pause":0.7},
+{"id":"v3","text":"Every circuit has a breaker. When something fails, it trips in a fraction of a second.","pause":0.5},
+{"id":"v4","text":"That cuts off only the faulty circuit, so the rest of the building stays online.","pause":0.6},
+{"id":"v5","text":"That's why the sign says danger. And why one fault doesn't take everything down.","pause":0.7}]}
