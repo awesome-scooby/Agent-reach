@@ -373,7 +373,7 @@ The 2023–24 round funded 22 universities, including the online-MPP providers C
 ## Q8. Synthesis: the cheapest and fastest viable 4th-year and 5th-year options for this applicant
 
 ### Takeaway
-**Cheapest viable route (2027 prices):** online CSP Honours, most clearly **Federation**, which explicitly accepts degree-plus-Graduate-Diploma applicants, at about **$9,880**. Then an online **CSP MPP at CQU (~$18,024) or CSU (~$18,016)**. That is about **$28,000 for the 4th and 5th years**, against about $64,000–$77,000 on a fully full-fee online route (for example ECU or Monash GDPA plus UNE MPP).
+**Cheapest viable route (2027 prices):** online CSP Honours, most clearly **Federation**, which explicitly accepts degree-plus-Graduate-Diploma applicants, at about **$9,880**. Then an online **CSP MPP at CQU (~$18,024) or CSU (~$18,016)**. That is about **$28,000 for the 4th and 5th years**, against about $64,000–$77,000 on a fully full-fee online route (Adelaide, ECU or Monash GDPA plus UNE MPP). The cheapest all-full-fee pairing found is Adelaide GDPA ($26,475, if that is the whole-program fee) plus SCU MPP ($27,000), about $53,500, but SCU's external placement and residentials make it hard to fit around full-time work.
 
 **Fastest viable route:** an online accelerated **GDPA with six intakes a year** (UTS, ECU, Monash or Adelaide, about 16–17 months part-time), started straight after the GDP. Then the first available MPP intake. UNE is the most work-compatible MPP (part-time) but is full fee. Both cheap CSP options are competitive: a high-credit to distinction GPA is needed for CSP honours, and a 4th-year WAM of at least 75 for CSU's MPP.
 
