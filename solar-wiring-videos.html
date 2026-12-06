@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Wiring Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, for an engineer moving into residential solar
+   IDEA a control-room monitor playing an electrician's schematic, narrated
+   PICTURE the 16:9 stage: animated wiring diagrams with live current flow
+   COLOUR steel panel, white paper, AU wire colours, alarm red for current, violet for EV/control
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT stage left with chapters right on laptop; stacked title, stage, controls, chapters on phone */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--paper:light-dark(#ffffff,#1f2429);--ink:light-dark(#0d0f11,#eef1f3);--mut:light-dark(#56616b,#9aa5ae);--card:light-dark(#ffffff,#2a3036);--card2:light-dark(#eef1f4,#343b42);--wall:light-dark(#f2f4f6,#252b31);--roof:light-dark(#c3ccd4,#3a434b);--hot:light-dark(#e8251a,#ff5246);--ev:light-dark(#5b34c9,#a58bff);--act:light-dark(#8a4a1c,#c98450);--neu:light-dark(#1f63d6,#62a0ff);--sun:#f2b705;--cable:light-dark(#3d454c,#8d979f);--wood:#8a6a4a;--car:light-dark(#4a535b,#7b858e);--pv:light-dark(#1f3a5f,#2f5585);--line:light-dark(#b7c0c8,#30363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-bottom:0}
+.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:600;text-wrap:balance}
+.top p{margin:10px 0 18px;color:var(--mut);max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:600 16px 'Inter Tight',Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.screen{background:#0d0f11;border-radius:16px;padding:10px;box-shadow:0 1px 0 #fff4 inset}
+.stage{aspect-ratio:16/9;background:var(--paper);border-radius:8px;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.stage text{font-family:'Inter Tight',Inter,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
+.stage text.ns{stroke:none}
+.cap{color:#f4f6f8;font-size:clamp(16px,1.6vw,19px);line-height:1.45;padding:14px 8px 6px;min-height:5.6em}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 4px 4px;color:#cfd6dc}
+.btn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #ffffff30;background:#1d2227;color:#f4f6f8;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#2a3138}
+.btn.play{background:var(--hot);border-color:transparent;min-width:96px}
+.btn:focus-visible,.tab:focus-visible,.chap button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.prog{flex:1 1 200px;display:flex;gap:4px;height:44px;align-items:center}
+.seg{flex:1;height:8px;border-radius:4px;background:#ffffff26;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0}
+.seg i{position:absolute;inset:0;width:0;background:var(--hot)}
+.meta{font-size:14px;white-space:nowrap}
+select{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;background:#1d2227;color:#f4f6f8;border:1px solid #ffffff30;padding:0 8px}
+.chap{background:var(--paper);border-radius:16px;padding:18px}
+.chap h2{font-size:22px;font-weight:600}
+.chap p{margin:6px 0 12px;color:var(--mut);font-size:14px}
+.chap ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chap button{width:100%;text-align:left;min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.chap button[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chap small{opacity:.7;white-space:nowrap}
+.notes .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.notes h2{font-size:28px;font-weight:600;margin-bottom:12px}
+.tx h3{font-size:18px;margin:18px 0 4px}
+.tx p{margin:0;max-width:68ch}
+table{border-collapse:collapse;width:100%;background:var(--paper);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-weight:600}
+td:last-child{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.small{color:var(--mut);font-size:14px;margin-top:10px}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@keyframes in{from{opacity:0}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes ghost{0%,100%{opacity:.08}50%{opacity:.6}}
+@keyframes lever{0%,40%{transform:rotate(-28deg)}50%,90%{transform:rotate(28deg)}100%{transform:rotate(-28deg)}}
+@keyframes coil{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes fill{from{transform:scaleY(.15)}}
+.flow{stroke-dasharray:10 16;animation:flow .9s linear infinite}
+.slow{stroke-dasharray:3 23;animation-duration:2.6s}
+.in{animation:in .7s ease-out both}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+.ghost{animation:ghost 1.5s ease-in-out infinite}
+.lever{transform-box:view-box;transform-origin:300px 375px;animation:lever 3.2s ease-in-out infinite}
+.coilon{animation:coil 3.2s ease-in-out infinite}
+.heat{transform-box:fill-box;transform-origin:50% 100%;animation:fill 4s ease-out both}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.notes .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.screen{padding:6px;border-radius:12px}.cap{min-height:7.5em}.meta{display:none}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.flow,.pulse,.ghost,.coilon,.in,.heat{animation:none}.lever{animation:none;transform:rotate(28deg)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Solar-ready home wiring, in two short videos</h1>
+  <p>Narrated, animated explainers for engineers moving into residential solar. Australian practice: AS/NZS 3000, 3008.1.1 and 4777.1. Press play and turn your sound on; captions run underneath.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<main class="band"><div class="wrap player">
+  <div class="screen">
+    <div class="stage" id="stage" aria-live="off"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn play" id="play" aria-label="Play">&#9654; Play</button>
+      <button class="btn" id="prev" aria-label="Previous step">&#9664;&#9664;</button>
+      <button class="btn" id="next" aria-label="Next step">&#9654;&#9654;</button>
+      <div class="prog" id="prog"></div>
+      <span class="meta" id="meta"></span>
+      <button class="btn" id="voice" aria-pressed="true" aria-label="Narration on or off">Voice on</button>
+      <select id="rate" aria-label="Narration speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+      <button class="btn" id="nextv" hidden>Next video &#9654;</button>
+    </div>
+  </div>
+  <aside class="chap">
+    <h2 id="vt"></h2>
+    <p id="vd"></p>
+    <ol id="chaps"></ol>
+  </aside>
+</div></main>
+
+<section class="band notes"><div class="wrap">
+  <div class="tx"><h2>Transcript</h2><div id="tx"></div></div>
+  <div>
+    <h2>Numbers to remember</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Typical value</th></tr></thead>
+      <tbody>
+        <tr><td>Single-phase 63 A service at 230 V</td><td>≈ 14.5 kW</td></tr>
+        <tr><td>Three-phase, 63 A per phase</td><td>≈ 43 kW</td></tr>
+        <tr><td>7 kW charger, single-phase</td><td>32 A</td></tr>
+        <tr><td>22 kW charger, three-phase</td><td>32 A × 3</td></tr>
+        <tr><td>Lowest EV charge current</td><td>6 A</td></tr>
+        <tr><td>Surplus to start solar charging, 1-phase</td><td>≈ 1.4 kW</td></tr>
+        <tr><td>Surplus to start solar charging, 3-phase</td><td>≈ 4.1 kW</td></tr>
+        <tr><td>EV circuit RCD</td><td>30 mA, A + 6 mA DC, or B</td></tr>
+        <tr><td>Smart relay contacts</td><td>often ≤ 10 A</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Teaching figures, not design values. The load figures in the max-demand scene are an example. Always work from AS/NZS 3000 Appendix C, AS/NZS 3008.1.1, the equipment datasheets and your DNSP's service and installation rules.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const P=(d,c,w=6,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const F=(d,c='var(--hot)',w=5,cls='')=>`<path class="flow ${cls}" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||30}" text-anchor="${o.a||'start'}" font-weight="${o.w||500}" fill="${o.c||'var(--ink)'}" class="${o.ns?'ns ':''}${o.cls||''}">${s}</text>`;
+const B=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??10}" fill="${o.f||'var(--card)'}" stroke="${o.s||'var(--ink)'}" stroke-width="${o.sw??3}" class="${o.cls||''}"/>`;
+const G=(k,s,inner)=>s>=k?`<g class="${k===s?'in':''}">${inner}</g>`:'';
+const Call=(x,y,w,lines,c='var(--hot)')=>{const h=lines.length*40+28;return B(x,y,w,h,{s:c,sw:3})+lines.map((l,i)=>T(x+20,y+50+i*40,l,{z:i?26:30,w:i?400:700,c:i?'var(--mut)':'var(--ink)'})).join('')};
+const dot=(x,y,r=7,c='var(--ink)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const lamp=(x,y,r,st)=>(st==='off'?'':`<circle cx="${x}" cy="${y}" r="${r*2.1}" fill="var(--sun)" opacity="${st==='on'?.35:1}" class="${st==='ghost'?'ghost':''}"/>`)+`<circle cx="${x}" cy="${y}" r="${r}" fill="${st==='on'?'var(--sun)':'var(--card)'}" stroke="var(--ink)" stroke-width="3"/>`;
+const sun=(x,y)=>Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return P(`M${x+Math.cos(a)*48} ${y+Math.sin(a)*48} L${x+Math.cos(a)*66} ${y+Math.sin(a)*66}`,'var(--sun)',5)}).join('')+`<circle cx="${x}" cy="${y}" r="36" fill="var(--sun)"/>`;
+const panels=()=>`<g transform="rotate(-26.57 250 215)">${[0,1,2].map(i=>`<rect x="${130+i*82}" y="176" width="76" height="34" rx="3" fill="var(--pv)"/>`+P(`M${168+i*82} 176 V210`,'#ffffff55',2)+P(`M${130+i*82} 193 H${206+i*82}`,'#ffffff55',2)).join('')}</g>`;
+const car=(x,base)=>`<g transform="translate(${x} ${base-150})"><path d="M0 115 Q4 75 45 64 L105 26 Q122 16 150 16 L215 16 Q246 19 262 60 L276 80 Q282 112 276 120 L0 120 Z" fill="var(--car)"/><path d="M98 60 L128 34 Q137 28 152 28 L200 28 Q220 30 232 60 Z" fill="var(--paper)" opacity=".75"/><circle cx="55" cy="122" r="28" fill="var(--ink)"/><circle cx="55" cy="122" r="10" fill="var(--paper)"/><circle cx="225" cy="122" r="28" fill="var(--ink)"/><circle cx="225" cy="122" r="10" fill="var(--paper)"/></g>`;
+const ring=(x,y,rx,ry,cls='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--ev)" stroke-width="8" class="${cls}"/>`;
+const house=()=>sun(130,90)+`<path d="M80 300 L420 130 L840 300 Z" fill="var(--roof)"/>`+panels()+B(100,300,720,340,{f:'var(--wall)',s:'none',r:0})+P('M0 640 H1280','var(--mut)',3);
+
+/* ---------- Video 1 ---------- */
+const v1=[
+{t:'Start with the supply',steps:[
+"Every home has a hard limit: its supply. Most Australian homes are single-phase, 230 volts, often behind a 63 amp service fuse. That's about 14.5 kilowatts, total.",
+"Three-phase homes get that on each phase, roughly 43 kilowatts. That headroom is what makes a 22 kilowatt charger possible.",
+"The local network, your DNSP, sets the rules: service size, limits on single-phase loads, and solar export limits. Read their service and installation rules before you design anything."],
+draw:s=>{
+ const one='M120 172 C 260 230, 360 260, 440 360';
+ let o=P('M0 640 H1280','var(--mut)',3)+B(78,150,22,490,{f:'var(--wood)',s:'none',r:2})+B(40,160,100,14,{f:'var(--wood)',s:'none',r:2});
+ o+=`<path d="M370 280 L800 120 L1230 280 Z" fill="var(--roof)"/>`+B(400,280,800,360,{f:'var(--wall)',s:'none',r:0});
+ if(s<1){o+=P(one,'var(--ink)',4)+F(one)}
+ else{['var(--act)','var(--ink)','var(--mut)'].forEach((c,i)=>{const d=`M${110+i*14} 168 C ${250+i*10} ${222+i*10}, ${350+i*8} ${252+i*10}, ${432+i*14} 352`;o+=P(d,c,4)+F(d,'var(--hot)',3)});o+=T(150,140,'L1 L2 L3',{z:24,w:700})}
+ o+=B(440,330,170,230)+`<circle cx="525" cy="395" r="40" fill="var(--card2)" stroke="var(--ink)" stroke-width="3"/>`+T(525,404,'kWh',{z:24,a:'middle',w:600});
+ o+=B(475,465,100,56,{f:'var(--hot)',s:'none',cls:s===0?'pulse':''})+T(525,503,'63 A',{z:28,a:'middle',w:700,c:'#fff',ns:1});
+ o+=T(525,600,'Meter and fuse',{z:22,a:'middle',c:'var(--mut)'});
+ o+=P('M610 445 H650','var(--act)',6)+B(650,330,190,230)+P('M670 362 H820','var(--mut)',6);
+ for(let i=0;i<6;i++)o+=B(668+i*26,385,20,64,{f:'var(--card2)',sw:2,r:3});
+ o+=T(745,600,'Switchboard',{z:22,a:'middle',c:'var(--mut)'});
+ o+=T(1180,380,'14.5 kW',{z:64,a:'end',w:700})+T(1180,418,'63 A × 230 V, one phase',{z:24,a:'end',c:'var(--mut)'});
+ o+=G(1,s,T(1180,492,'≈ 43 kW',{z:52,a:'end',w:700,c:'var(--ev)'})+T(1180,526,'three-phase, 3 × 63 A',{z:24,a:'end',c:'var(--mut)'}));
+ o+=G(2,s,B(930,552,250,64,{s:'var(--ev)'})+T(1055,594,'DNSP service rules',{z:24,a:'middle',w:700}));
+ return o}},
+
+{t:'Maximum demand: will it fit?',steps:[
+"Before adding a big load, estimate maximum demand using AS/NZS 3000 Appendix C. Loads get diversity allowances, because they don't all run at once. Here, the house comes to 44 amps.",
+"Now add a 7 kilowatt charger. That's 32 amps, drawn continuously for hours, so count it at full load. The total jumps to 76 amps.",
+"76 amps on a 63 amp supply doesn't fit. Three fixes: charge slower, upgrade the supply, or add load management. Load management is usually the cheapest."],
+draw:s=>{
+ const L=[['Lighting',5],['Power points',12],['Cooking',12],['Air-con',10],['Pool pump',5]],k=6,y0=640,X=520,W=200;
+ const tones=['#9aa5ae','#7d8993','#66727c','#515d67','#3f4a53'];
+ let o=`<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="var(--hot)"/></pattern></defs>`;
+ o+=B(X,y0-90*k,W,90*k,{f:'none',s:'var(--mut)',r:0,sw:2});
+ [0,20,40,60,80].forEach(a=>o+=T(X-12,y0-a*k+8,a+' A',{z:20,a:'end',c:'var(--mut)'}));
+ let acc=0;L.forEach(([n,a],i)=>{const y=y0-(acc+a)*k;o+=`<rect x="${X}" y="${y}" width="${W}" height="${a*k}" fill="${tones[i]}" stroke="var(--paper)" stroke-width="2"/>`+T(X+W+20,y+a*k/2+9,`${n} · ${a} A`,{z:24});acc+=a});
+ o+=G(1,s,`<rect x="${X}" y="${y0-76*k}" width="${W}" height="${32*k}" fill="var(--ev)" stroke="var(--paper)" stroke-width="2"/><rect x="${X}" y="${y0-76*k}" width="${W}" height="${13*k}" fill="url(#hatch)" opacity=".85"/>`+T(X+W+20,y0-53.5*k+9,'EV charger · 32 A',{z:24,w:700,c:'var(--ev)'})+T(X+W+20,y0-69.5*k+9,'13 A over',{z:24,w:700,c:'var(--hot)'}));
+ o+=P(`M${X-40} ${y0-63*k} H1220`,'var(--hot)',4,'stroke-dasharray="14 10"')+T(1220,y0-63*k-12,'63 A supply limit',{z:26,a:'end',w:700,c:'var(--hot)'});
+ o+=T(410,300,'Maximum demand',{z:24,a:'end',c:'var(--mut)'})+T(410,380,s>=1?'76 A':'44 A',{z:80,a:'end',w:700,c:s>=1?'var(--hot)':'var(--ink)'});
+ o+=G(2,s,[['Charge slower',0],['Upgrade supply',0],['Load management',1]].map(([t,h],i)=>B(70,440+i*60,340,48,{f:h?'var(--ink)':'var(--card)',s:'var(--ink)',r:24})+T(240,472+i*60,t,{z:22,a:'middle',w:600,c:h?'var(--paper)':'var(--ink)',ns:1})).join(''));
+ o+=T(1220,700,'Example figures',{z:20,a:'end',c:'var(--mut)'});
+ return o}},
+
+{t:'A dedicated circuit',steps:[
+"The charger gets its own dedicated circuit, straight from the switchboard. Nothing else shares it.",
+"Protect it with a 30 milliamp RCD. Type A is fine only if the charger has built-in 6 milliamp DC fault detection. Otherwise use Type B. Never Type AC.",
+"Size the cable for 32 amps continuous, the installation method, and voltage drop, using AS/NZS 3008. Garage runs often land on 6 square millimetres, but the calculation decides.",
+"Finally, look upstream. Can the main switch, the consumer mains and the switchboard take it? A charger is often the biggest load the house will ever have."],
+draw:s=>{
+ const cab='M321 390 V620 H885 V450';
+ let o=P('M0 652 H1280','var(--mut)',3)+B(80,130,280,470);
+ o+=B(110,160,60,90,{f:'var(--ink)',s:'none',r:6,cls:s===3?'pulse':''})+T(140,282,'Main',{z:20,a:'middle',c:'var(--mut)'});
+ o+=P('M195 205 H335','var(--mut)',6);
+ for(let i=0;i<5;i++)o+=B(110+i*48,300,38,90,{f:i===4?'var(--ev)':'var(--card2)',sw:2,r:4,cls:(i===4&&s===1)?'pulse':''});
+ o+=T(321,290,'32 A',{z:22,a:'middle',w:700})+T(220,570,'Switchboard',{z:22,a:'middle',c:'var(--mut)'});
+ o+=P(cab,'var(--cable)',9)+F(cab,'var(--hot)',4);
+ o+=B(840,300,90,150)+B(858,325,54,34,{f:'var(--ev)',s:'none',r:4})+T(885,284,'Charger',{z:24,a:'middle',w:700});
+ o+=car(960,652)+P('M885 450 C 900 570, 950 590, 980 582','var(--ink)',5);
+ o+=G(1,s,Call(400,140,410,['30 mA RCD','Type A + 6 mA DC detect,','or Type B. Never AC.'])+P('M400 240 L345 320','var(--hot)',3));
+ o+=G(2,s,Call(420,440,390,['Cable by calculation','32 A continuous + V-drop','often 6 mm², AS/NZS 3008']));
+ o+=G(3,s,Call(420,310,390,['Check upstream','main switch, mains, space'],'var(--ink)'));
+ return o}},
+
+{t:'Load management',steps:[
+"Load management puts a current clamp, a CT, on the incoming mains. The charger reads total house current, every second.",
+"In the afternoon the house is quiet, so the car charges at the full 32 amps.",
+"At dinner time, the oven, cooktop and air-conditioner come on. The charger backs off, so the total never crosses the 63 amp limit.",
+"Chargers can't run below 6 amps; that's the floor in the charging standard. When less than 6 amps is free, charging pauses, then resumes when there's room.",
+"Some states now require chargers that the network can manage remotely. South Australia is one. Check the local rules before you specify a model."],
+draw:s=>{
+ const H=[8,9,10,12,20,34,52,59,55,44,32,24,18,14,12,10];
+ const E=H.map(h=>63-h>=6?Math.min(32,63-h):0);
+ const x0=470,x1=1220,yb=600,sy=7,n=H.length,dx=(x1-x0)/n,Y=a=>yb-a*sy;
+ let o=P('M180 112 V600','var(--cable)',14)+F('M180 112 V600','var(--hot)',4)+ring(180,250,40,16,s===0?'pulse':'')+T(126,260,'CT',{z:28,a:'end',w:700,c:'var(--ev)'});
+ o+=T(180,92,'Mains in',{z:22,a:'middle',c:'var(--mut)'})+T(180,640,'House loads',{z:22,a:'middle',c:'var(--mut)'});
+ o+=P('M222 250 H305 V430','var(--ev)',3,'stroke-dasharray="8 8"')+B(250,430,110,130)+B(272,452,66,30,{f:'var(--ev)',s:'none',r:4})+T(305,592,'Charger',{z:22,a:'middle'});
+ [0,20,40].forEach(a=>{o+=P(`M${x0} ${Y(a)} H${x1}`,'var(--line)',1.5)+T(x0-10,Y(a)+7,a,{z:20,a:'end',c:'var(--mut)'})});
+ ['16:00','18:00','20:00','22:00','24:00'].forEach((t,i)=>o+=T(x0+i*4*dx,yb+34,t,{z:20,a:i===0?'start':i===4?'end':'middle',c:'var(--mut)'}));
+ const m=s===0?0:s===1?5:n;
+ if(m){let hp=`M${x0} ${yb}`,top='',bot='';
+  for(let i=0;i<m;i++){const a=x0+i*dx,b=a+dx;hp+=` L${a} ${Y(H[i])} L${b} ${Y(H[i])}`;top+=` L${a} ${Y(H[i]+E[i])} L${b} ${Y(H[i]+E[i])}`}
+  for(let i=m-1;i>=0;i--){const a=x0+i*dx,b=a+dx;bot+=` L${b} ${Y(H[i])} L${a} ${Y(H[i])}`}
+  o+=`<path d="${hp} L${x0+m*dx} ${yb} Z" fill="var(--mut)" opacity=".55"/><path d="M${x0} ${Y(H[0])}${top}${bot} Z" fill="var(--ev)"/>`;
+  o+=T(x0+2*dx,Y(H[1]+16)+8,'EV',{z:26,a:'middle',w:700,c:'#fff',ns:1});
+  if(m===n)o+=T(x0+12*dx,Y(10),'House',{z:24,a:'middle',w:600,ns:1,c:'var(--paper)'})}
+ o+=P(`M${x0} ${Y(63)} H${x1}`,'var(--hot)',4,'stroke-dasharray="14 10"')+T(x1,Y(63)-12,'63 A limit',{z:24,a:'end',w:700,c:'var(--hot)'});
+ o+=G(3,s,T(x0+7.5*dx,124,'Under 6 A: pause',{z:24,a:'middle',w:700,c:'var(--hot)'})+P(`M${x0+7.5*dx} 134 V${Y(59)-4}`,'var(--hot)',3));
+ o+=G(4,s,B(470,30,750,54,{s:'var(--ev)'})+T(845,66,'Some states (e.g. SA) require network-manageable chargers',{z:22,a:'middle',w:600}));
+ return o}},
+
+{t:'Adding a charger next to solar',steps:[
+"With solar, the inverter has its own dedicated circuit, and the charger has another. They only meet at the switchboard busbar.",
+"In solar mode, the charger watches the CT on the mains. Power that would have been exported goes into the car instead.",
+"The catch is that 6 amp minimum. On single-phase you need about 1.4 kilowatts of surplus to start. A three-phase charger needs about 4.1 kilowatts, unless it can switch down to one phase.",
+"CT position is everything. It must sit on the mains, where it sees all grid flow, before any circuits branch off. In the wrong place, the charger is blind.",
+"On three-phase homes, solar exporting on one phase while the car imports on another may not cancel out. It depends on the meter. Check before promising savings."],
+draw:s=>{
+ let o=house();
+ o+=P('M230 205 V360','var(--sun)',5)+B(150,360,120,110)+T(210,425,'DC→AC',{z:20,a:'middle',c:'var(--mut)'})+T(210,500,'Inverter',{z:22,a:'middle'});
+ o+=P('M270 415 H380','var(--act)',6)+B(380,340,150,240)+P('M400 370 H510','var(--mut)',6)+T(455,610,'Switchboard',{z:22,a:'middle'});
+ o+=P('M530 390 H840','var(--act)',6)+ring(690,390,14,34,s===3?'pulse':'')+T(690,342,'CT',{z:26,a:'middle',w:700,c:'var(--ev)'});
+ o+=B(840,340,90,110)+T(885,402,'kWh',{z:22,a:'middle'})+P('M930 390 H1100','var(--ink)',4)+B(1100,330,140,120)+T(1170,402,'Grid',{z:28,a:'middle',w:700});
+ o+=P('M530 530 H860','var(--cable)',7)+B(860,480,70,110)+B(874,498,42,24,{f:'var(--ev)',s:'none',r:4})+car(950,650)+P('M895 590 C 910 610, 950 600, 970 582','var(--ink)',5);
+ if(s===0)o+=F('M230 205 V360','var(--sun)',4)+F('M270 415 H380')+F('M530 390 H1100','var(--hot)',4);
+ if(s>=1)o+=F('M230 205 V360','var(--sun)',4)+F('M270 415 H380')+F('M530 530 H860')+F('M895 590 C 910 610, 950 600, 970 582','var(--hot)',4);
+ const C=[['Separate circuits','meet only at the busbar'],['Solar surplus mode','export goes to the car'],['6 A minimum to start','1-phase ≈ 1.4 kW','3-phase ≈ 4.1 kW'],['CT on the mains','before loads branch off'],['Three-phase homes','L1 export, L2 import','may not cancel out']];
+ o+=`<g class="in">${Call(880,50,370,C[s],s===3?'var(--ev)':'var(--hot)')}</g>`;
+ if(s===4)o+=T(455,470,'L1 · L2 · L3',{z:22,a:'middle',w:700,c:'var(--ev)'});
+ return o}},
+
+{t:'Site checklist',steps:[
+"Here's your checklist. First, the supply: fuse size, phases and the DNSP's rules. Then maximum demand, with the charger counted at full load.",
+"Next, the circuit: dedicated, with the right RCD type. And the cable, sized for capacity and voltage drop.",
+"Last, add load management if demand is tight. And with solar, put the CT on the mains, and keep the charger off battery backup circuits, or it will flatten the battery fast."],
+draw:s=>{
+ const I=['Supply: fuse size, phases, DNSP rules','Max demand with the EV at full load','Dedicated circuit, RCD Type A + DC or B','Cable: current capacity and voltage drop','Load management CT if demand is tight','Solar: CT on mains, EV off backup'];
+ let o=T(100,80,'Before you quote an EV charger',{z:42,w:700});
+ I.forEach((t,i)=>{const y=150+i*92;o+=G(Math.floor(i/2),s,`<circle cx="125" cy="${y}" r="28" fill="var(--ev)"/>`+P(`M111 ${y} L121 ${y+11} L140 ${y-12}`,'#fff',6)+T(180,y+11,t,{z:32}))});
+ o+=P('M100 680 H1180','var(--line)',2);
+ return o}}
+];
+
+/* ---------- Video 2 ---------- */
+const v2=[
+{t:'How a plain switch works',steps:[
+"A plain light switch only breaks the active. In typical Australian wiring, the neutral goes straight to the light, and a switch drop of two wires runs down to the switch.",
+"Close the switch and current flows: down the active, through the switch, back up the switched active, through the lamp, and home on the neutral.",
+"Notice there is no neutral in the switch box. That's normal. It's also the root of most smart switch problems."],
+draw:s=>{
+ const on=s>=1;
+ let o=B(700,160,180,520,{f:'var(--wall)',s:'none',r:0})+P('M0 160 H1280','var(--mut)',3)+T(1240,150,'Ceiling',{z:20,a:'end',c:'var(--mut)'})+T(790,700,'Wall cavity',{z:20,a:'middle',c:'var(--mut)'});
+ o+=B(60,200,190,240)+T(155,185,'Switchboard',{z:22,a:'middle'})+T(225,268,'A',{z:22,a:'end',w:700})+T(225,338,'N',{z:22,a:'end',w:700});
+ o+=P('M250 260 H300 V90 H760 V470','var(--act)',6)+P('M250 330 H330 V120 H1040 V250','var(--neu)',6)+P('M800 470 V140 H1000 V250','var(--act)',6,'stroke-dasharray="18 6"');
+ o+=B(980,148,80,24,{f:'var(--card2)',sw:2,r:4})+lamp(1020,292,42,on?'on':'off');
+ o+=B(730,430,100,130)+dot(760,470)+dot(800,470)+(on?P('M760 470 L800 470','var(--ink)',6):P('M760 470 L796 444','var(--ink)',6))+T(780,600,'Switch',{z:22,a:'middle'});
+ o+=T(905,420,'Switch drop',{z:26,w:700})+T(905,452,'active + switched active',{z:22,c:'var(--mut)'});
+ [['var(--act)','Active (brown; older: red)',''],['var(--neu)','Neutral (blue; older: black)',''],['var(--act)','Switched active (sleeved)','stroke-dasharray="18 6"']].forEach(([c,t,x],i)=>o+=P(`M905 ${525+i*44} H955`,c,6,x)+T(970,533+i*44,t,{z:22}));
+ if(on)o+=F('M250 260 H300 V90 H760 V470 H800 V140 H1000 V250')+F('M1040 250 V120 H330 V330 H250');
+ o+=G(2,s,Call(60,480,540,['No neutral at the switch','only active + switched active'])+`<circle cx="780" cy="495" r="95" fill="none" stroke="var(--hot)" stroke-width="4" stroke-dasharray="12 10" class="pulse"/>`);
+ return o}},
+
+{t:'Why smart switches want a neutral',steps:[
+"A smart switch is a tiny computer: a power supply, a radio and a relay. It has to stay powered while the light is off, so it can hear the app.",
+"With a neutral at the switch, the power supply sits across active and neutral. It always has power, whether the light is on or off.",
+"That's why many smart switches, relays and sensors say: neutral required."],
+draw:s=>{
+ let o=B(380,120,520,480,{f:'var(--card)'})+T(400,165,'Smart switch',{z:28,w:700});
+ o+=B(420,200,180,145,{f:'var(--card2)'})+T(510,265,'Power',{z:22,a:'middle',w:600})+T(510,293,'supply',{z:22,a:'middle',w:600});
+ o+=B(640,200,220,145,{f:'var(--card2)'})+T(750,310,'Radio',{z:22,a:'middle',w:600});
+ o+=[22,40,58].map(r=>`<path d="M${750-r} ${262-r*.2} A${r} ${r} 0 0 1 ${750+r} ${262-r*.2}" fill="none" stroke="var(--ev)" stroke-width="4" class="${s>=1?'pulse':''}"/>`).join('')+dot(750,262,6,'var(--ev)');
+ o+=B(600,400,240,130,{f:'var(--card2)'})+T(720,510,'Relay (open)',{z:22,a:'middle',w:600})+dot(650,450)+dot(730,450)+P('M650 450 L722 428','var(--ink)',5);
+ o+=P('M600 240 H640','var(--mut)',3)+P('M600 300 H620 V400','var(--mut)',3);
+ o+=P('M460 600 V345','var(--act)',4)+dot(460,560,6)+P('M460 560 H650 V450','var(--act)',4)+P('M730 450 V480 H780 V600','var(--act)',4)+P('M560 345 V600','var(--neu)',4);
+ [[460,'A'],[560,'N'],[780,'Load']].forEach(([x,t])=>o+=dot(x,600,8)+T(x+14,590,t,{z:20,w:700}));
+ o+=P('M40 660 H460 V600','var(--act)',6)+P('M40 700 H560 V600','var(--neu)',6)+T(40,645,'Active',{z:20,c:'var(--mut)'})+T(40,690,'Neutral',{z:20,c:'var(--mut)'});
+ o+=P('M780 600 V660 H1080 V432','var(--act)',6)+lamp(1080,390,40,'off')+P('M1120 390 H1200','var(--neu)',6)+T(1210,398,'N',{z:22,w:700})+T(1080,325,'Light off',{z:22,a:'middle',c:'var(--mut)'});
+ if(s>=1)o+=F('M40 660 H460 V352 H560 V700 H40','var(--hot)',4);
+ o+=G(1,s,T(160,560,'always powered',{z:24,a:'middle',w:700,c:'var(--hot)'}));
+ o+=G(2,s,`<g transform="rotate(-6 1090 160)">${B(950,120,280,80,{f:'none',s:'var(--hot)',sw:5})}${T(1090,173,'Neutral required',{z:32,a:'middle',w:700,c:'var(--hot)'})}</g>`);
+ return o}},
+
+{t:'No-neutral switches',steps:[
+"Without a neutral, the only way back is through the lamp. A no-neutral switch leaks a few milliamps through the light to power itself while it's off.",
+"An old incandescent lamp doesn't notice. An LED does. Its driver charges up on that trickle, so it glows faintly or flickers. That's ghosting.",
+"The fix is a bypass: a small capacitor across the light that gives the trickle another path.",
+"Better still, run a neutral to the switch. If you're rewiring anyway, put a neutral at every switch position."],
+draw:s=>{
+ const lab=['A few mA flow through the lamp while "off"','LED drivers charge up: faint glow or flicker','A bypass gives the trickle another path','Best fix: run a neutral to the switch'];
+ let o=T(640,72,lab[s],{z:30,a:'middle',w:700,c:s===3?'var(--neu)':'var(--hot)',cls:'in'});
+ o+=B(60,180,150,420)+T(135,165,'Board',{z:22,a:'middle'})+T(190,228,'A',{z:22,a:'end',w:700})+T(190,568,'N',{z:22,a:'end',w:700});
+ o+=P('M210 220 H400','var(--act)',6)+B(400,150,240,150)+T(520,192,'No-neutral',{z:24,a:'middle',w:700})+T(520,222,'smart switch',{z:22,a:'middle'})+B(450,238,140,34,{f:'var(--card2)',sw:2,r:6})+T(520,262,'electronics',{z:20,a:'middle'});
+ o+=P('M640 220 H900 V298','var(--act)',6)+lamp(900,340,40,s===1?'ghost':'off')+T(900,348,'LED',{z:22,a:'middle',w:700,ns:1})+P('M900 382 V560 H210','var(--neu)',6);
+ const sw='M210 220 H410 V290 H630 V220 H900';const path=sw+(s>=2?' V260 H1080 V460 H900 V560 H210':' V560 H210');
+ o+=F(path,'var(--hot)',4,'slow');
+ if(s===0)o+=T(960,450,'few mA',{z:24,w:700,c:'var(--hot)'});
+ o+=G(2,s,P('M900 260 H1080 V330','var(--ink)',4)+P('M1050 332 H1110','var(--ink)',7)+P('M1050 352 H1110','var(--ink)',7)+P('M1080 354 V460 H900','var(--ink)',4)+T(1125,350,'Bypass',{z:24,w:700}));
+ o+=G(3,s,P('M330 560 V400 H470 V300','var(--neu)',6,'stroke-dasharray="14 10"')+T(345,385,'new neutral',{z:22,w:700,c:'var(--neu)'}));
+ return o}},
+
+{t:'Relays, contactors and dimmers',steps:[
+"A relay is a switch moved by a coil. A small current in the coil pulls the contact from normally closed, over to normally open.",
+"Smart relay modules hide behind a switch or in the ceiling. They need active and neutral to power themselves, plus an output to the load.",
+"Their contacts are small, often 10 amps or less, and lower for motors and LED inrush. Don't switch a hot water system or charger with one directly.",
+"Instead, the smart relay drives a contactor coil, and the contactor carries the heavy current. This is how load control and solar diverters switch big loads.",
+"Dimmers are different. They chop the waveform with a transistor instead of opening a contact. For LEDs, use a trailing-edge dimmer the lamp is rated for."],
+draw:s=>{
+ let o=T(80,90,'Relay',{z:34,w:700})+T(80,126,'a coil moves a contact',{z:22,c:'var(--mut)'});
+ o+=B(110,300,120,150,{f:'var(--card2)'})+B(110,300,120,150,{f:'var(--ev)',s:'none',cls:'coilon'});
+ for(let i=0;i<7;i++)o+=P(`M120 ${315+i*20} H220`,'var(--act)',4);
+ o+=P('M140 450 V560','var(--ink)',3)+P('M200 450 V560','var(--ink)',3)+T(170,598,'Coil',{z:22,a:'middle',w:700})+T(170,628,'small signal',{z:20,a:'middle',c:'var(--mut)'});
+ o+=dot(300,375,9)+P('M300 375 V560','var(--ink)',4)+T(300,598,'COM',{z:22,a:'middle',w:700});
+ o+=dot(440,300,9)+P('M440 300 H520','var(--ink)',4)+T(530,308,'NC',{z:22,w:700})+dot(440,450,9)+P('M440 450 H520','var(--ink)',4)+T(530,458,'NO',{z:22,w:700});
+ o+=`<g class="lever">${P('M300 375 H455','var(--hot)',7)}</g>`;
+ o+=G(1,s,B(660,140,220,150)+T(770,200,'Smart relay',{z:26,a:'middle',w:700})+T(770,238,'powered by A + N',{z:20,a:'middle',c:'var(--mut)'})+P('M700 92 V140','var(--act)',5)+P('M740 92 V140','var(--neu)',5)+T(700,82,'A',{z:20,a:'middle',w:700})+T(740,82,'N',{z:20,a:'middle',w:700}));
+ o+=G(2,s,B(1080,400,130,240,{r:40,f:'var(--card2)'})+T(1145,690,'Hot water 3.6 kW',{z:22,a:'middle'})+Call(660,330,360,['Small contacts','often 10 A or less']));
+ if(s===2)o+=P('M880 260 H1145 V400','var(--hot)',5,'stroke-dasharray="10 8"')+P('M995 235 L1035 285 M1035 235 L995 285','var(--hot)',9);
+ o+=G(3,s,B(940,140,180,170)+T(1030,196,'Contactor',{z:24,a:'middle',w:700})+T(1030,232,'25 A',{z:22,a:'middle',c:'var(--mut)'})+P('M880 215 H940','var(--ev)',4)+P('M1000 90 V140','var(--act)',9)+P('M1060 310 V360 H1145 V400','var(--act)',9)+F('M1000 90 V140','var(--hot)',4)+F('M1060 310 V360 H1145 V400','var(--hot)',4)+`<rect x="1092" y="520" width="106" height="110" rx="30" fill="var(--hot)" opacity=".3" class="heat"/>`);
+ if(s>=4){let w='',X0=680,hw=170,A=60;
+  for(let i=0;i<=340;i+=4){w+=`${i?'L':'M'}${X0+i} ${570-Math.sin(i/hw*Math.PI)*A} `}
+  o+=`<g class="in">${B(660,460,400,210)}${T(680,496,'Trailing-edge dimmer',{z:22,w:700})}`+[0,1].map(h=>{let p=`M${X0+h*hw} 570 `;for(let i=0;i<=hw*.6;i+=4)p+=`L${X0+h*hw+i} ${570-Math.sin((h*hw+i)/hw*Math.PI)*A} `;return `<path d="${p}L${X0+h*hw+hw*.6} 570 Z" fill="var(--sun)" opacity=".7"/>`}).join('')+P(w,'var(--ink)',3)+P('M680 570 H1030','var(--mut)',2)+T(1040,650,'cut late in each half-cycle',{z:20,a:'end',c:'var(--mut)'})+`</g>`}
+ return o}},
+
+{t:'Sensors',steps:[
+"Motion sensors are wired like a smart switch: active in, a neutral for the electronics, and a switched active out to the light.",
+"A current clamp, or CT, measures current without breaking the circuit. Solar monitors, load management and diverters all depend on it. It has a direction arrow; fit it the way the maker specifies, or export reads as import.",
+"Dry contact inputs are voltage-free. The sensor just closes a contact, and the controller supplies its own small voltage. Keep that extra-low-voltage wiring segregated from 230 volt cables."],
+draw:s=>{
+ let o=`<rect x="${s*427}" y="0" width="426" height="720" fill="var(--ev)" opacity=".06"/>`+P('M427 40 V620','var(--line)',2)+P('M853 40 V620','var(--line)',2);
+ [['Motion sensor',213],['Current clamp (CT)',640],['Dry contact',1067]].forEach(([t,x])=>o+=T(x,80,t,{z:28,a:'middle',w:700}));
+ o+=G(0,s,P('M20 150 H407','var(--mut)',3)+`<path d="M163 150 A50 50 0 0 0 263 150 Z" fill="var(--card2)" stroke="var(--ink)" stroke-width="3"/>`+[70,90].map(r=>`<path d="M${213-r*.7} ${150+r*.7} A${r} ${r} 0 0 0 ${213+r*.7} ${150+r*.7}" fill="none" stroke="var(--ev)" stroke-width="3" class="pulse"/>`).join('')+P('M213 200 V250','var(--ink)',3)+B(133,250,160,60)+T(160,290,'A',{z:22,a:'middle',w:700})+T(213,290,'N',{z:22,a:'middle',w:700})+T(266,290,'L',{z:22,a:'middle',w:700})+P('M160 520 V310','var(--act)',5)+P('M213 520 V310','var(--neu)',5)+P('M266 310 V400 H330','var(--act)',5,'stroke-dasharray="18 6"')+lamp(366,400,32,'on')+T(160,552,'A in',{z:22,a:'middle'})+T(213,552,'N',{z:22,a:'middle'})+T(213,610,'A, N and switched A',{z:20,a:'middle',c:'var(--mut)'}));
+ o+=G(1,s,P('M460 330 H820','var(--cable)',18)+F('M820 330 H460','var(--hot)',5)+T(470,295,'Load',{z:20,c:'var(--mut)'})+T(810,295,'Grid',{z:20,a:'end',c:'var(--mut)'})+ring(640,330,22,52)+P('M612 250 H664','var(--ev)',4)+`<path d="M664 242 L680 250 L664 258 Z" fill="var(--ev)"/>`+T(640,228,'direction matters',{z:20,a:'middle',w:700,c:'var(--ev)'})+P('M640 384 V480','var(--ev)',3,'stroke-dasharray="6 6"')+B(570,480,140,80)+T(640,528,'Monitor',{z:22,a:'middle'})+T(640,610,'no break in the circuit',{z:20,a:'middle',c:'var(--mut)'}));
+ o+=G(2,s,B(890,140,26,400,{f:'var(--wood)',s:'none',r:2})+T(905,128,'Door',{z:20,a:'middle',c:'var(--mut)'})+B(930,220,30,60,{f:'var(--card2)',sw:2,r:4})+B(972,220,30,60,{f:'var(--ev)',s:'none',r:4})+T(985,205,'Reed + magnet',{z:20,a:'middle'})+P('M940 280 V430 H1090','var(--mut)',3)+P('M952 280 V452 H1090','var(--mut)',3)+B(1090,400,140,90)+T(1160,452,'Input',{z:22,a:'middle'})+T(1067,552,'voltage-free',{z:22,a:'middle',w:700})+T(1067,584,'controller supplies ELV',{z:20,a:'middle',c:'var(--mut)'})+P('M40 650 H1240','var(--hot)',3,'stroke-dasharray="12 8"')+T(640,690,'Segregate extra-low-voltage wiring from 230 V cables',{z:22,a:'middle',w:600,c:'var(--hot)'}));
+ return o}},
+
+{t:'Putting it together with solar',steps:[
+"In a solar home it all comes together. A CT on the mains sees the house exporting 3.2 kilowatts.",
+"The controller closes a contactor, and the hot water system soaks up the solar instead of exporting it for a few cents.",
+"Same pattern as the EV charger: measure, decide, switch. And in Australia, this fixed wiring is licensed electrician work, with a certificate of compliance.",
+"Your checklist: neutral at the switch, a contactor for big loads, and the CT in the right place, facing the right way."],
+draw:s=>{
+ const on=s>=1;
+ let o=house();
+ o+=P('M230 205 V360','var(--sun)',5)+B(150,360,120,110)+T(210,500,'Inverter',{z:22,a:'middle'});
+ o+=P('M270 415 H380','var(--act)',6)+B(380,340,150,260)+P('M400 370 H510','var(--mut)',6)+T(455,630,'Switchboard',{z:20,a:'middle',c:'var(--mut)'});
+ o+=P('M530 390 H840','var(--act)',6)+ring(690,390,14,34)+T(690,342,'CT',{z:26,a:'middle',w:700,c:'var(--ev)'});
+ o+=B(840,340,90,110)+T(885,402,'kWh',{z:22,a:'middle'})+P('M930 390 H1100','var(--ink)',4)+B(1100,330,140,120)+T(1170,402,'Grid',{z:28,a:'middle',w:700});
+ o+=P('M690 424 V440','var(--ev)',3,'stroke-dasharray="5 5"')+B(600,440,150,80)+T(675,488,'Controller',{z:22,a:'middle'});
+ o+=P('M675 520 V550','var(--ev)',3)+B(600,550,150,70,{f:on?'var(--ev)':'var(--card)'})+T(675,595,'Contactor',{z:22,a:'middle',w:600,c:on?'#fff':'var(--ink)',ns:on?1:0});
+ o+=P('M530 585 H600','var(--act)',6)+P('M750 585 H860','var(--act)',7)+B(860,470,120,170,{r:30,f:'var(--card2)'})+T(920,680,'Hot water',{z:22,a:'middle'});
+ o+=F('M230 205 V360','var(--sun)',4)+F('M270 415 H380');
+ if(on)o+=F('M530 585 H600')+F('M750 585 H860')+`<rect x="872" y="520" width="96" height="108" rx="24" fill="var(--hot)" opacity=".35" class="heat"/>`;
+ o+=F('M530 390 H1100','var(--hot)',on?2:5);
+ if(s<3)o+=`<g>${B(880,50,360,190)}${T(900,100,'Export',{z:26,c:'var(--mut)'})}${T(900,190,on?'0.4 kW':'3.2 kW',{z:76,w:700,c:on?'var(--ev)':'var(--hot)'})}</g>`;
+ else o+=`<g class="in">${Call(880,40,370,['Checklist','neutral at the switch','contactor for big loads','CT position + direction'],'var(--ev)')}</g>`;
+ o+=G(2,s,T(640,708,'Australia: fixed wiring is licensed electrician work + certificate of compliance',{z:20,a:'middle',w:600,c:'var(--mut)'}));
+ return o}}
+];
+
+const V=[{id:'ev-chargers',name:'EV chargers and big loads',desc:'Supply capacity, maximum demand, dedicated circuits, load management and charging from solar.',scenes:v1},
+         {id:'smart-switches',name:'Smart switches, relays and sensors',desc:'How they are wired, why many need a neutral at the switch, and how they switch big loads.',scenes:v2}];
+
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis||null;
+let v=0,sc=0,st=0,playing=false,ended=false,voiceOn=!!synth,rate=1,tm=null,guard=null,utt=null,voice=null;
+const pickVoice=()=>{if(!synth)return;const vs=synth.getVoices();voice=vs.find(x=>/en[-_]AU/i.test(x.lang))||vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang))||null};
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+if(!synth){$('voice').textContent='No voice';$('voice').disabled=true}
+
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tabs(){$('tabs').innerHTML=V.map((x,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===v}">Video ${i+1}: ${esc(x.name)}</button>`).join('');V.forEach((x,i)=>$('tab'+i).onclick=()=>pick(i))}
+function chapters(){const S=V[v].scenes;$('vt').textContent=V[v].name;$('vd').textContent=V[v].desc;
+ $('chaps').innerHTML=S.map((x,i)=>`<li><button id="ch${i}" aria-current="${i===sc}"><span>${esc(x.t)}</span><small>${x.steps.length} steps</small></button></li>`).join('');
+ S.forEach((x,i)=>$('ch'+i).onclick=()=>go(i,0));
+ $('prog').innerHTML=S.map((x,i)=>`<button class="seg" id="sg${i}" aria-label="${esc(x.t)}"><i></i></button>`).join('');
+ S.forEach((x,i)=>$('sg'+i).onclick=()=>go(i,0));
+ $('tx').innerHTML=S.map(x=>`<h3>${esc(x.t)}</h3><p>${esc(x.steps.join(' '))}</p>`).join('')}
+function render(){const S=V[v].scenes,X=S[sc];
+ let svg='';try{svg=X.draw(st)}catch(e){svg=T(640,360,'Scene failed to draw',{a:'middle'})}
+ $('stage').innerHTML=`<svg viewBox="0 0 1280 720" role="img" aria-label="${esc(X.t)}">${svg}</svg>`;
+ $('cap').textContent=ended?`End of video ${v+1}. ${v===0?'Up next: smart switches, relays and sensors.':'Replay, or go back to video 1.'}`:X.steps[st];
+ $('meta').textContent=`Scene ${sc+1} of ${S.length} · step ${st+1}/${X.steps.length}`;
+ S.forEach((x,i)=>{const f=$('sg'+i).firstChild;f.style.width=(i<sc?100:i>sc?0:((st+1)/x.steps.length*100))+'%';$('ch'+i).setAttribute('aria-current',i===sc)});
+ $('play').innerHTML=playing?'&#10074;&#10074; Pause':ended?'&#8635; Replay':'&#9654; Play';
+ $('nextv').hidden=!(ended&&v===0)}
+function stopAll(){clearTimeout(tm);clearTimeout(guard);utt=null;if(synth)synth.cancel()}
+function say(){stopAll();if(!playing)return;const text=V[v].scenes[sc].steps[st];const est=Math.max(3200,text.split(/\s+/).length*400/rate);
+ if(voiceOn&&synth){const u=new SpeechSynthesisUtterance(text);utt=u;if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-AU';u.rate=rate;
+  u.onend=()=>{if(utt===u&&playing){clearTimeout(guard);tm=setTimeout(adv,700)}};
+  u.onerror=()=>{if(utt===u&&playing){clearTimeout(guard);tm=setTimeout(adv,est)}};
+  synth.speak(u);guard=setTimeout(()=>{if(utt===u&&playing)adv()},est*1.9+3000)}
+ else tm=setTimeout(adv,est+900)}
+function adv(){const S=V[v].scenes;if(st<S[sc].steps.length-1)st++;else if(sc<S.length-1){sc++;st=0}else{playing=false;ended=true;stopAll();render();return}render();say()}
+function go(a,b){stopAll();ended=false;sc=a;st=b;render();if(playing)say()}
+function step(d){const S=V[v].scenes;let a=sc,b=st+d;if(b<0){if(a===0)b=0;else{a--;b=S[a].steps.length-1}}else if(b>=S[a].steps.length){if(a<S.length-1){a++;b=0}else b=S[a].steps.length-1}go(a,b)}
+function pick(i,keepHash){stopAll();v=i;sc=0;st=0;playing=false;ended=false;tabs();chapters();render();if(!keepHash)try{history.replaceState(null,'','#'+V[i].id)}catch(e){location.hash=V[i].id}}
+$('play').onclick=()=>{if(ended){ended=false;sc=0;st=0}playing=!playing;render();if(playing)say();else stopAll()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('nextv').onclick=()=>{pick(1);playing=true;render();say()};
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'Voice on':'Voice off';$('voice').setAttribute('aria-pressed',voiceOn);if(playing)say()};
+$('rate').onchange=e=>{rate=+e.target.value;if(playing)say()};
+document.addEventListener('keydown',e=>{if(e.target.closest('select'))return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+const fromHash=()=>{const i=V.findIndex(x=>'#'+x.id===location.hash);pick(i<0?0:i,true)};
+window.addEventListener('hashchange',fromHash);
+window.vgo=(a,b,c)=>{v=a;tabs();chapters();go(b,c)};
+fromHash();
+}
+</script>
+</body>
+</html>
