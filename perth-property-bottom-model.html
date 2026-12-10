@@ -741,21 +741,24 @@ const CYCLES = [
 
 /* ── Suburbs. Tier-4 aggregator data, mixed reference periods. ───────── */
 const SUBS = [
-  {n:"Medina",        med:540000, g:null, yld:5.6, km:34, rail:"Kwinana/Mandurah line (Wellard 4km)", x:0.29,y:0.83, per:"yr to Jul 2025", q:"stale"},
-  {n:"Camillo",       med:585000, g:null, yld:5.3, km:23, rail:"Armadale line (Kelmscott 2km)",       x:0.55,y:0.755, per:"2026 est.",    q:"weak"},
-  {n:"Armadale",      med:610000, g:10.9, yld:5.2, km:28, rail:"Armadale line — Byford extension",    x:0.66,y:0.79, per:"2026",          q:"ok"},
-  {n:"Brookdale",     med:622000, g:null, yld:5.1, km:29, rail:"Armadale line (Armadale 3km)",        x:0.68,y:0.82, per:"2026",          q:"ok"},
-  {n:"Calista",       med:600000, g:null, yld:5.4, km:36, rail:"Kwinana/Mandurah line",               x:0.29,y:0.875, per:"2026 est.",    q:"weak"},
-  {n:"Orelia",        med:595000, g:null, yld:5.4, km:35, rail:"Kwinana/Mandurah line",               x:0.44,y:0.92, per:"2026 est.",     q:"weak"},
-  {n:"Cannington",    med:635000, g:null, yld:5.0, km:11, rail:"Armadale + Thornlie–Cockburn link",   x:0.55,y:0.58, per:"2026",          q:"ok"},
-  {n:"Midland",       med:636000, g:null, yld:4.9, km:16, rail:"Midland line terminus",               x:0.74,y:0.38, per:"2026",          q:"ok"},
-  {n:"Lockridge",     med:645000, g:null, yld:5.0, km:13, rail:"Bus to Bassendean (Midland line)",    x:0.58,y:0.30, per:"2026 est.",     q:"weak"},
-  {n:"Balga",         med:677000, g:null, yld:5.4, km:12, rail:"Bus to Warwick (Joondalup line)",     x:0.43,y:0.34, per:"2026",          q:"ok"},
-  {n:"Gosnells",      med:695000, g:null, yld:4.3, km:20, rail:"Armadale line",                       x:0.62,y:0.70, per:"2026",          q:"ok"},
-  {n:"Hilbert",       med:640000, g:null, yld:5.0, km:31, rail:"Armadale/Byford corridor",            x:0.70,y:0.85, per:"2026 est.",     q:"weak"},
-  {n:"Rockingham",    med:760000, g:27.8, yld:4.4, km:40, rail:"Mandurah line (Rockingham stn 6km)",  x:0.24,y:0.93, per:"SA3, yr to Jun 2026", q:"lga"},
-  {n:"Mandurah",      med:908829, g:24.1, yld:4.1, km:72, rail:"Mandurah line terminus",              x:0.20,y:1.00, per:"2026",          q:"lga"},
-  {n:"Serpentine–Jarrahdale", med:null, g:30.8, yld:null, km:45, rail:"Byford extension",             x:0.74,y:0.94, per:"SA3, yr to Jun 2026", q:"lga"}
+  /* REBUILT 10 Dec 2026 from REIWA suburb profiles — 12-month rolling medians of
+     SETTLED sales, each with its own settlement window (shown in `per`). They are
+     NOT comparable with each other: a figure to July 2026 is a near-peak reading,
+     one to late November has absorbed part of the correction. Every figure here
+     replaced a Tier-4 number understated by $100,000-$200,000.
+     Yields are set to null rather than carried over from the old Tier-4 set. */
+  {n:"Medina",      med:693000, g:null, yld:null, km:34, rail:"Kwinana/Mandurah line (Wellard 4km)", x:0.29,y:0.83, per:"12m to Oct 2026", q:"reiwa"},
+  {n:"Armadale",    med:700000, g:null, yld:null, km:28, rail:"Armadale line — Byford extension",    x:0.66,y:0.79, per:"12m to Oct 2026", q:"reiwa"},
+  {n:"Orelia",      med:720000, g:null, yld:null, km:35, rail:"Kwinana/Mandurah line",               x:0.31,y:0.87, per:"12m to 22 Nov 2026", q:"reiwa"},
+  {n:"Calista",     med:725000, g:null, yld:null, km:36, rail:"Kwinana/Mandurah line",               x:0.27,y:0.90, per:"12m to 10 Aug 2026", q:"nearpeak"},
+  {n:"Camillo",     med:727000, g:null, yld:null, km:23, rail:"Armadale line (Kelmscott 2km)",       x:0.58,y:0.74, per:"12m to 9 Jul 2026",  q:"nearpeak"},
+  {n:"Midland",     med:727500, g:null, yld:null, km:16, rail:"Midland line terminus",               x:0.74,y:0.38, per:"12m to Oct 2026", q:"reiwa"},
+  {n:"Parmelia",    med:745000, g:null, yld:null, km:33, rail:"Kwinana/Mandurah line",               x:0.34,y:0.84, per:"12m to 28 Nov 2026", q:"reiwa"},
+  {n:"Brookdale",   med:750000, g:null, yld:null, km:29, rail:"Armadale line (Armadale 3km)",        x:0.69,y:0.83, per:"12m to 19 Nov 2026", q:"reiwa"},
+  {n:"Gosnells",    med:770000, g:20.1, yld:null, km:20, rail:"Armadale line",                       x:0.62,y:0.70, per:"12m to Nov 2026", q:"reiwa"},
+  {n:"Bellevue",    med:779000, g:null, yld:null, km:17, rail:"Midland line (Bellevue/Midland)",     x:0.72,y:0.43, per:"12m to 23 Nov 2026", q:"reiwa"},
+  {n:"Swan View",   med:810000, g:null, yld:null, km:22, rail:"Bus to Midland line",                 x:0.79,y:0.33, per:"12m to 25 Aug 2026", q:"nearpeak"},
+  {n:"Hilbert",     med:845000, g:null, yld:null, km:31, rail:"Armadale/Byford corridor",            x:0.70,y:0.87, per:"12m to 21 Nov 2026", q:"reiwa"}
 ];
 
 /* ── Live-source probe registry ──────────────────────────────────────── */
@@ -1315,11 +1318,16 @@ function scoreSubs(){
     const value   = wmean([[afford,.55],[yieldS,.30],[railS,.15]]);
     const balance = wmean([[afford,.30],[yieldS,.22],[access,.26],[railS,.12],[overheat,.10]]);
     const longT   = wmean([[access,.44],[railS,.24],[overheat,.18],[yieldS,.14]]);
+    /* Verdict is now stated relative to a $600,000 budget, which is the only
+       thing this table needs to deliver. Entry stock transacts well below a
+       suburb median, so a median up to about $720k still contains sub-$600k houses. */
     let verdict="monitor";
-    if(s.med!=null && s.med>800000) verdict="avoid";
-    else if((overheat!=null&&overheat<=28) || (s.med!=null&&s.med>720000&&s.yld!=null&&s.yld<4.6)) verdict="rich";
-    else if(value>=70 && balance>=58) verdict="strong";
-    const VL={strong:"Strong value",monitor:"Monitor",rich:"Priced richly",avoid:"Out of budget"};
+    if(s.med==null) verdict="monitor";
+    else if(s.med<=720000) verdict="strong";
+    else if(s.med<=780000) verdict="monitor";
+    else if(s.med<=850000) verdict="rich";
+    else verdict="avoid";
+    const VL={strong:"Sub-$600k stock likely",monitor:"Sub-$600k stock thin",rich:"Unlikely under $600k",avoid:"Out of reach"};
     return Object.assign({},s,{afford,yieldS,overheat,access,railS,value,balance,longT,verdict,verdictLabel:VL[verdict],
       to650:s.med==null?null:(650000-s.med)/s.med*100, to600:s.med==null?null:(600000-s.med)/s.med*100});
   });
@@ -1758,16 +1766,17 @@ function render2(){
   const bench=[
     {n:"Perth metro median house (REIWA)",v:medH,p:"impossible"},
     {n:"Perth median dwelling value (Cotality)",v:medD,p:"impossible"},
-    {n:"Gosnells — entry with rail",v:695000,p:"moderate"},
-    {n:"Balga — entry, inner-north",v:677000,p:"moderate"},
-    {n:"Lockridge",v:645000,p:"already"},
-    {n:"Midland",v:636000,p:"already"},
-    {n:"Cannington",v:635000,p:"already"},
-    {n:"Armadale",v:610000,p:"already"}
+    {n:"Perth median UNIT value (Cotality, 30 Nov)",v:668850,p:"already"},
+    {n:"Gosnells — median (REIWA, 12m to Nov)",v:770000,p:"impossible"},
+    {n:"Brookdale — median (REIWA, 12m to 19 Nov)",v:750000,p:"moderate"},
+    {n:"Midland — median (REIWA, 12m to Oct)",v:727500,p:"moderate"},
+    {n:"Armadale — median (REIWA, 12m to Oct)",v:700000,p:"moderate"},
+    {n:"Medina — median (REIWA, 12m to Oct)",v:693000,p:"moderate"},
+    {n:"Armadale — live 3-bed listings, Dec 2026",v:599000,p:"already"}
   ];
-  const verd={impossible:'<span class="flag"><i class="dot c"></i>Outside any historical Perth correction</span>',
-    moderate:'<span class="flag"><i class="dot w"></i>Reachable in the base case</span>',
-    already:'<span class="flag"><i class="dot g"></i>Already in range today</span>'};
+  const verd={impossible:'<span class="flag"><i class="dot c"></i>Needs more than any historical Perth correction</span>',
+    moderate:'<span class="flag"><i class="dot w"></i>Median out of reach, but its bottom quartile is not</span>',
+    already:'<span class="flag"><i class="dot g"></i>In range today</span>'};
   $("#declineTable tbody").innerHTML=bench.map(b=>`<tr><td class="nm">${b.n}</td><td class="num">${money(b.v)}</td>
     ${[650000,625000,600000].map(t=>{const d=(1-t/b.v)*100;
       return `<td class="num" style="color:${d<=0?'var(--good)':d<12?'var(--warn)':'var(--crit)'}">${d<=0?"already":"−"+d.toFixed(1)+"%"}</td>`;}).join("")}
@@ -1810,15 +1819,28 @@ function render2(){
       via WA Treasury reporting) — the slowest annual gain since Q4 2024, so this is arguably optimistic.</p>`;
 
   /* ── §11 suburbs ── */
-  $("#subwarn").innerHTML=`<strong>Read the data quality before the rankings.</strong> Of the fifteen suburb attributes you
+  $("#subwarn").innerHTML=`<strong>⚠️ CORRECTED 10 December 2026, and the correction is large.</strong> Every median
+    in this table was replaced. The previous figures came from broker and buyer-agent aggregators and were understated by
+    <strong>$100,000 to $200,000</strong> — Armadale was shown at $610,000 against REIWA's $700,000, Medina at $540,000
+    against $693,000. These are now REIWA suburb-profile medians of settled sales, each with its own 12-month settlement
+    window shown in the table. <strong>Two consequences.</strong> First, <em>no Perth suburb now has a median house price
+    under $600,000</em> — the cheapest is Medina at $693,000. Second, the windows are not comparable: a figure closing in
+    July 2026 is a near-peak reading, one closing in late November has absorbed part of the correction, and those are
+    flagged separately.<br><br><strong>Read the median as the middle of the suburb, not as the entry price.</strong> A
+    $700,000 median suburb still transacts plenty of older three-bedroom stock in the high $500,000s; live Armadale
+    listings in December include three-bedroom homes from about $599,000. Your budget buys the bottom of these suburbs,
+    not the middle of them.<br><br><strong>Read the data quality before the rankings.</strong> Of the fifteen suburb attributes you
     asked for, <strong>seven could not be sourced at suburb level</strong> in this build: days on market, vacancy rate,
     historical price volatility, suburb population growth, school catchment quality, flood and bushfire exposure, and the
     suburb-level supply pipeline. Those are excluded and their weight redistributed across what could be sourced — they are
     <em>not</em> silently set to average. Of the medians shown, several are Tier-4 aggregator figures with mixed reference
     periods, marked below. Rockingham, Mandurah and Serpentine–Jarrahdale are <strong>SA3/LGA-level, not suburb-level</strong>
     — labelled ⚠ LGA in the table. Rail, distance and infrastructure notes are structural knowledge, not freshly sourced.
-    <strong>Treat this table as a shortlist generator, not a valuation.</strong>`;
-  const qtag={ok:'',weak:'<span class="tag">est.</span>',stale:'<span class="tag">⚠ 2025</span>',lga:'<span class="tag">⚠ LGA</span>'};
+    <strong>Treat this table as a shortlist generator, not a valuation.</strong> Yields have been set to
+    <em>unavailable</em> rather than carried over from the discredited source, so the yield component is excluded from
+    every score below and its weight redistributed.`;
+  const qtag={reiwa:'<span class="tag">REIWA</span>',nearpeak:'<span class="tag">⚠ near-peak window</span>',
+              ok:'',weak:'<span class="tag">est.</span>',stale:'<span class="tag">⚠ 2025</span>',lga:'<span class="tag">⚠ LGA</span>'};
   const VD={strong:"g",monitor:"w",rich:"c",avoid:"c"};
   $("#subTable tbody").innerHTML=SUBSC.slice().sort((a,b)=>(b.value||0)-(a.value||0)).map(s=>`<tr>
     <td class="nm">${s.n} ${qtag[s.q]}<div class="small" style="font-weight:400">${s.per}</div></td>
@@ -1831,7 +1853,7 @@ function render2(){
   /* Podium is restricted to suburbs whose median carries a stated 2026 reference
      period. Medina (2025), Camillo/Calista/Orelia/Lockridge/Hilbert (undated
      aggregator estimates) score well but are not reliable enough to recommend. */
-  const elig=[...SUBSC].filter(s=>s.med!=null&&s.med<=700000&&s.q==="ok");
+  const elig=[...SUBSC].filter(s=>s.med!=null&&s.med<=760000&&s.q==="reiwa");
   const byV=[...elig].sort((a,b)=>b.value-a.value);
   const byB=[...elig].sort((a,b)=>b.balance-a.balance);
   const byL=[...elig].sort((a,b)=>b.longT-a.longT);
@@ -1848,33 +1870,25 @@ function render2(){
     <div class="kv"><span>Value / balance / long-term</span><b>${Math.round(s.value)} / ${Math.round(s.balance)} / ${Math.round(s.longT)}</b></div>
     <div class="small" style="margin-top:8px">${s.rail}</div></div>`).join("");
   $("#podium").insertAdjacentHTML("beforeend",
-    `<p class="small" style="grid-column:1/-1;margin:0">Podium restricted to the ${elig.length} suburbs whose median
-      carries a stated 2026 reference period. Medina, Camillo, Calista, Orelia, Lockridge and Hilbert score higher on raw
-      value but rest on undated or year-old aggregator figures, so they are shortlist candidates to verify, not
-      recommendations.</p>`);
+    `<p class="small" style="grid-column:1/-1;margin:0">Podium restricted to the ${elig.length} suburbs with a REIWA
+      median whose settlement window runs to October or later — one that has absorbed part of the correction. Calista,
+      Camillo and Swan View are excluded because their windows close in July and August, near the peak.</p>`);
   $("#overpriced").innerHTML=`
-    <div class="tw"><table><thead><tr><th>Area</th><th class="num">Median</th><th class="num">12-month growth</th>
-      <th>Why it looks stretched</th></tr></thead><tbody>
-      <tr><td class="nm">Serpentine–Jarrahdale ⚠ LGA</td><td class="num">—</td><td class="num">+30.8%</td>
-        <td class="small">Fastest-growing SA3 in Perth over the year to June 2026, on land release and the Byford rail
-          extension. Growth of that speed in a greenfield corridor is a supply-response story: the land keeps coming.
-          Highest downside beta on this list.</td></tr>
-      <tr><td class="nm">Armadale ⚠ SA3 figure conflicts</td><td class="num">$610,000 (suburb)</td><td class="num">+29.4% (SA3)</td>
-        <td class="small"><strong>Unresolved conflict:</strong> one aggregator reports the Armadale suburb median at
-          $610,000 with +10.9% growth; another reports an "Armadale" median of $919,062 with +25.0%. The second is almost
-          certainly the SA3 region, which spans far more expensive stock. The suburb figure is used here; the
-          discrepancy is why it is flagged rather than ranked with confidence.</td></tr>
-      <tr><td class="nm">Rockingham ⚠ SA3</td><td class="num">$760,000</td><td class="num">+27.8%</td>
-        <td class="small">Beach-corridor re-rating on top of a genuine amenity story. At a 4.4% yield after a 28% year,
-          the income no longer supports the price the way it did in 2024.</td></tr>
-      <tr><td class="nm">Mandurah ⚠ LGA</td><td class="num">$908,829</td><td class="num">+24.1%</td>
-        <td class="small">Out of your budget entirely, and 72km from the CBD. Included as a warning: this is the segment
-          that fell hardest and stayed down longest in 2014-19.</td></tr>
-    </tbody></table></div>
-    <p class="note" style="margin-top:12px">The pattern is consistent and worth internalising: <strong>every area your
-      budget reaches has just had an exceptional year</strong> — 25% to 31% against a metro rate of 15.6%. That is the
-      definition of high beta. In the base case those suburbs fall roughly 1.25× the metro decline; in the bear case they
-      give back most of 2025-26.</p>`;
+    <div class="critbox" style="margin-bottom:16px"><strong>A model assumption has been contradicted by evidence, and it
+      matters to your decision.</strong> Since September this page has applied a <strong>1.25 beta</strong> to entry
+      suburbs — the claim that the outer corridor, having risen 25–31% into the peak, would fall about 25% harder than
+      the metro. December's suburb-level evidence does not support it. The steepest twelve-month falls reported across
+      Perth are in <em>affluent inner and western</em> suburbs: South Fremantle −12.8%, with Swanbourne, Ardross,
+      Applecross and Churchlands between −7.8% and −12.5%. Outer evidence is mixed — Ellenbrook −7.7% over three months,
+      but Henley Brook +12% over the year and growth concentrated in the far south and Mandurah.
+      <br><br>This is the normal early pattern in a rate-driven correction: expensive suburbs fall first because their
+      buyers are the most leveraged. <strong>If the outer corridor is more resilient than the metro rather than less,
+      waiting delivers less in your price band than the scenario cards imply.</strong> The 1.25 beta has been left in
+      the model rather than silently changed, because one month of secondary suburb reporting is not enough to overturn
+      it — but it is now flagged wherever it is used, and it is the first thing to re-test in February.</div>
+    <p class="note" style="margin-top:12px">What survives from the earlier version of this section: the suburbs your
+      budget reaches did run 25% to 31% in the year to June 2026, against 15.6% for the metro. What no longer survives
+      is the inference that they must therefore fall hardest. Both can be true; only the first is evidenced.</p>`;
 
   /* ── §12 map ── */
   const pick=(s)=>{PICKED=s;drawDetail();};
