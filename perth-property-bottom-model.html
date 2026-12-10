@@ -1833,9 +1833,9 @@ function render2(){
     asked for, <strong>seven could not be sourced at suburb level</strong> in this build: days on market, vacancy rate,
     historical price volatility, suburb population growth, school catchment quality, flood and bushfire exposure, and the
     suburb-level supply pipeline. Those are excluded and their weight redistributed across what could be sourced — they are
-    <em>not</em> silently set to average. Of the medians shown, several are Tier-4 aggregator figures with mixed reference
-    periods, marked below. Rockingham, Mandurah and Serpentine–Jarrahdale are <strong>SA3/LGA-level, not suburb-level</strong>
-    — labelled ⚠ LGA in the table. Rail, distance and infrastructure notes are structural knowledge, not freshly sourced.
+    <em>not</em> silently set to average. The SA3/LGA entries that were here (Rockingham, Mandurah,
+    Serpentine–Jarrahdale) have been removed outright rather than carried at the wrong geography. Rail, distance and
+    infrastructure notes are structural knowledge, not freshly sourced.
     <strong>Treat this table as a shortlist generator, not a valuation.</strong> Yields have been set to
     <em>unavailable</em> rather than carried over from the discredited source, so the yield component is excluded from
     every score below and its weight redistributed.`;
@@ -1858,9 +1858,9 @@ function render2(){
   const byB=[...elig].sort((a,b)=>b.balance-a.balance);
   const byL=[...elig].sort((a,b)=>b.longT-a.longT);
   $("#podium").innerHTML=[
-    ["🥇 Best value",byV[0],"Cheapest entry per dollar of rent, with rail."],
-    ["🥈 Best balance",byB[0],"Price, yield and CBD access together."],
-    ["🥉 Best long-term potential",byL[0],"Access and infrastructure, discounted for how hard it has already run."]
+    ["🥇 Cheapest entry",byV[0],"Lowest median with rail — the shortest distance to a sub-$600k purchase."],
+    ["🥈 Best balance",byB[0],"Price against CBD access. Yield is unavailable at suburb level and excluded."],
+    ["🥉 Best long-term potential",byL[0],"Access and rail infrastructure weighted most heavily."]
   ].map(([t,s,w])=>`<div class="card"><div class="eyebrow">${t}</div>
     <h4 style="margin:6px 0 4px;font-size:1.25rem">${s.n}</h4>
     <div class="small" style="margin-bottom:8px">${w}</div>
