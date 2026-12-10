@@ -9,20 +9,19 @@ $600,000–$650,000 owner-occupier purchase within commuting distance of the CBD
   machine-readable and prints a paste-ready block for the dashboard's manual
   entry panel.
 
-Built 8 September 2026. Refreshed and extended 18 September. Refreshed again 9 November 2026.
+Built 8 September 2026. Refreshed 18 September, 9 November and 10 December 2026.
 
 ## The headline result
 
 | | |
 |---|---|
-| Bottom probability | **40%** — at the edge of "approaching possible bottom" (was 34% in September) |
-| Market position | Six months and −7.6% past an **April** 2026 index peak, falling 1.7%/month |
-| False-bottom risk | **HIGH** — 7 of 8 testable conditions triggered |
-| Buying Opportunity Score | **31 / 100** — 🔴 Wait (unchanged) |
-| Most likely trough | **Q3 2027, 24%** · 55% chance it falls in Q2–Q4 2027 |
-| Distribution shape | Still bimodal, but 2027 now carries **61%** of the mass (was 38%) |
-| Data confidence | 63/100 — Moderate |
-| Your max purchase (single $120k, $130k savings) | **$720,000** at a 6.70% mortgage rate — down $24,000 since September |
+| Bottom probability | **45%** — first reading in the "approaching possible bottom" band (34% in September) |
+| Market position | Seven months and **−12.0%** past a May 2026 peak; annual growth now **−2.6%** |
+| False-bottom risk | **HIGH** — 6 of 8 conditions, down from 8 of 8 |
+| Buying Opportunity Score | **34 / 100** — 🔴 Wait |
+| Most likely trough | **Q3 2027, 19%** · 50% chance it falls in Q1–Q4 2027 |
+| Data confidence | **60/100 — below the reliability floor**, warning shown on the page |
+| Your max purchase (single $120k, $130k savings) | **$720,000** at a 6.70% mortgage rate |
 | Cost of each 25bp hike | ~$12,000 of purchasing power, vs ~$64,000 from a base-case 10% fall |
 
 **The finding that matters most for a $600–650k budget:** a Perth metro median
@@ -58,6 +57,34 @@ the year to June 2026, against +15.6% for the metro.
    and a personal repayment stress test.
 9. **Buy-vs-wait break-even**, including LMI, the WA first home owner duty scale and
    the Home Guarantee Scheme toggle.
+
+## What the 10 December refresh changed
+
+**The RBA held at 4.85% on 8 December, unanimously** — the first pause since August,
+and the lifting of the one condition that has blocked a trough all year. The
+cash-rate indicator rescored from 34 to 58 and the bottom probability crossed 40
+for the first time.
+
+**But the correction deepened sharply.** Perth fell **−2.5% in November** (October
+was revised from −1.7% to −2.4%), putting it **−12.0% below its May 2026 peak** —
+over half the entire 2014-19 decline in an eighth of the time. Annual growth turned
+**negative at −2.6%**. Sales are down 30%. Cotality's Tim Lawless: *"With the rate
+of decline accelerating, there is little evidence the market is approaching a floor."*
+
+**Three other material changes:**
+- **CPI re-accelerated to 4.3%** (September quarter). At a 4.85% cash rate the real
+  rate is only +0.55% — *less* restrictive than September's +0.85%, before two of the
+  five hikes. This is why Bullock will not rule out another move.
+- **WA unemployment reversed back up**, 4.2% → 4.5%, with WA shedding 1.1% of its
+  jobs in October, the sharpest fall in the country. Mining-shock regime weight back
+  from 25% to 40%.
+- **Listings fixed** at 9,684 (6 Dec), up 28% in twelve weeks — the model's worst
+  input for two refreshes. Three other inputs went stale in its place.
+
+**Data confidence fell to 60, below the reliability floor**, so the page now shows
+the reduced-reliability warning. Three new conflicts were logged, including an
+unresolved $90,000 disagreement on entry-suburb medians — the suburb layer was
+deliberately **not** refreshed rather than pick between contradicting Tier-4 sources.
 
 ## What the 9 November refresh changed
 
@@ -107,7 +134,7 @@ unemployment is still April data; ABS Labour Force for August is not released un
 
 - Every figure carries a source, a data date (not an access date), a freshness
   grade and a source tier.
-- Nine source conflicts are documented with cause and resolution rather than
+- Twelve source conflicts are documented, three unresolved with cause and resolution rather than
   silently resolved. One figure (a $1.09m Q4-2025 Perth median) is documented as
   a rejected outlier.
 - Ten missing or unavailable inputs are named, each with the weight

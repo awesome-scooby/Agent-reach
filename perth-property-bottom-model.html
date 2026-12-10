@@ -167,7 +167,7 @@ hr.rule{border:none;border-top:1px solid var(--rule);margin:18px 0}
       <div>
         <div class="eyebrow">Perth metropolitan · houses · $600k–$650k buyer brief</div>
         <h1>Perth Property Bottom Model</h1>
-        <div class="sub" id="gendate">Built 8 Sep 2026 · refreshed 18 Sep · <strong>refreshed 9 Nov 2026</strong> · Perth (AWST)</div>
+        <div class="sub" id="gendate">Built 8 Sep 2026 · refreshed 18 Sep, 9 Nov · <strong>refreshed 10 Dec 2026</strong> · Perth (AWST)</div>
       </div>
       <div class="badgebar" id="mastbadges"></div>
     </div>
@@ -557,7 +557,7 @@ hr.rule{border:none;border-top:1px solid var(--rule);margin:18px 0}
    Data Confidence score, not hidden.
    ════════════════════════════════════════════════════════════════════════ */
 
-const BUILD_DATE = "2026-11-09";
+const BUILD_DATE = "2026-12-10";
 
 /* ── Source registry ─────────────────────────────────────────────────── */
 const SRC = {
@@ -592,26 +592,26 @@ const SRC = {
 /* ── Model variables. v = value; every field is audited. ──────────────── */
 const V = {
   /* PRICE */
-  medHouseREIWA:{lab:"Perth median house sale price (REIWA)", v:970000, u:"$", src:"reiwaNews",
-    date:"Oct 2026", fresh:"green", note:"+0.5% m/m, +16.4% y/y on the rolling annual median. Still rising while the index falls hard — the settlement median lags by a quarter and is composition-sensitive. CONFLICT: a second summary gives ~$965,000 for September. Single-source; verify with REIWA.", ed:1},
-  medDwellCot:{lab:"Perth median dwelling value (Cotality)", v:958400, u:"$", src:"cotality",
-    date:"Oct 2026", fresh:"green", note:"DERIVED: September's reported median was $975,022; October's −1.7% applied to it gives ≈$958,400. Cotality's October Perth median was not published in anything reachable here, so this is an arithmetic extension of a sourced figure, not a quoted one.", ed:1},
-  drawdown:{lab:"Drawdown from cycle peak", v:7.6, u:"%", src:"cotality",
-    date:"Oct 2026", fresh:"green", note:"Cotality put Perth −6.0% below peak at September; October's −1.7% compounds that to ≈−7.6%. PEAK DATE CORRECTED: Cotality now dates the peak to APRIL 2026, not May as the first two builds said.", ed:1},
-  momQ:{lab:"Quarterly price momentum", v:-5.7, u:"%", src:"cotality", date:"Oct 2026", fresh:"green",
-    note:"Rolling quarter to October. Perth and Brisbane now LEAD the national decline — Brisbane −6.1%, Perth −5.7%, both ahead of Sydney. Six consecutive monthly falls.", ed:1},
-  momY:{lab:"Annual price growth", v:10.1, u:"%", src:"cotality", date:"Sep 2026", fresh:"amber",
-    note:"Down from +15.6% in August. October's annual figure was not published in anything reachable here, so September's is used and marked 🟡 — it is certainly lower now.", ed:1},
-  accel:{lab:"Momentum acceleration", v:-1, u:"flag", src:"cotality", date:"Oct 2026", fresh:"green",
-    note:"−1 = falls deepening. The monthly sequence is −0.8% (Aug), −1.2% (Sep), −1.7% (Oct). Still accelerating downward — this is what stops the bottom probability rising faster than it has.", ed:1},
+  medHouseREIWA:{lab:"Perth median house sale price (REIWA)", v:965000, u:"$", src:"reiwaNews",
+    date:"12 months to Nov 2026", fresh:"amber", note:"The rolling annual median has finally turned: $970,000 (Oct) to $965,000 (Nov). REIWA's w/e 6 Dec snapshot says it 'fell slightly' again. This measure lags the index by roughly a quarter — it is only now registering falls the index recorded in August.", ed:1},
+  medDwellCot:{lab:"Perth median dwelling value (Cotality)", v:907532, u:"$", src:"cotality",
+    date:"Nov 2026", fresh:"green", note:"QUOTED, not derived — the November HVI (released 1 Dec) publishes it. Houses $945,565, units $668,850 at 30 November. Down from $975,022 in September: the median dwelling has lost about $67,000 in two months.", ed:1},
+  drawdown:{lab:"Drawdown from cycle peak", v:12.0, u:"%", src:"cotality",
+    date:"Nov 2026", fresh:"green", note:"Quoted figure. Perth is now −12.0% below its peak — more than half the entire 2014-19 decline (−21.6%), achieved in seven months rather than fifty-nine. PEAK DATE REVERTED to MAY 2026: Cotality moved it to April, then back to May. Also revised October from −1.7% to −2.4%. This series is being revised materially each month; treat single readings with care.", ed:1},
+  momQ:{lab:"Quarterly price momentum", v:-7.2, u:"%", src:"cotality", date:"Nov 2026", fresh:"green",
+    note:"Rolling quarter to November. Perth fell −2.5% in November alone. Seven consecutive monthly falls. Nationally this is now the steepest housing downturn in at least 40 years on Cotality's record.", ed:1},
+  momY:{lab:"Annual price growth", v:-2.6, u:"%", src:"cotality", date:"Nov 2026", fresh:"green",
+    note:"🔄 NOW NEGATIVE. Perth values are 2.6% below where they were a year ago, from +15.6% in August and +10.1% in September. The annual figure — the last indicator still flattering this market — has crossed over.", ed:1},
+  accel:{lab:"Momentum acceleration", v:-1, u:"flag", src:"cotality", date:"Nov 2026", fresh:"green",
+    note:"−1 = falls still deepening. Sequence: −0.8% (Aug), −1.2% (Sep), −2.4% (Oct, revised up from −1.7%), −2.5% (Nov). Cotality's Tim Lawless: 'With the rate of decline accelerating, there is little evidence the market is approaching a floor.' This single flag is the main thing holding the bottom probability down.", ed:1},
 
   /* SUPPLY */
-  listings:{lab:"Perth listings for sale", v:7565, u:"", src:"reiwaNews", date:"w/e 13 Sep 2026", fresh:"orange",
-    note:"⚠️ NOW STALE. No REIWA weekly listing LEVEL after 13 September could be sourced in this refresh. Every growth reading since (Cotality +64.7% y/y at September, a November secondary +70.2%) says supply kept building, so this level is certainly understated and the Supply family score is correspondingly too low. The weakest input in the model as of 9 November.", ed:1},
+  listings:{lab:"Perth listings for sale", v:9684, u:"", src:"reiwaNews", date:"w/e 6 Dec 2026", fresh:"green",
+    note:"✅ FIXED — the model's weakest input for two refreshes is fresh again. 9,684 properties for sale, up from 7,565 on 13 September: +28% in twelve weeks. Note the near-term wrinkle: listings FELL 2.0% in the week to 6 December (houses −2.3%). That is normal pre-Christmas withdrawal, not a turn, but it is the first weekly decline in months and worth watching into February.", ed:1},
   listingsLTA:{lab:"Listings long-run average (assumption)", v:12500, u:"", src:"author", date:"structural", fresh:"amber",
     note:"Perth's decade-average active listing count. Not freshly sourced — an author assumption used only as a scale reference. Change it if you have the REIWA series.", ed:1},
-  listingsYoY:{lab:"Listings, year on year", v:64.7, u:"%", src:"cotality", date:"Sep 2026", fresh:"amber",
-    note:"SOURCE SWITCHED at the 9 Nov refresh. Cotality's +64.7% (Sep) and a November secondary's +70.2% now bracket each other closely, while REIWA's +157.2% (an active-listing count off a near-record-low base) sits far outside both. With the REIWA level itself stale, pairing a stale level with its own outlier growth rate was the worse option. Logged as a conflict.", ed:1},
+  listingsYoY:{lab:"Listings, year on year", v:64.7, u:"%", src:"cotality", date:"Sep 2026", fresh:"orange",
+    note:"⚠️ NOW THE STALE ONE. The listings LEVEL is fresh but no December year-on-year figure was reachable, so this remains September's. Given the level rose 28% in twelve weeks, the true y/y figure is far higher. Original note: source switched at the 9 Nov refresh. Cotality's +64.7% (Sep) and a November secondary's +70.2% now bracket each other closely, while REIWA's +157.2% (an active-listing count off a near-record-low base) sits far outside both. With the REIWA level itself stale, pairing a stale level with its own outlier growth rate was the worse option. Logged as a conflict.", ed:1},
   approvalsWA:{lab:"WA dwelling approvals, monthly change", v:-0.3, u:"%", src:"abs", date:"Jul 2026", fresh:"green",
     note:"Private house approvals −0.1%. Essentially flat; national trend approvals +11.7% y/y.", ed:1},
 
@@ -620,26 +620,26 @@ const V = {
     note:"Fastest of any state. Nine months old at build date — the single most important stale input.", ed:1},
   lendingQ:{lab:"New housing loan commitments, q/q", v:-5.4, u:"%", src:"abs", date:"Jun qtr 2026", fresh:"green",
     note:"Owner-occupier −3.3%, investor −8.6% by number.", ed:1},
-  salesYoY:{lab:"Perth sales volumes, y/y", v:-18.8, u:"%", src:"cotality", date:"Sep 2026", fresh:"amber",
-    note:"Cotality −18.8%; a November secondary gives −24.2%. The traceable figure is used. REIWA reported 713 transactions in the week to 1 November, up 4.5% on the week before — weekly noise, not a turn.", ed:1},
+  salesYoY:{lab:"Perth sales volumes, y/y", v:-30, u:"%", src:"cotality", date:"Nov 2026", fresh:"green",
+    note:"Deteriorated from −18.8% in September. Turnover is collapsing faster than prices. REIWA reported 700 transactions in the week to 6 December. Volumes lead prices in both directions, so this is also where the first genuine recovery signal will appear.", ed:1},
   ngShock:{lab:"Negative gearing shock absorbed?", v:0, u:"flag", src:"ato", date:"legislated 12 May 2026", fresh:"green",
     note:"0 = not yet. Negative gearing on established dwellings bought after 12 May 2026 ends 1 Jul 2027; 50% CGT discount replaced by indexation + 30% minimum rate.", ed:1},
 
   /* STRESS */
-  dom:{lab:"Median days on market (houses)", v:26, u:"days", src:"cotality", date:"Sep 2026", fresh:"amber",
-    note:"Cotality: 26 days, up from 11 a year earlier — still the FASTEST of any capital (combined capitals 39). A November secondary gives 35 days. The traceable September figure is used, so this input is probably conservative.", ed:1},
+  dom:{lab:"Median days on market (houses)", v:26, u:"days", src:"cotality", date:"Sep 2026", fresh:"orange",
+    note:"⚠️ NOT REFRESHED. No December reading was reachable. With sales down 30% y/y and listings up 28% in twelve weeks, this is now certainly understated — the Stress family score is too low as a result, which biases the bottom probability DOWN. A November secondary gave 35 days.", ed:1},
   domTrough:{lab:"Days on market at 2018-19 trough (reference)", v:70, u:"days", src:"author", date:"structural", fresh:"amber",
     note:"Scale reference for the mapping only. Not freshly sourced.", ed:1},
-  discount:{lab:"Vendor discount", v:-4.7, u:"%", src:"agg", date:"Nov 2026", fresh:"amber",
+  discount:{lab:"Vendor discount", v:-4.7, u:"%", src:"agg", date:"Nov 2026", fresh:"orange",
     note:"Widened from −4.0% (Jul) and −2.9% a year earlier. SINGLE TIER-4 SOURCE — the only November reading found. Reverting it to −4.0% moves the ensemble by well under a point, so nothing here turns on it.", ed:1},
   clearance:{lab:"Auction clearance rate", v:null, u:"%", src:"cotality", date:"n/a", fresh:"red",
     note:"UNAVAILABLE BY CONSTRUCTION. Cotality does not publish a Perth clearance rate — 9–13 auctions a week is too few to be meaningful. Excluded; its weight is redistributed inside the Stress family.", ed:0},
 
   /* ECONOMY */
-  unempWA:{lab:"WA unemployment rate", v:4.2, u:"%", src:"abs", date:"Sep 2026", fresh:"green",
-    note:"🔄 THE BIGGEST CHANGE IN THIS REFRESH, and it cuts against the bear case. WA unemployment FELL to 4.2% in September — equal-lowest of the states, against 4.7% nationally. The April–August deterioration (≈4.5–4.6%) has reversed. The model's stalest input for two builds is now fresh, and it says the WA income shock is not happening. October data lands 19 November.", ed:1},
-  unempTrend:{lab:"WA unemployment direction", v:-1, u:"flag", src:"abs", date:"Sep 2026", fresh:"green",
-    note:"FLIPPED from +1 to −1: 4.5–4.6% in August to 4.2% in September. This one flag removes 15 points from the mining-shock regime weight in the trough-timing model and pulls the whole distribution forward.", ed:1},
+  unempWA:{lab:"WA unemployment rate", v:4.5, u:"%", src:"abs", date:"Oct 2026", fresh:"green",
+    note:"🔄 REVERSED AGAIN. September's fall to 4.2% did not hold: October came in at 4.5%, and WA recorded the SHARPEST EMPLOYMENT FALL IN THE COUNTRY at −1.1%. WA is still the lowest-unemployment state (national 4.9%, the highest since 2021, with Victoria and Tasmania at 5.4%) — but the direction has turned adverse, and the level is what matters less than the direction here.", ed:1},
+  unempTrend:{lab:"WA unemployment direction", v:1, u:"flag", src:"abs", date:"Oct 2026", fresh:"green",
+    note:"FLIPPED BACK to +1 after one month at −1. 4.2% (Sep) to 4.5% (Oct), with employment down 1.1%. This restores 15 points to the mining-shock regime weight and pushes the trough distribution back out — the exact reverse of what happened in November. A one-month reversal is weak evidence; the 18 December release matters.", ed:1},
   sentiment:{lab:"Consumer sentiment (Westpac-MI)", v:84.4, u:"idx", src:"westpac", date:"Sep 2026", fresh:"green",
     note:"−5.2% m/m, ~−12% y/y. Deeply pessimistic; 100 = optimists equal pessimists.", ed:1},
   ironOre:{lab:"Iron ore, forecast average", v:85, u:"US$/t", src:"disr", date:"2026-27 forecasts", fresh:"amber",
@@ -650,16 +650,16 @@ const V = {
     note:"WA Treasury revised 2025-26 SFD to 3.5%; Q4-2025 through-the-year 3.2%. Lower figure used.", ed:1},
 
   /* FINANCE */
-  cashRate:{lab:"RBA cash rate target", v:4.85, u:"%", src:"rba", date:"3 Nov 2026", fresh:"green",
-    note:"FIVE hikes in 2026: Feb 3.85, Mar 4.10, May 4.35, Sep 4.60, Nov 4.85. Highest since late 2008. September was unanimous; November split 6–3. Next decision 8 December.", ed:1},
-  rateDir:{lab:"Cash rate direction", v:1, u:"flag", src:"rba", date:"Nov 2026", fresh:"green",
-    note:"+1 = still tightening. Both September and November delivered hikes. But see the peak-signal flag — the character of the tightening changed in November.", ed:1},
+  cashRate:{lab:"RBA cash rate target", v:4.85, u:"%", src:"rba", date:"8 Dec 2026 — HELD", fresh:"green",
+    note:"🔄 THE RBA HELD on 8 December, UNANIMOUSLY — the first pause since August, after five hikes in 2026 (Feb 3.85, Mar 4.10, May 4.35, Sep 4.60, Nov 4.85). Still the highest since 2008. But Governor Bullock said she is not sure 4.85% is high enough to bring inflation down, so the door is explicitly open.", ed:1},
+  rateDir:{lab:"Cash rate direction", v:0, u:"flag", src:"rba", date:"8 Dec 2026", fresh:"green",
+    note:"0 = ON HOLD. Changed from +1 at this refresh. The hiking run stopped on 8 December. This is the first time since the model was built that the single most decisive input has not been actively against the buyer.", ed:1},
   peakSignal:{lab:"Rate peak signalled?", v:1, u:"flag", src:"rba", date:"3 Nov 2026", fresh:"green",
-    note:"NEW INPUT, added 9 Nov. 1 = the RBA has signalled the cycle is at or near its peak. Two pieces of evidence: the November statement DROPPED September's line about raising further if needed, and the vote split 6–3 after a unanimous September. A board that has lost three members and stopped promising more is usually at, or one move from, the end. This flag reweights the trough-timing model's 'last hike' distribution heavily toward 'already behind us'.", ed:1},
+    note:"CONFIRMED, not merely signalled. November dropped the tightening guidance on a 6–3 split; December then delivered a UNANIMOUS hold. The 'last hike already behind us' weight rises from 50% to 62% — not higher, because Bullock explicitly refused to rule out more, and because headline CPI accelerated to 4.3% in the September quarter.", ed:1},
   mortRate:{lab:"New owner-occupier variable rate", v:6.70, u:"%", src:"agg", date:"Nov 2026", fresh:"amber",
-    note:"DERIVED: ≈6.20% before the September and November hikes, plus 50bp of pass-through. Macquarie confirmed +0.25% effective 19 November. No post-November lender-average survey was reachable, so this is an arithmetic extension marked 🟡, not a quoted figure.", ed:1},
-  inflation:{lab:"Headline CPI", v:3.5, u:"%", src:"abs", date:"Jul 2026", fresh:"orange",
-    note:"⚠️ NOW FOUR MONTHS OLD. No September-quarter CPI could be sourced in this refresh. That the RBA hiked twice more implies inflation did not fall away, but that is inference, not data. Feeds only the real-cash-rate indicator, a minor input.", ed:1},
+    note:"Unchanged — the December hold means no further pass-through. Still a derived figure (≈6.20% plus 50bp from the September and November hikes; Macquarie confirmed +0.25% from 19 November), not a quoted lender average.", ed:1},
+  inflation:{lab:"Headline CPI", v:4.3, u:"%", src:"abs", date:"Sep qtr 2026", fresh:"green",
+    note:"✅ FIXED, and worse than inferred. Headline CPI ACCELERATED to 4.3% y/y (released 28 Oct), from 3.5% in July; trimmed mean 3.7% quarterly / 3.6% monthly. Transport +8.7% on fuel. The consequence matters: at a 4.85% cash rate against 4.3% inflation the REAL cash rate is +0.55%, LOWER than the +0.85% of September. Five hikes have left policy less restrictive in real terms than it was before them.", ed:1},
 
   /* RENTAL */
   vacancy:{lab:"Perth rental vacancy rate", v:0.6, u:"%", src:"sqm", date:"Jul 2026", fresh:"amber",
@@ -733,10 +733,10 @@ const CYCLES = [
    down:"≈ 24", gap:"≈ 36", driver:"Mining capex plateau; prices drifted while construction peaked.", conf:"low"},
   {name:"Mining bust", peak:"Nov 2014 · $585,000", pt:"−21.6%", trough:"Oct 2019 · ≈ $459,000",
    down:"59", gap:"49", driver:"Mining construction phase ended, population growth collapsed, WA unemployment rose. The reference downturn.", conf:"high"},
-  {name:"Recovery + boom II", peak:"Apr 2026 · index peak", pt:"in progress", trough:"—",
+  {name:"Recovery + boom II", peak:"May 2026 · index peak", pt:"in progress", trough:"—",
    down:"—", gap:"138", driver:"Population surge, record-low vacancy, historically cheap relative to the east coast — then rate cuts in 2025.", conf:"high"},
-  {name:"Current downturn", peak:"Apr 2026", pt:"−7.6% so far", trough:"unknown",
-   down:"6 and counting", gap:"—", driver:"FIVE RBA hikes in 2026 to 4.85%, negative-gearing abolition from Jul 2027, listings up ~65% y/y, sales volumes −19%. Perth and Brisbane now lead the national decline.", conf:"high"}
+  {name:"Current downturn", peak:"May 2026", pt:"−12.0% so far", trough:"unknown",
+   down:"7 and counting", gap:"—", driver:"Five RBA hikes to 4.85% then a hold; negative gearing ends Jul 2027; listings 9,684 and up 28% in twelve weeks; sales −30%; annual growth now NEGATIVE at −2.6%. Over half the 2014-19 decline, in an eighth of the time.", conf:"high"}
 ];
 
 /* ── Suburbs. Tier-4 aggregator data, mixed reference periods. ───────── */
@@ -880,10 +880,12 @@ function indicators(){
   /* FINANCE */
   const pk=val("peakSignal");
   add("Finance","f1","Cash rate direction",
-    rd>0?(pk?"Tightening at "+pcAbs(cr)+", but peak signalled":"Tightening at "+pcAbs(cr)):rd<0?"Easing":"On hold",
-    rd>0?(pk?34:4):rd<0?72:46,
-    rd>0&&pk
-      ? "Still the model's most decisive input, but it has changed character. Five hikes in 2026 took the cash rate to "+pcAbs(cr)+", the highest since 2008 — yet the November statement dropped the line about raising further and the board split 6–3. No Australian housing trough forms while the RBA is still tightening, but one commonly forms within two to four quarters of the LAST hike, and the evidence says the last hike is at hand. Scored 34 rather than 4 for that reason."
+    rd>0?(pk?"Tightening at "+pcAbs(cr)+", but peak signalled":"Tightening at "+pcAbs(cr)):rd<0?"Easing":(pk?"On hold at "+pcAbs(cr)+", peak confirmed":"On hold"),
+    rd>0?(pk?34:4):rd<0?72:(pk?58:46),
+    rd===0&&pk
+      ? "🔄 The condition that blocked a trough all year has lifted. The RBA held unanimously on 8 December after five hikes — the first pause since August. Troughs form two to four quarters after the last hike, and on this evidence the last hike was 3 November. Scored 58, not higher, because Bullock refused to rule out another move and headline CPI accelerated to "+pcAbs(val("inflation"))+", leaving the REAL cash rate at just "+pcAbs(cr-val("inflation"))+" — less restrictive than it was in September, before two of the hikes."
+      : rd>0&&pk
+      ? "Still tightening, but the character has changed: the statement dropped its guidance and the board split."
       : "No Australian capital-city housing trough in the modern record has formed while the RBA was still raising rates.","rateDir");
   add("Finance","f2","Mortgage rate level",pcAbs(mr),
     pw(mr,[[3.5,14],[5.0,36],[6.0,56],[6.8,70],[7.5,80],[8.5,88]]),
@@ -956,7 +958,7 @@ function band(p){
 function falseBottom(){
   const c=[];
   const f=(q,hit,txt,w)=>c.push({q,hit,txt,w});
-  f("Are interest rates still rising?", val("rateDir")>0, "Cash rate 4.85% after five 2026 hikes — but the November statement dropped its tightening guidance and the board split 6–3. Still a YES, and still the condition that matters most; it is just closer to flipping than at any point this year. Next decision 8 December.",2);
+  f("Are interest rates still rising?", val("rateDir")>0, "🔄 NO — FIRST TIME THIS YEAR. The RBA held unanimously on 8 December at 4.85%, the first pause since August. The condition that blocked a trough all year has lifted. Caveat: Bullock will not rule out another hike, and headline CPI accelerated to 4.3%.",2);
   f("Are listings still increasing?", val("listingsYoY")>10, "Listings +"+val("listingsYoY")+"% y/y and more than double their March level. Supply is still building.",2);
   f("Is unemployment rising?", val("unempTrend")>0, "WA unemployment up roughly a percentage point since January 2026.",2);
   f("Is population growth slowing?", null, "Latest ABS state population data is the December 2025 quarter, released June 2026. Nine months old — genuinely unknown, so scored as unknown rather than assumed benign.",1);
@@ -1020,7 +1022,7 @@ function troughModel(){
      of the mass moves to "the last hike has already happened". Without that
      signal the distribution stays spread out across 2027. */
   const lastHike = val("peakSignal")
-    ? [{i:0,p:.50},{i:1,p:.30},{i:2,p:.15},{i:4,p:.05}]
+    ? [{i:0,p:.62},{i:1,p:.23},{i:2,p:.11},{i:4,p:.04}]
     : [{i:0,p:.15},{i:2,p:.40},{i:4,p:.30},{i:6,p:.15}];
   const kern=[.1,.2,.4,.2,.1];                            // trough ≈ last hike + 2q, ±2q
   lastHike.forEach(h=>{
@@ -1061,18 +1063,18 @@ function scenarios(){
   const mk=(k,lab,name,dd,tr,prob,drv,px)=>({k,lab,name,dd,tr,prob,drv,px,
     trough: peakIdx*(1-dd/100), houseTrough: (val("medHouseREIWA")/(1-val("drawdown")/100))*(1-dd/100)});
   return [
-    mk("bull","🟢 Bull","Shallow reset", 9.5, "Q2 – Q3 2027", 26,
-      ["November 2026 was the last hike; the RBA cuts from mid-2027","WA unemployment holds near 4.2%",
-       "Vacancy stays under 1% — rental listings are already below 2,000","Listings peak and roll over through summer"],
-      "Peak-to-trough about −9% to −10%, which means roughly 2% more downside from here. Prices resume rising through late 2027. In this world you do not get a materially better entry price than today's — you get a better interest rate, and you will be competing again by spring."),
-    mk("base","🟡 Base","Normalisation", 14.5, "Q4 2027 – Q2 2028", 50,
-      ["One more hike at most, then a long hold through 2027","Negative-gearing abolition removes the investor bid from 1 Jul 2027",
-       "WA unemployment drifts back to 4.5–5.0%","Listings reach 10,000–12,000; days on market 35–45"],
-      "Peak-to-trough about −13% to −16%, deeper than CommBank's −8% Perth call made in September — that call now looks too shallow, with Perth already −7.6% and falling 1.7% a month. Metro median dwelling near $880,000. About 7% more downside from here."),
-    mk("bear","🔴 Bear","Mining-bust rerun", 24, "2029 – 2030", 24,
-      ["Cash rate above 5.25% into 2028 on sticky inflation","Iron ore below US$70/t; a major WA capex project deferred",
-       "WA unemployment back above 6%; net interstate migration turns negative","Listings above 16,000; forced sales appear"],
-      "A repeat of 2014-19: −22% to −26% over four to five years. Metro median dwelling near $780,000; entry suburbs back toward $470,000–$510,000. Its weight is DOWN from 30% to 24% in this refresh, because WA unemployment fell to 4.2% in September — the income shock this scenario needs is not currently happening.")
+    mk("bull","🟢 Bull","Falls stop early", 14, "Q2 – Q3 2027", 25,
+      ["3 Nov 2026 was the last hike; the RBA cuts from mid-2027","Headline CPI falls back under 3.5% by the March quarter",
+       "WA employment recovers the 1.1% it lost in October","Listings peak near 10,000 and roll over after summer"],
+      "Peak-to-trough about −14%, so roughly 2% more downside from here. That is now the OPTIMISTIC case: the market has already fallen 12%. Prices stabilise through H2 2027. Metro median dwelling bottoms near $888,000."),
+    mk("base","🟡 Base","Full correction", 19, "Q4 2027 – Q2 2028", 50,
+      ["No more hikes, but no cuts until late 2027 while CPI sits at 4.3%","Negative-gearing abolition removes the investor bid from 1 Jul 2027",
+       "WA unemployment drifts to 5.0–5.5%","Listings reach 12,000–14,000; days on market 40–50"],
+      "Peak-to-trough about −18% to −20% — approaching the entire 2014-19 decline of −21.6%, but in about two years rather than five. Metro median dwelling bottoms near $835,000; about 8% more downside from here. CommBank's September call of −8% for Perth has already been overtaken by events."),
+    mk("bear","🔴 Bear","Overshoot", 28, "2029 – 2030", 25,
+      ["Sticky 4%+ inflation forces the RBA back to 5.25% during 2027","Iron ore below US$70/t; a major WA capex project deferred",
+       "WA unemployment above 6%; the October employment fall becomes a trend","Listings above 16,000; forced sales appear"],
+      "−27% to −29%, worse than 2014-19 in depth though faster. Metro median dwelling near $740,000; entry suburbs toward $450,000–$490,000. Its weight is back up to 25% because WA shed 1.1% of its jobs in October, the sharpest fall in the country — the income shock this scenario needs stopped being hypothetical this month.")
   ];
 }
 
@@ -1089,7 +1091,7 @@ function dataConfidence(){
                                 // 7 suburb attributes, borrowing-capacity index, household formation,
                                 // GSP, business investment, completions, land releases
   const comp = avail.length/(keys.length+STRUCTURAL_GAPS)*100;
-  const CONFLICTS=9;
+  const CONFLICTS=12;
   const cons = clamp(100-11*CONFLICTS,0,100);
   const forecast = 52;  // bimodal trough distribution, regime uncertainty, n≈3 back-test
   const total = q*.25 + f*.20 + comp*.20 + cons*.15 + forecast*.20;
@@ -1174,31 +1176,31 @@ function chartScenario(host,SC){
   const W=1120,H=400,M={t:22,r:150,b:40,l:66};
   const iw=W-M.l-M.r, ih=H-M.t-M.b;
   const peak=val("medDwellCot")/(1-val("drawdown")/100);
-  const x0=2025.0,x1=2031.5, ymin=700000,ymax=1250000;
+  const x0=2025.5,x1=2031.5, ymin=650000,ymax=1150000;
   const X=y=>M.l+(y-x0)/(x1-x0)*iw, Y=p=>M.t+ih-((p-ymin)/(ymax-ymin))*ih;
   const s=el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"img",
     "aria-label":"Perth median dwelling value: actual to August 2026, then three scenarios"});
-  for(let p=700000;p<=1250000;p+=100000){
+  for(let p=650000;p<=1150000;p+=100000){
     s.appendChild(el("line",{x1:M.l,x2:M.l+iw,y1:Y(p),y2:Y(p),stroke:"var(--rule)"}));
     s.appendChild(txt("$"+(p/1000)+"k",{x:M.l-8,y:Y(p)+3.5,"text-anchor":"end"}));
   }
-  for(let y=2025;y<=2031;y++){ s.appendChild(txt(y,{x:X(y),y:M.t+ih+18,"text-anchor":"middle"})); }
+  for(let y=2026;y<=2031;y++){ s.appendChild(txt(y,{x:X(y),y:M.t+ih+18,"text-anchor":"middle"})); }
   // forecast boundary
-  s.appendChild(el("rect",{x:X(2026.83),y:M.t,width:M.l+iw-X(2026.83),height:ih,fill:"var(--ink3)","fill-opacity":".05"}));
-  s.appendChild(el("line",{x1:X(2026.83),x2:X(2026.83),y1:M.t,y2:M.t+ih,stroke:"var(--ink2)","stroke-dasharray":"4 3"}));
-  s.appendChild(txt("ACTUAL",{x:X(2026.83)-6,y:M.t+12,"text-anchor":"end",fill:"var(--good)","font-size":"9.5"}));
-  s.appendChild(txt("FORECAST — model output, not data",{x:X(2026.83)+6,y:M.t+12,fill:"var(--ink2)","font-size":"9.5"}));
+  s.appendChild(el("rect",{x:X(2026.92),y:M.t,width:M.l+iw-X(2026.92),height:ih,fill:"var(--ink3)","fill-opacity":".05"}));
+  s.appendChild(el("line",{x1:X(2026.92),x2:X(2026.92),y1:M.t,y2:M.t+ih,stroke:"var(--ink2)","stroke-dasharray":"4 3"}));
+  s.appendChild(txt("ACTUAL",{x:X(2026.92)-6,y:M.t+12,"text-anchor":"end",fill:"var(--good)","font-size":"9.5"}));
+  s.appendChild(txt("FORECAST — model output, not data",{x:X(2026.92)+6,y:M.t+12,fill:"var(--ink2)","font-size":"9.5"}));
   // actual segment
-  const act=[[2025.75,peak/1.101],[2026.30,peak],[2026.58,975022],[2026.83,val("medDwellCot")]];
+  const act=[[2025.92,peak/0.974],[2026.38,peak],[2026.72,975022],[2026.92,val("medDwellCot")]];
   s.appendChild(el("polyline",{points:act.map(([y,p])=>X(y)+","+Y(p)).join(" "),fill:"none",
     stroke:"var(--ink)","stroke-width":2.4}));
   // scenarios
   const cols={bull:"var(--s2)",base:"var(--s3)",bear:"var(--s1)"};
-  const tro={bull:2027.5,base:2028.1,bear:2030.0};
+  const tro={bull:2027.5,base:2028.2,bear:2030.0};
   SC.forEach(sc=>{
     const t=tro[sc.k], tp=peak*(1-sc.dd/100);
     const rec = sc.k==="bull"?0.055:sc.k==="base"?0.04:0.03;
-    const pts=[[2026.83,val("medDwellCot")],[t,tp]];
+    const pts=[[2026.92,val("medDwellCot")],[t,tp]];
     for(let y=t+0.5;y<=2031.4;y+=0.5) pts.push([y,tp*Math.pow(1+rec,y-t)]);
     s.appendChild(el("polyline",{points:pts.map(([y,p])=>X(y)+","+Y(clamp(p,ymin,ymax))).join(" "),
       fill:"none",stroke:cols[sc.k],"stroke-width":2,"stroke-dasharray":"6 4"}));
@@ -1206,7 +1208,7 @@ function chartScenario(host,SC){
     s.appendChild(txt(sc.lab.replace(/[^A-Za-z]/g,"")+" "+money0(tp),
       {x:X(2031.5)+6,y:Y(clamp(tp*Math.pow(1+rec,2031.4-t),ymin,ymax))+3.5,fill:cols[sc.k],"font-size":"10.5","font-weight":"600"}));
   });
-  s.appendChild(txt("Peak "+money0(peak)+" · Apr 2026",{x:X(2026.30),y:Y(peak)-10,"text-anchor":"middle",fill:"var(--ink)","font-size":"10"}));
+  s.appendChild(txt("Peak "+money0(peak)+" · May 2026",{x:X(2026.38),y:Y(peak)-10,"text-anchor":"middle",fill:"var(--ink)","font-size":"10"}));
   host.innerHTML=""; host.appendChild(s);
 }
 
@@ -1442,7 +1444,7 @@ function render(){
   $("#cyctrack").innerHTML = PHASES.map(([n,i])=>
     `<div class="cycseg${i===2?" on":""}"><span>${n}</span></div>`).join("")
     + `<div class="cycmark" style="left:calc(${(pos/6)*100}% - 1px)"></div>`;
-  $("#cyccap").innerHTML = `Model reads Perth as <strong>mid-slowdown</strong> — six months and −${val("drawdown").toFixed(1)}% past an April 2026 peak, falling faster each month, with the cash rate at ${pcAbs(val("cashRate"))}. Moved up the band since September, but not yet at the bottom.`;
+  $("#cyccap").innerHTML = `Model reads Perth as <strong>deep slowdown</strong> — seven months and −${val("drawdown").toFixed(1)}% past a May 2026 peak, over half the entire 2014-19 decline in an eighth of the time. The RBA has stopped hiking, but prices are still falling faster each month.`;
 
   if(DC.total<60) $("#confwarn").innerHTML =
     `<div class="critbox" style="margin-top:24px">⚠️ <strong>Forecast reliability is reduced.</strong> Data confidence is
@@ -1457,14 +1459,14 @@ function render(){
   const tro=qLab(T.mode), win=qLab(T.lo)+" – "+qLab(T.hi);
   const entryMed=610000;
   $("#tiles").innerHTML=[
-    {k:"Current market",v:pc(val("momQ")),u:`Quarterly change · median dwelling ${money(val("medDwellCot"))}<br>Six straight falls; Perth now leads the national decline`,c:"crit",m:null,hi:1},
+    {k:"Current market",v:pc(val("momQ")),u:`Quarterly change · median dwelling ${money(val("medDwellCot"))}<br>Seven straight falls · annual growth now ${pc(val("momY"))}`,c:"crit",m:null,hi:1},
     {k:"Bottom probability",v:Math.round(M.ensemble)+"%",u:b.l,c:b.c,m:M.ensemble},
     {k:"Expected bottom",v:tro,u:`50% window ${win}<br>Distribution is bimodal`,c:"",m:null},
     {k:"$600–650k opportunity",v:"Outer only",u:`Metro median needs −${((1-650000/val("medHouseREIWA"))*100).toFixed(0)}% to reach $650k.<br>Your budget already works in the outer corridor.`,c:"warn",m:null},
     {k:"Buying score",v:Math.round(BS.total),u:BS.lvl.e+" "+BS.lvl.l,c:BS.lvl.c,m:BS.total},
     {k:"False-bottom risk",v:FB.lvl.l,u:`${FB.hits} of ${FB.known} conditions triggered${FB.unknown?`, ${FB.unknown} unknown`:""}`,c:FB.lvl.c,m:FB.ratio*100},
     {k:"Model confidence",v:Math.round(DC.total),u:DC.lvl.l+" · "+DC.conflicts+" source conflicts",c:DC.lvl.c,m:DC.total},
-    {k:"Cash rate",v:pcAbs(val("cashRate")),u:"↑ Five hikes in 2026 · highest since 2008<br>But guidance dropped and the board split 6–3",c:"crit",m:null}
+    {k:"Cash rate",v:pcAbs(val("cashRate")),u:"⏸ HELD 8 Dec, unanimously — first pause since August<br>Real rate only +0.55%; CPI re-accelerated to 4.3%",c:"warn",m:null}
   ].map(t=>`<div class="tile${t.hi?" hi":""}">
       <div class="k">${t.k}</div><div class="v ${t.c}">${t.v}</div><div class="u">${t.u}</div>
       ${t.m!=null?`<div class="meter"><i class="${t.c}" style="width:${clamp(t.m,0,100)}%"></i></div>`:""}</div>`).join("");
@@ -1479,12 +1481,15 @@ function render(){
       Both are correct. A settlement median moves with what sells and lags the market by roughly a quarter; a hedonic index
       holds quality constant and turns first. <strong>In a turning market the index leads and the median lags</strong> — which
       is exactly what you are looking at, and why the headline "Perth on track for a $1m median" is a rear-view statement.</p>
-    <p class="note">The mechanics underneath: <strong>five</strong> RBA hikes in 2026 to 4.85%, the highest cash rate since
-      2008; listings up around 65% year on year; days on market 26 against 11 a year ago; vendor discounting −4.7%; sales
-      volumes −19%. Against that, vacancy is 0.6% with rental listings below 2,000 for the first time since March, and
-      <strong>WA unemployment fell to 4.2% in September, equal-lowest of the states</strong>.
-      <strong>That combination still produces a downturn, not a crash</strong> — but a deeper one than September's reading
-      implied, arriving faster.</p></div>`;
+    <p class="note">The mechanics underneath have changed materially. Perth is <strong>−12.0% below its May 2026
+      peak</strong> and <strong>−2.6% below a year ago</strong> — the annual number, the last indicator still flattering
+      this market, crossed over in November. Listings are 9,684, up 28% in twelve weeks. Sales are down 30%. Nationally
+      this is now the steepest housing downturn in at least 40 years on Cotality's record.</p>
+    <p class="note">Two things point the other way. The RBA <strong>held unanimously on 8 December</strong> — the first
+      pause since August, and the lifting of the one condition that has blocked a trough all year. And vacancy is still
+      0.6%. But headline CPI <strong>accelerated to 4.3%</strong>, which leaves the real cash rate at just +0.55% —
+      <em>less</em> restrictive than in September, before two of the five hikes. Governor Bullock will not rule out
+      another move. <strong>This has stopped being a soft landing and become a genuine correction.</strong></p></div>`;
 
   /* ── update panel ── */
   $("#srctable tbody").innerHTML = FEEDS.map(f=>`<tr><td class="nm">${f.n}</td><td>${f.vars}</td>
@@ -1648,13 +1653,14 @@ function render(){
     <div class="small" style="margin-top:10px"><strong>Requires</strong><ul style="margin:4px 0 0;padding-left:16px">${s.drv.map(d=>`<li>${d}</li>`).join("")}</ul></div>
     <p class="small" style="margin-top:10px">${s.px}</p></div>`).join("");
   chartScenario($("#chartScenario"),SC);
-  $("#scenLegend").innerHTML=`<span><i style="background:var(--ink)"></i>Actual (to Aug 2026)</span>
+  $("#scenLegend").innerHTML=`<span><i style="background:var(--ink)"></i>Actual (to Nov 2026)</span>
     <span><i style="background:var(--s2)"></i>Bull</span><span><i style="background:var(--s3)"></i>Base</span>
     <span><i style="background:var(--s1)"></i>Bear</span>`;
   $("#scenCap").innerHTML=`Cotality median dwelling value. Everything right of the dashed line is model output. Entry-suburb
     figures apply a 1.25 beta: the outer corridor rose +25% to +31% in the year to June 2026 against +15.6% for the metro,
-    and high-beta segments fall harder. Scenario weights are the author's, informed by CommBank's −8% Perth call, ANZ's
-    +1.5% for 2027, and the 0.6% vacancy rate that argues against the bear case.`;
+    and high-beta segments fall harder. Scenario weights are the author's. CommBank's −8% Perth call and ANZ's +1.5%
+    for 2027, which anchored the September build, have both been overtaken by events — Perth is already −12.0%. The
+    0.6% vacancy rate remains the main argument against the bear case.`;
 
   /* ── timeline ── */
   chartTimeline($("#chartTimeline"),T);
@@ -1673,21 +1679,23 @@ function render(){
       <div class="card"><h4>Regime 1 — rates-driven correction · ${Math.round((1-T.p2)*100)}%</h4>
         <p class="small">The trough forms roughly two quarters after the RBA stops hiking (±2 quarters, triangular).
           Timing of the last hike is taken from published bank calls: NAB September, ANZ and CBA November, Westpac a hold
-          for the rest of 2026. <strong>Superseded 9 November:</strong> the RBA hiked in September AND November, to 4.85%,
-          then dropped its tightening guidance on a 6–3 split — so the distribution below is reweighted heavily toward
-          "the last hike has already happened".</p>
-        <div class="kv"><span>3 Nov 2026 was the last hike</span><b>50%</b></div>
-        <div class="kv"><span>One more, Q1 2027</span><b>30%</b></div>
-        <div class="kv"><span>Last hike Q2 2027</span><b>15%</b></div>
-        <div class="kv"><span>Last hike Q4 2027</span><b>5%</b></div>
+          for the rest of 2026. <strong>Superseded twice.</strong> The RBA hiked in September and November to 4.85%, then
+          <strong>held unanimously on 8 December</strong> — the first pause since August. "Already behind us" now carries
+          62%. It is not higher because Governor Bullock said she is not sure 4.85% is high enough, and headline CPI
+          accelerated to 4.3% in the September quarter.</p>
+        <div class="kv"><span>3 Nov 2026 was the last hike</span><b>62%</b></div>
+        <div class="kv"><span>One more, Q1 2027</span><b>23%</b></div>
+        <div class="kv"><span>Last hike Q2 2027</span><b>11%</b></div>
+        <div class="kv"><span>Last hike Q4 2027</span><b>4%</b></div>
         <p class="small" style="margin-top:9px">Quarters before Q3 2027 are then halved: negative gearing on established
           dwellings ends 1 July 2027, so the investor withdrawal is still ahead of the market. A trough before a known
           demand shock lands is possible but unlikely.</p></div>
       <div class="card"><h4>Regime 2 — WA income shock · ${Math.round(T.p2*100)}%</h4>
         <p class="small">The 2014-19 pattern, in which the RBA cut all the way down and Perth kept falling for five years
           because the problem was jobs and population, not rates. Centred on Q2 2030 with a 3-quarter spread.</p>
-        <p class="small">Its weight is not fixed — it is built from the inputs you can edit, and it <strong>fell from 40%
-          to ${Math.round(T.p2*100)}% at the 9 November refresh</strong> because WA unemployment turned down:</p>
+        <p class="small">Its weight is not fixed — it is built from the inputs you can edit. It fell to 25% on
+          9 November when WA unemployment turned down, then went <strong>back to ${Math.round(T.p2*100)}%</strong> on
+          10 December when October's data reversed that:</p>
         ${[["Base weight","+20%",true],
            ["WA unemployment rising","+10%",val("unempTrend")>0],
            ["WA unemployment at or above 4.4%","+5%",val("unempWA")>=4.4],
@@ -1732,8 +1740,8 @@ function render2(){
       buys a house today — in Armadale ($610,000), Brookdale ($622,000), Cannington ($635,000), Midland ($636,000) and the
       Kwinana corridor. The real question is not <em>can I afford Perth</em>; it is <strong>should I buy in the
       bottom-quartile outer corridor in the month after it posted +25% to +31% annual growth, with the whole market
-      six months into a downturn, with the cash rate at its highest since 2008?</strong> That is what the rest of this
-      page is answering.</p>
+      seven months into a correction that has already taken 12% off the metro index?</strong> That is what the rest of
+      this page is answering — and for the first time since this model was built, the answer is moving.</p>
     <p class="note"><strong>Correction, 18 September 2026.</strong> The first build of this page said the $600,000
       duty threshold made a $625,000 purchase "$30,000–$40,000" more expensive than a $600,000 one. <em>That was wrong</em>,
       and it was wrong in the direction that made buying look worse. It came from a defect in the duty function, which
@@ -1928,8 +1936,8 @@ function render2(){
         <div class="small" style="display:flex;justify-content:space-between;margin-top:5px">
           <span>0 avoid</span><span>40 monitor</span><span>60 inspect</span><span>75 buy</span><span>100</span></div>
         <p class="note" style="margin-top:14px">The score is held down by three things and lifted by two. Down: you would
-          be buying six months into a downturn, at the worst affordability in Perth's history, with the cash rate at
-          4.85%. Up: real negotiating power has appeared for the first time since 2022, and the rental market is
+          be buying while prices still fall 2.5% a month, at a 6.7% mortgage rate, with the cash rate at 4.85%. Up:
+          genuine negotiating power, 9,684 listings to choose from, and the rental market is
           genuinely tight. <strong>It reads 🔴 Wait — but only just, and it is a score that improves quickly once the
           RBA stops.</strong></p></div>
       <div>
@@ -2055,6 +2063,28 @@ function render3(){
         <div class="kv"><span>Back-test events</span><b>3 troughs</b></div></div>
     </div>`;
   $("#auditSummary").insertAdjacentHTML("beforeend",`
+    <h3 style="margin-top:22px">What moved between 9 November and 10 December</h3>
+    <div class="tw" style="margin-top:10px"><table><thead><tr><th>Input</th><th class="num">9 Nov</th>
+      <th class="num">10 Dec</th><th>Effect</th></tr></thead><tbody>
+    ${[
+      ["RBA cash rate","4.85%, hiking","<strong>4.85%, HELD</strong>","🔄 Unanimous hold on 8 December, the first pause since August. The one condition that has blocked a trough all year has lifted. The cash-rate indicator rescores from 34 to 58."],
+      ["Drawdown from peak","−7.6%","<strong>−12.0%</strong>","Over half the entire 2014-19 decline (−21.6%), achieved in seven months rather than fifty-nine. Peak redated April → back to May."],
+      ["Annual price growth","+10.1%","<strong>−2.6%</strong>","🔄 Crossed over. The last indicator still flattering this market has turned negative."],
+      ["Monthly fall","−1.7% (Oct)","<strong>−2.5% (Nov)</strong>","October revised from −1.7% to −2.4%. Falls are still ACCELERATING — Cotality's Tim Lawless: 'little evidence the market is approaching a floor.' This is what keeps the bottom probability under 50."],
+      ["Headline CPI","3.5% (Jul, stale)","<strong>4.3% (Sep qtr)</strong>","✅ Refreshed, and worse than inferred. The real cash rate is now +0.55%, LESS restrictive than September's +0.85% — five hikes have not tightened policy in real terms."],
+      ["Perth listings","7,565 (13 Sep, stale)","<strong>9,684 (6 Dec)</strong>","✅ The model's worst input for two refreshes is fixed. +28% in twelve weeks. Listings are now 77% of the long-run average, which cleared one false-bottom condition."],
+      ["Sales volumes y/y","−18.8%","<strong>−30%</strong>","Turnover collapsing faster than prices."],
+      ["WA unemployment","4.2%, falling","<strong>4.5%, rising</strong>","🔄 Reversed after one month. WA shed 1.1% of its jobs in October, the sharpest fall in the country, though it remains the lowest-unemployment state. Mining-shock regime weight back from 25% to 40%."],
+      ["Bottom probability","40%","<strong>${Math.round(M.ensemble)}%</strong>","First reading in the 'approaching possible bottom' band (40–60)."],
+      ["Buying score","31","<strong>${Math.round(BS.total)}</strong>","Still Wait, but the two worst components — cycle position and choice of stock — improved sharply."],
+      ["Data confidence","63","<strong>${Math.round(DC.total)}</strong>","Fell below the 60 floor. Three inputs went stale (days on market, vendor discount, listings y/y) and three new conflicts were logged."]
+    ].map(([a,b,c,d])=>`<tr><td class="nm">${a}</td><td class="num">${b}</td><td class="num">${c}</td><td class="small">${d}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="critbox" style="margin-top:14px"><strong>The two findings that matter, and they conflict.</strong>
+      The RBA has stopped hiking and Perth is 12% below peak — both say the buying window is closer than at any point
+      this year. But the monthly falls are getting BIGGER, not smaller, and no market has ever bottomed while
+      accelerating downward. Hold both: the destination is clearer, the arrival is not imminent.</div>
+
     <h3 style="margin-top:22px">What moved between 18 September and 9 November</h3>
     <div class="tw" style="margin-top:10px"><table><thead><tr><th>Input</th><th class="num">18 Sep</th>
       <th class="num">9 Nov</th><th>Effect on the model</th></tr></thead><tbody>
@@ -2092,7 +2122,8 @@ function render3(){
       <td class="num">T${s.tier}</td><td class="small">${v.note}</td></tr>`;}).join("");
 
   $("#conflicts").innerHTML=`
-    <p class="note">Nine material disagreements were found. None was resolved by picking a favourite.</p>
+    <p class="note">Twelve material disagreements were found. None was resolved by picking a favourite, and three
+      remain unresolved.</p>
     ${[
       ["Perth price direction, August 2026",
        "REIWA: median house sale price <strong>+1.1%</strong> to $960,000. Cotality: Perth index <strong>−0.8%</strong>, median dwelling value $999,987.",
@@ -2118,10 +2149,18 @@ function render3(){
        "Cotality: <strong>26 days</strong> (September). A November secondary: <strong>35 days</strong>.",
        "Two months apart in a fast-deteriorating market, and probably different definitions of listing date. Both plausible; neither contradicts the other.",
        "<strong>Cotality's 26 used</strong> because it is traceable, which makes this input deliberately conservative — the real figure is probably worse for sellers and better for you.",1],
-      ["Perth median house price, October 2026",
-       "One October summary: <strong>$970,000</strong>, +0.5% m/m, +16.4% y/y. Another: <strong>≈$965,000</strong> for September.",
-       "Both describe REIWA's rolling 12-month median, which moves slowly; the two are about a month apart and differ by 0.5%.",
-       "<strong>$970,000 used.</strong> Single-source and unverified against REIWA directly. The gap is immaterial to every conclusion on this page.",1],
+      ["Perth's cycle peak — the date has moved twice",
+       "First reported <strong>May 2026</strong>; revised to <strong>April</strong>; now back to <strong>May</strong>.",
+       "Hedonic indices revise as late sales are processed, and near a turning point a month either way changes which is highest. Cotality also revised October's fall from −1.7% to −2.4% in the same release.",
+       "<strong>May adopted</strong>, matching the current statement. Worth noting for what it implies generally: this series moves under you, so a single month's reading should never carry a decision. The October revision was 0.7 percentage points — larger than most monthly changes.",1],
+      ["Perth house median — REIWA vs Cotality, November",
+       "REIWA rolling annual median: <strong>$965,000</strong>. Cotality house index value at 30 Nov: <strong>$945,565</strong>.",
+       "The familiar settlement-median-versus-index gap, now running about $20,000. REIWA's twelve-month window still contains the boom months of early 2026; Cotality's index does not.",
+       "<strong>Both retained</strong>, as before: the index drives the cycle model, the REIWA median drives the budget sections. The gap has NARROWED from roughly $55,000 in October as the boom months roll out of REIWA's window — expect REIWA's figure to fall faster from here.",1],
+      ["Entry-suburb medians — unresolved and now large",
+       "Armadale: <strong>$610,000</strong> (used on this page) vs <strong>$700,000</strong> (two newer aggregator guides). Midland: <strong>$636,000</strong> vs <strong>$710,000–$727,500</strong>.",
+       "Different periods, different sources, possibly suburb-versus-SA3 again. The newer figures also report +17% to +22% annual growth, which is a rolling annual median that has not yet registered the last seven months of falls.",
+       "<strong>UNRESOLVED, and the suburb layer was deliberately NOT refreshed.</strong> Picking between Tier-4 sources that disagree by $90,000 on the same suburb would add false precision, not information. The layer is now six months old and is flagged as indicative only throughout.",1],
       ["WA first home owner duty threshold — effective date",
        "WA Government: the $600,000 exemption and $800,000 concession ceiling apply <strong>from 7 May 2026</strong>. A broker-aggregator source dated the change <strong>28 July 2026</strong>.",
        "The 7 May date matches the 2026-27 WA Housing Taxation Package announcement; the July date has no primary corroboration.",
@@ -2181,7 +2220,7 @@ function render3(){
   $("#strategyPanel").innerHTML=`
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)">
     ${[
-      ["NOW","Mid-slowdown","Six months and −"+val("drawdown").toFixed(1)+"% past an April 2026 peak, falling 1.7% a month. Bottom probability "+Math.round(M.ensemble)+"%, up from 34% in September. False-bottom risk "+FB.lvl.l+"."],
+      ["NOW","Deep slowdown","Seven months and −"+val("drawdown").toFixed(1)+"% past a May 2026 peak; annual growth now "+pc(val("momY"))+". Bottom probability "+Math.round(M.ensemble)+"% — first reading in the 'approaching possible bottom' band, from 34% in September."],
       ["NEXT","Further, gentle falls","Listings building, sales −20%, RBA still tightening. Base case −9% to −12% peak to trough."],
       ["BOTTOM",qLab(T.lo)+" – "+qLab(T.hi),Math.round(T.acc*100)+"% of the distribution, centred "+qLab(T.mode)+". Tail into 2029-30 if WA's labour market cracks."],
       ["BUYING WINDOW","From the last RBA hike","Start inspecting when the RBA stops, not when it cuts. Historically you get 2–3 quarters of weak sentiment and strong negotiating power before prices turn."],
@@ -2194,9 +2233,11 @@ function render3(){
   $("#doWatchWait").innerHTML=`
     <div class="card g"><h4>🟢 What I would do</h4>
       <ol class="small" style="padding-left:17px;margin:8px 0 0;line-height:1.65">
-        <li><strong>Still not buy this quarter</strong>, but for a narrower reason than in September: buying score
-          ${Math.round(BS.total)}, and prices falling 1.7% a month. When the asset is getting cheaper that fast, a quarter's
-          patience is worth roughly 5% of the purchase price. That argument expires the moment the monthly falls shrink.</li>
+        <li><strong>Still not buy this quarter — but start inspecting seriously now.</strong> Buying score
+          ${Math.round(BS.total)} and prices falling 2.5% a month: a quarter's patience is currently worth about 7% of the
+          purchase price, which is more than any negotiating skill will get you. But the blocking condition has lifted —
+          the RBA has stopped — and the back-test says this model fires 3 to 13 months EARLY. Inspect through summer so
+          that you can move inside a fortnight when the monthly falls start shrinking.</li>
         <li><strong>Get finance-ready now anyway.</strong> Pre-approval, deposit consolidated, conveyancer chosen. The
           window this model points at opens on a rate decision, not on a schedule, and the back-test says the signal
           arrives 3–13 months <em>early</em>. You want to be able to act inside a fortnight.</li>
@@ -2216,9 +2257,11 @@ function render3(){
       </ol></div>
     <div class="card w"><h4>🟡 What I would watch</h4>
       <ul class="small" style="padding-left:17px;margin:8px 0 0;line-height:1.65">
-        <li><strong>The 8 December 2026 RBA decision.</strong> November was a 6–3 split with the tightening guidance
-          dropped. A hold on 8 December would be the clearest signal yet that the cycle is done — and on this model's own
-          arithmetic that is what pulls the trough into 2027 and lifts the buying score.</li>
+        <li><strong>The monthly Cotality print, above everything else.</strong> The sequence is −1.2%, −2.4%, −2.5%.
+          Your signal is not a positive month — it is the first month where the fall is materially SMALLER than the one
+          before. That flips the acceleration flag and, on this model's arithmetic, moves the bottom probability through 50.</li>
+        <li><strong>The 3 February 2027 RBA meeting, and the December-quarter CPI before it.</strong> CPI at 4.3% is why
+          Bullock will not rule out another hike. A CPI print back under 4% makes the December hold permanent.</li>
         <li><strong>REIWA weekly listings.</strong> The number to watch is not the level, it is the <em>rate of change</em>.
           When weekly listings stop rising for six to eight consecutive weeks, the supply side has turned.</li>
         <li><strong>Days on market past 35, vendor discounting past −5.5%.</strong> Those are the 2018-style readings that
