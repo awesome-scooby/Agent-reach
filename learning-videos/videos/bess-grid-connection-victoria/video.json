@@ -1,0 +1,41 @@
+{
+  "title": "BESS grid connection in Victoria",
+  "theme": "midnight",
+  "size": "9:16",
+  "voice": "af_heart",
+  "pace": 1.1,
+  "music": true,
+  "captions": "bold",
+  "transition": "push",
+  "cover": "hook@0.6",
+  "defaults": "0.6",
+  "watermark": false,
+  "heard": {
+    "S5.2.5": [
+      "5.2.5"
+    ],
+    "Koorangie": [
+      "coringy",
+      "koringy"
+    ],
+    "Terang": [
+      "tearing"
+    ],
+    "AusNet": [
+      "O's net",
+      "ozanet"
+    ],
+    "AEMO": [
+      "AEM"
+    ],
+    "Enquiry": [
+      "inquiry"
+    ],
+    "behaviour": [
+      "behavior"
+    ],
+    "Victoria's": [
+      "Victorious"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+1
+00:00:00,000 --> 00:00:03,490
+A big battery can be fully built
+and still wait to be switched on.
+
+2
+00:00:03,718 --> 00:00:05,568
+The hold up is often grid connection.
+
+3
+00:00:06,040 --> 00:00:07,810
+Here is how it works in Victoria.
+
+4
+00:00:08,818 --> 00:00:10,248
+Three groups are involved.
+
+5
+00:00:10,561 --> 00:00:12,131
+Since November 2025,
+
+6
+00:00:12,701 --> 00:00:16,071
+VicGrid runs Victoria's
+transmission connection process.
+
+7
+00:00:16,418 --> 00:00:20,208
+AusNet owns most of the lines and
+builds the physical connection.
+
+8
+00:00:20,501 --> 00:00:21,491
+AEMO,
+
+9
+00:00:22,061 --> 00:00:25,491
+the market operator, reviews the
+standards and registers the plant.
+
+10
+00:00:26,485 --> 00:00:28,015
+There are six main stages.
+
+11
+00:00:28,338 --> 00:00:31,168
+Enquiry: you ask where
+and how you can connect.
+
+12
+00:00:31,415 --> 00:00:32,225
+Application:
+
+13
+00:00:32,595 --> 00:00:34,125
+you send your design and models.
+
+14
+00:00:34,488 --> 00:00:37,298
+Contract: the network makes an offer,
+and you sign.
+
+15
+00:00:37,581 --> 00:00:38,411
+Construction.
+
+16
+00:00:38,699 --> 00:00:40,909
+Registration with AEMO.
+
+17
+00:00:41,136 --> 00:00:44,006
+Commissioning,
+tested step by step at hold points.
+
+18
+00:00:45,052 --> 00:00:49,322
+During the application, you agree
+generator performance standards, or GPS.
+
+19
+00:00:50,320 --> 00:00:53,350
+They are a promise about how
+your plant behaves on the grid.
+
+20
+00:00:53,602 --> 00:00:58,492
+They come from schedule S5.2.5 of
+the National Electricity Rules,
+
+21
+00:00:58,842 --> 00:01:00,912
+which has 16 technical clauses.
+
+22
+00:01:01,918 --> 00:01:03,888
+Three clauses come up again and again.
+
+23
+00:01:04,106 --> 00:01:07,376
+Reactive power:
+the battery helps hold the voltage steady.
+
+24
+00:01:07,608 --> 00:01:11,158
+Ride through: it stays online
+through a fault instead of tripping.
+
+25
+00:01:11,336 --> 00:01:12,586
+Active power control:
+
+26
+00:01:12,956 --> 00:01:15,066
+it follows the output target it is sent.
+
+27
+00:01:15,985 --> 00:01:17,495
+Each clause has three levels.
+
+28
+00:01:17,793 --> 00:01:18,943
+The automatic standard:
+
+29
+00:01:19,313 --> 00:01:22,383
+meet it, and the network cannot
+refuse you on that point.
+
+30
+00:01:22,635 --> 00:01:25,305
+The minimum standard:
+the lowest level allowed.
+
+31
+00:01:25,583 --> 00:01:31,353
+Many projects agree a negotiated level
+between the two, with advice from AEMO.
+
+32
+00:01:32,252 --> 00:01:35,022
+To prove it,
+you build computer models of the plant.
+
+33
+00:01:35,310 --> 00:01:40,000
+RMS models in PSS/E show
+the slower system behaviour.
+
+34
+00:01:40,392 --> 00:01:45,482
+EMT models in PSCAD show
+fast events in fine detail.
+
+35
+00:01:45,740 --> 00:01:47,670
+Both must match the real equipment.
+
+36
+00:01:48,652 --> 00:01:51,342
+The model data comes
+in two final packages.
+
+37
+00:01:51,710 --> 00:01:54,960
+R1 goes in at least three
+months before commissioning.
+
+38
+00:01:55,067 --> 00:01:57,437
+Then the plant is tested on the real grid.
+
+39
+00:01:57,710 --> 00:02:02,220
+R2, the validated models, is due
+within three months of the final tests.
+
+40
+00:02:03,218 --> 00:02:05,888
+So the grid connection
+engineer's work looks like this.
+
+41
+00:02:06,166 --> 00:02:08,696
+Run studies and fix the cases that fail.
+
+42
+00:02:08,963 --> 00:02:11,573
+Write the compliance report,
+clause by clause.
+
+43
+00:02:11,886 --> 00:02:16,116
+Answer questions from VicGrid,
+from AusNet, and from AEMO.
+
+44
+00:02:16,339 --> 00:02:18,249
+Plan and witness the commissioning tests.
+
+45
+00:02:19,352 --> 00:02:22,202
+One trend to watch is
+grid forming inverters.
+
+46
+00:02:22,385 --> 00:02:24,575
+They set voltage and frequency themselves,
+
+47
+00:02:25,005 --> 00:02:26,515
+instead of following the grid.
+
+48
+00:02:26,767 --> 00:02:29,817
+Victoria's Terang and
+Koorangie batteries use them.
+
+49
+00:02:30,652 --> 00:02:34,002
+Grid connection turns a built
+battery into a running one.
+
+50
+00:02:34,155 --> 00:02:38,585
+Learn the six stages, the GPS clauses,
+and both kinds of model.
+
