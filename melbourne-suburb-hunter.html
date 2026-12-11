@@ -1,0 +1,629 @@
+<title>Melbourne suburb hunter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A streaming-style browser for Melbourne suburbs where a 3-bedroom house or townhouse fits a 400k to 650k budget. Swipe rows of suburb posters, each drawn from its own ten-year price line, open a dossier with a predicted floor price, tune the ranking with sliders, check a listing for an offer range, and work through a weekly game plan. Built on Valuer-General quarterly medians.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday tool, used weekly, confident and calm
+   IDEA a streaming catalogue where every suburb is a title and the poster art is its own price history
+   PICTURE the top pick's horizon: ten years of VG medians climbing to the 2026 peak, then the forecast slide to a floor band
+   COLOUR bluestone night ground, tram green for action and "in range", status colours for verdicts, region hues only beside text
+   TYPE Barlow Condensed (tram destination blinds) for posters and figures + Barlow for text
+   LAYOUT laptop: sticky bar, hero picture full width with title in its quiet corner, then swipe rows; phone: title, picture, controls, rows */
+:root{color-scheme:dark;--bg:#0f1317;--s1:#161b21;--s2:#1e252d;--s3:#29313b;--line:#2f3842;--ink:#f1f3f5;--ink2:#b4bdc7;--ink3:#8a95a1;--go:#3db27a;--warn:#dda43a;--serious:#e0894a;--crit:#e0665c;--rN:#b3872a;--rW:#3e9ed4;--rSE:#d2653f;--rE:#c25f9c}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.nowrap{white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:20px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:"Barlow Condensed";font-weight:700;font-size:26px;color:var(--go);white-space:nowrap}
+.brand span{color:var(--ink);font-weight:600;font-size:18px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex:none;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:500;font-size:15px}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--s2)}
+.stamp{font-size:13px;color:var(--ink3);white-space:nowrap}
+.view[hidden]{display:none}
+.hero{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--s1),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.hero-copy{padding-block:22px 6px;display:grid;gap:10px;max-width:760px}
+.hero-copy h1{font-size:clamp(46px,7vw,76px);font-weight:700}
+.kicker{font-size:15px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--s2);font-size:14px;color:var(--ink);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.v-now{background:color-mix(in oklab,var(--go) 22%,var(--s2))}
+.v-floor{background:color-mix(in oklab,var(--warn) 22%,var(--s2))}
+.v-quartile{background:color-mix(in oklab,var(--serious) 22%,var(--s2))}
+.v-out{background:color-mix(in oklab,var(--crit) 22%,var(--s2))}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{min-height:clamp(260px,34vw,380px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px 18px;padding-block:6px 18px}
+.fact b{display:block;font-family:"Barlow Condensed";font-size:30px;font-weight:700;line-height:1.1}
+.fact span{font-size:14px;color:var(--ink2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:10px 18px;font-weight:600;background:var(--s3);min-height:44px}
+.btn.primary{background:var(--ink);color:#0f1317}
+.btn.go{background:var(--go);color:#06150d}
+.btn:hover{filter:brightness(1.12)}
+.pulse{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-block:1px solid var(--line)}
+.pulse div{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.pulse b{display:block;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.pulse span{font-size:13px;color:var(--ink2)}
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px 26px;padding-block:18px;border-bottom:1px solid var(--line)}
+.tune label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+.tune output{color:var(--ink);font-weight:600}
+.seg{display:flex;background:var(--s2);border-radius:8px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:6px;padding:7px 6px;min-height:38px;font-size:14px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--go);height:28px}
+.wts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 14px}
+.row{padding-block:18px 4px}
+.row-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.row-h h2{font-size:26px;font-weight:700}
+.row-h .small{flex:1}
+.nav2{display:flex;gap:6px}
+.nav2 button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--s1);font-size:18px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--s3) transparent}
+.rail:focus-visible{outline-offset:-2px}
+.card{scroll-snap-align:start;flex:0 0 clamp(210px,64vw,250px);background:var(--s1);border-radius:8px;overflow:hidden;border:1px solid var(--line);text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--ink3)}
+.art{position:relative;height:140px;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .nm{position:absolute;left:12px;bottom:8px;right:12px;font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:.95;text-shadow:0 2px 12px #000a}
+.art .px{position:absolute;right:10px;top:10px;background:#0f1317d9;border-radius:6px;padding:2px 8px;font-weight:600;font-size:15px}
+.art .rk{position:absolute;left:8px;top:2px;font-family:"Barlow Condensed";font-weight:700;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:2px #f1f3f5cc}
+.meta{padding:10px 12px 12px;display:grid;gap:6px}
+.meta .l1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.match{color:var(--go);font-weight:600;white-space:nowrap}
+.meta .l2{font-size:14px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--ink2);flex:1}
+.modal{position:fixed;inset:0;z-index:40;background:#05070acc;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 0 32px}
+.modal[hidden]{display:none}
+.sheet{background:var(--s1);width:min(980px,100%);border-radius:12px;border:1px solid var(--line);overflow:hidden;margin:0 max(2vw,8px)}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 6px;align-items:flex-start}
+.sheet-h h2{font-size:clamp(38px,6vw,56px);font-weight:700}
+.x{border:0;background:var(--s2);border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
+.sheet-b{padding:4px 20px 22px;display:grid;gap:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.panel{background:var(--s2);border-radius:10px;padding:14px 16px}
+.panel h3{font-size:21px;margin-bottom:8px}
+.why{display:grid;gap:8px}
+.why .wr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.why .tr{height:10px;background:var(--s3);border-radius:5px;overflow:hidden}
+.why .tr i{display:block;height:100%;background:var(--go);border-radius:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--ink2);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0}
+.flags{display:grid;gap:6px;margin:0;padding-left:18px}
+.sec{padding-block:24px}
+.sec>h1{font-size:clamp(34px,5vw,48px);font-weight:700;margin-bottom:6px}
+.lead{max-width:68ch;color:var(--ink2);margin:0 0 16px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.mapwrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.mapfig{min-height:min(78vw,640px)}
+#mapSide{align-self:start}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px 18px}
+.form label{display:grid;gap:5px;font-size:14px;color:var(--ink2)}
+.form input,.form select{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.rung{background:var(--s2);border-radius:10px;padding:12px 14px}
+.rung b{display:block;font-family:"Barlow Condensed";font-size:32px;font-weight:700}
+.rung span{font-size:14px;color:var(--ink2)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:16px}
+.step h3{font-size:24px;margin-bottom:4px}
+.step .when{color:var(--go);font-weight:600;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--go);flex:none}
+.check.done span{color:var(--ink3);text-decoration:line-through}
+.note{font-size:14px;color:var(--ink3);max-width:80ch}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:700px){.tabs{flex:1 1 100%;order:3}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stamp{display:none}.art{height:128px}.row-h .small{display:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<header class="bar"><div class="bar-in pad">
+  <div class="brand">Suburb hunter <span>Melbourne</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#browse">Browse</a><a href="#map">Map</a><a href="#land">Land + build</a>
+    <a href="#check">Check a listing</a><a href="#plan">Game plan</a><a href="#how">How it works</a>
+  </nav>
+  <div class="stamp">VG medians to Mar 2026 · market to Dec 2026</div>
+</div></header>
+
+<main>
+<section id="v-browse" class="view">
+  <div class="hero">
+    <div class="hero-copy pad" id="heroCopy"></div>
+    <div class="fig" id="heroFig"><svg aria-label="Price history and forecast for the top pick"></svg></div>
+    <div class="facts pad" id="heroFacts"></div>
+  </div>
+  <div class="pulse pad" id="pulse"></div>
+  <div class="tune pad" id="tune">
+    <label>Most you'll pay <output id="oBudget"></output><input type="range" id="budget" min="400000" max="700000" step="5000"></label>
+    <label>Furthest from the CBD (road km) <output id="oKm"></output><input type="range" id="maxKm" min="15" max="60" step="1"></label>
+    <div><div class="small" style="margin-bottom:4px">Property</div><div class="seg" id="segType" role="group" aria-label="Property type">
+      <button data-v="either">Either</button><button data-v="house">House</button><button data-v="townhouse">Townhouse</button></div></div>
+    <div><div class="small" style="margin-bottom:4px">Market path to the floor</div><div class="seg" id="segScen" role="group" aria-label="Market scenario">
+      <button data-v="bull">Shallow</button><button data-v="base">Base</button><button data-v="bear">Deep</button></div></div>
+    <div style="grid-column:1/-1"><div class="small" style="margin-bottom:6px">What matters to you — drag and watch every row re-rank</div>
+      <div class="wts" id="wts"></div></div>
+  </div>
+  <div id="rows"></div>
+  <p class="note pad" style="padding-block:10px 40px">Prices are Valuer-General quarterly medians (Jan–Mar 2026, Melbourne's local peak) rolled forward to today with the Cotality city index, then projected to a floor. Every projected figure is labelled. Not financial advice — verify a property's own sales history before you offer.</p>
+</section>
+
+<section id="v-map" class="view pad sec" hidden>
+  <h1>Where your money works</h1>
+  <p class="lead">Each dot is a suburb, coloured by what your budget does there. Freeways and the big employment precincts are drawn in. Tap a dot for the dossier. The layout is schematic: positions are approximate suburb centres, not survey boundaries.</p>
+  <div class="mapwrap">
+    <div><div class="fig mapfig" id="mapFig"><svg aria-label="Schematic map of Melbourne suburbs"></svg></div>
+      <div class="legend" id="mapLegend" style="margin-top:10px"></div></div>
+    <div class="panel" id="mapSide"></div>
+  </div>
+</section>
+
+<section id="v-land" class="view pad sec" hidden>
+  <h1>Land + build in the growth corridors</h1>
+  <p class="lead">Vacant-land medians from the Valuer-General, plus a build and site allowance you control. With separate land and build contracts, stamp duty applies to the land only — and for a first home buyer land under $600,000 attracts none.</p>
+  <div class="form" style="margin-bottom:16px">
+    <label>Build price, 3-bed single storey <output id="oBuild"></output><input type="range" id="build" min="220000" max="420000" step="5000"></label>
+    <label>Site costs, driveway, landscaping <output id="oSite"></output><input type="range" id="site" min="15000" max="80000" step="2500"></label>
+  </div>
+  <div class="scroll"><table id="landTable"></table></div>
+  <h2 class="cond" style="font-size:28px;margin:26px 0 8px">Packages builders are advertising now</h2>
+  <div class="scroll"><table id="pkgTable"></table></div>
+  <p class="note" style="margin-top:10px">Builder prices are advertised "from" figures, collected 11 Dec 2026, and often exclude site costs, upgrades and landscaping. Two sources were flagged stale by their own listing date and are marked. The build allowance above is an estimate, not a quote.</p>
+</section>
+
+<section id="v-check" class="view pad sec" hidden>
+  <h1>Check a listing</h1>
+  <p class="lead">Found something? Put it in. You get its position against the suburb and its predicted floor, an offer ladder, stamp duty and the questions to ask the agent.</p>
+  <form class="form" id="checkForm">
+    <label>Suburb<select id="cSub"></select></label>
+    <label>Type<select id="cType"><option value="house">House</option><option value="townhouse">Townhouse</option></select></label>
+    <label>Bedrooms<select id="cBeds"><option>2</option><option selected>3</option><option>4</option></select></label>
+    <label>Land size m² (houses)<input id="cLand" type="number" inputmode="numeric" placeholder="e.g. 450"></label>
+    <label>Asking price $<input id="cAsk" type="number" inputmode="numeric" value="620000"></label>
+    <label>Days on market<input id="cDom" type="number" inputmode="numeric" value="35"></label>
+    <label>Price reductions so far<select id="cDrops"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+    <label>Condition<select id="cCond"><option value="reno">Renovated</option><option value="avg" selected>Average</option><option value="work">Needs work</option></select></label>
+    <label>First home buyer?<select id="cFhb"><option value="1">Yes</option><option value="0">No</option></select></label>
+    <label>Deposit $<input id="cDep" type="number" inputmode="numeric" value="90000"></label>
+    <label>Mortgage rate %<input id="cRate" type="number" step="0.05" value="6.7"></label>
+    <div style="display:flex;align-items:end"><button class="btn go" type="submit" style="width:100%">Check it</button></div>
+  </form>
+  <div id="checkOut" style="margin-top:20px"></div>
+  <h2 class="cond" style="font-size:26px;margin:26px 0 6px">Recently checked</h2>
+  <div id="recent"></div>
+</section>
+
+<section id="v-plan" class="view pad sec" hidden>
+  <h1>Your game plan</h1>
+  <p class="lead" id="planLead"></p>
+  <div class="plan" id="planSteps"></div>
+  <h2 class="cond" style="font-size:30px;margin:30px 0 4px">Sunday ritual</h2>
+  <p class="lead" id="ritualLead"></p>
+  <div class="panel" id="ritual"></div>
+</section>
+
+<section id="v-how" class="view pad sec" hidden>
+  <h1>How the predictions work</h1>
+  <p class="lead">Change any assumption here and every price, floor and ranking in the app recalculates.</p>
+  <div class="form" id="assume" style="margin-bottom:18px"></div>
+  <div class="two" id="howBody"></div>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+const DATA = {"suburbs":[{"n":"Dallas","key":"DALLAS","r":"North","lat":-37.672,"lng":144.937,"hs":3,"hw":"M80 Ring Rd \u00b7 Hume Hwy","tr":"Craigieburn line (Broadmeadows)","km":15.9,"hub":"Somerton\u2013Campbellfield","hubKm":3.7,"h":[[519000,0],[561000,0],[590000,0],[640000,0],[620000,0]],"hSales":22,"hYoy":19.5,"u":[[452500,1],[450000,1],[475000,1],[504000,1],[561000,1]],"uSales":6,"l":null,"lSales":0,"ts":[321500,345000,430000,490000,451500,467500,526500,524500,510000,550000,591500],"cagr":0.0629,"sd":0.0927,"mdd":-0.0786},{"n":"Coolaroo","key":"COOLAROO","r":"North","lat":-37.655,"lng":144.928,"hs":3,"hw":"M80 Ring Rd \u00b7 Hume Fwy","tr":"Craigieburn line","km":17.9,"hub":"Somerton\u2013Campbellfield","hubKm":2.6,"h":[[601500,0],[601300,0],[630000,0],[662000,1],[660000,0]],"hSales":10,"hYoy":9.7,"u":null,"uSales":0,"l":null,"lSales":0,"ts":[302500,340000,451000,480000,441000,477000,500000,530000,530500,540000,623000],"cagr":0.0749,"sd":0.1085,"mdd":-0.0813},{"n":"Broadmeadows","key":"BROADMEADOWS","r":"North","lat":-37.682,"lng":144.918,"hs":3,"hw":"M80 Ring Rd","tr":"Craigieburn line","km":15.2,"hub":"Melbourne Airport\u2013Tullamarine","hubKm":5.2,"h":[[610000,0],[620000,0],[635000,0],[670000,0],[675000,0]],"hSales":28,"hYoy":10.7,"u":[[456000,0],[500500,0],[500000,0],[520000,0],[509500,0]],"uSales":34,"l":null,"lSales":0,"ts":[370000,416500,546000,575000,525500,551500,590000,600000,560000,585000,640000],"cagr":0.0563,"sd":0.1096,"mdd":-0.0861},{"n":"Meadow Heights","key":"MEADOW HEIGHTS","r":"North","lat":-37.651,"lng":144.918,"hs":3,"hw":"M80 Ring Rd \u00b7 Hume Fwy","tr":"Craigieburn line (Coolaroo)","km":18.5,"hub":"Somerton\u2013Campbellfield","hubKm":3.1,"h":[[645000,0],[670000,0],[680000,0],[700500,0],[675000,0]],"hSales":35,"hYoy":4.7,"u":[[497500,0],[481000,0],[523500,0],[515000,1],[600000,0]],"uSales":10,"l":null,"lSales":0,"ts":[350500,370000,451000,510000,474000,499000,557500,580000,561000,595000,670000],"cagr":0.0669,"sd":0.0837,"mdd":-0.0706},{"n":"Jacana","key":"JACANA","r":"North","lat":-37.687,"lng":144.913,"hs":3,"hw":"M80 Ring Rd","tr":"Craigieburn line","km":14.8,"hub":"Melbourne Airport\u2013Tullamarine","hubKm":4.7,"h":[[623500,0],[610000,1],[730000,1],[660000,1],[550000,1]],"hSales":3,"hYoy":-11.8,"u":[[576000,1],[570500,1],[550000,1],[592500,1],[495000,1]],"uSales":3,"l":null,"lSales":0,"ts":[375000,423000,571500,555000,512500,555000,626000,642500,593000,600000,648000],"cagr":0.0562,"sd":0.1263,"mdd":-0.1032},{"n":"Campbellfield","key":"CAMPBELLFIELD","r":"North","lat":-37.668,"lng":144.955,"hs":3,"hw":"M80 Ring Rd \u00b7 Hume Hwy","tr":"Upfield line","km":16.2,"hub":"Somerton\u2013Campbellfield","hubKm":3.1,"h":[[643000,0],[678500,0],[684000,0],[730000,0],[745000,1]],"hSales":9,"hYoy":15.9,"u":null,"uSales":0,"l":null,"lSales":0,"ts":[374500,420000,507000,550000,533000,537500,602500,605000,605000,620000,699500],"cagr":0.0645,"sd":0.0766,"mdd":-0.0309},{"n":"Roxburgh Park","key":"ROXBURGH PARK","r":"North","lat":-37.627,"lng":144.93,"hs":3,"hw":"Hume Fwy","tr":"Craigieburn line","km":21.0,"hub":"Somerton\u2013Campbellfield","hubKm":2.3,"h":[[685000,0],[683000,0],[711000,0],[735000,0],[741000,0]],"hSales":59,"hYoy":8.2,"u":[[517500,1],[505000,0],[467500,0],[545500,1],[512500,0]],"uSales":11,"l":null,"lSales":0,"ts":[400000,435000,515000,546000,543000,572500,615000,652000,632500,660000,701000],"cagr":0.0577,"sd":0.0568,"mdd":-0.0299},{"n":"Craigieburn","key":"CRAIGIEBURN","r":"North","lat":-37.6,"lng":144.942,"hs":3,"hw":"Hume Fwy","tr":"Craigieburn line","km":23.8,"hub":"Somerton\u2013Campbellfield","hubKm":4.5,"h":[[676500,0],[700000,0],[718000,0],[731000,0],[730000,0]],"hSales":270,"hYoy":7.9,"u":[[453500,0],[482500,0],[462500,0],[490500,0],[520000,0]],"uSales":61,"l":[[500000,0],[442500,1],[530000,0],[605000,0],[500000,1]],"lSales":3,"ts":[390000,425000,502500,546500,525000,560000,615000,660000,650000,660000,715000],"cagr":0.0625,"sd":0.0634,"mdd":-0.0393},{"n":"Mickleham","key":"MICKLEHAM","r":"North","lat":-37.56,"lng":144.905,"hs":2,"hw":"Mickleham Rd \u2192 Hume Fwy","tr":"None (bus)","km":28.7,"hub":"Merrifield (Mickleham)","hubKm":1.8,"h":[[685000,0],[700000,0],[700000,0],[721000,0],[696000,0]],"hSales":205,"hYoy":1.6,"u":[[597000,0],[624000,1],[620600,1],[606000,1],[594500,1]],"uSales":2,"l":[[395500,0],[386800,0],[408000,0],[422500,0],[365000,0]],"lSales":125,"ts":[390000,437000,500000,520000,525000,565000,623000,680000,680000,675000,700000],"cagr":0.0602,"sd":0.0531,"mdd":-0.0074},{"n":"Kalkallo","key":"KALKALLO","r":"North","lat":-37.535,"lng":144.946,"hs":3,"hw":"Hume Fwy","tr":"Seymour V/Line (Donnybrook)","km":31.0,"hub":"Merrifield (Mickleham)","hubKm":3.3,"h":[[630000,0],[635000,0],[610000,0],[658000,0],[667500,0]],"hSales":100,"hYoy":6.0,"u":null,"uSales":0,"l":[[371000,0],[360000,0],[376500,0],[345000,0],[360000,0]],"lSales":17,"ts":[180000,432500,529500,548000,535000,555000,602500,642000,630500,638500,633000],"cagr":0.134,"sd":0.4352,"mdd":-0.0237},{"n":"Donnybrook","key":"DONNYBROOK","r":"North","lat":-37.54,"lng":144.97,"hs":3,"hw":"Hume Fwy","tr":"Seymour V/Line","km":30.4,"hub":"Merrifield (Mickleham)","hubKm":4.5,"h":[[650200,0],[650000,0],[666000,0],[660500,0],[670000,0]],"hSales":135,"hYoy":3.0,"u":null,"uSales":0,"l":[[344000,0],[343000,0],[354000,0],[373500,0],[390000,0]],"lSales":120,"ts":[null,null,null,530000,540000,620000,600000,654000,650000,651000,655000],"cagr":null,"sd":0.0635,"mdd":-0.0323},{"n":"Beveridge","key":"BEVERIDGE","r":"North","lat":-37.475,"lng":144.99,"hs":3,"hw":"Hume Fwy","tr":"None (Wallan V/Line)","km":37.7,"hub":"Merrifield (Mickleham)","hubKm":11.1,"h":[[625000,0],[663500,0],[645000,0],[670000,0],[650000,0]],"hSales":92,"hYoy":4.0,"u":null,"uSales":0,"l":[[322300,0],[320300,0],[330000,0],[330000,0],[319000,0]],"lSales":77,"ts":[400000,430000,495000,540000,580000,531000,622000,650000,650000,675000,650000],"cagr":0.0497,"sd":0.079,"mdd":-0.0845},{"n":"Wallan","key":"WALLAN","r":"North","lat":-37.416,"lng":144.978,"hs":3,"hw":"Hume Fwy","tr":"Seymour V/Line","km":44.2,"hub":"Merrifield (Mickleham)","hubKm":16.7,"h":[[640000,0],[645000,0],[605000,0],[650000,0],[650000,0]],"hSales":61,"hYoy":1.6,"u":[[452500,1],[452000,1],[484300,0],[478500,1],[465000,0]],"uSales":11,"l":[[331000,1],[335000,0],[345000,0],[330000,0],[330000,0]],"lSales":14,"ts":[362000,375000,425000,490000,480000,520000,580000,625000,620000,627000,630000],"cagr":0.057,"sd":0.0624,"mdd":-0.0204},{"n":"Wollert","key":"WOLLERT","r":"North","lat":-37.6,"lng":145.03,"hs":2,"hw":"Craigieburn Rd \u2192 Hume Fwy","tr":"None (bus to Epping)","km":24.5,"hub":"Epping\u2013Cooper St","hubKm":4.7,"h":[[690000,0],[701300,0],[710000,0],[721000,0],[706500,0]],"hSales":198,"hYoy":2.4,"u":[[470000,0],[510000,0],[523500,0],[520000,0],[536300,0]],"uSales":14,"l":[[360000,0],[354000,0],[387000,0],[400000,0],[418000,0]],"lSales":82,"ts":[432000,460000,520000,538000,570000,572500,617000,695000,705000,690000,710000],"cagr":0.0509,"sd":0.05,"mdd":-0.0213},{"n":"Epping","key":"EPPING","r":"North","lat":-37.64,"lng":145.012,"hs":3,"hw":"M80 Ring Rd \u00b7 Hume Fwy","tr":"Mernda line","km":19.8,"hub":"Epping\u2013Cooper St","hubKm":1.7,"h":[[652000,0],[723000,0],[736000,0],[760000,0],[750000,0]],"hSales":91,"hYoy":15.0,"u":[[475000,0],[560000,0],[505000,0],[527000,0],[550000,0]],"uSales":26,"l":[[422500,1],[396000,1],[430000,1],[484000,1],[160800,0]],"lSales":110,"ts":[400000,455000,556500,600000,546000,577000,654000,675000,668000,682000,724000],"cagr":0.0611,"sd":0.0869,"mdd":-0.09},{"n":"Mernda","key":"MERNDA","r":"North","lat":-37.601,"lng":145.097,"hs":1,"hw":"Plenty Rd","tr":"Mernda line","km":26.4,"hub":"Epping\u2013Cooper St","hubKm":9.6,"h":[[730000,0],[725000,0],[730000,0],[750000,0],[748800,0]],"hSales":91,"hYoy":2.6,"u":[[400000,0],[509500,0],[607500,0],[425300,0],[466000,0]],"uSales":11,"l":[[402500,0],[370000,0],[431300,0],[430000,0],[320300,0]],"lSales":47,"ts":[410000,430000,525000,573500,552000,570000,670000,675000,670000,700000,730000],"cagr":0.0594,"sd":0.0806,"mdd":-0.0375},{"n":"Thomastown","key":"THOMASTOWN","r":"North","lat":-37.681,"lng":145.015,"hs":3,"hw":"M80 Ring Rd","tr":"Mernda line","km":15.4,"hub":"Thomastown","hubKm":1.4,"h":[[730000,0],[762500,0],[807000,0],[812500,0],[772500,0]],"hSales":67,"hYoy":5.8,"u":[[540300,0],[561000,0],[590000,0],[633000,0],[635000,0]],"uSales":45,"l":[[609000,1],[599000,1],[587000,0],[710500,1],[320300,1]],"lSales":8,"ts":[437000,493000,654000,636000,592000,620000,720000,710000,691000,720000,780000],"cagr":0.0596,"sd":0.1174,"mdd":-0.0948},{"n":"Lalor","key":"LALOR","r":"North","lat":-37.666,"lng":145.018,"hs":3,"hw":"M80 Ring Rd","tr":"Mernda line","km":17.1,"hub":"Thomastown","hubKm":2.4,"h":[[717500,0],[738000,0],[780000,0],[789300,0],[775000,0]],"hSales":62,"hYoy":8.0,"u":[[557500,0],[540500,0],[615000,0],[602500,0],[592000,0]],"uSales":19,"l":null,"lSales":0,"ts":[445000,499500,625500,625000,590000,623000,700000,700000,680500,700000,761000],"cagr":0.0551,"sd":0.0913,"mdd":-0.0568},{"n":"Sunbury","key":"SUNBURY","r":"North","lat":-37.578,"lng":144.727,"hs":3,"hw":"Calder Fwy","tr":"Sunbury line","km":33.4,"hub":"Melbourne Airport\u2013Tullamarine","hubKm":17.1,"h":[[675000,0],[677800,0],[700000,0],[740000,0],[737800,0]],"hSales":220,"hYoy":9.3,"u":[[508000,0],[510000,0],[512500,0],[510000,0],[530000,0]],"uSales":35,"l":[[355000,0],[360000,0],[385000,0],[397900,0],[385000,0]],"lSales":61,"ts":[370000,395000,492000,546000,533500,571000,645000,670000,660000,665000,700000],"cagr":0.0658,"sd":0.0795,"mdd":-0.0229},{"n":"Diggers Rest","key":"DIGGERS REST","r":"North","lat":-37.627,"lng":144.718,"hs":3,"hw":"Calder Fwy","tr":"Sunbury line","km":29.9,"hub":"Melbourne Airport\u2013Tullamarine","hubKm":14.3,"h":[[620000,0],[672500,0],[620000,0],[680000,0],[670000,0]],"hSales":41,"hYoy":8.1,"u":null,"uSales":0,"l":[[299000,0],[290000,0],[367500,0],[408000,0],[341000,0]],"lSales":19,"ts":[325000,360000,440500,500000,515000,560000,613000,657500,660000,655000,655000],"cagr":0.0726,"sd":0.0721,"mdd":-0.0076},{"n":"Melton","key":"MELTON","r":"West","lat":-37.683,"lng":144.585,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":36.3,"hub":"Ravenhall","hubKm":15.7,"h":[[490000,0],[510000,0],[548600,0],[577500,0],[565000,0]],"hSales":38,"hYoy":15.3,"u":[[378000,0],[400000,1],[419500,1],[435000,0],[465000,1]],"uSales":9,"l":null,"lSales":0,"ts":[255000,280500,369000,415000,385000,390000,455000,500000,470500,470000,525000],"cagr":0.0749,"sd":0.1158,"mdd":-0.0723},{"n":"Melton South","key":"MELTON SOUTH","r":"West","lat":-37.703,"lng":144.575,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":36.3,"hub":"Ravenhall","hubKm":15.4,"h":[[558800,0],[530000,0],[595000,0],[580000,0],[600000,0]],"hSales":62,"hYoy":7.4,"u":[[415000,0],[392500,0],[394000,0],[393000,0],[435000,0]],"uSales":16,"l":[[330000,0],[320000,0],[339000,0],[328000,0],[325000,0]],"lSales":11,"ts":[260000,276000,377000,417000,390000,420000,460000,515000,495000,515000,575000],"cagr":0.0826,"sd":0.1164,"mdd":-0.0647},{"n":"Melton West","key":"MELTON WEST","r":"West","lat":-37.68,"lng":144.555,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Melton)","km":38.8,"hub":"Ravenhall","hubKm":18.2,"h":[[545000,0],[563500,0],[610000,0],[647000,0],[615000,0]],"hSales":41,"hYoy":12.8,"u":[[467500,1],[368000,1],[419500,1],[523500,1],[456000,1]],"uSales":6,"l":null,"lSales":0,"ts":[295000,330000,409000,453000,428000,470000,515000,551000,550000,525000,600000],"cagr":0.0736,"sd":0.09,"mdd":-0.0552},{"n":"Kurunjang","key":"KURUNJANG","r":"West","lat":-37.668,"lng":144.598,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Melton)","km":36.0,"hub":"Ravenhall","hubKm":15.8,"h":[[542000,0],[551000,0],[600000,0],[610000,0],[625000,0]],"hSales":62,"hYoy":15.3,"u":[[470000,1],[391000,1],[510000,1],[440000,1],[445000,1]],"uSales":8,"l":null,"lSales":0,"ts":[289500,310000,370000,435000,420000,432000,485000,550000,520000,521500,579000],"cagr":0.0718,"sd":0.0865,"mdd":-0.0545},{"n":"Brookfield","key":"BROOKFIELD","r":"West","lat":-37.7,"lng":144.545,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Melton)","km":38.9,"hub":"Ravenhall","hubKm":18.0,"h":[[565000,0],[590000,0],[601000,0],[626300,0],[640000,0]],"hSales":51,"hYoy":13.3,"u":null,"uSales":0,"l":[[285000,1],[397000,1],[341900,1],[257500,0],[305000,0]],"lSales":10,"ts":[340000,360000,425000,491500,445000,500000,539000,570000,560000,550500,605000],"cagr":0.0593,"sd":0.0853,"mdd":-0.0946},{"n":"Harkness","key":"HARKNESS","r":"West","lat":-37.665,"lng":144.555,"hs":2,"hw":"Western Fwy (via Melton)","tr":"None (bus)","km":39.5,"hub":"Ravenhall","hubKm":19.0,"h":[[563000,0],[590000,0],[570000,0],[637000,0],[650000,0]],"hSales":78,"hYoy":15.5,"u":[[410000,1],[400000,1],[445000,0],[510000,1],[372500,1]],"uSales":6,"l":[[352000,1],[297500,1],[280000,1],[310000,1],[310000,0]],"lSales":0,"ts":[350000,360000,420000,485000,475000,490000,535000,595000,580000,570000,595000],"cagr":0.0545,"sd":0.0713,"mdd":-0.042},{"n":"Weir Views","key":"WEIR VIEWS","r":"West","lat":-37.72,"lng":144.56,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Melton)","km":36.9,"hub":"Ravenhall","hubKm":16.0,"h":[[565000,0],[566000,0],[615000,0],[597500,0],[635000,0]],"hSales":53,"hYoy":12.4,"u":null,"uSales":0,"l":[[373000,0],[320000,0],[387000,0],[369000,0],[375500,0]],"lSales":10,"ts":[389000,418000,440000,470000,465000,495500,525500,575000,560000,569500,590000],"cagr":0.0425,"sd":0.0388,"mdd":-0.0261},{"n":"Strathtulloh","key":"STRATHTULLOH","r":"West","lat":-37.725,"lng":144.59,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Cobblebank)","km":34.2,"hub":"Ravenhall","hubKm":13.3,"h":[[625000,0],[636500,0],[635000,0],[615000,0],[635000,0]],"hSales":49,"hYoy":1.6,"u":null,"uSales":0,"l":[[345000,0],[310000,0],[360000,0],[340000,0],[320000,0]],"lSales":30,"ts":[425000,430000,359000,425000,507500,522500,581000,597500,638000,629000,630000],"cagr":0.0401,"sd":0.1042,"mdd":-0.1651},{"n":"Thornhill Park","key":"THORNHILL PARK","r":"West","lat":-37.712,"lng":144.62,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Cobblebank)","km":32.2,"hub":"Ravenhall","hubKm":11.4,"h":[[610000,0],[612500,0],[620000,0],[608500,0],[635000,0]],"hSales":71,"hYoy":4.1,"u":null,"uSales":0,"l":[[550000,0],[359000,0],[304800,0],[302300,0],[330300,0]],"lSales":48,"ts":[null,441000,447000,578000,535000,540000,540000,590000,610000,595000,608500],"cagr":null,"sd":0.1047,"mdd":-0.0744},{"n":"Cobblebank","key":"COBBLEBANK","r":"West","lat":-37.712,"lng":144.605,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":33.4,"hub":"Ravenhall","hubKm":12.6,"h":[[629000,0],[602500,0],[625000,0],[647500,0],[633000,0]],"hSales":26,"hYoy":0.6,"u":null,"uSales":0,"l":[[286000,1],[420500,0],[279000,0],[320000,0],[314000,0]],"lSales":26,"ts":[318000,328000,374000,460000,480000,510000,565000,645000,646500,625000,626500],"cagr":0.0702,"sd":0.081,"mdd":-0.0333},{"n":"Rockbank","key":"ROCKBANK","r":"West","lat":-37.73,"lng":144.655,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":28.6,"hub":"Ravenhall","hubKm":7.8,"h":[[580000,0],[621500,0],[621500,0],[644000,0],[694800,0]],"hSales":38,"hYoy":19.8,"u":[[540000,1],[576500,1],[585000,1],[565000,1],[570500,1]],"uSales":5,"l":[[334000,0],[347000,0],[351000,0],[325000,0],[364000,0]],"lSales":11,"ts":[300000,347000,455000,500000,497000,465000,567500,620000,625000,635000,621000],"cagr":0.0755,"sd":0.119,"mdd":-0.07},{"n":"Aintree","key":"AINTREE","r":"West","lat":-37.715,"lng":144.675,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Rockbank)","km":27.6,"hub":"Ravenhall","hubKm":7.3,"h":[[688000,0],[749800,0],[705500,0],[725000,0],[713800,0]],"hSales":42,"hYoy":3.7,"u":null,"uSales":0,"l":[[455000,0],[430000,0],[399000,0],[378000,0],[497000,0]],"lSales":47,"ts":[595000,600000,571000,557500,575000,616000,645000,695500,689000,686000,720000],"cagr":0.0193,"sd":0.0421,"mdd":-0.0708},{"n":"Deanside","key":"DEANSIDE","r":"West","lat":-37.733,"lng":144.7,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line (Rockbank)","km":24.8,"hub":"Ravenhall","hubKm":4.3,"h":[[676000,0],[686500,0],[697000,0],[702000,0],[685000,0]],"hSales":71,"hYoy":1.3,"u":null,"uSales":0,"l":[[370000,0],[365000,0],[380100,0],[375000,0],[414500,0]],"lSales":84,"ts":[null,null,340000,456500,335000,499500,533500,585000,640000,665000,690000],"cagr":null,"sd":0.2246,"mdd":-0.2662},{"n":"Fraser Rise","key":"FRASER RISE","r":"West","lat":-37.705,"lng":144.718,"hs":2,"hw":"Plumpton Rd \u2192 Western Fwy","tr":"Ballarat V/Line (Caroline Springs)","km":24.7,"hub":"Ravenhall","hubKm":6.3,"h":[[699000,0],[700000,0],[680000,0],[698000,0],[698000,0]],"hSales":119,"hYoy":-0.1,"u":null,"uSales":0,"l":[[357300,0],[356500,0],[381500,0],[395000,0],[385000,0]],"lSales":81,"ts":[465000,483000,541000,615000,595000,622500,675000,717500,715000,705000,693000],"cagr":0.0407,"sd":0.0592,"mdd":-0.0341},{"n":"Caroline Springs","key":"CAROLINE SPRINGS","r":"West","lat":-37.74,"lng":144.74,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":21.2,"hub":"Ravenhall","hubKm":2.3,"h":[[750000,0],[750000,0],[790000,0],[835000,0],[797500,0]],"hSales":72,"hYoy":6.3,"u":[[460000,0],[500000,0],[550000,0],[485000,0],[515000,0]],"uSales":15,"l":null,"lSales":0,"ts":[480000,530000,611000,620000,620000,650000,720000,750000,730500,743500,789000],"cagr":0.051,"sd":0.0553,"mdd":-0.026},{"n":"Wyndham Vale","key":"WYNDHAM VALE","r":"West","lat":-37.893,"lng":144.63,"hs":3,"hw":"Princes Fwy","tr":"Geelong V/Line","km":30.5,"hub":"Werribee employment precinct","hubKm":5.3,"h":[[575000,0],[600800,0],[625000,0],[620000,0],[624000,0]],"hSales":158,"hYoy":8.5,"u":[[497500,0],[475000,0],[485000,0],[510000,0],[526000,0]],"uSales":11,"l":[[325500,0],[330000,0],[338000,0],[368000,0],[289800,0]],"lSales":30,"ts":[325000,365000,435500,474000,460500,480000,525000,580000,580500,585000,609000],"cagr":0.0648,"sd":0.0666,"mdd":-0.0285},{"n":"Manor Lakes","key":"MANOR LAKES","r":"West","lat":-37.875,"lng":144.58,"hs":3,"hw":"Princes Fwy","tr":"Geelong V/Line (Wyndham Vale)","km":34.3,"hub":"Werribee employment precinct","hubKm":9.8,"h":[[641500,0],[645000,0],[650000,0],[660000,0],[677500,0]],"hSales":82,"hYoy":5.6,"u":null,"uSales":0,"l":[[376000,0],[320000,0],[356300,0],[355000,0],[365000,0]],"lSales":41,"ts":[385000,417500,490000,526000,533000,570000,595500,645000,640000,639000,650000],"cagr":0.0538,"sd":0.0545,"mdd":-0.0093},{"n":"Werribee","key":"WERRIBEE","r":"West","lat":-37.9,"lng":144.662,"hs":3,"hw":"Princes Fwy","tr":"Werribee line","km":28.1,"hub":"Werribee employment precinct","hubKm":2.8,"h":[[603000,0],[644000,0],[651000,0],[680000,0],[682800,0]],"hSales":236,"hYoy":13.2,"u":[[452500,0],[440000,0],[456000,0],[485000,0],[495000,0]],"uSales":53,"l":[[357000,0],[349000,0],[364500,0],[375000,0],[369000,0]],"lSales":65,"ts":[335000,403000,470000,510000,500000,515500,570000,610000,610000,615000,650000],"cagr":0.0685,"sd":0.0722,"mdd":-0.0196},{"n":"Hoppers Crossing","key":"HOPPERS CROSSING","r":"West","lat":-37.882,"lng":144.7,"hs":3,"hw":"Princes Fwy","tr":"Werribee line","km":24.3,"hub":"Werribee employment precinct","hubKm":1.1,"h":[[620000,0],[660000,0],[685000,0],[700000,0],[720000,0]],"hSales":132,"hYoy":16.1,"u":[[438000,0],[450000,0],[483500,0],[500000,0],[450000,0]],"uSales":23,"l":null,"lSales":0,"ts":[366000,415000,516000,552000,526500,550000,585000,620000,615000,620000,670000],"cagr":0.0623,"sd":0.0804,"mdd":-0.0462},{"n":"Tarneit","key":"TARNEIT","r":"West","lat":-37.835,"lng":144.668,"hs":2,"hw":"Leakes Rd \u2192 Princes Fwy","tr":"Geelong V/Line","km":26.0,"hub":"Werribee employment precinct","hubKm":6.2,"h":[[651000,0],[670000,0],[675000,0],[675000,0],[670000,0]],"hSales":423,"hYoy":2.9,"u":[[440000,0],[480000,0],[495000,0],[457800,0],[485000,0]],"uSales":17,"l":[[356700,0],[368000,0],[365000,0],[375000,0],[415000,0]],"lSales":204,"ts":[400000,445000,515000,570000,550000,570000,601000,650000,652000,651000,670000],"cagr":0.0529,"sd":0.0598,"mdd":-0.0351},{"n":"Truganina","key":"TRUGANINA","r":"West","lat":-37.82,"lng":144.735,"hs":3,"hw":"M80 Ring Rd \u00b7 Princes Fwy","tr":"None (Williams Landing)","km":20.0,"hub":"Laverton North\u2013Truganina logistics","hubKm":2.1,"h":[[672500,0],[675000,0],[665000,0],[672000,0],[690000,0]],"hSales":218,"hYoy":2.6,"u":[[515000,1],[522000,0],[527500,0],[660000,0],[570000,1]],"uSales":9,"l":[[323500,0],[357800,0],[354000,0],[377500,0],[366000,0]],"lSales":81,"ts":[392000,430000,519500,570000,575000,580000,612000,650000,650000,650000,670000],"cagr":0.0551,"sd":0.0649,"mdd":0},{"n":"Laverton","key":"LAVERTON","r":"West","lat":-37.862,"lng":144.77,"hs":3,"hw":"Princes Fwy \u00b7 M80 Ring Rd","tr":"Werribee line","km":17.8,"hub":"Laverton North\u2013Truganina logistics","hubKm":3.8,"h":[[601000,0],[605000,0],[615000,0],[641000,0],[635000,0]],"hSales":22,"hYoy":5.7,"u":[[564000,0],[555000,0],[560000,0],[570000,0],[585000,0]],"uSales":19,"l":null,"lSales":0,"ts":[377500,429000,535000,579000,529000,560000,605000,610000,580000,590000,610000],"cagr":0.0492,"sd":0.0941,"mdd":-0.0864},{"n":"Altona Meadows","key":"ALTONA MEADOWS","r":"West","lat":-37.882,"lng":144.785,"hs":3,"hw":"Princes Fwy \u00b7 M80 Ring Rd","tr":"Werribee line (Laverton)","km":17.4,"hub":"Laverton North\u2013Truganina logistics","hubKm":6.4,"h":[[737000,0],[735000,0],[765000,0],[835500,0],[757500,0]],"hSales":22,"hYoy":2.8,"u":[[568800,1],[610000,1],[565000,1],[580000,0],[558000,1]],"uSales":3,"l":null,"lSales":0,"ts":[440000,495000,626500,631500,615000,640000,720000,740000,690000,716000,764000],"cagr":0.0567,"sd":0.0938,"mdd":-0.0676},{"n":"St Albans","key":"ST ALBANS","r":"West","lat":-37.745,"lng":144.8,"hs":3,"hw":"M80 Ring Rd","tr":"Sunbury line","km":16.2,"hub":"Ravenhall","hubKm":6.0,"h":[[650000,0],[680000,0],[720500,0],[730000,0],[743300,0]],"hSales":100,"hYoy":14.3,"u":[[540000,0],[542000,0],[535000,0],[560000,0],[537000,0]],"uSales":49,"l":null,"lSales":0,"ts":[428000,500000,610000,626500,594000,600000,675000,682000,645000,652000,700000],"cagr":0.0504,"sd":0.0915,"mdd":-0.0543},{"n":"Kings Park","key":"KINGS PARK","r":"West","lat":-37.735,"lng":144.775,"hs":2,"hw":"M80 Ring Rd (via St Albans)","tr":"Sunbury line (Watergardens)","km":18.7,"hub":"Ravenhall","hubKm":4.5,"h":[[620000,0],[652500,0],[662500,0],[669000,0],[680000,0]],"hSales":17,"hYoy":9.7,"u":null,"uSales":0,"l":null,"lSales":0,"ts":[355000,415000,532500,550000,510000,550000,600000,630000,599500,615500,650000],"cagr":0.0624,"sd":0.1021,"mdd":-0.0727},{"n":"Albanvale","key":"ALBANVALE","r":"West","lat":-37.745,"lng":144.77,"hs":3,"hw":"M80 Ring Rd","tr":"Sunbury line (Ginifer)","km":18.6,"hub":"Ravenhall","hubKm":3.5,"h":[[625000,0],[650500,0],[663000,0],[700800,0],[715000,0]],"hSales":15,"hYoy":14.4,"u":null,"uSales":0,"l":null,"lSales":0,"ts":[345000,439500,526500,546000,512000,545000,610000,600000,595000,613000,655500],"cagr":0.0663,"sd":0.1023,"mdd":-0.0623},{"n":"Delahey","key":"DELAHEY","r":"West","lat":-37.722,"lng":144.778,"hs":2,"hw":"Calder Fwy","tr":"Sunbury line (Keilor Plains)","km":19.2,"hub":"Ravenhall","hubKm":5.7,"h":[[671000,0],[689000,0],[753800,0],[750000,0],[741000,0]],"hSales":17,"hYoy":10.4,"u":[[593500,1],[560000,1],[620000,1],[580000,1],[573800,1]],"uSales":2,"l":null,"lSales":0,"ts":[400000,458000,545000,575000,530000,575000,645000,650000,639000,642500,720000],"cagr":0.0605,"sd":0.0836,"mdd":-0.0783},{"n":"Deer Park","key":"DEER PARK","r":"West","lat":-37.77,"lng":144.77,"hs":3,"hw":"Western Fwy \u00b7 M80 Ring Rd","tr":"Ballarat V/Line","km":17.6,"hub":"Derrimut","hubKm":2.8,"h":[[671000,0],[680000,0],[680500,0],[711000,0],[714000,0]],"hSales":43,"hYoy":6.4,"u":[[515000,1],[551500,0],[570000,0],[536000,1],[575500,0]],"uSales":10,"l":null,"lSales":0,"ts":[390000,441000,552500,580000,550000,580000,630000,635000,640000,657500,692500],"cagr":0.0591,"sd":0.083,"mdd":-0.0517},{"n":"Ardeer","key":"ARDEER","r":"West","lat":-37.777,"lng":144.8,"hs":3,"hw":"Western Fwy","tr":"Ballarat V/Line","km":14.9,"hub":"Derrimut","hubKm":3.3,"h":[[695000,0],[740000,0],[679000,0],[711000,0],[745000,0]],"hSales":15,"hYoy":7.2,"u":[[557500,1],[600000,1],[545000,1],[570000,1],[600000,1]],"uSales":5,"l":null,"lSales":0,"ts":[381500,517500,595000,629000,572000,615000,719000,682000,628500,677500,705000],"cagr":0.0633,"sd":0.1341,"mdd":-0.1259},{"n":"Sunshine North","key":"SUNSHINE NORTH","r":"West","lat":-37.77,"lng":144.83,"hs":3,"hw":"Western Fwy \u00b7 M80 Ring Rd","tr":"Sunbury line (Sunshine)","km":12.7,"hub":"Sunshine\u2013Brooklyn","hubKm":4.1,"h":[[720000,0],[755000,0],[803000,0],[780000,0],[761500,0]],"hSales":32,"hYoy":5.8,"u":[[641000,0],[455000,0],[600000,0],[705000,0],[649000,0]],"uSales":18,"l":[[300000,1],[576000,1],[615000,0],[595000,1],[618500,1]],"lSales":4,"ts":[495000,560000,653000,673500,647000,688000,700000,750000,722500,730000,776000],"cagr":0.046,"sd":0.0661,"mdd":-0.0393},{"n":"Braybrook","key":"BRAYBROOK","r":"West","lat":-37.785,"lng":144.855,"hs":3,"hw":"Western Fwy","tr":"Sunbury line (Tottenham)","km":10.0,"hub":"Sunshine\u2013Brooklyn","hubKm":2.4,"h":[[772500,0],[739000,0],[750000,0],[790000,0],[752500,0]],"hSales":26,"hYoy":-2.6,"u":[[637500,0],[651300,0],[625500,0],[610000,0],[745000,0]],"uSales":31,"l":null,"lSales":0,"ts":[550000,629000,665000,728500,646500,669500,739500,794500,720000,732500,760000],"cagr":0.0329,"sd":0.0823,"mdd":-0.1126},{"n":"Doveton","key":"DOVETON","r":"South-East","lat":-37.99,"lng":145.24,"hs":3,"hw":"Monash Fwy \u00b7 EastLink","tr":"Pakenham line (Hallam)","km":31.2,"hub":"Hallam\u2013Lyndhurst","hubKm":3.6,"h":[[610000,0],[628000,0],[633000,0],[665000,0],[660000,0]],"hSales":40,"hYoy":8.2,"u":[[530000,0],[565000,0],[565000,0],[580000,0],[600000,0]],"uSales":25,"l":null,"lSales":0,"ts":[348000,405000,490000,543500,472000,500000,579000,625000,570000,604000,631500],"cagr":0.0614,"sd":0.1075,"mdd":-0.1316},{"n":"Eumemmerring","key":"EUMEMMERRING","r":"South-East","lat":-37.997,"lng":145.252,"hs":3,"hw":"Monash Fwy","tr":"Pakenham line (Hallam)","km":32.5,"hub":"Hallam\u2013Lyndhurst","hubKm":2.6,"h":[[690000,1],[720000,1],[740000,1],[731500,1],[550000,1]],"hSales":2,"hYoy":-20.3,"u":[[577500,1],[607500,0],[532500,0],[606000,0],[601300,1]],"uSales":6,"l":null,"lSales":0,"ts":[408500,450500,517500,622000,540000,550000,628000,750500,645000,645000,725000],"cagr":0.059,"sd":0.1251,"mdd":-0.1406},{"n":"Dandenong","key":"DANDENONG","r":"South-East","lat":-37.987,"lng":145.215,"hs":3,"hw":"Monash Fwy \u00b7 EastLink","tr":"Pakenham + Cranbourne lines","km":29.3,"hub":"Dandenong South","hubKm":3.9,"h":[[726000,0],[762500,0],[777500,0],[761500,0],[780000,0]],"hSales":39,"hYoy":7.4,"u":[[400000,0],[460000,0],[485600,0],[471300,0],[510000,0]],"uSales":145,"l":[[867500,1],[350000,1],[919500,1],[919500,0],[580000,1]],"lSales":1,"ts":[485000,555500,620000,640000,601000,630000,700000,740000,693000,710000,752500],"cagr":0.0449,"sd":0.0695,"mdd":-0.0635},{"n":"Hallam","key":"HALLAM","r":"South-East","lat":-38.005,"lng":145.27,"hs":3,"hw":"Monash Fwy","tr":"Pakenham line","km":34.3,"hub":"Hallam\u2013Lyndhurst","hubKm":2.1,"h":[[752500,0],[740000,0],[792500,0],[830000,0],[805000,0]],"hSales":22,"hYoy":7.0,"u":[[502500,1],[595000,1],[646100,0],[630000,0],[600000,0]],"uSales":12,"l":null,"lSales":0,"ts":[424000,455000,580000,630000,550000,600000,700000,720000,720000,751000,790000],"cagr":0.0642,"sd":0.1046,"mdd":-0.127},{"n":"Noble Park","key":"NOBLE PARK","r":"South-East","lat":-37.968,"lng":145.175,"hs":3,"hw":"Monash Fwy \u00b7 EastLink","tr":"Pakenham line","km":25.3,"hub":"Dandenong South","hubKm":6.2,"h":[[785000,0],[820000,0],[831000,0],[847000,0],[830000,0]],"hSales":45,"hYoy":5.7,"u":[[538900,0],[600000,0],[580000,0],[580000,0],[632500,0]],"uSales":78,"l":null,"lSales":0,"ts":[510000,600000,680000,680000,625500,675000,751000,753500,732000,780000,830000],"cagr":0.0499,"sd":0.0788,"mdd":-0.0801},{"n":"Springvale","key":"SPRINGVALE","r":"South-East","lat":-37.95,"lng":145.152,"hs":2,"hw":"Springvale Rd \u2192 Monash Fwy","tr":"Pakenham line","km":22.5,"hub":"Braeside\u2013Moorabbin","hubKm":5.8,"h":[[860000,0],[911500,0],[950000,0],[972000,0],[950000,0]],"hSales":23,"hYoy":10.5,"u":[[628500,0],[625000,0],[615000,0],[680000,0],[437500,0]],"uSales":24,"l":null,"lSales":0,"ts":[629500,685000,750000,780000,746500,782500,853000,886500,870000,850000,945000],"cagr":0.0415,"sd":0.055,"mdd":-0.0429},{"n":"Hampton Park","key":"HAMPTON PARK","r":"South-East","lat":-38.035,"lng":145.262,"hs":2,"hw":"Western Port Hwy \u2192 Monash Fwy","tr":"Cranbourne line (Lynbrook)","km":36.0,"hub":"Hallam\u2013Lyndhurst","hubKm":1.8,"h":[[660000,0],[675000,0],[720000,0],[735000,0],[730000,0]],"hSales":85,"hYoy":10.6,"u":[[572900,0],[560500,0],[588500,0],[595000,0],[620000,0]],"uSales":25,"l":[[395000,1],[423300,0],[494000,1],[483500,1],[487000,1]],"lSales":8,"ts":[370000,410000,505000,550000,501500,539000,620000,660000,644000,675000,700000],"cagr":0.0658,"sd":0.0881,"mdd":-0.0882},{"n":"Narre Warren","key":"NARRE WARREN","r":"South-East","lat":-38.028,"lng":145.302,"hs":3,"hw":"Monash Fwy","tr":"Pakenham line","km":38.1,"hub":"Hallam\u2013Lyndhurst","hubKm":4.2,"h":[[755500,0],[790000,0],[802000,0],[835800,0],[800000,0]],"hSales":100,"hYoy":5.9,"u":[[601500,0],[610000,0],[605500,0],[651000,0],[605000,0]],"uSales":26,"l":null,"lSales":0,"ts":[430000,487000,590000,614000,587000,610000,700000,740000,727000,750000,799500],"cagr":0.064,"sd":0.0774,"mdd":-0.044},{"n":"Cranbourne","key":"CRANBOURNE","r":"South-East","lat":-38.1,"lng":145.283,"hs":1,"hw":"South Gippsland Hwy","tr":"Cranbourne line","km":42.4,"hub":"Hallam\u2013Lyndhurst","hubKm":9.2,"h":[[659300,0],[710000,0],[715000,0],[718000,0],[737500,0]],"hSales":90,"hYoy":11.9,"u":[[514000,0],[495000,0],[540000,0],[544800,0],[537500,0]],"uSales":28,"l":[[261400,1],[274700,1],[261400,1],[478200,1],[478200,0]],"lSales":0,"ts":[360000,406000,510000,540000,500000,510000,618000,660000,655000,660000,700000],"cagr":0.0688,"sd":0.1008,"mdd":-0.0741},{"n":"Cranbourne West","key":"CRANBOURNE WEST","r":"South-East","lat":-38.102,"lng":145.255,"hs":2,"hw":"Western Port Hwy","tr":"Cranbourne line","km":41.0,"hub":"Carrum Downs\u2013Seaford","hubKm":7.7,"h":[[700000,0],[700000,0],[725000,0],[740000,0],[760000,0]],"hSales":79,"hYoy":8.6,"u":[[522500,1],[492500,1],[575000,0],[540000,1],[545500,0]],"uSales":13,"l":[[409000,0],[389000,0],[422300,0],[185500,0],[374900,0]],"lSales":10,"ts":[350000,410000,510500,540000,508000,510000,600000,680000,660000,683500,715000],"cagr":0.074,"sd":0.0992,"mdd":-0.0593},{"n":"Cranbourne East","key":"CRANBOURNE EAST","r":"South-East","lat":-38.112,"lng":145.31,"hs":1,"hw":"South Gippsland Hwy","tr":"Cranbourne line","km":45.0,"hub":"Hallam\u2013Lyndhurst","hubKm":11.3,"h":[[713500,0],[730000,0],[745000,0],[755000,0],[765000,0]],"hSales":97,"hYoy":7.2,"u":[[582500,1],[525000,1],[562500,1],[540000,1],[550000,1]],"uSales":5,"l":[[385000,0],[373500,0],[437000,0],[432500,0],[376400,0]],"lSales":16,"ts":[437000,460000,535000,574500,567000,590000,670000,720000,708000,715000,740000],"cagr":0.0541,"sd":0.059,"mdd":-0.0167},{"n":"Clyde","key":"CLYDE","r":"South-East","lat":-38.13,"lng":145.335,"hs":1,"hw":"Ballarto Rd","tr":"None (bus)","km":48.0,"hub":"Pakenham employment","hubKm":12.4,"h":[[675000,0],[700000,0],[705000,0],[725000,0],[737500,0]],"hSales":153,"hYoy":9.3,"u":null,"uSales":0,"l":[[380000,0],[378000,0],[410000,0],[346000,0],[328000,0]],"lSales":78,"ts":[397000,435000,430000,505000,542500,572000,613000,680000,675500,695000,705000],"cagr":0.0591,"sd":0.0575,"mdd":-0.0115},{"n":"Pakenham","key":"PAKENHAM","r":"South-East","lat":-38.075,"lng":145.48,"hs":3,"hw":"Princes Fwy","tr":"Pakenham line","km":53.8,"hub":"Pakenham employment","hubKm":2.3,"h":[[670000,0],[694000,0],[709000,0],[725000,0],[725000,0]],"hSales":230,"hYoy":8.2,"u":[[490000,0],[513800,0],[540100,0],[550000,0],[566300,0]],"uSales":48,"l":[[381000,0],[393900,0],[395500,0],[400000,0],[417000,0]],"lSales":37,"ts":[367000,400000,470000,520000,485000,525000,600000,652000,640000,655500,700000],"cagr":0.0667,"sd":0.0725,"mdd":-0.0673},{"n":"Officer","key":"OFFICER","r":"South-East","lat":-38.06,"lng":145.41,"hs":3,"hw":"Princes Fwy","tr":"Pakenham line","km":47.8,"hub":"Pakenham employment","hubKm":4.1,"h":[[730000,0],[750000,0],[763500,0],[771000,0],[751000,0]],"hSales":136,"hYoy":2.9,"u":[[547800,1],[529000,0],[580500,1],[552500,1],[670000,1]],"uSales":9,"l":[[467500,0],[462000,0],[461800,0],[471500,0],[471000,0]],"lSales":86,"ts":[375000,440000,480000,546000,540000,570000,649500,700000,726000,718000,760000],"cagr":0.0732,"sd":0.0622,"mdd":-0.011},{"n":"Frankston North","key":"FRANKSTON NORTH","r":"South-East","lat":-38.122,"lng":145.15,"hs":3,"hw":"EastLink \u00b7 Peninsula Link","tr":"Frankston line (Kananook)","km":38.0,"hub":"Carrum Downs\u2013Seaford","hubKm":4.5,"h":[[625000,0],[670000,0],[700000,0],[738500,0],[706500,0]],"hSales":36,"hYoy":13.0,"u":null,"uSales":0,"l":null,"lSales":0,"ts":[297000,352000,470000,502000,423000,450000,580000,610000,574000,595000,682500],"cagr":0.0868,"sd":0.1493,"mdd":-0.1574},{"n":"Frankston","key":"FRANKSTON","r":"South-East","lat":-38.145,"lng":145.125,"hs":3,"hw":"EastLink \u00b7 Peninsula Link","tr":"Frankston line","km":39.5,"hub":"Carrum Downs\u2013Seaford","hubKm":7.7,"h":[[750000,0],[810000,0],[850000,0],[882500,0],[881000,0]],"hSales":126,"hYoy":17.5,"u":[[560000,0],[557500,0],[565600,0],[620000,0],[600000,0]],"uSales":111,"l":null,"lSales":0,"ts":[426000,474000,600000,605000,581000,621500,750000,764500,737000,740000,827000],"cagr":0.0686,"sd":0.1028,"mdd":-0.0397},{"n":"Carrum Downs","key":"CARRUM DOWNS","r":"South-East","lat":-38.098,"lng":145.18,"hs":3,"hw":"EastLink","tr":"None (bus)","km":36.9,"hub":"Carrum Downs\u2013Seaford","hubKm":1.7,"h":[[745000,0],[775000,0],[807500,0],[843500,0],[840000,0]],"hSales":77,"hYoy":12.8,"u":[[607000,0],[609000,0],[640000,0],[642500,0],[705000,0]],"uSales":46,"l":null,"lSales":0,"ts":[370000,430000,525000,575000,537000,575000,665000,705000,695000,715500,790000],"cagr":0.0788,"sd":0.086,"mdd":-0.0661},{"n":"Bayswater North","key":"BAYSWATER NORTH","r":"East","lat":-37.825,"lng":145.285,"hs":3,"hw":"EastLink","tr":"Belgrave line (Bayswater)","km":28.3,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":5.0,"h":[[910000,0],[920000,0],[910500,0],[947600,0],[920000,0]],"hSales":17,"hYoy":1.1,"u":[[646000,0],[690000,0],[702000,0],[656000,0],[660000,0]],"uSales":16,"l":null,"lSales":0,"ts":[580000,628000,737500,713000,695000,734500,855500,869500,843000,899000,929500],"cagr":0.0483,"sd":0.0749,"mdd":-0.0576},{"n":"Boronia","key":"BORONIA","r":"East","lat":-37.862,"lng":145.285,"hs":2,"hw":"Burwood Hwy \u2192 EastLink","tr":"Belgrave line","km":28.8,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":3.1,"h":[[861000,0],[860900,0],[907500,0],[923000,0],[884000,0]],"hSales":48,"hYoy":2.7,"u":[[645000,0],[680000,0],[715000,0],[720000,0],[717500,0]],"uSales":68,"l":null,"lSales":0,"ts":[592500,648500,735000,742500,680000,715000,845000,829000,855000,850000,890000],"cagr":0.0415,"sd":0.0773,"mdd":-0.0842},{"n":"Croydon","key":"CROYDON","r":"East","lat":-37.795,"lng":145.282,"hs":2,"hw":"Maroondah Hwy \u2192 EastLink","tr":"Lilydale line","km":28.1,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":7.8,"h":[[900000,0],[885000,0],[1001500,0],[985000,0],[930000,0]],"hSales":67,"hYoy":3.3,"u":[[720000,0],[683500,0],[760000,0],[765000,0],[730000,0]],"uSales":84,"l":null,"lSales":0,"ts":[605000,695000,809000,792500,735000,785000,920000,900000,918000,923000,966000],"cagr":0.0479,"sd":0.0856,"mdd":-0.0915},{"n":"Ringwood","key":"RINGWOOD","r":"East","lat":-37.815,"lng":145.23,"hs":3,"hw":"EastLink \u00b7 Maroondah Hwy","tr":"Belgrave + Lilydale lines","km":23.4,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":5.3,"h":[[1085300,0],[1020000,0],[1057500,0],[1059400,0],[1054500,0]],"hSales":29,"hYoy":-2.8,"u":[[600000,0],[625000,0],[665500,0],[663000,0],[615000,0]],"uSales":77,"l":null,"lSales":0,"ts":[777500,837500,910500,896500,801000,900000,1018000,1040500,999500,1025000,1059500],"cagr":0.0314,"sd":0.0745,"mdd":-0.1203},{"n":"Kilsyth","key":"KILSYTH","r":"East","lat":-37.805,"lng":145.315,"hs":2,"hw":"Canterbury Rd \u2192 EastLink","tr":"None (bus)","km":30.9,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":8.4,"h":[[790000,0],[837500,0],[828200,0],[870000,0],[877000,0]],"hSales":34,"hYoy":11.0,"u":[[732500,0],[720000,0],[740000,0],[750000,0],[777500,0]],"uSales":40,"l":[[400000,1],[280000,1],[555500,1],[555500,0],[555500,0]],"lSales":0,"ts":[548500,620000,698500,685500,645000,677500,781000,841500,810000,815000,828000],"cagr":0.042,"sd":0.075,"mdd":-0.0766},{"n":"Lilydale","key":"LILYDALE","r":"East","lat":-37.757,"lng":145.35,"hs":1,"hw":"Maroondah Hwy","tr":"Lilydale line","km":34.6,"hub":"Bayswater\u2013Knoxfield\u2013Scoresby","hubKm":14.4,"h":[[870500,0],[958800,0],[970000,0],[931500,0],[955300,0]],"hSales":40,"hYoy":9.7,"u":[[622500,0],[620000,0],[644000,0],[610000,0],[617500,0]],"uSales":64,"l":[[525000,1],[812500,1],[509300,1],[665000,1],[720000,1]],"lSales":5,"ts":[534000,633500,710500,705000,675500,709000,840000,860000,925000,862500,922000],"cagr":0.0561,"sd":0.0871,"mdd":-0.0676}],"hubs":[{"n":"Laverton North\u2013Truganina logistics","lat":-37.83,"lng":144.755},{"n":"Derrimut","lat":-37.795,"lng":144.77},{"n":"Sunshine\u2013Brooklyn","lat":-37.805,"lng":144.845},{"n":"Ravenhall","lat":-37.76,"lng":144.735},{"n":"Werribee employment precinct","lat":-37.888,"lng":144.69},{"n":"Melbourne Airport\u2013Tullamarine","lat":-37.69,"lng":144.86},{"n":"Somerton\u2013Campbellfield","lat":-37.64,"lng":144.95},{"n":"Merrifield (Mickleham)","lat":-37.56,"lng":144.925},{"n":"Epping\u2013Cooper St","lat":-37.632,"lng":144.995},{"n":"Thomastown","lat":-37.685,"lng":145.03},{"n":"Dandenong South","lat":-38.02,"lng":145.2},{"n":"Carrum Downs\u2013Seaford","lat":-38.085,"lng":145.17},{"n":"Braeside\u2013Moorabbin","lat":-37.99,"lng":145.11},{"n":"Hallam\u2013Lyndhurst","lat":-38.02,"lng":145.255},{"n":"Pakenham employment","lat":-38.07,"lng":145.455},{"n":"Bayswater\u2013Knoxfield\u2013Scoresby","lat":-37.86,"lng":145.25},{"n":"Fishermans Bend\u2013Port Melbourne","lat":-37.83,"lng":144.92}],"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025]};
+const SUBS = DATA.suburbs, HUBS = DATA.hubs, YEARS = DATA.years;
+const MKT = {from2022:-8.9, nov:-0.9, yoy:-8.6, dwelling:767581, sales:-31, rba:4.85, vicU:5.4, vac:1.7, cpi:4.3};
+const SC = {bull:{fall:11,when:"Apr–Jun 2027",m:5,label:"Shallow"},base:{fall:15,when:"Jul–Sep 2027",m:9,label:"Base"},bear:{fall:21,when:"Jan–Jun 2028",m:15,label:"Deep"}};
+const RCOL = {"North":"var(--rN)","West":"var(--rW)","South-East":"var(--rSE)","East":"var(--rE)"};
+const VCOL = {now:"var(--go)",floor:"var(--warn)",quartile:"var(--serious)",out:"var(--crit)"};
+const VTXT = {now:"In budget now",floor:"Yours at the floor",quartile:"Entry stock only",out:"Out of reach"};
+const WLAB = {loan:"Small loan",growth:"Growth record",jobs:"Jobs hub nearby",road:"Freeway access",commute:"Short commute"};
+const DEF = {budget:650000,maxKm:35,type:"either",scen:"base",w:{loan:30,growth:20,jobs:20,road:15,commute:15},fallSoFar:9,thPrem:15,thShare:80,entry:12,build:300000,site:35000,list:[],checks:[],ritual:{}};
+let S = JSON.parse(JSON.stringify(DEF));
+try{const saved=JSON.parse(localStorage.getItem("hunter.v1")||"null"); if(saved) S=Object.assign(S,saved,{w:Object.assign({},DEF.w,saved.w||{})});}catch(e){}
+const save=()=>{try{localStorage.setItem("hunter.v1",JSON.stringify(S));}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const k=n=>n==null?"—":"$"+Math.round(n/1000)+"k";
+const full=n=>n==null?"—":"$"+Math.round(n).toLocaleString("en-AU");
+const pct=(n,d=1)=>(n>0?"+":"")+n.toFixed(d)+"%";
+function pw(x,pts){if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const[a,sa]=pts[i-1],[b,sb]=pts[i];if(x<=b)return sa+(sb-sa)*(x-a)/(b-a);}return pts[pts.length-1][1];}
+const lastV=q=>{if(!q)return null;for(let i=q.length-1;i>=0;i--)if(q[i][0])return q[i][0];return null;};
+
+/* ── The model ───────────────────────────────────────────────────────── */
+function derive(s){
+  const b = s.sd ? clamp(0.8+0.4*(s.sd/0.083),0.8,1.3) : 1;
+  const patchy = s.sd>0.2;
+  const path = (peak)=>peak?{peak,now:peak*(1-S.fallSoFar/100*b),bull:peak*(1-SC.bull.fall/100*b),base:peak*(1-SC.base.fall/100*b),bear:peak*(1-SC.bear.fall/100*b)}:null;
+  const hp = lastV(s.h), up = lastV(s.u);
+  const house = hp ? path(hp) : null;
+  /* A suburb's unit median mixes 1–2 bed apartments with townhouses, so it understates a 3-bed townhouse,
+     badly in the middle ring. Anchor to whichever is higher: unit median plus a premium, or a share of the house median. */
+  const th = (up && s.uSales>=5) ? path(Math.max(up*(1+S.thPrem/100), hp ? hp*S.thShare/100 : 0)) : null;
+  let pick=null, kind="";
+  if(S.type==="house"){pick=house;kind="house";}
+  else if(S.type==="townhouse"){pick=th;kind="townhouse";}
+  else { if(house&&th){ if(th.now<house.now){pick=th;kind="townhouse";}else{pick=house;kind="house";} } else if(house){pick=house;kind="house";} else {pick=th;kind="townhouse";} }
+  const road = s.km*1.15, inKm = road<=S.maxKm;
+  if(!pick) return {s,b,patchy,house,th,pick:null,kind:"",road,inKm,v:"out",match:0,sc:{},price:Infinity,floor:Infinity};
+  const price=pick.now, floor=pick[S.scen];
+  const v = price<=S.budget?"now":floor<=S.budget?"floor":floor*(1-S.entry/100)<=S.budget?"quartile":"out";
+  const hasTrain = !/^None/.test(s.tr);
+  const sc = {
+    loan: pw(price/S.budget,[[0.8,100],[0.9,85],[1,65],[1.1,35],[1.25,10],[1.4,0]]),
+    growth: s.cagr==null?40:Math.min(patchy?55:100, pw(s.cagr,[[0.01,10],[0.03,40],[0.05,70],[0.07,90],[0.09,100]]) + (hasTrain?8:0)),
+    jobs: pw(s.hubKm,[[3,100],[6,78],[10,52],[15,28],[22,5]]),
+    road: s.hs===3?100:s.hs===2?62:22,
+    commute: pw(road,[[15,100],[25,78],[35,50],[45,22],[60,0]])
+  };
+  const W=S.w, tot=Object.values(W).reduce((a,c)=>a+c,0)||1;
+  let match = Object.keys(sc).reduce((a,key)=>a+sc[key]*W[key],0)/tot;
+  const small = kind==="house"? s.hSales<10 : s.uSales<10;
+  if(small) match-=4;
+  if(!inKm) match*=0.6;
+  return {s,b,patchy,house,th,pick,kind,price,floor,road,inKm,v,sc,match:clamp(match,0,99),small,hasTrain,gap:(price-floor)/price};
+}
+let D=[];
+const recompute=()=>{D=SUBS.map(derive);};
+const byKey=key=>D.find(x=>x.s.key===key);
+
+/* ── Charts ──────────────────────────────────────────────────────────── */
+function seriesFor(x){
+  const s=x.s, pts=[];
+  YEARS.forEach((y,i)=>{if(s.ts[i])pts.push([y+0.5,s.ts[i]]);});
+  const base = x.kind==="townhouse"&&x.th ? x.th : x.house;
+  if(!base) return {hist:pts,proj:null};
+  if(x.kind==="townhouse"){ /* townhouse: scale the house history to the townhouse level */
+    const hp=x.house?x.house.peak:null; const f=hp?base.peak/hp:1; pts.forEach(p=>p[1]*=f); }
+  pts.push([2026.12,base.peak]);
+  const t0=2026.95;
+  const proj={now:[t0,base.now]};
+  ["bull","base","bear"].forEach(k2=>{proj[k2]=[[t0,base.now],[t0+SC[k2].m/12,base[k2]],[2028.9,base[k2]*(1+0.025*(2028.9-(t0+SC[k2].m/12)))]];});
+  return {hist:pts,proj};
+}
+function horizon(svg,x,opt={}){
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
+  const {hist,proj}=seriesFor(x);
+  if(hist.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--ink3)" font-size="14">Not enough sales history to chart this suburb</text>`;return;}
+  const m={l:opt.compact?54:max54(W),r:opt.compact?14:Math.max(18,W*0.04),t:opt.compact?16:24,b:30};
+  function max54(w){return w<520?50:64;}
+  const allV=hist.map(p=>p[1]).concat(proj?[proj.bear[1][1],proj.bull[1][1]]:[]);
+  let lo=Math.min(...allV)*0.92, hi=Math.max(...allV)*1.06;
+  const step = hi-lo>500000?200000:hi-lo>240000?100000:50000;
+  lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const X=t=>m.l+(t-2015.5)/(2028.9-2015.5)*(W-m.l-m.r), Y=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
+  let g="";
+  for(let v=lo;v<=hi+1;v+=step){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="var(--ink3)" font-size="13">${k(v)}</text>`;}
+  const yrs=W<520?[2016,2020,2024,2028]:[2016,2018,2020,2022,2024,2026,2028];
+  yrs.forEach(y=>{g+=`<text x="${X(y)}" y="${H-8}" text-anchor="middle" fill="var(--ink3)" font-size="13">${y}</text>`;});
+  const line=hist.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+  const area=line+`L${X(hist[hist.length-1][0])} ${Y(lo)}L${X(hist[0][0])} ${Y(lo)}Z`;
+  const gid="hg"+Math.random().toString(36).slice(2,7);
+  g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RCOL[x.s.r]}" stop-opacity=".55"/><stop offset="1" stop-color="${RCOL[x.s.r]}" stop-opacity=".04"/></linearGradient></defs>`+g;
+  g+=`<path d="${area}" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+  if(proj){
+    const band=[proj.bull[0],proj.bull[1],proj.bull[2]].map((p,i)=>(i?"L":"M")+X(p[0])+" "+Y(p[1])).join("")+[proj.bear[2],proj.bear[1],proj.bear[0]].map(p=>"L"+X(p[0])+" "+Y(p[1])).join("")+"Z";
+    g+=`<path d="${band}" fill="var(--go)" fill-opacity=".14"/>`;
+    const pk=hist[hist.length-1];
+    g+=`<path d="M${X(pk[0])} ${Y(pk[1])}L${X(proj.now[0])} ${Y(proj.now[1])}" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="2 4"/>`;
+    const bp=proj[S.scen];
+    g+=`<path d="M${X(bp[0][0])} ${Y(bp[0][1])}L${X(bp[1][0])} ${Y(bp[1][1])}L${X(bp[2][0])} ${Y(bp[2][1])}" fill="none" stroke="var(--go)" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+    g+=`<circle cx="${X(pk[0])}" cy="${Y(pk[1])}" r="4.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+    g+=`<circle cx="${X(proj.now[0])}" cy="${Y(proj.now[1])}" r="4.5" fill="var(--warn)" stroke="var(--bg)" stroke-width="2"/>`;
+    g+=`<circle cx="${X(bp[1][0])}" cy="${Y(bp[1][1])}" r="5.5" fill="var(--go)" stroke="var(--bg)" stroke-width="2"/>`;
+    if(!opt.compact||W>420){
+      g+=`<text x="${X(pk[0])-8}" y="${Y(pk[1])-12}" text-anchor="end" fill="var(--ink)" font-size="14">Peak ${k(pk[1])}</text>`;
+      const nx=X(proj.now[0]), tight=nx+96>W;
+      g+=`<text x="${tight?nx-8:nx+8}" y="${Y(proj.now[1])+(tight?22:-10)}" text-anchor="${tight?"end":"start"}" fill="var(--warn)" font-size="14">Now ≈ ${k(proj.now[1])}</text>`;
+      g+=`<text x="${Math.min(X(bp[1][0]),W-54)}" y="${Y(bp[1][1])+24}" text-anchor="middle" fill="var(--go)" font-size="14">Floor ≈ ${k(bp[1][1])}</text>`;
+    }
+    const bx=X(2026.95);
+    g+=`<line x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink3)" stroke-dasharray="3 4"/>${W>=520?`<text x="${bx+6}" y="${m.t+12}" fill="var(--ink3)" font-size="13">forecast →</text>`:""}`;
+  }
+  svg.innerHTML=g;
+}
+function artSvg(x){
+  const ts=x.s.ts.filter(Boolean); if(!ts.length) return "";
+  const vals=ts.concat(x.house?[x.house.peak,x.house.now]:[]);
+  const lo=Math.min(...vals)*0.85, hi=Math.max(...vals)*1.05, n=vals.length;
+  const pts=vals.map((v,i)=>[(i/(n-1))*100, 40-(v-lo)/(hi-lo)*30-4]);
+  const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+  const id="a"+x.s.key.replace(/\W/g,"");
+  return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RCOL[x.s.r]}" stop-opacity=".95"/><stop offset="1" stop-color="${RCOL[x.s.r]}" stop-opacity=".15"/></linearGradient></defs><rect width="100" height="40" fill="#141920"/><path d="${d}L100 40L0 40Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#f1f3f5" stroke-opacity=".7" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+/* ── Browse ──────────────────────────────────────────────────────────── */
+const ROWS=[
+ {id:"top",t:"Top 10 for you this week",d:"Ranked by your sliders, inside your distance",f:x=>x.inKm&&x.v!=="out",o:"match",lim:10,rank:true},
+ {id:"now",t:"In your budget today",d:"A typical 3-bed already sits under your ceiling",f:x=>x.v==="now"&&x.inKm,o:"match"},
+ {id:"floor",t:"Yours at the floor",d:"Over budget now, under it at the predicted floor: the wait-and-pounce list",f:x=>x.v==="floor"&&x.inKm,o:"match"},
+ {id:"hub",t:"Next to a jobs hub",d:"Within 5 km of a major industrial or logistics precinct",f:x=>x.s.hubKm<=5&&x.inKm&&x.v!=="out",o:"match"},
+ {id:"fwy",t:"Freeway on the doorstep",d:"An on-ramp in or beside the suburb",f:x=>x.s.hs===3&&x.inKm&&x.v!=="out",o:"price"},
+ {id:"loan",t:"Smallest loan",d:"Cheapest typical 3-bed first",f:x=>x.inKm&&x.pick,o:"price"},
+ {id:"grow",t:"Best ten-year growth",d:"Compound growth in the VG median, 2015 to 2025",f:x=>x.s.cagr&&!x.patchy&&x.v!=="out",o:"cagr"},
+ {id:"town",t:"Townhouse territory",d:"A 3-bed townhouse fits your budget here",f:x=>x.th&&x.th.now<=S.budget&&x.inKm,o:"match"},
+ {id:"North",t:"North",d:"M80 and Hume corridor: the shortest commutes at this budget",f:x=>x.s.r==="North",o:"match"},
+ {id:"West",t:"West",d:"Western and Princes freeways: cheapest land, longest drives",f:x=>x.s.r==="West",o:"match"},
+ {id:"South-East",t:"South-East",d:"Monash and EastLink, beside Victoria's biggest industrial precinct",f:x=>x.s.r==="South-East",o:"match"},
+ {id:"East",t:"East",d:"Shown honestly: houses here sit beyond this budget",f:x=>x.s.r==="East",o:"match"},
+ {id:"mine",t:"My list",d:"Saved from any dossier",f:x=>S.list.includes(x.s.key),o:"match"}
+];
+const order={match:(a,b)=>b.match-a.match,price:(a,b)=>a.price-b.price,cagr:(a,b)=>(b.s.cagr||0)-(a.s.cagr||0)};
+function card(x,rank){
+  const vk=x.v;
+  return `<button class="card" data-key="${esc(x.s.key)}" aria-label="${esc(x.s.n)}, ${x.pick?k(x.price):""}, ${VTXT[vk]}">
+    <div class="art">${artSvg(x)}${rank?`<div class="rk" aria-hidden="true">${rank}</div>`:""}<div class="px num">${x.pick?k(x.price):"—"}</div><div class="nm">${esc(x.s.n)}</div></div>
+    <div class="meta"><div class="l1"><span class="match num">${Math.round(x.match)}% match</span><span class="chip v-${vk}"><i style="background:${VCOL[vk]}"></i>${VTXT[vk]}</span></div>
+    <div class="l2">${x.kind==="townhouse"?"Townhouse":"House"} · ~${Math.round(x.road)} km · ${esc(x.s.hub)} ${x.s.hubKm} km</div></div></button>`;
+}
+function renderRows(){
+  $("#rows").innerHTML=ROWS.map(r=>{
+    let xs=D.filter(r.f).sort(order[r.o]); if(r.lim) xs=xs.slice(0,r.lim);
+    if(r.id==="mine"&&!xs.length) return "";
+    const body = xs.length? xs.map((x,i)=>card(x,r.rank?i+1:0)).join("") : `<div class="empty">Nothing fits this row at your settings. Try a higher ceiling or a longer distance.</div>`;
+    return `<section class="row pad" aria-labelledby="h-${r.id}"><div class="row-h"><h2 id="h-${r.id}">${r.t}</h2><span class="small">${r.d}</span>
+      <div class="nav2"><button data-dir="-1" aria-label="Scroll ${r.t} left">‹</button><button data-dir="1" aria-label="Scroll ${r.t} right">›</button></div></div>
+      <div class="rail" tabindex="0" aria-label="${r.t}">${body}</div></section>`;
+  }).join("");
+}
+let heroX=null;
+function renderHero(){
+  const pool=D.filter(x=>x.inKm&&x.v!=="out").sort(order.match);
+  heroX = pool[0] || D.filter(x=>x.pick).sort(order.price)[0];
+  const x=heroX, s=x.s, sc=SC[S.scen];
+  const gapTxt = x.gap>0.005 ? `${(x.gap*100).toFixed(0)}% above` : "at";
+  $("#heroCopy").innerHTML=`<div class="kicker">This week's top pick · ${esc(s.r)}</div><h1>${esc(s.n)}</h1>
+    <div class="chips"><span class="chip v-${x.v}"><i style="background:${VCOL[x.v]}"></i>${VTXT[x.v]}</span><span class="chip match num">${Math.round(x.match)}% match</span>
+    <span class="chip"><i style="background:${RCOL[s.r]}"></i>${esc(s.r)}</span><span class="chip">${esc(s.hw)}</span></div>
+    <p class="muted" style="margin:0;max-width:62ch">A typical 3-bed ${x.kind} here is about <b style="color:var(--ink)">${k(x.price)}</b> now, ${gapTxt} its predicted floor of <b style="color:var(--go)">${k(x.floor)}</b> (${sc.label.toLowerCase()} path, ${sc.when}). ${s.hubKm} km from ${esc(s.hub)}, ${esc(s.tr)}.</p>
+    <div class="btns"><button class="btn primary" data-open="${esc(s.key)}">Open dossier</button><button class="btn" data-save="${esc(s.key)}">${S.list.includes(s.key)?"✓ On my list":"+ My list"}</button></div>`;
+  $("#heroFacts").innerHTML=[
+    [k(x.price),`Typical 3-bed ${x.kind} now (est.)`],[k(x.floor),`Predicted floor, ${sc.when}`],
+    [k(x.pick.peak),"VG median, Jan–Mar 2026"],[s.cagr!=null?(s.cagr*100).toFixed(1)+"%":"—","Growth a year, 2015–2025"],[`~${Math.round(x.road)} km`,"To the CBD by road"],[`${s.hubKm} km`,`To ${s.hub}`]
+  ].map(f=>`<div class="fact"><b class="num">${f[0]}</b><span>${esc(f[1])}</span></div>`).join("");
+  horizon($("#heroFig svg"),x);
+}
+function renderPulse(){
+  $("#pulse").innerHTML=[
+    [pct(MKT.from2022),"Below the March 2022 peak (Cotality)"],[`≈ −${S.fallSoFar}%`,"Since the early-2026 local peak (est.)"],
+    [pct(MKT.nov),"Fall in November"],[pct(MKT.sales,0),"Sales volume, year on year"],
+    [MKT.rba.toFixed(2)+"%","Cash rate, held 8 Dec"],[MKT.vicU+"%","Victorian unemployment — highest of the states"]
+  ].map(p=>`<div><b class="num">${p[0]}</b><span>${p[1]}</span></div>`).join("");
+}
+function renderTune(){
+  $("#budget").value=S.budget; $("#oBudget").textContent=full(S.budget);
+  $("#maxKm").value=S.maxKm; $("#oKm").textContent=S.maxKm+" km";
+  $$("#segType button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.type));
+  $$("#segScen button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.scen));
+  $("#wts").innerHTML=Object.keys(WLAB).map(key=>`<label>${WLAB[key]} <output>${S.w[key]}</output><input type="range" min="0" max="50" step="5" value="${S.w[key]}" data-w="${key}"></label>`).join("");
+}
+
+/* ── Dossier ─────────────────────────────────────────────────────────── */
+let lastFocus=null;
+function openDossier(key){
+  const x=byKey(key); if(!x) return; lastFocus=document.activeElement;
+  const s=x.s, sc=SC[S.scen], qn=["Jan–Mar 25","Apr–Jun 25","Jul–Sep 25","Oct–Dec 25","Jan–Mar 26"];
+  const cell=q=>q&&q[0]?`${k(q[0])}${q[1]?"<sup>^</sup>":""}`:"—";
+  const qrow=(lab,arr)=>arr?`<tr><th>${lab}</th>${arr.map(q=>`<td class="r">${cell(q)}</td>`).join("")}</tr>`:"";
+  const W=S.w, tot=Object.values(W).reduce((a,c)=>a+c,0)||1;
+  const flags=[];
+  if(x.patchy) flags.push("New-estate suburb: its early medians are thin, so the growth record and floor band are less reliable.");
+  if(x.small) flags.push("Fewer than 10 sales last quarter for this property type, so the median can swing on a handful of sales.");
+  if(!x.inKm) flags.push(`About ${Math.round(x.road)} km by road, beyond your ${S.maxKm} km limit.`);
+  if(/V\/Line/.test(s.tr)) flags.push("Regional V/Line service rather than a metro train: fewer services.");
+  if(/^None/.test(s.tr)) flags.push("No train station: commuting is by car or bus.");
+  if(s.hYoy>12) flags.push(`House median rose ${s.hYoy}% in the year to March 2026, one of the bigger runs into the peak; more room to give back.`);
+  if(s.r==="East") flags.push("At this budget the East means older townhouses or units, not houses.");
+  const entry = x.pick? x.pick.now*(1-S.entry/100):null;
+  $("#sheet").innerHTML=`<div class="sheet-h"><div><div class="kicker">${esc(s.r)} · ${x.kind==="townhouse"?"3-bed townhouse":"3-bed house"} view</div><h2 id="mTitle">${esc(s.n)}</h2>
+    <div class="chips" style="margin-top:8px"><span class="chip v-${x.v}"><i style="background:${VCOL[x.v]}"></i>${VTXT[x.v]}</span><span class="chip match num">${Math.round(x.match)}% match</span></div></div>
+    <button class="x" id="mClose" aria-label="Close">×</button></div>
+    <div class="fig" style="min-height:280px" id="mFig"><svg aria-label="Price history and forecast for ${esc(s.n)}"></svg></div>
+    <div class="sheet-b">
+      <div class="facts" style="padding:0">${[[k(x.price),"Typical 3-bed now (est.)"],[k(x.floor),"Predicted floor, "+sc.when],[`${k(x.pick?.bear)}–${k(x.pick?.bull)}`,"Floor range, deep to shallow"],[k(entry),"Entry stock now (est.)"],[k(x.pick?.peak),"VG median, Jan–Mar 2026"],[`~${Math.round(x.road)} km`,"To the CBD by road"]].map(f=>`<div class="fact"><b class="num">${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
+      <div class="two">
+        <div class="panel"><h3>Why it scores ${Math.round(x.match)}</h3><div class="why">${Object.keys(x.sc).map(key=>`<div class="wr"><span>${WLAB[key]}</span><div class="tr"><i style="width:${x.sc[key].toFixed(0)}%"></i></div><span class="num">${x.sc[key].toFixed(0)}</span></div>`).join("")}</div>
+          <p class="small" style="margin:10px 0 0">Score = Σ(component × your weight) ÷ ${tot}${x.small?" − 4 for a thin sales sample":""}${!x.inKm?", × 0.6 for being past your distance":""}. Weights: ${Object.keys(W).map(key=>WLAB[key].toLowerCase()+" "+W[key]).join(", ")}.</p></div>
+        <div class="panel"><h3>Getting around</h3><dl class="kv"><dt>To the CBD</dt><dd>~${Math.round(x.road)} km by road (${s.km} km straight)</dd><dt>Freeway</dt><dd>${esc(s.hw)}</dd><dt>Train</dt><dd>${esc(s.tr)}</dd><dt>Jobs hub</dt><dd>${esc(s.hub)}, ${s.hubKm} km</dd><dt>10-yr growth</dt><dd>${s.cagr!=null?(s.cagr*100).toFixed(1)+"% a year, 2015–2025":"not enough history"}</dd><dt>Worst year-end dip</dt><dd>${s.mdd?(s.mdd*100).toFixed(1)+"% from a prior high":"none recorded"}</dd></dl></div>
+      </div>
+      <div class="panel"><h3>Valuer-General medians, last five quarters</h3><div class="scroll"><table><thead><tr><th></th>${qn.map(q=>`<th class="r">${q}</th>`).join("")}</tr></thead><tbody>${qrow("House",s.h)}${qrow("Unit / townhouse",s.u)}${qrow("Vacant land",s.l)}</tbody></table></div>
+        <p class="small" style="margin:8px 0 0">^ fewer than 10 sales that quarter. House sales Jan–Mar 2026: ${s.hSales}; unit sales: ${s.uSales}.${x.th?` A 3-bed townhouse is valued at the higher of the unit median plus ${S.thPrem}% or ${S.thShare}% of the house median, because the unit median includes 1–2 bed apartments.`:""}</p></div>
+      <div class="two">
+        <div class="panel"><h3>What ${full(S.budget)} does here</h3><p style="margin:0">${x.v==="now"?`It buys a typical 3-bed ${x.kind} today, with about ${k(S.budget-x.price)} to spare.`:x.v==="floor"?`Not a typical 3-bed today, but it should at the predicted floor around ${sc.when}. Entry stock, around ${k(entry)}, is reachable now.`:x.v==="quartile"?`Only the cheapest stock here, the older or smaller homes around ${k(entry)}, fits, and mostly once prices reach the floor.`:"Even the cheapest stock here stays above your ceiling on every path we model."}</p></div>
+        <div class="panel"><h3>Watch out for</h3>${flags.length?`<ul class="flags">${flags.map(f=>`<li>${f}</li>`).join("")}</ul>`:`<p class="muted" style="margin:0">Nothing unusual in the data for this suburb.</p>`}</div>
+      </div>
+      <div class="btns"><button class="btn go" data-save="${esc(s.key)}">${S.list.includes(s.key)?"✓ On my list":"+ Add to my list"}</button><a class="btn" href="#check" data-checksub="${esc(s.key)}" style="text-decoration:none;display:inline-flex;align-items:center">Check a listing here</a></div>
+    </div>`;
+  $("#modal").hidden=false; document.body.style.overflow="hidden";
+  horizon($("#mFig svg"),x); $("#mClose").focus();
+}
+function closeDossier(){ $("#modal").hidden=true; document.body.style.overflow=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+/* ── Map ─────────────────────────────────────────────────────────────── */
+const BAY=[[-37.865,144.900],[-37.840,144.935],[-37.866,144.975],[-37.915,144.990],[-37.985,145.035],[-38.010,145.085],[-38.050,145.115],[-38.145,145.120],[-38.250,145.050],[-38.250,144.600],[-37.970,144.700],[-37.920,144.770],[-37.870,144.830]];
+const FWY={"Princes Fwy":[[-37.825,144.955],[-37.832,144.900],[-37.845,144.860],[-37.860,144.810],[-37.872,144.760],[-37.885,144.700],[-37.900,144.650],[-37.935,144.560],[-37.97,144.50]],
+ "Western Fwy":[[-37.790,144.900],[-37.780,144.850],[-37.775,144.800],[-37.765,144.760],[-37.745,144.705],[-37.725,144.650],[-37.705,144.600],[-37.690,144.550],[-37.680,144.50]],
+ "M80 Ring Rd":[[-37.862,144.775],[-37.820,144.770],[-37.790,144.775],[-37.760,144.790],[-37.725,144.810],[-37.705,144.860],[-37.690,144.900],[-37.680,144.945],[-37.675,144.990],[-37.690,145.050],[-37.700,145.080]],
+ "Hume Fwy":[[-37.680,144.945],[-37.640,144.950],[-37.600,144.955],[-37.555,144.955],[-37.510,144.975],[-37.460,144.990],[-37.40,144.985]],
+ "Calder Fwy":[[-37.735,144.850],[-37.705,144.800],[-37.670,144.765],[-37.630,144.725],[-37.590,144.700],[-37.54,144.67]],
+ "Monash Fwy":[[-37.830,144.990],[-37.850,145.040],[-37.875,145.100],[-37.905,145.140],[-37.940,145.175],[-37.975,145.210],[-38.000,145.250],[-38.030,145.320],[-38.050,145.380],[-38.070,145.460],[-38.08,145.52]],
+ "EastLink":[[-37.795,145.000],[-37.790,145.080],[-37.800,145.150],[-37.810,145.200],[-37.845,145.215],[-37.880,145.220],[-37.930,145.205],[-37.975,145.205],[-38.020,145.190],[-38.070,145.175],[-38.115,145.160],[-38.150,145.150]]};
+let mapSel=null;
+function renderMap(){
+  const svg=$("#mapFig svg"); const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
+  const N=-37.38,Sx=-38.20,Wl=144.50,E=145.52,c=Math.cos(37.8*Math.PI/180);
+  const sc=Math.min((W-20)/((E-Wl)*c),(H-20)/(N-Sx)), ox=(W-(E-Wl)*c*sc)/2, oy=(H-(N-Sx)*sc)/2;
+  const P=(la,lo)=>[ox+(lo-Wl)*c*sc, oy+(N-la)*sc];
+  const poly=a=>a.map((p,i)=>{const[x,y]=P(p[0],p[1]);return (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}).join("");
+  let g=`<rect width="${W}" height="${H}" fill="#121820"/><path d="${poly(BAY)}Z" fill="#0d2233" stroke="#1c3a52"/>`;
+  const [bx,by]=P(-38.06,144.88); g+=`<text x="${bx}" y="${by}" text-anchor="middle" fill="#4f7894" font-size="14">Port Phillip</text>`;
+  Object.entries(FWY).forEach(([n,a])=>{g+=`<path d="${poly(a)}" fill="none" stroke="#3a4552" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;});
+  HUBS.forEach(h=>{const[x,y]=P(h.lat,h.lng);g+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="3" fill="none" stroke="var(--ink3)" stroke-dasharray="3 2"><title>${esc(h.n)}</title></rect>`;});
+  const [cx,cy]=P(-37.8136,144.9631); g+=`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" fill="var(--ink)"/><text x="${cx+10}" y="${cy-8}" fill="var(--ink)" font-size="14">CBD</text>`;
+  const ranked=D.filter(x=>x.inKm&&x.v!=="out").sort(order.match);
+  let dots="", labels="";
+  D.slice().sort((a,b)=>a.match-b.match).forEach(x=>{const[x0,y0]=P(x.s.lat,x.s.lng);const r=5+x.match/18;const on=mapSel===x.s.key;
+    dots+=`<circle cx="${x0}" cy="${y0}" r="${r+8}" fill="transparent" data-mk="${esc(x.s.key)}" style="cursor:pointer"/><circle cx="${x0}" cy="${y0}" r="${r}" fill="${VCOL[x.v]}" stroke="${on?"var(--ink)":"#121820"}" stroke-width="${on?3:2}" pointer-events="none"/>`;});
+  const boxes=[]; const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
+  const want=(mapSel?[byKey(mapSel)]:[]).concat(ranked.slice(0,10));
+  want.forEach(x=>{if(!x)return;const[x0,y0]=P(x.s.lat,x.s.lng);const r=5+x.match/18,w=x.s.n.length*7.2+6,h=16;
+    for(const side of [1,-1]){const bx=side>0?x0+r+3:x0-r-3-w, b={x:bx,y:y0-h/2,w,h}; if(bx<2||bx+w>W-2||hit(b))continue; boxes.push(b);
+      labels+=`<text x="${side>0?bx+3:bx+w-3}" y="${y0+4}" text-anchor="${side>0?"start":"end"}" fill="var(--ink)" font-size="13" pointer-events="none">${esc(x.s.n)}</text>`;break;}});
+  svg.innerHTML=g+dots+labels;
+  $("#mapLegend").innerHTML=Object.keys(VTXT).map(v=>`<span><i style="background:${VCOL[v]}"></i>${VTXT[v]} (${D.filter(x=>x.v===v).length})</span>`).join("")+`<span>Dashed square = jobs hub · grey lines = freeways · bigger dot = better match</span>`;
+  const x=mapSel?byKey(mapSel):null;
+  $("#mapSide").innerHTML = x? `<div class="kicker">${esc(x.s.r)}</div><h3 class="cond" style="font-size:34px;margin:2px 0 8px">${esc(x.s.n)}</h3>
+    <div class="chips" style="margin-bottom:10px"><span class="chip v-${x.v}"><i style="background:${VCOL[x.v]}"></i>${VTXT[x.v]}</span><span class="chip match num">${Math.round(x.match)}% match</span></div>
+    <dl class="kv"><dt>3-bed now</dt><dd class="num">${k(x.price)} (${x.kind})</dd><dt>Floor</dt><dd class="num">${k(x.floor)}, ${SC[S.scen].when}</dd><dt>Road km</dt><dd>~${Math.round(x.road)}</dd><dt>Freeway</dt><dd>${esc(x.s.hw)}</dd><dt>Jobs hub</dt><dd>${esc(x.s.hub)}, ${x.s.hubKm} km</dd></dl>
+    <div class="btns" style="margin-top:14px"><button class="btn primary" data-open="${esc(x.s.key)}">Open dossier</button></div>`
+    : `<h3 class="cond" style="font-size:28px;margin-bottom:8px">Read the map</h3><p class="muted" style="margin:0 0 12px">Green is in budget today, amber becomes yours at the predicted floor. The green clusters sit on the M80 in the north and the Western and Princes freeways in the west, each beside a jobs hub. The South-East is mostly amber: beside the biggest industrial precinct, but a few months of falls away.</p>
+      <h3 class="cond" style="font-size:22px;margin:4px 0 6px">Your top 8</h3><table><tbody>${ranked.slice(0,8).map((x,i)=>`<tr><td class="num">${i+1}</td><td><a href="#map" data-mk="${esc(x.s.key)}" style="color:var(--ink)">${esc(x.s.n)}</a></td><td class="r">${k(x.price)}</td><td class="r match">${Math.round(x.match)}%</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ── Land + build ────────────────────────────────────────────────────── */
+const PKG=[["Wollert","Wollert Rise",470190,606298,"build.com.au, Dec 2026",0],["Manor Lakes","—",500600,null,"build.com.au, Dec 2026",0],["Manor Lakes","—",586938,null,"Metricon — listing marked expired",1],["Donnybrook","Acclaim",690376,null,"build.com.au, Dec 2026",0],["Donnybrook","Katalia, Heartford",830000,1130000,"Henley fixed-price index",0],["Tarneit","Unity Park",695000,null,"build.com.au, Dec 2026",0],["Clyde North","Northside",737580,null,"build.com.au, Dec 2026",0],["Kalkallo","—",623000,625000,"Carlisle — listing 584 days old",1]];
+function renderLand(){
+  $("#build").value=S.build; $("#oBuild").textContent=full(S.build); $("#site").value=S.site; $("#oSite").textContent=full(S.site);
+  const rows=D.filter(x=>x.s.l&&lastV(x.s.l)&&x.s.lSales>=5).map(x=>{const lp=lastV(x.s.l), ln=lp*(1-S.fallSoFar/100*x.b), tot=ln+S.build+S.site;return {x,lp,ln,tot};}).sort((a,b)=>a.tot-b.tot);
+  $("#landTable").innerHTML=`<thead><tr><th>Suburb</th><th>Region</th><th class="r">Land, VG Jan–Mar 26</th><th class="r">Land now (est.)</th><th class="r">Total build</th><th class="r">Land duty</th><th class="r">vs house now</th><th>Your ceiling</th></tr></thead><tbody>`+
+   rows.map(r=>{const d=r.x.house?r.tot-r.x.house.now:null;const fits=r.tot<=S.budget;return `<tr><td><a href="#browse" data-open="${esc(r.x.s.key)}" style="color:var(--ink)">${esc(r.x.s.n)}</a></td><td>${esc(r.x.s.r)}</td><td class="r">${k(r.lp)}${r.x.s.l[4][1]?"<sup>^</sup>":""}</td><td class="r">${k(r.ln)}</td><td class="r"><b>${k(r.tot)}</b></td><td class="r">${r.ln<=600000?"nil (FHB)":k(fhbDuty(r.ln))}</td><td class="r">${d==null?"—":(d>0?"+":"−")+k(Math.abs(d)).slice(1)}</td><td><span class="chip ${fits?"v-now":"v-out"}">${fits?"Fits":"Over by "+k(r.tot-S.budget)}</span></td></tr>`;}).join("")+`</tbody>`;
+  $("#pkgTable").innerHTML=`<thead><tr><th>Suburb</th><th>Estate</th><th class="r">From</th><th class="r">To</th><th>Source</th></tr></thead><tbody>`+PKG.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="r">${k(p[2])}</td><td class="r">${p[3]?k(p[3]):"—"}</td><td>${p[4]}${p[5]?' <span class="chip v-floor">stale</span>':""}</td></tr>`).join("")+`<tr><td colspan="5" class="small">Land alone is advertised from $356k (Heartford, Donnybrook), $378k (Alamora, Tarneit) and $419k (Smiths Lane, Clyde North), with developer incentives of $25k–$30k on some lots.</td></tr></tbody>`;
+}
+
+/* ── Stamp duty (Victoria; verify with the State Revenue Office) ─────── */
+function dutyGen(p){if(p<=25000)return p*0.014;if(p<=130000)return 350+(p-25000)*0.024;if(p<=960000)return 2870+(p-130000)*0.06;if(p<=2000000)return p*0.055;return 110000+(p-2000000)*0.065;}
+function dutyOO(p){if(p>130000&&p<=440000)return 2870+(p-130000)*0.05;if(p>440000&&p<=550000)return 18370+(p-440000)*0.06;return dutyGen(p);}
+function fhbDuty(p){if(p<=600000)return 0;if(p<=750000)return dutyOO(p)*(p-600000)/150000;return dutyOO(p);}
+
+/* ── Check a listing ─────────────────────────────────────────────────── */
+function runCheck(ev){
+  if(ev) ev.preventDefault();
+  const key=$("#cSub").value, x=byKey(key), type=$("#cType").value, base=type==="house"?x.house:x.th;
+  const ask=+$("#cAsk").value||0, dom=+$("#cDom").value||0, drops=+$("#cDrops").value, cond=$("#cCond").value, beds=+$("#cBeds").value, land=+$("#cLand").value||0, fhb=$("#cFhb").value==="1", dep=+$("#cDep").value||0, rate=+$("#cRate").value||6.7;
+  if(!base){$("#checkOut").innerHTML=`<div class="panel">There isn't enough ${type} sales data in ${esc(x.s.n)} to value this. Try the other property type.</div>`;return;}
+  const adj=({reno:1.06,avg:1,work:0.92})[cond]*({2:0.85,3:1,4:1.1})[beds]*(type==="house"&&land?(land<350?0.94:land>=650?1.05:1):1);
+  const fair=base.now*adj, floorAdj=base[S.scen]*adj;
+  const lev=pw(dom,[[14,0],[30,0.01],[60,0.03],[90,0.045]])+Math.min(drops*0.01,0.03);
+  const open=Math.min(ask*0.93,fair*(0.95-lev)), target=Math.min(ask*0.97,fair*(0.99-lev/2)), walk=Math.min(ask,fair*1.02);
+  const duty=fhb?fhbDuty(target):dutyOO(target), loan=Math.max(0,target+duty-dep), r=rate/1200, pay=loan*r/(1-Math.pow(1+r,-360));
+  const flags=[];
+  if(ask>fair*1.08) flags.push(`Asking is ${((ask/fair-1)*100).toFixed(0)}% above what this suburb's data supports for this home. Make the agent justify it with recent street sales.`);
+  if(ask<=floorAdj*1.02) flags.push("Already at or below the predicted floor. This is the buy zone: don't lose it over a few thousand.");
+  if(dom>60) flags.push(`${dom} days on the market. Ask why it hasn't sold and what offers were turned down.`);
+  if(drops>=2) flags.push("Two or more price cuts: the vendor is moving. Open low and be patient.");
+  if(fhb&&target>600000) flags.push(`At ${full(target)} you pay ${full(duty)} in duty. At $600,000 or less it would be nil.`);
+  if(type==="townhouse") flags.push("Ask for owners corporation fees, the sinking fund balance and the last two years of meeting minutes.");
+  if(type==="house"&&land&&land<300) flags.push("A block under 300 m² is often strata-titled. Check the title before you fall for it.");
+  if(!x.inKm) flags.push(`About ${Math.round(x.road)} km from the CBD, past your ${S.maxKm} km limit.`);
+  if(target>S.budget) flags.push(`Even the target offer is over your ${full(S.budget)} ceiling.`);
+  $("#checkOut").innerHTML=`<div class="two"><div>
+    <div class="ladder"><div class="rung"><span>Open at</span><b class="num">${k(open)}</b></div><div class="rung"><span>Aim to land</span><b class="num" style="color:var(--go)">${k(target)}</b></div><div class="rung"><span>Walk away above</span><b class="num">${k(walk)}</b></div></div>
+    <div class="panel" style="margin-top:12px"><dl class="kv"><dt>Fair value now</dt><dd class="num">${full(fair)} (${ask>=fair?((ask/fair-1)*100).toFixed(1)+"% below asking":((1-ask/fair)*100).toFixed(1)+"% above asking"})</dd><dt>At the floor</dt><dd class="num">${full(floorAdj)}, ${SC[S.scen].when}</dd><dt>Stamp duty</dt><dd class="num">${full(duty)}${fhb?" (first home buyer)":""}</dd><dt>Loan</dt><dd class="num">${full(loan)} · ${((loan/target)*100).toFixed(0)}% of price</dd><dt>Repayment</dt><dd class="num">${full(pay)} a month at ${rate}%</dd></dl>
+    <p class="small" style="margin:10px 0 0">Fair value starts from the suburb's typical 3-bed ${type} now and adjusts for condition, bedrooms and block size. Leverage comes from days on market and price cuts. If the deposit is under 20%, ask about the Home Guarantee Scheme: 5% deposit, no LMI.</p></div></div>
+    <div class="panel"><h3>Before you offer</h3>${flags.length?`<ul class="flags">${flags.map(f=>`<li>${f}</li>`).join("")}</ul>`:'<p class="muted">No red flags in the numbers.</p>'}
+    <h3 style="margin-top:14px">Ask the agent</h3><ul class="flags"><li>What's the vendor's timeline, and why are they selling?</li><li>Have there been offers, and at what level?</li><li>Can I have the section 32 now?</li><li>What sold on this street in the last six months?</li></ul></div></div>`;
+  S.checks.unshift({d:new Date().toLocaleDateString("en-AU",{day:"numeric",month:"short"}),n:x.s.n,t:type,ask,target,open,walk}); S.checks=S.checks.slice(0,12); save(); renderRecent();
+}
+function renderRecent(){$("#recent").innerHTML=S.checks.length?`<div class="scroll"><table><thead><tr><th>When</th><th>Suburb</th><th>Type</th><th class="r">Asking</th><th class="r">Open</th><th class="r">Target</th><th class="r">Walk away</th></tr></thead><tbody>${S.checks.map(c=>`<tr><td>${esc(c.d)}</td><td>${esc(c.n)}</td><td>${esc(c.t)}</td><td class="r">${k(c.ask)}</td><td class="r">${k(c.open)}</td><td class="r">${k(c.target)}</td><td class="r">${k(c.walk)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="small">Listings you check are kept here, on this device only.</p>';}
+
+/* ── Game plan ───────────────────────────────────────────────────────── */
+function weekId(){const d=new Date();const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(t.getDay()+6)%7;t.setDate(t.getDate()-day+3);const f=new Date(t.getFullYear(),0,4);return t.getFullYear()+"-W"+(1+Math.round(((t-f)/864e5-3+((f.getDay()+6)%7))/7));}
+function renderPlan(){
+  const top=D.filter(x=>x.inKm&&x.v!=="out").sort(order.match).slice(0,6).map(x=>x.s.n);
+  $("#planLead").innerHTML=`Melbourne is still falling, about 0.9% a month, and the RBA has paused at 4.85%. That pays you to look hard now and buy in 2027, not to sit still. Your six to watch right now: <b style="color:var(--ink)">${top.map(esc).join(", ")||"widen your settings"}</b>.`;
+  const steps=[
+   ["This week","by 20 Dec 2026",["Get pre-approval at today's rate. The bank tests you at about 9.7%, so know your real ceiling before you fall for a house.","Ask the lender whether the Home Guarantee Scheme fits: 5% deposit, no lenders mortgage insurance.","Add your six suburbs to My list from their dossiers.",`Set saved searches on realestate.com.au and Domain: 3+ bedrooms, house and townhouse, up to ${full(S.budget)}, in those six.`]],
+   ["Summer","Jan 2027",["Inspect two or three homes every Saturday in your six. You are learning streets and prices, not buying yet.","Run every serious listing through Check a listing and keep the result.","Visit each suburb at 8am on a weekday and after dark. That is the commute and the street you would live with."]],
+   ["Before 21 April 2027","off-the-plan deadline",["Price 3-bed off-the-plan townhouses. The duty concession ends 21 April 2027 and stacks with the first home buyer exemption, so duty can be nil above $600,000.","Cost one land + build package against an established house in the same suburb. Land under $600,000 carries no duty for a first home buyer.","Keep your strongest two suburbs and drop the rest."]],
+   ["Buy when two are true","the trigger",[`A 3-bed you'd live in for ten years is under ${full(S.budget)} and within 5% of its predicted floor.`,"Melbourne's monthly fall shrinks two months in a row.","The RBA holds again on 3 February 2027, or cuts.","Finance is approved and a building and pest inspection is booked."]],
+   ["Walk away if","the no list",["It needs more than $40k of work you haven't priced.","Owners corporation fees on a townhouse run above about $3,500 a year.","It backs onto a freight route or rail line you didn't notice at inspection.","You'd be at your ceiling with nothing left for the first year's surprises."]]
+  ];
+  $("#planSteps").innerHTML=steps.map(s=>`<div class="step"><div class="when">${s[1]}</div><h3>${s[0]}</h3>${s[2].map(i=>`<div class="check"><span>${esc(i)}</span></div>`).join("")}</div>`).join("");
+  const wk=weekId(), done=S.ritual[wk]||[];
+  const items=["Open Browse: did your Top 10 or the market pulse change?","Read the new listings in your six suburbs, five minutes each.","Put the best two or three through Check a listing.","Book two inspections for Saturday.","First Sunday of the month: ask Claude to refresh the suburb hunter with new market data."];
+  $("#ritualLead").textContent=`Twenty minutes, every Sunday. Ticks reset each week; this is week ${wk}.`;
+  $("#ritual").innerHTML=items.map((t,i)=>`<label class="check${done.includes(i)?" done":""}"><input type="checkbox" data-rit="${i}" ${done.includes(i)?"checked":""}><span>${esc(t)}</span></label>`).join("");
+}
+
+/* ── How it works ────────────────────────────────────────────────────── */
+function renderHow(){
+  const A=[["fallSoFar","Fall since the early-2026 peak, %",1,20,S.fallSoFar],["thPrem","3-bed townhouse premium over unit median, %",0,40,S.thPrem],["thShare","3-bed townhouse as % of house median, at least",60,95,S.thShare],["entry","Entry stock discount below the median, %",0,25,S.entry],["sc_bull","Shallow path, total fall %",5,20,SC.bull.fall],["sc_base","Base path, total fall %",8,25,SC.base.fall],["sc_bear","Deep path, total fall %",12,35,SC.bear.fall]];
+  $("#assume").innerHTML=A.map(a=>`<label>${a[1]}<input type="number" min="${a[2]}" max="${a[3]}" step="1" value="${a[4]}" data-as="${a[0]}"></label>`).join("");
+  const P=(h,b)=>`<div class="panel"><h3>${h}</h3>${b}</div>`;
+  $("#howBody").innerHTML=[
+   P("Where the numbers come from",`<ul class="flags"><li>Valuer-General Victoria, Victorian Property Sales Report: house, unit and vacant-land medians by suburb, Jan–Mar 2026 quarter, released 9 Sep 2026; annual house medians 2015–2025.</li><li>Cotality: Melbourne −0.9% in November 2026, −8.6% over the year, 8.9% below the March 2022 peak; sales volume −31%.</li><li>CommBank, Sep 2026: Melbourne 6.5% below its early-2026 peak by August, −12% peak to trough expected.</li><li>Domain: Melbourne houses −4% to −8% in the year to June 2027.</li><li>RBA cash rate 4.85%, held 8 Dec 2026. ABS: Victorian unemployment 5.4% in October. SQM: Melbourne vacancy 1.7% in July.</li></ul>`),
+   P("Today's price and the floor",`<p style="margin:0 0 8px">VG's Jan–Mar 2026 median is treated as each suburb's peak, because Melbourne topped out in early 2026. Today's price = peak × (1 − fall so far × suburb beta). The floor = peak × (1 − path fall × beta).</p><p style="margin:0 0 8px">Fall so far defaults to ${S.fallSoFar}%: CommBank's −6.5% to August plus roughly 0.9–1% a month since. The base path's ${SC.base.fall}% adds Domain's further −4% to −8% on top.</p><p style="margin:0">Beta comes from each suburb's own history: 0.8 + 0.4 × (its typical yearly swing ÷ the 8.3% median swing), held between 0.8 and 1.3. Suburbs that have swung harder are assumed to fall harder.</p>`),
+   P("The match score",`<p style="margin:0 0 8px">Five components, each 0–100, weighted by your sliders: small loan (price against your ceiling), growth record (ten-year compound growth, plus a little for a train line, capped for new estates), jobs hub (distance to the nearest of 17 industrial and logistics precincts), freeway access (on-ramp in the suburb, nearby, or arterial only) and commute (approximate road km).</p><p style="margin:0">A thin sales sample costs 4 points; being past your distance multiplies the score by 0.6, so far suburbs still show but sink.</p>`),
+   P("What this can't do",`<ul class="flags"><li>It can't show live listings. realestate.com.au and Domain block automated access, so the app tells you where and at what price to search, and Check a listing values what you find.</li><li>Distances, freeways, train lines and jobs hubs are compiled by hand and approximate.</li><li>A 3-bed townhouse is priced at the higher of the unit median plus a premium or a share of the house median. Both are assumptions; change them above.</li><li>Stamp duty uses Victoria's published scales and the first home buyer exemption to $600,000 with a concession to $750,000. Confirm with the State Revenue Office before you sign.</li><li>A probability tool, not financial advice.</li></ul>`)
+  ].join("");
+}
+
+/* ── Wiring ──────────────────────────────────────────────────────────── */
+function renderAll(){recompute();renderHero();renderPulse();renderRows();renderMap();renderLand();renderPlan();renderHow();renderRecent();
+  if(!$("#cSub").options.length){$("#cSub").innerHTML=SUBS.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${esc(s.key)}">${esc(s.n)}</option>`).join(""); $("#cSub").value=heroX?heroX.s.key:SUBS[0].key;}}
+let tmr=null; const soon=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{save();renderAll();},60);};
+$("#budget").addEventListener("input",e=>{S.budget=+e.target.value;$("#oBudget").textContent=full(S.budget);soon();});
+$("#maxKm").addEventListener("input",e=>{S.maxKm=+e.target.value;$("#oKm").textContent=S.maxKm+" km";soon();});
+$("#wts").addEventListener("input",e=>{const key=e.target.dataset.w;if(!key)return;S.w[key]=+e.target.value;e.target.previousElementSibling.textContent=S.w[key];soon();});
+$("#segType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.type=b.dataset.v;renderTune();soon();});
+$("#segScen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.scen=b.dataset.v;renderTune();soon();});
+$("#build").addEventListener("input",e=>{S.build=+e.target.value;soon();});
+$("#site").addEventListener("input",e=>{S.site=+e.target.value;soon();});
+$("#assume").addEventListener("change",e=>{const a=e.target.dataset.as;if(!a)return;const v=+e.target.value;if(isNaN(v))return;if(a.startsWith("sc_"))SC[a.slice(3)].fall=v;else S[a]=v;soon();});
+$("#checkForm").addEventListener("submit",runCheck);
+$("#ritual").addEventListener("change",e=>{const i=+e.target.dataset.rit;const wk=weekId();const cur=new Set(S.ritual[wk]||[]);e.target.checked?cur.add(i):cur.delete(i);S.ritual={[wk]:[...cur]};save();renderPlan();});
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-dir]"); if(nav){const rail=nav.closest(".row").querySelector(".rail");rail.scrollBy({left:+nav.dataset.dir*rail.clientWidth*0.85,behavior:"smooth"});return;}
+  const sv=e.target.closest("[data-save]"); if(sv){const key=sv.dataset.save;S.list=S.list.includes(key)?S.list.filter(q=>q!==key):S.list.concat(key);save();sv.textContent=S.list.includes(key)?"✓ On my list":"+ My list";recompute();renderRows();return;}
+  const ck=e.target.closest("[data-checksub]"); if(ck){$("#cSub").value=ck.dataset.checksub;closeDossier();return;}
+  const op=e.target.closest("[data-open],.card"); if(op){e.preventDefault();openDossier(op.dataset.open||op.dataset.key);return;}
+  const mk=e.target.closest("[data-mk]"); if(mk){mapSel=mk.dataset.mk;renderMap();return;}
+  if(e.target===$("#modal")||e.target.closest("#mClose")) closeDossier();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("#modal").hidden){closeDossier();return;}
+  const rail=e.target.closest&&e.target.closest(".rail"); if(rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();rail.scrollBy({left:(e.key==="ArrowRight"?1:-1)*rail.clientWidth*0.85,behavior:"smooth"});}
+});
+const VIEWS=["browse","map","land","check","plan","how"];
+function route(){const h=(location.hash||"#browse").slice(1);const v=VIEWS.includes(h)?h:"browse";VIEWS.forEach(n=>{$("#v-"+n).hidden=n!==v;});$$(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});if(v==="map")renderMap();if(v==="browse"&&heroX)horizon($("#heroFig svg"),heroX);window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);
+const roHero=new ResizeObserver(()=>{if(heroX)horizon($("#heroFig svg"),heroX);}); roHero.observe($("#heroFig"));
+const roMap=new ResizeObserver(()=>renderMap()); roMap.observe($("#mapFig"));
+const roModal=new ResizeObserver(()=>{const f=$("#mFig svg");const t=$("#mTitle");if(f&&!$("#modal").hidden){const x=D.find(d=>d.s.n===t.textContent);if(x)horizon(f,x);}}); roModal.observe($("#sheet"));
+renderTune(); renderAll(); route();
+}
+</script>
