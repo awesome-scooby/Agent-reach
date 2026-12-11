@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<meta name="claude:search" content="A personal job-search app laid out like a newspaper's positions-vacant column. A daily search scores new job ads against a saved CV and lists them with fit scores, reasons and links; strong matches are circled in red pen. You can start a search, save, skip or mark jobs applied, and draft a cover letter. Also called a job tracker, job shortlist or application helper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, quick to scan on a phone
+   IDEA the positions-vacant column of a newspaper, good ads circled in red pen
+   PICTURE the shortlist itself: ad blocks with a hand-drawn circle round strong fits
+   COLOUR white newsprint, black ink, red pen accent, highlighter yellow for new
+   TYPE Libre Franklin 800 headings + Libre Franklin text
+   LAYOUT one column: masthead with Search, tabs, ad list; 2 columns of ads above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131211);--ink:light-dark(#141414,#efece6);--soft:light-dark(#5d5a55,#a9a49b);--rule:light-dark(#d9d6d0,#34312d);--pen:light-dark(#d7261e,#ff5a4a);--hl:light-dark(#ffe14d,#6b5a00);--card:light-dark(#fafaf8,#1b1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{border-bottom:3px double var(--ink);padding:20px 0 14px}
+.mast{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font-weight:800;font-size:clamp(34px,7vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.status{color:var(--soft);font-size:14px;margin-top:4px}
+.status b{color:var(--ink)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;padding:10px 22px}
+.go[aria-busy=true]{background:var(--pen);border-color:var(--pen)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-top:8px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;flex:none;font-weight:600;color:var(--soft)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pen)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+.chip{min-height:36px;padding:4px 12px;border-radius:99px;border-color:var(--rule);font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:0 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ad{border-top:1px solid var(--rule);padding:16px 0 18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+.score{position:relative;width:52px;height:52px;display:grid;place-items:center;font-weight:800;font-size:22px}
+.score svg{position:absolute;inset:-4px;width:60px;height:60px;overflow:visible}
+.score small{display:block;font-size:11px;font-weight:600;color:var(--soft);margin-top:-6px}
+.ad h3{margin:0;font-size:19px;line-height:1.2;font-weight:800}
+.meta{color:var(--soft);font-size:14px}
+.meta .new{background:var(--hl);color:var(--ink);padding:0 5px;font-weight:600}
+.why{margin:6px 0 0;font-size:15px}
+.gaps{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button,.acts a{min-height:40px;font-size:14px;padding:6px 12px}
+.acts a{display:inline-flex;align-items:center;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.draft{grid-column:1/-1;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px;white-space:pre-wrap;font-size:15px;margin-top:8px}
+.empty{padding:40px 0;max-width:60ch}
+.empty h2{font-size:24px;margin:0 0 6px}
+.note{border-left:4px solid var(--pen);padding:8px 14px;background:var(--card);margin:14px 0;font-size:15px}
+form{max-width:720px;display:grid;gap:16px;padding:16px 0 48px}
+label{font-weight:600;display:block;margin-bottom:4px}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+input,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:6px;padding:10px}
+textarea{min-height:120px;resize:vertical}
+#cv{min-height:260px}
+.row2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+ol.steps{padding-left:20px;margin:6px 0 0}
+ol.steps li{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@keyframes draw{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}
+.circ{stroke-dasharray:190;animation:draw .6s ease-out both}
+@media(prefers-reduced-motion:reduce){.circ{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mast">
+    <div><h1>Job Finder</h1><div class="status" id="status">Loading…</div></div>
+    <button class="go" id="go" type="button">Search now</button>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-list" aria-selected="true" data-v="list">Shortlist</button>
+    <button role="tab" id="t-track" aria-selected="false" data-v="track">Saved &amp; applied</button>
+    <button role="tab" id="t-prof" aria-selected="false" data-v="prof">Profile</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="v-list">
+    <div class="bar" id="filters">
+      <button class="chip" type="button" data-f="good" aria-pressed="true">Good fits (4+)</button>
+      <button class="chip" type="button" data-f="new" aria-pressed="false">All new</button>
+      <button class="chip" type="button" data-f="skipped" aria-pressed="false">Skipped</button>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="list" id="jobs"></div>
+  </section>
+  <section id="v-track" hidden>
+    <div class="bar"><span class="meta">Jobs you saved or applied to. Open the ad to apply; nothing is ever sent for you.</span></div>
+    <div class="list" id="tracked"></div>
+  </section>
+  <section id="v-prof" hidden>
+    <div class="note"><b>How jobs arrive.</b> Once a day, and whenever you press Search now, a Claude search reads your job-alert emails and scans the company career sites you list below, then scores each new ad against your CV.
+      <ol class="steps">
+        <li>Connect Gmail in claude.ai Settings, Connectors.</li>
+        <li>Create job alerts sent to that Gmail on SEEK, LinkedIn and Indeed, for the roles and places below.</li>
+        <li>Fill in this form and save.</li>
+      </ol></div>
+    <form id="pf">
+      <div><label for="roles">Roles you want <span class="hint">one per line</span></label><textarea id="roles" rows="3"></textarea></div>
+      <div class="row2">
+        <div><label for="locs">Locations <span class="hint">cities, or Remote</span></label><input id="locs" type="text"></div>
+        <div><label for="sal">Minimum salary <span class="hint">AUD a year</span></label><input id="sal" type="text" inputmode="numeric"></div>
+      </div>
+      <div><label for="must">Must-haves <span class="hint">contract type, hours, sector…</span></label><input id="must" type="text"></div>
+      <div><label for="deal">Deal-breakers <span class="hint">these jobs are skipped</span></label><input id="deal" type="text"></div>
+      <div><label for="cos">Companies to watch <span class="hint">one per line; their career sites are scanned</span></label><textarea id="cos" rows="4"></textarea></div>
+      <div><label for="cv">Your CV <span class="hint">paste the text</span></label><textarea id="cv"></textarea></div>
+      <div><button class="go" type="submit" id="save">Save profile</button> <span class="meta" id="saved"></span></div>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+let db=null,mcp=null,jobs=[],run=null,profile=null,runner=null,filter='good',busy=false;
+const drafts={};
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3500)};
+const ago=iso=>{if(!iso)return'';const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<36)return h+' h ago';return Math.round(h/24)+' days ago'};
+const when=iso=>iso?new Date(iso).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):'';
+
+function show(v){for(const b of document.querySelectorAll('nav button')){const on=b.dataset.v===v;b.setAttribute('aria-selected',on);$('#v-'+b.dataset.v).hidden=!on}try{localStorage.setItem('jf-tab',v)}catch(e){}}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);renderJobs()});
+
+function circle(seed){const r=n=>((Math.sin(seed*99+n)*1e4)%1+1)%1;const a=-.3+r(1)*.6;return `<svg viewBox="0 0 60 60" aria-hidden="true"><path class="circ" d="M${48+r(2)*4} ${18+r(3)*4} C ${58} ${36}, ${40} ${58}, 26 55 S 1 38, 6 22 S 30 1, 46 8 L ${52} ${14+r(4)*3}" fill="none" stroke="var(--pen)" stroke-width="2.6" stroke-linecap="round" transform="rotate(${a*20} 30 30)"/></svg>`}
+function ad(j,tracker){
+  const s=Number(j.score)||0,url=safeUrl(j.url),isNew=j.status==='new'&&j.foundAt&&(Date.now()-new Date(j.foundAt))<36e5*30;
+  const meta=[j.company,j.location,j.salary].filter(Boolean).map(esc).join(' · ');
+  const st=j.status||'new';
+  return `<article class="ad" data-id="${esc(j._id)}">
+    <div class="score">${s>=4?circle(j._id.length+s):''}<div>${s||'–'}<small>of 5</small></div></div>
+    <div><h3>${esc(j.title)}</h3>
+      <div class="meta">${isNew?'<span class="new">New</span> ':''}${meta}${j.source?' · via '+esc(j.source):''}${j.foundAt?' · found '+esc(ago(j.foundAt)):''}</div>
+      ${j.why?`<p class="why">${esc(j.why)}</p>`:''}${j.gaps?`<p class="gaps">Gaps: ${esc(j.gaps)}</p>`:''}</div>
+    <div class="acts">
+      ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open ad</a>`:''}
+      ${st!=='saved'&&st!=='applied'?'<button type="button" data-a="saved">Save</button>':''}
+      ${st!=='applied'?'<button type="button" data-a="applied">Mark applied</button>':''}
+      ${st!=='skipped'&&!tracker?'<button type="button" data-a="skipped">Skip</button>':''}
+      ${tracker||st==='skipped'?'<button type="button" data-a="new">Back to shortlist</button>':''}
+      <button type="button" data-a="cover">Cover letter</button>
+    </div>
+    ${drafts[j._id]!==undefined?`<div class="draft" data-draft>${esc(drafts[j._id])}</div>${drafts[j._id]&&!drafts[j._id].startsWith('Writing')?'<div class="acts" style="grid-column:1/-1"><button type="button" data-a="copy">Copy letter</button></div>':''}`:''}
+  </article>`;
+}
+function renderJobs(){
+  const box=$('#jobs');
+  if(!db){box.innerHTML='<div class="empty"><h2>Waiting for your data…</h2><p>Open this page in the Claude app while signed in.</p></div>';return}
+  let list=jobs.filter(j=>filter==='skipped'?j.status==='skipped':j.status==='new'&&(filter==='new'||(Number(j.score)||0)>=4));
+  list.sort((a,b)=>(b.score||0)-(a.score||0)||String(b.foundAt).localeCompare(String(a.foundAt)));
+  $('#count').textContent=list.length?list.length+(list.length===1?' job':' jobs'):'';
+  if(!list.length){
+    const noProfile=!profile||!profile.cv;
+    box.innerHTML=`<div class="empty"><h2>${noProfile?'Start with your profile':'Nothing here yet'}</h2><p>${noProfile?'Add your CV and the roles you want in the Profile tab, then press Search now.':filter==='good'?'No new good fits right now. Try “All new”, or press Search now.':'No jobs in this view.'}</p></div>`;return}
+  box.innerHTML=list.map(j=>ad(j,false)).join('');
+}
+function renderTrack(){
+  const list=jobs.filter(j=>j.status==='saved'||j.status==='applied').sort((a,b)=>String(b.updatedAt||b.foundAt).localeCompare(String(a.updatedAt||a.foundAt)));
+  $('#tracked').innerHTML=list.length?list.map(j=>ad(j,true).replace('<h3>',`<h3><span class="meta">${j.status==='applied'?'Applied':'Saved'}</span><br>`)).join(''):'<div class="empty"><h2>Nothing saved yet</h2><p>Save or mark jobs applied from the shortlist and they collect here.</p></div>';
+}
+function renderStatus(){
+  const el=$('#status'),go=$('#go');
+  const st=run?.state;const fresh=run?.requestedAt&&(Date.now()-new Date(run.requestedAt))<45*60000;
+  busy=(st==='queued'||st==='running')&&fresh;
+  go.setAttribute('aria-busy',busy);go.textContent=busy?'Searching…':'Search now';go.disabled=busy||!db;
+  if(!db){el.textContent='Not connected to your saved data yet.';return}
+  if(busy){el.innerHTML=`<b>Searching.</b> Started ${esc(ago(run.startedAt||run.requestedAt))}; results usually land in 5–15 min.`;return}
+  if(st==='error'){el.innerHTML=`<b>Last search stopped:</b> ${esc(run.message||'unknown problem')}`;return}
+  if(run?.finishedAt){el.innerHTML=`Last search <b>${esc(when(run.finishedAt))}</b>: ${esc(run.added??0)} new of ${esc(run.found??0)} found.${run.message?' '+esc(run.message):''}`;return}
+  el.textContent=runner?.schedule?'Searches '+runner.schedule+'.':'No search has run yet.';
+}
+function renderAll(){renderJobs();renderTrack();renderStatus()}
+
+async function setStatus(id,status){
+  const j=jobs.find(x=>x._id===id);if(!j||!db)return;
+  try{await db.doc('jobs/'+id).update({status,updatedAt:new Date().toISOString()});toast(status==='applied'?'Marked applied. Good luck!':status==='saved'?'Saved':status==='skipped'?'Skipped':'Back on the shortlist')}
+  catch(e){toast('Could not save that change. Try again.')}
+}
+async function cover(id){
+  const j=jobs.find(x=>x._id===id);if(!j)return;
+  if(!profile?.cv){toast('Add your CV in the Profile tab first.');return}
+  const sample=await claude.use('sample');if(!sample){toast('Cover letters need the Claude app.');return}
+  drafts[id]='Writing…';renderAll();
+  const prompt=`Write a short cover letter (under 250 words, Australian English, warm and professional, no clichés, no invented facts) for this job, using only facts from the CV.\n\nJOB\nTitle: ${j.title}\nCompany: ${j.company||''}\nLocation: ${j.location||''}\nWhy it fits: ${j.why||''}\nNotes: ${j.summary||''}\n\nCV\n${profile.cv}\n\nReturn only the letter text.`;
+  try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{drafts[id]=text;const el=document.querySelector(`.ad[data-id="${CSS.escape(id)}"] [data-draft]`);if(el)el.textContent=text}});drafts[id]=r.text;renderAll()}
+  catch(e){delete drafts[id];renderAll();toast(e?.code==='rate_limited'?'Too many requests. Try again in a minute.':'Could not write the letter right now.')}
+}
+document.querySelector('main').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.ad')?.dataset.id;const a=b.dataset.a;
+  if(a==='cover')return cover(id);
+  if(a==='copy'){try{await navigator.clipboard.writeText(drafts[id]||'');toast('Copied')}catch(err){toast('Copy failed; select the text instead.')}return}
+  setStatus(id,a);
+});
+
+async function search(){
+  if(busy||!db)return;
+  if(!profile?.cv){show('prof');toast('Add your CV and roles first.');return}
+  if(!runner?.triggerId){toast('The search task is not set up yet.');return}
+  mcp=mcp||await claude.use('mcp');
+  if(!mcp){toast('Search needs the Claude app or claude.ai.');return}
+  let server=null;
+  try{const lt=await mcp.listTools();server=lt.servers.find(s=>s.tools.some(t=>t.name==='fire_trigger'))?.server||null}catch(e){}
+  server=server||'Claude Code Remote';
+  const prev=run;run={state:'queued',requestedAt:new Date().toISOString()};renderStatus();
+  try{
+    await mcp.callTool(server,'fire_trigger',{trigger_id:runner.triggerId,text:'Manual search requested from the Job Finder page.'});
+    await db.doc('runs/latest').set({...(prev||{}),state:'queued',requestedAt:run.requestedAt,message:''});
+    toast('Search started. Results in about 5–15 minutes.');
+  }catch(e){
+    run=prev;renderStatus();
+    const c=e?.code;
+    toast(c==='server_not_connected'||c==='needs_reauth'?'Claude Code isn’t connected for this page. Check claude.ai Settings, Connectors.':c==='approval_required'||c==='not_in_manifest'?'Allow this page to start your search task, then try again.':c==='blocked_by_policy'?'Starting a search isn’t available here. The daily search still runs.':c==='server_unavailable'||c==='upstream_error'?'The search may or may not have started. Check back in a few minutes.':'Could not start the search.');
+  }
+}
+$('#go').addEventListener('click',search);
+
+const F=['roles','locs','sal','must','deal','cos','cv'];
+function fillForm(){if(!profile)return;for(const k of F){const el=$('#'+k);if(document.activeElement!==el&&profile[k]!==undefined)el.value=profile[k]}}
+$('#pf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db){toast('Not connected to your saved data.');return}
+  const p={};for(const k of F)p[k]=$('#'+k).value.trim();p.updatedAt=new Date().toISOString();
+  if(!p.cv||!p.roles){toast('Add at least your roles and CV.');return}
+  try{await db.doc('profile/main').set(p);profile=p;$('#saved').textContent='Saved '+when(p.updatedAt);toast('Profile saved');renderAll()}
+  catch(err){toast('Could not save. Try again.')}
+});
+
+try{show(localStorage.getItem('jf-tab')||'list')}catch(e){show('list')}
+renderAll();
+const timer=setTimeout(()=>{if(!db){$('#status').textContent='Could not reach your saved data. Reopen the page in the Claude app.'}},10000);
+(async()=>{
+  db=await claude.use('db');clearTimeout(timer);
+  if(!db){renderAll();return}
+  db.collection('jobs').onSnapshot(s=>{jobs=s.docs.map(d=>({...d.data(),_id:d.id}));renderJobs();renderTrack()},()=>toast('Could not load jobs.'));
+  db.doc('runs/latest').onSnapshot(s=>{run=s.exists?s.data():null;renderStatus()},()=>{});
+  db.doc('settings/runner').onSnapshot(s=>{runner=s.exists?s.data():null;renderStatus()},()=>{});
+  db.doc('profile/main').onSnapshot(s=>{profile=s.exists?s.data():null;fillForm();renderJobs()},()=>{});
+  setInterval(renderStatus,60000);
+})();
+}
+</script>
+</body>
+</html>
