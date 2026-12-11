@@ -1,0 +1,3 @@
+# explainroo caches and preview frames; the finished MP4 is kept under videos/*/final/
+videos/*/build/
+videos/*/out/

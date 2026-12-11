@@ -1,0 +1,35 @@
+{
+  "title": "BESS engineer in Melbourne",
+  "theme": "midnight",
+  "size": "9:16",
+  "voice": "af_heart",
+  "pace": 1.1,
+  "music": true,
+  "captions": "bold",
+  "transition": "push",
+  "cover": "hook@0.6",
+  "defaults": "0.6",
+  "watermark": false,
+  "heard": {
+    "Geelong": [
+      "jilong"
+    ],
+    "Wooreen": [
+      "wu ri n",
+      "wu-ri-n",
+      "wurin"
+    ],
+    "BESS": [
+      "best"
+    ],
+    "modelling": [
+      "modeling"
+    ],
+    "neighbours": [
+      "neighbors"
+    ],
+    "UL 9540A": [
+      "L9540"
+    ]
+  }
+}
