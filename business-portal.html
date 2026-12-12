@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Melbourne business picks</title>
-<meta name="claude:search" content="A dark, streaming-service-style browser of about 35 small business ideas for Melbourne, each a card in rows by category. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
+<meta name="claude:search" content="A dark, streaming-service-style browser of about 50 small business ideas for Melbourne, each a card in rows by category. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ dialog::backdrop{background:#000b}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="pad"><span class="logo">BIZFLIX</span><div class="links"><a href="#rows">Browse</a><a href="#compare">Compare all</a><a href="#multiples">Buy-in prices</a><a href="#friends">Your friends' numbers</a><a href="#method">How I scored</a></div></nav>
+<nav class="pad"><span class="logo">BIZFLIX</span><div class="links"><a href="#rows">Browse</a><a href="#compare">Compare all</a><a href="#smart">Smart moves</a><a href="#multiples">Buy-in prices</a><a href="#friends">Your friends' numbers</a><a href="#method">How I scored</a></div></nav>
 
 <header class="hero pad" id="hero">
   <div>
@@ -142,6 +142,21 @@ dialog::backdrop{background:#000b}
   <div class="scroll"><table class="stack" id="tbl"><thead><tr>
     <th><button data-k="n">Business</button></th><th><button data-k="t">Time</button></th><th><button data-k="cost">Start cost</button></th><th><button data-k="p">Profit / yr</button></th><th><button data-k="ch">Chance</button></th><th><button data-k="v">Verdict</button></th>
   </tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band pad" id="smart">
+  <h2>Smart moves: how the money is actually made</h2>
+  <p>Patterns across all 50 businesses. These matter more than which business you pick.</p>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Buy, don't start</div><h3>Profit is cheap to buy</h3><p>Online stores sold for about 1.55× profit on Flippa in H1 2026; a Brisbane line marking firm is offered at about 1.8×. Starting from zero usually means a year of low income. Buying at 1.5–3× with vendor finance gets you income from week one, if the books are verified.</p></div>
+    <div class="fcard"><div class="claim">One truck, four incomes</div><h3>Stack jobs on one asset</h3><p>Removals on weekdays, estate and rubbish clearances on weekends, scrap metal from both, and trailers or a mini excavator hired out while you work. Each piece is small; together they can beat the employed wage.</p></div>
+    <div class="fcard"><div class="claim">One customer, five sales</div><h3>Stack services on one home</h3><p>Exterior wash, then solar panels, gutters, a bin cleaning subscription and Christmas lights. Selling more to the same customer costs far less than finding new ones, and your marketing skills do the upsell.</p></div>
+    <div class="fcard"><div class="claim">Licence = moat</div><h3>Pick work few can do</h3><p>Tippers, water carts, pilot vehicles, charter buses, NDIS and union-rate traffic control all need tickets most people don't hold. Fewer competitors means better rates. Your HR/HC/MC licence is the asset.</p></div>
+    <div class="fcard"><div class="claim">FIFO first?</div><h3>Fund it with a wage</h3><p>Haul truck jobs pay about $100k–$160k. Two years of saving can fund a business purchase without a big loan. Hard on family; only worth it with a clear target.</p></div>
+    <div class="fcard"><div class="claim">Government work</div><h3>Tender for small contracts</h3><p>Register on Buying for Victoria. Councils and agencies post requests for quotes for cleaning and grounds maintenance, sometimes split into single service lines a small operator can bid for.</p></div>
+    <div class="fcard"><div class="claim">Skip: labour hire</div><h3>Compliance eats it</h3><p>Victoria's labour hire licence shows a 2026–27 application fee of $6,355 and an annual fee of $9,188 (the authority's own pages disagree, so check), plus a financial viability declaration from October 2026. Not a first business.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Sources: <a href="https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/" target="_blank" rel="noopener">Flippa H1 2026</a> · <a href="https://www.seekbusiness.com.au/business-listing/brisbane-based-safety-amp-line-marking-business/782129" target="_blank" rel="noopener">Brisbane line marking listing</a> · <a href="https://rosterelf.com/blog/mining-fifo-worker-pay-australia" target="_blank" rel="noopener">RosterElf FIFO pay</a> · <a href="https://www.buyingfor.vic.gov.au/contact" target="_blank" rel="noopener">Buying for Victoria</a> · <a href="https://labourhireauthority.vic.gov.au/provider/licence-fees-and-costs" target="_blank" rel="noopener">Labour Hire Authority fees</a> · <a href="https://www.labourhireauthority.vic.gov.au/about-us/labour-hire-law-changes-2026/" target="_blank" rel="noopener">LHA 2026 law changes</a></p>
 </section>
 
 <section class="band pad" id="multiples" style="background:#141416">
@@ -177,7 +192,8 @@ const CAT={
  home:{n:"Home services",col:"#2b6e2f"},
  online:{n:"Online and AI",col:"#0b6b7d"},
  buy:{n:"Buy a running business",col:"#8f1d4a"},
- big:{n:"For later: big money, big price",col:"#3d4148"}
+ big:{n:"For later: big money, big price",col:"#3d4148"},
+ smart:{n:"Smart plays",col:"#5b3a8c"}
 };
 const ICON={
  truck:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="108" rx="92" ry="7" fill="#0005"/><rect x="10" y="22" width="112" height="70" rx="5" fill="#f3f3f3"/><rect x="10" y="22" width="112" height="12" rx="5" fill="#d0d0d0"/><path d="M122 46h38l26 26v20h-64z" fill="#e50914"/><path d="M130 52h26l18 18h-44z" fill="#9fd3ff"/><rect x="122" y="86" width="64" height="8" fill="#a3070e"/><circle cx="42" cy="96" r="13" fill="#1b1b1b"/><circle cx="42" cy="96" r="5" fill="#888"/><circle cx="160" cy="96" r="13" fill="#1b1b1b"/><circle cx="160" cy="96" r="5" fill="#888"/></svg>',
@@ -185,7 +201,8 @@ const ICON={
  home:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="110" rx="90" ry="6" fill="#0005"/><path d="M30 56 100 12l70 44z" fill="#e50914"/><rect x="42" y="54" width="116" height="54" fill="#f3f3f3"/><rect x="88" y="72" width="24" height="36" fill="#7a4a2a"/><rect x="54" y="66" width="24" height="20" fill="#9fd3ff"/><rect x="122" y="66" width="24" height="20" fill="#9fd3ff"/><path d="M0 108h200v12H0z" fill="#3c9a40"/><path d="M150 18h10v24l-10-6z" fill="#bbb"/></svg>',
  online:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="110" rx="90" ry="6" fill="#0005"/><rect x="36" y="14" width="128" height="80" rx="6" fill="#2b2b2b"/><rect x="44" y="22" width="112" height="64" rx="2" fill="#f3f3f3"/><rect x="54" y="32" width="50" height="8" rx="2" fill="#e50914"/><rect x="54" y="46" width="90" height="5" rx="2" fill="#bbb"/><rect x="54" y="56" width="74" height="5" rx="2" fill="#bbb"/><rect x="54" y="66" width="34" height="12" rx="3" fill="#0b6b7d"/><path d="M20 94h160l-10 12H30z" fill="#cfcfcf"/></svg>',
  buy:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="28" y="40" width="144" height="70" fill="#f3f3f3"/><path d="M22 26h156l-6 22H28z" fill="#e50914"/><path d="M40 26h18l-3 22H43zM76 26h18l-1 22H79zM112 26h18l1 22h-16zM148 26h18l4 22h-15z" fill="#fff"/><rect x="44" y="60" width="52" height="34" fill="#9fd3ff"/><rect x="112" y="60" width="40" height="50" fill="#7a4a2a"/><rect x="60" y="8" width="80" height="16" rx="3" fill="#2b2b2b"/></svg>',
- big:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="24" y="40" width="44" height="70" fill="#c9c9c9"/><rect x="78" y="12" width="52" height="98" fill="#f3f3f3"/><rect x="140" y="52" width="38" height="58" fill="#c9c9c9"/><g fill="#9fd3ff"><rect x="88" y="24" width="12" height="10"/><rect x="108" y="24" width="12" height="10"/><rect x="88" y="44" width="12" height="10"/><rect x="108" y="44" width="12" height="10"/><rect x="88" y="64" width="12" height="10"/><rect x="108" y="64" width="12" height="10"/><rect x="32" y="52" width="10" height="8"/><rect x="50" y="52" width="10" height="8"/><rect x="148" y="62" width="10" height="8"/><rect x="162" y="62" width="10" height="8"/></g><circle cx="160" cy="26" r="16" fill="#e50914"/><path d="M155 20h8a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h8M160 16v24" stroke="#fff" stroke-width="3" fill="none"/></svg>'
+ big:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="24" y="40" width="44" height="70" fill="#c9c9c9"/><rect x="78" y="12" width="52" height="98" fill="#f3f3f3"/><rect x="140" y="52" width="38" height="58" fill="#c9c9c9"/><g fill="#9fd3ff"><rect x="88" y="24" width="12" height="10"/><rect x="108" y="24" width="12" height="10"/><rect x="88" y="44" width="12" height="10"/><rect x="108" y="44" width="12" height="10"/><rect x="88" y="64" width="12" height="10"/><rect x="108" y="64" width="12" height="10"/><rect x="32" y="52" width="10" height="8"/><rect x="50" y="52" width="10" height="8"/><rect x="148" y="62" width="10" height="8"/><rect x="162" y="62" width="10" height="8"/></g><circle cx="160" cy="26" r="16" fill="#e50914"/><path d="M155 20h8a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h8M160 16v24" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+ smart:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="80" ry="6" fill="#0005"/><path d="M100 10a38 38 0 0 0-22 69v13h44V79a38 38 0 0 0-22-69z" fill="#ffd43b"/><path d="M88 58l12 14 12-14" stroke="#7a5a00" stroke-width="4" fill="none"/><rect x="80" y="94" width="40" height="7" rx="3" fill="#cfcfcf"/><rect x="84" y="103" width="32" height="6" rx="3" fill="#a9a9a9"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M40 46h16M144 46h16M58 16l10 10M142 16l-10 10"/></g></svg>'
 };
 const S={
  ato:["ATO small business benchmarks 2023–24 (mirror)","https://www.sharpdataflow.com.au/benchmarks/"],
@@ -230,10 +247,10 @@ s:[["Pressure washing cost Melbourne","https://whatsthedamage.com.au/pressure-wa
 {id:"ndis",n:"NDIS support work (sole trader)",c:"home",t:"Either",cost:[500,2000],ce:1,p:[45000,75000],pe:1,ceil:"Grow into a registered provider",ch:70,v:"Go",q:"Some",
 hook:"Paid by the hour to support NDIS participants. Steady demand, almost no start cost.",
 why:"High demand and a low start cost make income likely. It is really selling your hours, and NDIS pricing is being reformed, so the ceiling is limited.",
-f:["NDIS price limit for weekday community participation: $70.23/hr (2025–26). That is a maximum, not what you will get.","Price limits rose 3.95% from 1 July 2025; new 2026–27 pricing started 1 July 2026.","Independent workers are said to charge about $50–$65/hr (blog figure, not verified).","Calc: 25 hours a week × $50–$65 × 48 weeks = $60k–$78k gross."],
+f:["NDIS price limit for weekday community participation: $70.23/hr (2025–26). That is a maximum, not what you will get.","Price limits rose 3.95% from 1 July 2025; new 2026–27 pricing started 1 July 2026.","Independent workers are said to charge about $50–$65/hr (blog figure, not verified).","Calc: 25 hours a week × $50–$65 × 48 weeks = $60k–$78k gross.","Transport and provider travel can be claimed at $1.00 per km in 2026–27 (provider pricing forms and guides; check the official NDIS pricing arrangements). Activity-based transport per km is not price-capped, so you can negotiate it."],
 pro:["Start with checks and insurance, little else","Flexible hours","Steady demand"],
 con:["Income stops when you stop","Pricing reform risk","Emotionally demanding work","Needs an NDIS worker screening check"],
-s:[["NDIS pricing arrangements","https://ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements"],["NDIS support worker rates blog","https://mdhomecare.com.au/blog/ndis-support-worker-hourly-rate-2025"]]},
+s:[["Carevo: NDIS travel charging rules","https://carevo.com.au/blog/ndis-travel-charging-rules-complete-provider-guide"],["Leapin: NDIS provider travel and activity-based transport","https://www.leapin.com.au/news/ndis-provider-travel-costs-activity-based-transport/"],["NDIS pricing arrangements","https://ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements"],["NDIS support worker rates blog","https://mdhomecare.com.au/blog/ndis-support-worker-hourly-rate-2025"]]},
 
 {id:"driving",n:"Driving instructor (car)",c:"drive",t:"Either",cost:[15000,45000],ce:1,p:[40000,100000],pe:1,ceil:"$280k–$350k revenue with 2+ cars",ch:55,v:"Go",q:"Strong",
 hook:"Melbourne learners pay $65–$85 an hour. Your friend's $150k means a fully booked diary.",
@@ -350,10 +367,10 @@ s:[["Victoria owner-driver rates and costs schedules","https://www.vic.gov.au/ow
 {id:"rideshare",n:"Rent cars to rideshare drivers",c:"drive",t:"Part-time",cost:[25000,40000],ce:1,p:null,ceil:"Fleet of many cars",ch:35,v:"Maybe",q:"Some",
 hook:"Melbourne rideshare rentals go for $185–$240 a week, competing with big fleet companies.",
 why:"Big players set the price at $185 a week, and insurance, damage and empty weeks eat the margin. Capital-heavy for small returns.",
-f:["Uber Marketplace Melbourne: new cars from $185/week.","Finder: Splend $188, Europcar $195, Atlas $199, Stride $219 a week.","Calc: $220/week × 48 weeks = about $10.6k revenue per car per year, before insurance, servicing and depreciation.","Car purchase cost is my estimate."],
+f:["Uber Marketplace Melbourne: new cars from $185/week.","Finder: Splend $188, Europcar $195, Atlas $199, Stride $219 a week.","Calc: $220/week × 48 weeks = about $10.6k revenue per car per year, before insurance, servicing and depreciation.","Car purchase cost is my estimate.","Newer 2026 listings: Baraka Car Rentals (Tarneit) Toyota hybrids from $240/week; an Uber Marketplace Melbourne offer from $319/week for brand-new cars with a $990 joining fee and 26-week minimum; Splend Haval H6 hybrid $379–$469/week. These are advertised prices; check them before relying on them."],
 pro:["Semi-passive","Scales by car"],
 con:["Competes with large fleets","Rideshare insurance","Damage and unpaid rent"],
-s:[["Finder: Uber car rental Melbourne","https://www.finder.com.au/uber-car-rental-melbourne"],["Uber Marketplace Melbourne","https://www.uber.com/en-AU/blog/melbourne/uber-marketplace-melbourne/"]]},
+s:[["Finder: Uber car rental Melbourne","https://www.finder.com.au/uber-car-rental-melbourne"],["Uber Marketplace Melbourne","https://www.uber.com/en-AU/blog/melbourne/uber-marketplace-melbourne/"],["Finder: Uber car rental Melbourne","https://www.finder.com.au/uber-car-rental-melbourne"],["Uber Marketplace Melbourne","https://www.uber.com/en-AU/blog/melbourne/uber-marketplace-melbourne/"]]},
 
 {id:"detail",n:"Mobile car detailing",c:"drive",t:"Either",cost:[5000,15000],ce:1,p:null,ceil:"Shopfront detail bay",ch:50,v:"Maybe",q:"Thin",
 hook:"A shopping-centre detailing business in Traralgon turned over $115k and sold for $70k.",
@@ -457,7 +474,158 @@ why:"Shows how big freight brokering can get, but it's 25× your budget.",
 f:["Owner earnings over $700,000 in FY2026.","Asking $2,500,000: about 3.6× profit."],
 pro:["No warehouse","Huge earnings"],
 con:["25× your budget"],
-s:[S.trans]}
+s:[S.trans]},
+{id:"estate",nw:1,n:"Deceased estate and hoarder clearances",c:"truck",t:"Either",cost:[5000,60000],ce:1,p:[40000,90000],pe:1,ceil:"Add resale of goods, cleaning and agent referrals",ch:50,v:"Go",q:"Thin",
+hook:"The same truck as rubbish removal, but jobs run $800–$3,500+ and hoarder cleanups $3,000–$15,000. Families, executors and real estate agents pay for speed and care.",
+why:"Uses your truck and licence, jobs are 3–10× a normal rubbish run, and the leads come from a few referrers (agents, conveyancers, executors), which suits your sales skills. Held back because the price data is from NSW, the work is grim, and tip fees eat margin.",
+f:["NSW 2026 guide: deceased estate clearing $800–$3,500+ with 2–5 cleaners.","Same guide: hoarding cleanup typically $3,000–$15,000; severe cases $10,000–$50,000+. Cannot be quoted without a site visit.","Melbourne Airtasker example: Toorak house clearance and disposal posted at $600 (cheap end, DIY market).","Several Melbourne operators already specialise (Goodbye Junk, Empathy Estate, Deceased Estate Property Services), so the niche is proven, not empty.","Calc: 1–2 jobs a week at about $2,000 × 48 weeks = $96k–$192k revenue → about $40k–$90k after helpers, tip fees and fuel (my 50–60% cost estimate, not ATO)."],
+pro:["Much higher ticket than rubbish runs","Referral-driven: 5 good agents can keep you busy","Resale of furniture, scrap metal and collectables adds income","Fits the removals truck you'd already own"],
+con:["Emotionally heavy work, sometimes biohazards","Tip fees are high and rising","Uneven volume","Price data is NSW, not Melbourne"],
+s:[["Quote Yard: deceased estate cleanout cost (NSW)","https://www.thequoteyard.com.au/services/deceased-estate-cleanout-cost-nsw"],["Quote Yard: hoarding cleanup cost 2026 (NSW)","https://www.thequoteyard.com.au/services/hoarding-cleanup-cost-2026-nsw"],["Airtasker: house clearance Melbourne","https://www.airtasker.com/au/services/house-clearance/melbourne"],["Goodbye Junk: estate clearances","https://goodbyejunk.com.au/?p=17971"]]},
+
+{id:"tipper",nw:1,n:"Tipper truck on wet hire (owner-driver)",c:"truck",t:"Full-time",cost:[60000,150000],ce:1,p:[60000,90000],pe:1,ceil:"Truck and dog: $160–$175 an hour",ch:45,v:"Maybe",q:"Some",
+hook:"An 8–10 tonne tipper with you driving hires for $120–$145 an hour in Melbourne. The government even sets a floor of $114.43 an hour for tandem tippers on public jobs.",
+why:"Your HR/HC licence is the barrier most people lack, and rates are published. But after truck finance, fuel, tyres and insurance it barely beats your $104–116k employed MC wage, with all the risk on you. Worth it mainly if you grow to 2+ trucks.",
+f:["Melbourne tipper 8–10 t wet hire: $120–$145/hr + GST, 3-hour minimum (iSeekPlant).","3–6 t tipper wet hire: $90–$110/hr or $680–$800/day.","Truck and dog (15–30 t): $160–$175/hr; semi tipper $135–$155/hr.","Victorian Government minimum rates for tip truck owner-drivers on public construction, gazetted 5 March 2026: $114.43/hr tandem; $166.67/hr truck and tri-axle dog.","Calc: 35 billable hours × $125 × 46 weeks = $201k revenue → about $60k–$90k after 55–70% running and finance costs (my estimate).","Compare: employed MC driver $104k–$116k with no truck risk."],
+pro:["Licence keeps most competition out","Published floor rate on government jobs","Pairs with a mini excavator for ‘dig and haul’","Construction never fully stops"],
+con:["Big truck loan","Work dries up when construction slows","Only beats your wage if you're busy and add trucks","Breakdowns stop income"],
+s:[["iSeekPlant: tipper hire Melbourne rates guide","https://www.iseekplant.com.au/blog/tipper-truck-hire-melbourne-haulage-rates-guide"],["iSeekPlant: truck and tipper hire rates guide","https://www.iseekplant.com.au/blog/truck-and-tipper-hire-rates-guide"],["Vic Gov: updated minimum rates for tip truck owner-drivers","https://www.vic.gov.au/updated-minimum-rates-tip-truck-owner-drivers"]]},
+
+{id:"excavator",nw:1,n:"Mini excavator: hire it out or ‘dig and haul’",c:"truck",t:"Either",cost:[30000,60000],ce:1,p:[10000,25000],pe:1,ceil:"Combine with a tipper for landscaping and site work",ch:45,v:"Maybe",q:"Some",
+hook:"A 1.7–1.8 t mini excavator dry-hires for about $220 a day plus GST in Melbourne; weekends for about $396. Rent it out while you work, or operate it yourself.",
+why:"Simple asset, real demand from DIYers and landscapers, and you can tow it. Profit is modest unless you operate it yourself and add a tipper. A Melbourne poster asked exactly this on Reddit in April 2026, so others are eyeing it too.",
+f:["GreenOak (Melbourne): 1.8 t mini excavator $225 + GST a day.","Kubota U17-3: $220 + GST a day; weekend $396 + GST (Orange Hire).","iSeekPlant 1–3 t guide: $505–$660 + GST a day; minimum 1 day if delivered.","Calc (dry hire only): 2 hire days a week × $220 × 50 weeks = $22k gross → about $10k–$25k after servicing, insurance and transport, depending on use.","Reddit r/sidehustle (Apr 2026): Melbourne user planning mini excavator wet hire as a side business (found with Agent Reach)."],
+pro:["You can tow it with a ute","Weekend DIY demand","Adds to a tipper or rubbish business","Holds resale value"],
+con:["Damage and theft risk when hiring to strangers","Modest profit on dry hire","Operator tickets and insurance for wet hire","Big national hire firms set the price"],
+s:[["iSeekPlant: mini excavator hire rates guide","https://iseekplant.com.au/blog/mini-excavator-hire-rates-guide"],["Orange Hire","https://orangehire.com.au/"],["Reddit r/sidehustle: Melbourne excavator wet hire","https://www.reddit.com/r/sidehustle/comments/1si017v/starting_an_excavator_rental_business_wet_hire/"]]},
+
+{id:"water",nw:1,n:"Water cartage: pool fills, tanks and site dust",c:"truck",t:"Either",cost:[60000,150000],ce:1,p:null,ceil:"Contracts with civil sites and councils",ch:40,v:"Maybe",q:"Thin",
+hook:"A 9,000–16,000 L water truck with driver hires for $125–$178 an hour plus GST. Pool fills, rural tanks in dry summers and dust suppression on building sites.",
+why:"Licence-gated, and dry summers push demand up. But I found no per-load pool-fill prices, the truck is specialised, and work is seasonal, so I can't put a reliable profit on it.",
+f:["Truck-mounted water cart 9,000–16,000 L: $85–$120/hr dry hire; $125–$178/hr + GST wet hire (iSeekPlant, Victoria).","Smaller 4,000–8,000 L carts: $155–$162/hr wet hire.","Minimum hire 3–8 hours; water itself often charged on top.","Victorian operators deliver pool water in loads of about 10,000–37,500 L; Bendigo operator runs 30,000 L tankers.","No published Victorian per-load pool-fill price found."],
+pro:["Few people have the licence and truck","Summer and drought spikes","Civil sites need dust suppression daily"],
+con:["Specialised truck, hard to resell","Seasonal","No solid price data for pool fills","Water access and cost"],
+s:[["iSeekPlant: water cart hire Melbourne rates","https://www.iseekplant.com.au/blog/water-cart-hire-melbourne-rates-and-cost-factors"],["iSeekPlant: water cart hire rate guide","https://www.iseekplant.com.au/blog/water-cart-hire-rate-guide"],["Yellow Pages: water cartage Victoria","https://yellowpages.com.au/find/water-cartage/werribee-vic-3030"]]},
+
+{id:"pilot",nw:1,n:"Pilot and escort vehicle for oversize loads",c:"truck",t:"Either",cost:[5000,15000],ce:1,p:null,ceil:"Certified pilot: escort the biggest loads",ch:45,v:"Maybe",q:"Thin",
+hook:"Wide loads in Victoria need escort vehicles. Level 1 pilots need only a full licence and a compliant vehicle. The NHVR charges $275 an hour for its own escorts.",
+why:"Low start cost, uses a car or ute you may already have, and heavy-haulage firms prefer drivers who understand trucks. I found no private Victorian pay rates, and US drivers report anything from $30k to $100k+ a year, so income is very uneven.",
+f:["Level 1 pilot (Victoria): full licence and a vehicle fitted to the escort standard.","Certified Pilot Vehicle Driver: 12 months' experience and 20 oversize movements; renew every 5 years with 40 movements.","NHVR's own escort service: $275/hr per vehicle incl. GST, 2-hour weekday minimum, 3 hours on weekends (a government rate, not what private pilots earn).","Reddit r/Truckers (US): drivers report $30k–$40k for some and $100k+ for others; work is irregular and often at night (found with Agent Reach).","No Victorian private pilot rates found."],
+pro:["Cheap to start","Uses your heavy vehicle knowledge","Can run beside other work","Wind farm and mining projects move big loads"],
+con:["Irregular, often night and long-distance work","Income data is thin","Need the right lights, signs and radio fit-out","Relationships with haulage firms decide everything"],
+s:[["NHVR: Victoria escort services","https://www.nhvr.gov.au/road-access/access-management/applications/oversize-overmass/victoria-escort-services"],["Reddit r/Truckers: escort pay $30k vs $100k","https://www.reddit.com/r/Truckers/comments/1ea0xsr/why_do_i_see_some_people_saying_you_can_earn_over/"]]},
+
+{id:"scrap",nw:1,n:"Scrap metal and copper collection",c:"truck",t:"Part-time",cost:[0,5000],ce:1,p:[10000,30000],pe:1,ceil:"Feed it from your rubbish and estate jobs",ch:50,v:"Maybe",q:"Thin",
+hook:"Melbourne yards paid about $300–$450 a tonne for heavy steel and $7–$12.50 a kg for copper in June 2026. With a truck, free scrap from tradies, farms and hard rubbish is money.",
+why:"Near-zero start cost if you have a truck or ute, and it stacks on top of rubbish and estate clearances. The money is in sourcing free metal, which is unpredictable, and the price list is one dealer's page.",
+f:["Melbourne yard prices, June 2026 (one recycler): heavy steel $300–$450/t; copper $7–$12.50/kg; clean aluminium $1.80–$2.80/kg.","Calc: 2 t of steel a week × $375 × 48 weeks = $36k gross, plus odd copper → about $10k–$30k after fuel and time.","Copper is where the margin is: 20 kg of clean copper ≈ $140–$250."],
+pro:["Almost free to start","Adds value to every clearance job","Cash flow same day"],
+con:["Prices swing with world markets","Sourcing is unpredictable","Heavy, dirty work","Check Victorian second-hand dealer rules before buying scrap from the public"],
+s:[["Manhari Recycling: scrap metal prices Melbourne, June 2026","https://manharirecycling.com.au/?p=12949"],["IBISWorld: ferrous scrap export price","https://www.ibisworld.com/au/bed/export-price-of-ferrous-scrap-metal/25063/"]]},
+
+{id:"cartransport",nw:1,n:"Car transport on a tilt tray or carrier",c:"truck",t:"Full-time",cost:[60000,150000],ce:1,p:null,ceil:"Multi-car carrier on interstate runs",ch:35,v:"Maybe",q:"Thin",
+hook:"Customers pay $550–$1,100 to move one car Melbourne to Sydney, about $0.45–$0.70 a km. A tilt tray can also do machinery and dealer runs.",
+why:"Licence-gated and steady dealer demand, but brokers take a cut, return loads are the whole game, and tow trucks are regulated in Victoria. No owner-operator profit data found.",
+f:["Car transport Australia 2026: $0.45–$0.70 per km (Airtasker).","Melbourne–Sydney single car: $550–$1,100, 3–5 working days (Upmove); real jobs listed at $880 and $1,400.","These are customer prices on broker sites, not what the carrier keeps."],
+pro:["Dealers, auctions and movers need it every week","Licence keeps casual competition out","Can backload on removal runs"],
+con:["Brokers take margin","Empty return trips kill profit","Victoria regulates tow trucks: check the licence before buying","No solid profit data"],
+s:[["Airtasker: cost to transport a car","https://www.airtasker.com/au/costs/car-transport/cost-to-transport-car/"],["Upmove: Melbourne to Sydney car transport","https://www.upmove.com.au/car-transport/melbourne-to-sydney"]]},
+
+{id:"fifo",nw:1,n:"FIFO haul truck driver: build capital fast",c:"truck",t:"Full-time",cost:[0,3000],ce:1,p:[100000,160000],ceil:"Save $50k–$80k a year, then buy a business",ch:50,v:"Benchmark",q:"Some",
+hook:"Mine haul truck jobs pay about $100k–$160k. A Kalgoorlie role advertised $145k on an 8-on, 6-off roster. One or two years of this can fund a business purchase without a big loan.",
+why:"Not a business, but it's the fastest way to turn $20k into $100k+ of capital with your licence. Held back because mines prefer experience and inductions, and FIFO life is hard on family.",
+f:["Mining FIFO haul truck pay: about $100k–$160k (RosterElf estimate).","Kalgoorlie haul truck role: $145k total package on an 8/6 roster (Indeed WA).","Underground haul truck: $55–$60/hr plus super.","Calc: saving half of $120k after tax ≈ $40k–$50k a year; 2 years funds a $100k+ business deposit."],
+pro:["Highest wage for your licence","Food and accommodation covered on site","Capital for buying a business later","Time off blocks to build a side business"],
+con:["Hard to get in without mine experience","Time away from family","Rosters can change","It's a job, not an asset"],
+s:[["RosterElf: mining FIFO pay Australia","https://rosterelf.com/blog/mining-fifo-worker-pay-australia"]]},
+
+{id:"charter",nw:1,n:"Weekend charter and school bus driving",c:"truck",t:"Part-time",cost:[100,500],ce:1,p:[15000,25000],pe:1,ceil:"Own a small charter bus (operator accreditation $163 a year)",ch:75,v:"Filler",q:"Some",
+hook:"Charter bus drivers in Victoria earn about $40–$50 an hour, and accreditation costs under $70. Weekend weddings, sports clubs and school runs.",
+why:"Easy to get with your licence and cheap to start. It's a wage, not a business, but it pays better than delivery apps and can lead to owning a small charter bus.",
+f:["Bus driver accreditation (Victoria): $29.40 application + $34 a year.","Bus operator accreditation: $163 a year for 1 bus, +$89.90 per extra bus.","Charter driver jobs: $40–$50/hr, MR/HR licence required.","Calc: 10 hours a week × $45 × 48 weeks ≈ $22k."],
+pro:["Uses your licence immediately","Weekend work beside a weekday job","Path to running your own charter bus"],
+con:["A wage, capped by hours","Early starts and late finishes","Owning buses means accreditation, insurance and maintenance"],
+s:[["Safe Transport Victoria: become a bus operator","https://safetransport.vic.gov.au/on-the-road/bus/become-a-bus-operator/"],["ABLIS: bus driver accreditation (Vic)","https://ablis.business.gov.au/"]]},
+
+{id:"trafficctl",nw:1,n:"Traffic controller on union-rate jobs",c:"smart",t:"Either",cost:[500,1500],ce:1,p:[100000,120000],pe:1,ceil:"Start a traffic management company (big compliance)",ch:45,v:"Benchmark",q:"Some",
+hook:"Victoria's 2026 union agreement pays $58.46 an hour for a CW2 traffic controller: $2,104.56 for a 36-hour week. That's about $100k before overtime.",
+why:"Short course and quick to start, and it rivals your MC wage. The catch: the headline rate is only on union-agreement (mostly big infrastructure) jobs. Non-union work pays much less, and the ABC found the ‘$200k’ stories were inflated.",
+f:["CFMEU Victorian Traffic Control EBA from 1 Feb 2026: CW2 $58.46/hr, CW1 $56.65/hr; 36-hour week $2,104.56 (CW2).","Calc: $2,104.56 × 48 weeks ≈ $101k base; overtime pushes it to about $120k (SBS headline).","ABC fact check (Jan 2025): claims of $200k+ for entry-level controllers were not supported.","Reddit r/melbourne threads: getting onto union-rate jobs is the hard part (found with Agent Reach)."],
+pro:["Weeks to qualify, not years","Big Victorian infrastructure pipeline","Pairs with weekend business work"],
+con:["Top rate only on union-agreement jobs","Standing all day in weather","Work depends on project pipeline","A job, not an asset"],
+s:[["CFMEU 2026 traffic control EBA rates (PDF)","https://vic.cfmeu.org/wp-content/uploads/2026/02/2026-Traffic-Control-EBA-Rates.pdf"],["SBS: stop sign for $120,000 a year","https://www.sbs.com.au/news/article/turning-a-stop-sign-for-120-000-a-year-what-its-really-like-to-be-a-traffic-controller/dlcjuxk11"],["Reddit r/australian: ABC checks the $200k claim","https://www.reddit.com/r/australian/comments/1hxrtm3/are_traffic_controllers_really_earning_200k_per/"]]},
+
+{id:"trailer",nw:1,n:"Automated trailer hire (app-booked, no staff)",c:"smart",t:"Part-time",cost:[15000,40000],ce:1,p:[10000,20000],pe:1,ceil:"50 trailers: business once asked $599k",ch:55,v:"Maybe",q:"Some",
+hook:"A Melbourne business with 25 trailers at 4 sites takes about $145,000 a year, roughly $5,800 per trailer. Trailers on peer-to-peer apps rent for $48–$107 a day.",
+why:"Close to passive, scales one trailer at a time, and online booking plus ads is your strength. Profit per trailer is small, so it's a side income unless you build a big fleet. Theft and damage are the main risks.",
+f:["Melbourne automated trailer hire listing: 25 trailers, 4 sites, takings about $145,000 a year, rent $33,631 a year; net profit not disclosed.","Calc: $145k ÷ 25 = about $5,800 gross per trailer per year.","Peer-to-peer Melbourne rates: 8×5 tandem caged $106.62/day (Port Melbourne); 10×5 tandem $65.89/day (Melton); 8×5 cage $53.91/day (Berwick); 7×5 box $47.92/day.","North Sunshine 50-trailer hire business first listed at $599,000.","Calc: 5 trailers × $5,800 = $29k gross → about $10k–$20k after site rent, rego, insurance and repairs."],
+pro:["Semi-passive with smart locks and online booking","Add trailers as demand proves out","Fits next to removals and rubbish customers"],
+con:["Low profit per trailer","Theft, damage and unpaid fines","Needs cheap, visible sites","Net profit of the listed business is unknown"],
+s:[["Bsale: automated trailer hire Melbourne","https://bsale.com.au/listing/profitable-automated-melbourne-vic-654450"],["Bsale: trailer hire business North Sunshine","https://bsale.com.au/listing/urgent-sale--trailer-sunshine-north-vic-672759"],["Peer-to-peer trailer listing, Port Melbourne","https://lth-prod-abd598327c70.herokuapp.com/l/8x5-tandem-caged-600mm-box-trailer-port-melbourne/68789d60-5708-4689-908e-6cbaf7e5550f"]]},
+
+{id:"storage",nw:1,n:"Caravan and boat storage yard",c:"smart",t:"Part-time",cost:[20000,60000],ce:1,p:null,ceil:"Covered storage: $300–$500 a month per space",ch:35,v:"Maybe",q:"Thin",
+hook:"Victorians pay $60–$250 a month to park a caravan or boat outdoors, and $300–$500 for covered space. Lease a cheap fenced block on the city fringe and rent the spaces.",
+why:"Low work once set up and steady monthly income. But it lives or dies on the land lease and council permission, and I found no lease prices, so I can't put a profit on it.",
+f:["Open storage, Victoria: Fish Creek from $60/month; Cranbourne $65/month; Bass Coast from $85/month.","Bulla outdoor 8 × 3 m space: $205.40/month.","Covered caravan or boat storage, Cranbourne: $300/month; Berwick RV storage $300–$500/month.","Calc example: 40 spaces × $120 × 12 = $57.6k gross a year before lease, insurance and security."],
+pro:["Monthly recurring income","Very little daily work","Caravan ownership keeps growing"],
+con:["Land lease is the whole cost and is unknown here","Likely needs council planning approval","Security and insurance","Slow to fill"],
+s:[["Parksy: storage Victoria","https://www.parksy.com/storage/au/vic/melbourne"],["Parkhound: Bulla storage listing","https://www.parkhound.com.au/parking-bulla-rawdon-st-vic-105773"],["National Storage: caravan storage Melbourne","https://nationalstorage.com.au/storage-solutions/vehicle-storage/caravan-storage/caravan-storage-melbourne/"]]},
+
+{id:"linemark",nw:1,n:"Car park line marking",c:"smart",t:"Either",cost:[10000,25000],ce:1,p:null,ceil:"Brisbane operator: $1.7M average profit",ch:40,v:"Maybe",q:"Some",
+hook:"Shopping centres, warehouses and schools need lines repainted to Australian Standards. Jobs run $500–$5,000, and one Brisbane line marking business averages $1.7M profit a year.",
+why:"B2B, repeat work and few competitors. Selling to property managers and facility managers suits your sales skills. Held back because the craft takes practice, and I found no startup profit data, only established businesses for sale.",
+f:["Per job: $500–$5,000 (commercial to council); basic marking $6–$12 per linear metre; thermoplastic $15–$30/m.","Walk-behind line marking machines: about $1,500–$5,000 (US source).","Car park marking must meet AS 2890.1 (general parking) and AS 2890.6 (disability parking).","Geelong line marking business, ‘six figure owner income’: asking $350,000.","Brisbane safety and line marking business: average net profit $1,700,539 (FY24–25), offers around $3,000,000 = about 1.8× profit."],
+pro:["Business customers who re-book","Small, unglamorous niche","Low equipment cost","Night and weekend work suits a side start"],
+con:["Skill and standards to learn","Insurance needed before any site lets you in","Weather-dependent","No startup income data"],
+s:[["Bsale: line marking business Geelong","https://bsale.com.au/listing/line-marking-business--geelong-vic-672029"],["Seek Business: Brisbane safety and line marking","https://www.seekbusiness.com.au/business-listing/brisbane-based-safety-amp-line-marking-business/782129"],["Tradie Scaler: line marking guide","https://tradiescaler.pages.dev/outdoor-services/line-marking"],["iSeekPlant: line marking","https://www.iseekplant.com.au/line-marking"]]},
+
+{id:"hvcompliance",nw:1,n:"Heavy vehicle compliance admin for small fleets",c:"smart",t:"Part-time",cost:[500,3000],ce:1,p:null,ceil:"Monthly retainer from 20+ small operators",ch:30,v:"Maybe",q:"Thin",
+hook:"From 1 August 2026, fatigue accreditation moved to the NHVR's new HVA scheme and no new NHVAS accreditations are granted. Small truck operators must re-do paperwork, and most hate it.",
+why:"Clever niche: you know trucks, and AI can do much of the paperwork (diaries, maintenance records, accreditation applications). But I found no consultant fee data, and trust has to be earned. A side product to sell to your trucking network, not a first business.",
+f:["NHVR: no new NHVAS accreditation is granted; existing operators run until their accreditation expires.","Fatigue accreditation now sits under the HVA scheme, replacing NHVAS Basic and Advanced Fatigue Management, from 1 August 2026.","NHVR fees from 1 August 2026: AFM application $172; BFM $113; ACA Fatigue $172; $41 per vehicle.","Drivers, schedulers and supervisors must do fatigue training through an NHVR-approved RTO.","No published consultant fees found."],
+pro:["Regulation change creates demand","Uses your trucking knowledge plus AI","Recurring monthly retainer model","Almost no start cost"],
+con:["No price data","Liability if advice is wrong","Owner-drivers are price-sensitive","Needs credibility first"],
+s:[["NHVR: NHVAS fees","https://www.nhvr.gov.au/safety-accreditation-compliance/national-heavy-vehicle-accreditation-scheme/fees"],["NHVR: HVA scheme fee schedule","https://www.nhvr.gov.au/safety-accreditation-compliance/heavy-vehicle-accreditation-scheme/hva-for-operators/hva-scheme-fee-schedule"],["NHVR: Alternative Compliance Accreditation – Fatigue","https://www.nhvr.gov.au/safety-accreditation-compliance/fatigue-management/alternative-compliance-accreditation-aca-fatigue"]]},
+
+{id:"bins",nw:1,n:"Wheelie bin cleaning subscriptions",c:"home",t:"Part-time",cost:[10000,40000],ce:1,p:[15000,45000],pe:1,ceil:"Commercial 1,100 L bins for restaurants and strata",ch:35,v:"Maybe",q:"Thin",
+hook:"A Darwin operator charges $17 per bin per month, or $28 for two. Commercial 1,100 L bins pay $22–$32 each per clean. It's a route business: density is everything.",
+why:"Recurring subscription revenue and almost no competition in most suburbs. But you need hundreds of subscribers in tight streets, Melbourne price acceptance is unproven, and dirty water must be captured, not hosed into drains.",
+f:["Wheelie Clean Bins NT: $17 per bin per month; $28 for red and yellow together; single clean $37.","Commercial 1,100 L bins: $32 + GST (1–10 bins), $27 (11–20), $22 (21+).","Calc: 100 subscribers × $28 × 12 = $33.6k gross; 300 subscribers ≈ $100k gross.","Melbourne Reddit threads show people searching for residential bin cleaners and others planning to start one (found with Agent Reach)."],
+pro:["Monthly recurring income","Clean routes on bin day","Upsell to exterior washing customers"],
+con:["Needs density to pay","Melbourne willingness to pay is unproven","Wastewater capture gear costs money","Seasonal smell problem: summer high, winter low"],
+s:[["Wheelie Clean Bins NT: packages","https://wheeliecleanbinsnt.squarespace.com/packages"],["Reddit r/melbourne: bin cleaning recommendations","https://www.reddit.com/r/melbourne/comments/l2c2wp/bin_cleaning_recommendations/"],["Reddit r/melbourne: starting a graffiti, window and bin cleaning business","https://www.reddit.com/r/melbourne/comments/13bifbx/thinking_about_starting_a_graffiti_window_and_bin/"]]},
+
+{id:"solar",nw:1,n:"Solar panel cleaning (add-on to exterior washing)",c:"home",t:"Part-time",cost:[1000,4000],ce:1,p:[10000,30000],pe:1,ceil:"Commercial rooftops and solar farms",ch:50,v:"Maybe",q:"Some",
+hook:"Melbourne homeowners pay about $10–$20 a panel, often bundled with gutters. Victoria has a huge rooftop solar base and dirty panels lose output.",
+why:"Cheap kit and easy to sell to existing washing and gutter customers. Alone it's thin, and roof work brings fall risk and insurance. Best as an add-on.",
+f:["Victoria: $10–$15 per panel (Airtasker cost guide); national average $12 per panel, about $480 for 40 panels.","Melbourne 3 kW system (~10 panels): about $130–$185.","Other guides: $12–$20 per panel.","Melbourne 2026 Airtasker jobs bundled with gutters: $100–$400; e.g. $150 for gutters plus ~20 panels in Werribee."],
+pro:["Very cheap to start","Upsell to every exterior wash","Repeat yearly"],
+con:["Working at heights","Low ticket on its own","Airtasker undercutting"],
+s:[["Airtasker: solar panel cleaning cost","https://www.airtasker.com/au/costs/solar-panel-cleaning/solar-panel-cleaning-cost"],["Solar panel cleaning in Melbourne (guide)","https://clean-solar-bot.pages.dev/blog/solar-panel-cleaning-melbourne"],["Airtasker: solar panel cleaning Melbourne","https://www.airtasker.com/roofing/solar-panel-cleaning/melbourne"]]},
+
+{id:"xmas",nw:1,n:"Christmas lights: install, remove, store",c:"home",t:"Part-time",cost:[2000,6000],ce:1,p:[5000,20000],pe:1,ceil:"Premium supply-and-install packages",ch:40,v:"Maybe",q:"Thin",
+hook:"Melbourne Airtasker installs sell for about $80–$290 (median $155). The smart play is supplying the lights, installing, removing and storing them: one posted job paid $1,300.",
+why:"Seasonal cash in the quiet weeks of a mowing or washing round, sold to customers you already have. It's 6–8 weeks a year, so it's a top-up, not a business.",
+f:["Airtasker, Melbourne western suburbs: Christmas light installs $80–$290, median $155.","Examples: $60 to hang lights outside a house; $100 gutter lights on a two-storey; removal of old lights $150 (Narre Warren).","Supply-and-install job (front, back and tree): $1,300.","US: installers charge $250–$650 for labour, or $2.50–$7 a linear foot (not local).","Calc: 25 package jobs × $400–$800 = $10k–$20k revenue in November–December."],
+pro:["Sells to your existing customers","Premium, happy buyers","Repeat every year if you store their lights"],
+con:["Only 6–8 weeks","Ladder and roof risk","Cheap Airtasker competition"],
+s:[["Airtasker: holiday light installation, Melbourne west","https://www.airtasker.com/au/services/holiday-light-installation/melbourne-western-suburbs/"],["Airtasker: holiday light installation, south-east Melbourne","https://www.airtasker.com/au/services/holiday-light-installation/south-east-melbourne/"],["HomeAdvisor: holiday lighting cost (US)","https://homeadvisor.com/cost/seasonal/install-holiday-lighting"]]},
+
+{id:"propphoto",nw:1,n:"Property photos, drone and roof inspections",c:"online",t:"Either",cost:[4000,10000],ce:1,p:[30000,70000],pe:1,ceil:"Agency with photographers on several agents",ch:45,v:"Maybe",q:"Some",
+hook:"Real estate agents pay $165–$420 for a photo shoot, $95–$199 for a floor plan and about $195 for drone shots. Drone roof inspections sell for $250–$450.",
+why:"Every listing needs photos, agents re-book, AI editing cuts the hours, and selling to agents suits you. Held back by established competitors, slow payment (some at settlement), and needing to learn photography properly.",
+f:["Basic shoot (10+ photos): $165–$420, middle $265; 2D floor plan $95–$199; photos + floor plan $239–$440 (Australia).","Mid-range packages $300–$600; premium $700–$1,500+; Melbourne at the upper end.","Drone add-on: about $195 for 5–6 edited aerial images.","Drone roof inspection, Australia: about $250–$450; some building inspectors from $500.","Drones under 2 kg can be flown for business under CASA's excluded category with registration and notification; bigger work needs a remote pilot licence (check CASA).","Calc: 5 shoots a week × $350 × 48 weeks = $84k revenue → about $30k–$70k after gear, editing, travel and software."],
+pro:["Agents book every week","Low running costs","AI tools speed editing","Roof inspections add a second market"],
+con:["Crowded with established firms","Some pay at settlement","Skill takes months","Drone rules to learn"],
+s:[["Local Agent Finder: real estate photography costs","https://www.localagentfinder.com.au/blog/real-estate-photography-costs"],["OpenAgent: real estate photographer cost","https://www.openagent.com.au/blog/much-real-estate-photographer-cost"],["RACV: drone roof inspections explained","https://www.racv.com.au/royalauto/property/maintenance/drone-roof-inspections-explained.html"],["Owner Inspections: drone roof inspection","https://oi-website-2026.pages.dev/roof-inspection"]]},
+
+{id:"onlinebuy",nw:1,n:"Buy a small online store (Flippa and similar)",c:"online",t:"Either",cost:[20000,100000],p:[13000,65000],pe:1,ceil:"Top-quartile stores sell for 2.75× profit",ch:40,v:"Maybe",q:"Some",
+hook:"Online stores sold on Flippa for an average 1.55× yearly profit in the first half of 2026. That means $50k could buy about $32k a year of profit, if the numbers are real.",
+why:"The cheapest price-to-profit of anything in this portal, and it uses your online marketing skills. But fake listings and hidden ad dependence are common, and sales of content sites fell 39%. Only buy with verified bank and Shopify data.",
+f:["Flippa H1 2026: ecommerce average profit multiple about 1.55×; top quartile 2.75×; down from 2.48× in H1 2023.","Content sites: average 2.32×; top quartile 4.68×; sales of content businesses fell 39% in H1 2026.","Flippa 2025: $10k–$100k deals averaged 1.8× profit (top quartile 3.9×).","Calc: $20k–$100k ÷ 1.55 = about $13k–$65k profit a year if the seller's numbers hold.","All figures are Flippa's own, and it profits from making them look good."],
+pro:["Cheapest profit you can buy","Run from home with AI tools","Your marketing skills can grow it"],
+con:["Fraud and inflated listings","Google, Amazon or Meta changes can kill it overnight","Low multiples signal high risk","Due diligence is hard work"],
+s:[["Flippa: ecommerce valuation multiples H1 2026","https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/"],["Flippa: H1 2026 insights report","https://flippa.com/blog/the-new-era-of-digital-ma-flippas-h1-2026-insights-report/"],["Flippa: digital business valuation multiples","https://flippa.com/blog/digital-business-valuation-multiples/"]]}
 ];
 
 const $=s=>document.querySelector(s);
@@ -474,7 +642,9 @@ const pass=b=>(st.time==="all"||(st.time==="part"?b.t!=="Full-time":b.t!=="Part-
 
 const ROWS=[
  {n:"Top picks for you",sub:"Ranked by chance × realistic profit, within budget",f:b=>(b.v==="Go")&&inBud(b),sort:(a,b)=>score(b)-score(a),rank:1},
+ {n:"New: smarter plays",sub:"Added this round from more research",f:b=>b.nw,sort:(a,b)=>score(b)-score(a)||b.ch-a.ch},
  {n:"Use your truck licence",f:b=>b.c==="truck"||b.id==="skip"||b.id==="truckschool"},
+ {n:"Smart plays: niches most people miss",f:b=>b.c==="smart"},
  {n:"Part-time side income",sub:"Keep your job, start on weekends",f:b=>b.t!=="Full-time"&&inBud(b)&&b.v!=="Avoid",sort:(a,b)=>b.ch-a.ch},
  {n:"Online and AI",sub:"Your sales and AI skills",f:b=>b.c==="online"},
  {n:"Home services",f:b=>b.c==="home"},
@@ -523,7 +693,9 @@ const MULT=[
  ["Regional servo, fully managed",695000,238000],
  ["Direct importer, Gold Coast",5900000,2000000],
  ["Home-based freight, Melbourne",2500000,700000],
- ["Storage and removals, Melbourne",1599000,300503]
+ ["Storage and removals, Melbourne",1599000,300503],
+ ["Average online store on Flippa, H1 2026",155000,100000],
+ ["Safety and line marking, Brisbane",3000000,1700539]
 ];
 function renderMult(){
  const mx=Math.max(...MULT.map(m=>m[1]/m[2]));

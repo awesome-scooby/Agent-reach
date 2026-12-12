@@ -190,9 +190,62 @@ ATO benchmarks (2023–24) show the **lowest cost ratios**, meaning the most of 
 
 ---
 
+## 8. More opportunities: smart plays (round 3, December 2026)
+
+I used Agent Reach (Reddit search) and web searches to find these. Chance scores are in the portal and are my estimates. "Calc" means my arithmetic on published prices.
+
+### 8a. Use the truck licence
+
+| Business | Key numbers (source) | Start cost | Profit / yr | Verdict |
+|---|---|---|---|---|
+| **Deceased estate and hoarder clearances** | Estate clearing $800–$3,500+; hoarding $3k–$15k, severe $10k–$50k+ (NSW 2026 guide). Melbourne Airtasker example: house clearance $600. | $5k–$60k (truck) est. | Calc **$40k–$90k** at 1–2 jobs/week × ~$2,000 | **Go**: higher-ticket version of rubbish removal; leads come from agents and executors |
+| **Tipper on wet hire** | 8–10 t: $120–$145/hr + GST, 3-hr min; truck and dog $160–$175/hr (iSeekPlant). Vic Gov minimum for tip truck owner-drivers on public jobs, 5 Mar 2026: **$114.43/hr tandem**, $166.67/hr truck and tri-axle dog. | $60k–$150k est. | Calc **$60k–$90k** (35 hrs × $125 × 46 wks = $201k revenue, 55–70% costs) | Maybe: barely beats the employed MC wage unless you add trucks |
+| **Mini excavator** (dry hire or "dig and haul") | 1.8 t $225 + GST/day (GreenOak); Kubota U17 $220/day, weekend $396 (Orange Hire); 1–3 t $505–$660/day (iSeekPlant). A Melbourne r/sidehustle post (Apr 2026) plans exactly this. | $30k–$60k est. | Calc $10k–$25k (dry hire, 2 days/wk) | Maybe |
+| **Water cartage** | 9–16 kL water cart wet hire $125–$178/hr + GST; minimum 3–8 hrs; pool loads 10–37.5 kL. No per-load pool-fill price published. | $60k–$150k est. | No reliable data | Maybe |
+| **Pilot / escort vehicle** | Level 1 = full licence + compliant vehicle. Certified pilot = 12 months + 20 oversize movements. NHVR's own escorts charge $275/hr incl GST. US drivers report $30k–$100k+ (r/Truckers). | $5k–$15k est. | No reliable AU data | Maybe |
+| **Scrap metal and copper** | Melbourne yard June 2026: heavy steel $300–$450/t; copper $7–$12.50/kg; aluminium $1.80–$2.80/kg (one recycler). | $0–$5k | Calc $10k–$30k part-time | Maybe: stack it on clearances |
+| **Car transport (tilt tray / carrier)** | $0.45–$0.70/km; Melbourne–Sydney car $550–$1,100 (broker prices). | $60k–$150k est. | No data | Maybe |
+| **FIFO haul truck** (capital builder) | $100k–$160k (RosterElf); Kalgoorlie role $145k on 8/6 roster (Indeed listing). | ~$0 | $100k–$160k wage | Benchmark: fastest way to save for a business purchase |
+| **Charter / school bus driving** | Driver accreditation $29.40 + $34/yr; operator $163/yr (1 bus) + $89.90 per extra bus; charter drivers $40–$50/hr. | ~$100 | Calc ~$15k–$25k part-time | Filler |
+
+### 8b. Smart plays: niches most people miss
+
+| Business | Key numbers (source) | Start cost | Profit / yr | Verdict |
+|---|---|---|---|---|
+| **Traffic controller, union-rate jobs** | CFMEU VIC EBA from 1 Feb 2026: CW2 **$58.46/hr**, 36-hr week $2,104.56 ≈ $101k base; SBS "$120k". ABC found the "$200k entry-level" claim unsupported. Top rate only on union-agreement jobs. | ~$500–$1.5k est. | ~$100k–$120k (EBA jobs only) | Benchmark |
+| **Automated trailer hire** | Melbourne listing: 25 trailers, 4 sites, ~$145k takings, rent $33,631, net profit undisclosed → ~$5,800 gross per trailer. Peer-to-peer rates $48–$107/day. 50-trailer business first listed at $599k. | $15k–$40k (5 trailers) est. | Calc $10k–$20k for 5 trailers | Maybe: semi-passive |
+| **Caravan and boat storage yard** | Open storage $60–$250/month (Fish Creek $60, Cranbourne $65, Bulla $205); covered $300–$500. | $20k–$60k + lease est. | Unknown (lease unknown) | Maybe |
+| **Car park line marking** | $500–$5,000 per job; $6–$12/linear m basic. Must meet AS 2890.1 / 2890.6. Geelong business asking $350k ("six figure owner income"); Brisbane business: avg net profit **$1,700,539**, offers ~$3M (**1.8× profit**). | $10k–$25k est. | No startup data | Maybe: B2B, repeat |
+| **Heavy vehicle compliance admin** | NHVR: no new NHVAS accreditations; fatigue accreditation moved to the HVA scheme from 1 Aug 2026. Fees: AFM $172, BFM $113, $41/vehicle. No consultant fee data. | $500–$3k | No data | Maybe: side product for your trucking network |
+
+### 8c. Home services and online
+
+| Business | Key numbers (source) | Start cost | Profit / yr | Verdict |
+|---|---|---|---|---|
+| **Wheelie bin cleaning subscriptions** | Darwin operator: $17/bin/month, $28 for two, $37 one-off; commercial 1,100 L $22–$32 + GST. | $10k–$40k est. | Calc $15k–$45k (100–300 subscribers) | Maybe: needs route density |
+| **Solar panel cleaning** (add-on) | VIC $10–$15/panel (Airtasker); ~$130–$185 for 10 panels; bundled with gutters $100–$400. | $1k–$4k est. | Calc $10k–$30k | Maybe: upsell to exterior washing |
+| **Christmas lights** (install, remove, store) | Melbourne Airtasker installs $80–$290 (median $155); supply-and-install job $1,300. | $2k–$6k est. | Calc $5k–$20k (Nov–Dec) | Maybe: seasonal top-up |
+| **Property photos, drone, roof inspections** | Shoot $165–$420 (median $265); floor plan $95–$199; drone add-on ~$195; drone roof inspection $250–$450. | $4k–$10k est. | Calc $30k–$70k (5 shoots/wk) | Maybe |
+| **Buy a small online store** | Flippa H1 2026: ecommerce average **1.55× profit** (top quartile 2.75×), down from 2.48× in H1 2023; content sites 2.32×, sales down 39%. 2025: $10k–$100k deals averaged 1.8×. All Flippa's own data. | $20k–$100k | Calc $13k–$65k (price ÷ 1.55) | Maybe: cheapest profit to buy, highest fraud risk |
+
+### 8d. Updates to earlier entries
+- **NDIS:** provider travel and transport claimed at **$1.00/km in 2026–27** (provider pricing forms; check the official NDIS pricing arrangements). Activity-based transport per km is not price-capped.
+- **Renting cars to rideshare drivers:** Baraka (Tarneit) Toyota hybrids from $240/week; an Uber Marketplace Melbourne offer from $319/week with a $990 joining fee and 26-week minimum; Splend Haval H6 hybrid $379–$469/week.
+
+### 8e. Patterns that matter more than the pick
+1. **Buy, don't start.** Profit trades at 1.5–3× (Flippa 1.55×, Brisbane line marking 1.8×). Buying with vendor finance gives income in week one, if the books are verified.
+2. **One truck, several incomes.** Removals on weekdays, then estate clearances, scrap and hired-out trailers or an excavator.
+3. **One customer, several sales.** Exterior wash, then solar, gutters, bins and Christmas lights.
+4. **Licence as a moat.** Tippers, water carts, pilots, buses, NDIS and union traffic control all need tickets most people lack.
+5. **Skip labour hire as a first business.** The Victorian LHA's 2026–27 fee page shows a $6,355.36 application fee and $9,187.64 annual fee. An older LHA page implies far lower fees, so check. A financial viability declaration is required from October 2026.
+
+---
+
 ## Gaps and limits
 - Seek Business, BusinessForSale.com.au, VicRoads/Transport Victoria and ATO pages blocked automated reads. Their figures here come from search-result extracts or mirrors (SharpDataFlow mirrors the ATO's 2023–24 benchmarks). More listings with numbers sit on Seek Business.
 - Listing figures are seller claims, not audited.
+- Agent Reach: Reddit search (public backend) worked and found the threads cited. Opening full Reddit threads was blocked ("blocked by network security"), and YouTube subtitles hit a bot check, so no operator video transcripts were used.
+- Round 3 gaps: no private pilot-vehicle rates, no per-load pool-fill prices, no storage-yard lease costs, no compliance-consultant fees and no Australian used-pallet prices.
 - I found no published list of the 17 VIC accredited providers' revenues, and no public statement on whether DTP accepts new providers.
 
 ## Sources
@@ -224,3 +277,37 @@ ATO benchmarks (2023–24) show the **lowest cost ratios**, meaning the most of 
 - Amazon AU SMB report — https://assets.aboutamazon.com/e8/6c/80ff5eea49e9b9b7d1df89c61537/amazon-australian-smb-empowerment-report.pdf
 - Forbes AU on Davie Fogarty — https://www.forbes.com.au/?p=108733
 - Truck prices — https://www.truckworld.com.au/listing/for-sale/249878193/2018-hino-500gt1322-tray-trucks?print=1
+- Quote Yard estate / hoarding (NSW) — https://www.thequoteyard.com.au/services/deceased-estate-cleanout-cost-nsw , https://www.thequoteyard.com.au/services/hoarding-cleanup-cost-2026-nsw
+- Airtasker house clearance Melbourne — https://www.airtasker.com/au/services/house-clearance/melbourne
+- iSeekPlant tipper rates Melbourne — https://www.iseekplant.com.au/blog/tipper-truck-hire-melbourne-haulage-rates-guide
+- Vic Gov tip truck minimum rates 2026 — https://www.vic.gov.au/updated-minimum-rates-tip-truck-owner-drivers
+- iSeekPlant mini excavator rates — https://iseekplant.com.au/blog/mini-excavator-hire-rates-guide
+- Reddit r/sidehustle Melbourne excavator — https://www.reddit.com/r/sidehustle/comments/1si017v/starting_an_excavator_rental_business_wet_hire/
+- iSeekPlant water cart Melbourne — https://www.iseekplant.com.au/blog/water-cart-hire-melbourne-rates-and-cost-factors
+- NHVR Victoria escort services — https://www.nhvr.gov.au/road-access/access-management/applications/oversize-overmass/victoria-escort-services
+- Reddit r/Truckers escort pay — https://www.reddit.com/r/Truckers/comments/1ea0xsr/why_do_i_see_some_people_saying_you_can_earn_over/
+- Manhari scrap prices Melbourne June 2026 — https://manharirecycling.com.au/?p=12949
+- Airtasker car transport cost — https://www.airtasker.com/au/costs/car-transport/cost-to-transport-car/
+- Upmove Melbourne–Sydney — https://www.upmove.com.au/car-transport/melbourne-to-sydney
+- RosterElf FIFO pay — https://rosterelf.com/blog/mining-fifo-worker-pay-australia
+- Safe Transport Victoria bus operator — https://safetransport.vic.gov.au/on-the-road/bus/become-a-bus-operator/
+- CFMEU traffic control EBA 2026 — https://vic.cfmeu.org/wp-content/uploads/2026/02/2026-Traffic-Control-EBA-Rates.pdf
+- SBS traffic controller $120k — https://www.sbs.com.au/news/article/turning-a-stop-sign-for-120-000-a-year-what-its-really-like-to-be-a-traffic-controller/dlcjuxk11
+- Reddit r/australian ABC $200k check — https://www.reddit.com/r/australian/comments/1hxrtm3/are_traffic_controllers_really_earning_200k_per/
+- Bsale automated trailer hire — https://bsale.com.au/listing/profitable-automated-melbourne-vic-654450
+- Bsale trailer hire North Sunshine — https://bsale.com.au/listing/urgent-sale--trailer-sunshine-north-vic-672759
+- Parksy storage Victoria — https://www.parksy.com/storage/au/vic/melbourne
+- Bsale line marking Geelong — https://bsale.com.au/listing/line-marking-business--geelong-vic-672029
+- Seek Business Brisbane line marking — https://www.seekbusiness.com.au/business-listing/brisbane-based-safety-amp-line-marking-business/782129
+- NHVR NHVAS / HVA fees — https://www.nhvr.gov.au/safety-accreditation-compliance/national-heavy-vehicle-accreditation-scheme/fees , https://www.nhvr.gov.au/safety-accreditation-compliance/heavy-vehicle-accreditation-scheme/hva-for-operators/hva-scheme-fee-schedule
+- Wheelie Clean Bins NT — https://wheeliecleanbinsnt.squarespace.com/packages
+- Airtasker solar panel cleaning cost — https://www.airtasker.com/au/costs/solar-panel-cleaning/solar-panel-cleaning-cost
+- Airtasker Christmas lights Melbourne west — https://www.airtasker.com/au/services/holiday-light-installation/melbourne-western-suburbs/
+- Local Agent Finder real estate photography — https://www.localagentfinder.com.au/blog/real-estate-photography-costs
+- RACV drone roof inspections — https://www.racv.com.au/royalauto/property/maintenance/drone-roof-inspections-explained.html
+- Flippa ecommerce multiples H1 2026 — https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/
+- Flippa valuation multiples — https://flippa.com/blog/digital-business-valuation-multiples/
+- Carevo NDIS travel — https://carevo.com.au/blog/ndis-travel-charging-rules-complete-provider-guide
+- Finder Uber car rental Melbourne — https://www.finder.com.au/uber-car-rental-melbourne
+- LHA licence fees — https://labourhireauthority.vic.gov.au/provider/licence-fees-and-costs
+- LHA 2026 law changes — https://www.labourhireauthority.vic.gov.au/about-us/labour-hire-law-changes-2026/
