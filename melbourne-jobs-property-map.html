@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greater Melbourne & Geelong - Jobs, Industry, Projects & Housing Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{--elec:#d97706;--mech:#2563eb;--logi:#059669;--ind:#7c3aed;--neic:#db2777;--cbd:#0f172a;
+        --done:#16a34a;--build:#ea580c;--plan:#0284c7;--risk:#dc2626;--grow:#65a30d;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+  #app{display:flex;height:100%}
+  #side{width:350px;min-width:350px;height:100%;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:14px 16px 40px}
+  #map{flex:1;height:100%}
+  h1{font-size:17px;margin:0 0 2px}
+  .sub{color:var(--mute);font-size:12px;margin-bottom:10px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:16px 0 6px;border-top:1px solid var(--line);padding-top:12px}
+  label.row{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+  label.row .n{margin-left:auto;color:var(--mute);font-size:12px}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .sq{width:12px;height:12px;transform:rotate(45deg);display:inline-block;flex:none}
+  .ring{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;border:2px solid}
+  input[type=range]{width:100%}
+  .val{font-weight:600}
+  #search{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px}
+  #results{max-height:160px;overflow:auto;font-size:13px}
+  #results div{padding:3px 4px;cursor:pointer;border-radius:4px}
+  #results div:hover{background:#f1f5f9}
+  .seg{display:flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;margin-top:4px}
+  .seg button{flex:1;border:0;background:#fff;padding:5px;font-size:12px;cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff}
+  .note{font-size:12px;color:#334155;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px 9px;margin-top:6px}
+  .warn{background:#fef2f2;border-color:#fecaca}
+  .note ul{margin:4px 0 0 16px;padding:0}
+  .pop h3{margin:0 0 2px;font-size:15px}
+  .pop .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;color:#fff;margin:2px 4px 4px 0}
+  .pop .tt{display:flex;gap:10px;margin:6px 0;font-size:13px}
+  .pop .tt div{background:#f1f5f9;border-radius:6px;padding:3px 8px}
+  .pop .tt b{font-size:15px}
+  .pop .small{font-size:12px;color:var(--mute)}
+  .pop ul{margin:4px 0 0 16px;padding:0;font-size:12px}
+  .leaflet-popup-content{margin:12px 14px;max-width:320px}
+  .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .proj{display:flex;align-items:center;justify-content:center;width:18px;height:18px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .proj span{transform:rotate(-45deg);color:#fff;font-size:10px;font-weight:700}
+  .sub-pin{border-radius:4px;color:#fff;font-size:10px;font-weight:700;padding:1px 4px;white-space:nowrap;border:1px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);text-align:center}
+  .legend{background:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.6}
+  .legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+  #toggle{display:none}
+  @media (max-width:800px){
+    #side{position:absolute;z-index:1000;left:0;top:0;width:88%;min-width:0;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 10px rgba(0,0,0,.3)}
+    #side.open{transform:none}
+    #toggle{display:block;position:absolute;z-index:1001;top:10px;left:56px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:8px 12px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Melbourne & Geelong: Jobs × Industry × Housing</h1>
+    <div class="sub">Electrical-engineering focus · Built <span id="built"></span> · Click any pin for details</div>
+
+    <input id="search" placeholder="Search employer, suburb, project…" autocomplete="off">
+    <div id="results"></div>
+
+    <h2>Employers</h2>
+    <label class="row"><input type="checkbox" data-layer="elec" checked><span class="dot" style="background:var(--elec)"></span>Electrical, power & data centres<span class="n" id="n-elec"></span></label>
+    <label class="row"><input type="checkbox" data-layer="mech" checked><span class="dot" style="background:var(--mech)"></span>Mechanical & manufacturing<span class="n" id="n-mech"></span></label>
+    <label class="row"><input type="checkbox" data-layer="logi" checked><span class="dot" style="background:var(--logi)"></span>Logistics, food & pharma<span class="n" id="n-logi"></span></label>
+
+    <h2>Precincts & hubs</h2>
+    <label class="row"><input type="checkbox" data-layer="industrial" checked><span class="ring" style="border-color:var(--ind);background:#ede9fe"></span>Industrial precincts<span class="n" id="n-industrial"></span></label>
+    <label class="row"><input type="checkbox" data-layer="neic" checked><span class="ring" style="border-color:var(--neic);background:#fce7f3"></span>Employment & innovation clusters<span class="n" id="n-neic"></span></label>
+    <label class="row"><input type="checkbox" data-layer="cbd" checked><span class="ring" style="border-color:var(--cbd);background:#e2e8f0"></span>CBD / head offices<span class="n" id="n-cbd"></span></label>
+
+    <h2>Future & recent projects</h2>
+    <label class="row"><input type="checkbox" data-layer="construction" checked><span class="sq" style="background:var(--build)"></span>Under construction<span class="n" id="n-construction"></span></label>
+    <label class="row"><input type="checkbox" data-layer="planned" checked><span class="sq" style="background:var(--plan)"></span>Planned / proposed<span class="n" id="n-planned"></span></label>
+    <label class="row"><input type="checkbox" data-layer="atrisk" checked><span class="sq" style="background:var(--risk)"></span>Paused / cut / at risk (new govt)<span class="n" id="n-atrisk"></span></label>
+    <label class="row"><input type="checkbox" data-layer="completed" checked><span class="sq" style="background:var(--done)"></span>Recently completed<span class="n" id="n-completed"></span></label>
+
+    <h2>House buying</h2>
+    <label class="row"><input type="checkbox" data-layer="suburbs" checked><span class="sub-pin" style="background:#475569">$</span>Suburbs: median house price<span class="n" id="n-suburbs"></span></label>
+    <label class="row"><input type="checkbox" data-layer="growth" checked><span class="ring" style="border-color:var(--grow);background:#ecfccb"></span>Growth corridors / new estates<span class="n" id="n-growth"></span></label>
+    <div style="margin-top:8px">Colour suburb tags by:
+      <div class="seg" id="colorby"><button data-v="price" class="on">Price</button><button data-v="peak">Peak drive</button><button data-v="jobs">Elec. jobs nearby</button></div>
+    </div>
+
+    <h2>Filters</h2>
+    <div>Max median house price: <span class="val" id="v-price"></span></div>
+    <input type="range" id="f-price" min="400000" max="1700000" step="25000" value="1700000">
+    <div style="margin-top:8px">Max <b>peak</b> drive from CBD: <span class="val" id="v-peak"></span></div>
+    <input type="range" id="f-peak" min="15" max="120" step="5" value="120">
+    <label class="row" style="margin-top:4px"><input type="checkbox" id="f-peak-emp">Apply drive-time filter to employers too</label>
+    <div style="margin-top:8px">Region:
+      <select id="f-region" style="width:100%;padding:5px;border-radius:6px;border:1px solid #cbd5e1">
+        <option value="">All</option>
+      </select>
+    </div>
+    <div class="note" id="filter-count"></div>
+
+    <h2>Read this first</h2>
+    <div class="note warn"><b>Political change, Dec 2026:</b> the new Wilson Coalition government has:
+      <ul>
+        <li><b>paused Suburban Rail Loop East</b> (no new contracts; Eddington review due end of Feb 2027)</li>
+        <li>pledged to <b>scrap VNI West</b> and <b>pause the Western Renewables Link</b></li>
+        <li>cut the Upfield, Yarraville and Spotswood level-crossing removals, and paused Seaford</li>
+        <li>plans to sell the Plumpton battery, Melbourne Market and government land at Fishermans Bend, East Werribee and Mt Duneed</li>
+      </ul>
+      Projects marked red may change.</div>
+    <div class="note"><b>Buyer note:</b> the Coalition plans to raise the <b>first-home-buyer stamp-duty exemption to $1M</b>, replacing the First Home Owner Grant. Check whether it has been legislated and when it starts before you sign.</div>
+    <div class="note"><b>Drive times (car only):</b>
+      <ul>
+        <li><b>Off-peak</b> = OSRM road-routing time from the CBD (Bourke St) × 1.10.</li>
+        <li><b>Peak</b> = routed time × a corridor congestion factor: West 1.75, South-East 1.8, East / North-East 1.7, North / South 1.6, inner (&lt;8 km) 1.9, tapered for trips over 35 km.</li>
+        <li>These are <i>estimates</i>, not live traffic. Expect ±20%.</li>
+        <li>Counter-peak trips (CBD to suburbs in the AM) are much faster.</li>
+        <li>Check your actual commute in Google Maps with “Depart at 8:00 am”.</li>
+      </ul></div>
+    <div class="note"><b>Accuracy:</b>
+      <ul>
+        <li>Most employer pins sit at <b>suburb level</b>, not the exact site gate.</li>
+        <li>Median prices are rough 2026 guides (±10–15%) compiled from public sources that often disagree. Verify on realestate.com.au, Domain or Valuer-General Victoria data.</li>
+        <li>Employee numbers are not given because public figures are unreliable.</li>
+        <li>Indicative project lines (SRL North, OMR) are not final alignments.</li>
+      </ul></div>
+    <div class="note"><b>Electrical employers with many sites (no single pin).</b> Worth searching their careers pages: <span id="nopin"></span></div>
+    <div class="note"><b>Sources:</b> Big Build (bigbuild.vic.gov.au), vic.gov.au (freight precincts, Fishermans Bend), Victorian Auditor-General (SRL, Aug 2026), ABC News (Coalition costings 27 Nov 2026; new-government agenda 29 Nov 2026), Invest Victoria, energy.vic.gov.au (transmission, offshore wind), RenewEconomy, company and data-centre directories (Baxtel, DatacenterMap), Valuer-General / Domain / realestate summaries. Map tiles © Esri / OpenStreetMap contributors. Routing: OSRM.</div>
+  </aside>
+  <div id="map"></div>
+  <button id="toggle">☰ Layers & filters</button>
+</div>
+
+<script>
+const DATA = {"employers":[{"name":"AusNet Services","cat":"elec","sub":"Transmission & distribution network","note":"Owns Victoria's electricity transmission network plus the eastern distribution network. Big hirer of power-systems, protection, substation and asset engineers. HQ in Southbank; field depots across the east.","lat":-37.8253618,"lng":144.9640203,"suburb":"Southbank","drive":{"off":4,"peak":8,"km":1.7,"sector":"S"}},{"name":"CitiPower, Powercor & United Energy","cat":"elec","sub":"Distribution networks (CBD, west, south-east)","note":"Three distribution businesses under one management group, covering the CBD, the west and regional areas, and the south-east. Hire for network design, protection, SCADA and graduate electrical roles. Corporate office is in the CBD; depots are spread across the suburbs.","lat":-37.815,"lng":144.962,"suburb":"Melbourne CBD","drive":{"off":1,"peak":1,"km":0.2,"sector":"W"}},{"name":"Jemena (electricity & gas)","cat":"elec","sub":"Distribution network (north-west Melbourne)","note":"Runs the electricity distribution network in north-west Melbourne, plus gas networks.","lat":-37.819930763250596,"lng":144.9625413723397,"suburb":"Melbourne CBD","drive":{"off":3,"peak":5,"km":1.0,"sector":"S"}},{"name":"AEMO","cat":"elec","sub":"Market & power-system operator","note":"The Australian Energy Market Operator. Hires power-system planning, operations and grid-connection engineers. Melbourne (Collins St) is a main office.","lat":-37.81018864427417,"lng":144.96660991731207,"suburb":"Melbourne CBD","drive":{"off":2,"peak":4,"km":0.9,"sector":"NE"}},{"name":"SEC Victoria","cat":"elec","sub":"State-owned renewable energy investor","note":"State Electricity Commission. Its future is uncertain under the new Coalition government, so check its status before applying.","lat":-37.81622028746856,"lng":144.9533839812618,"suburb":"Melbourne CBD","drive":{"off":3,"peak":5,"km":1.1,"sector":"W"}},{"name":"EnergyAustralia","cat":"elec","sub":"Generator / retailer HQ","note":"National HQ in Docklands. Owns Yallourn and other generation assets. Hires engineering, trading and asset roles.","lat":-37.8175423,"lng":144.9394923,"suburb":"Docklands","drive":{"off":7,"peak":11,"km":3.2,"sector":"W"}},{"name":"Metro Trains Melbourne","cat":"elec","sub":"Rail electrical, signalling, traction power","note":"One of the biggest employers of electrical, signalling and traction-power engineers and technicians in Victoria. Depots across the network.","lat":-37.81919934731837,"lng":144.9702552523148,"suburb":"Melbourne CBD","drive":{"off":9,"peak":15,"km":3.3,"sector":"SE"}},{"name":"Yarra Trams (Preston Workshops)","cat":"elec","sub":"Tram fleet & overhead power","note":"Tram maintenance and overhead/traction power work. Main workshops are in Preston.","lat":-37.7418658,"lng":145.0078205,"suburb":"Preston","drive":{"off":18,"peak":28,"km":10.5,"sector":"NE"}},{"name":"Siemens Australia (HQ)","cat":"elec","sub":"Automation, energy, rail signalling","note":"National HQ in Bayswater. Roles in automation, smart infrastructure, rail signalling and service engineering.","lat":-37.841739,"lng":145.2681208,"suburb":"Bayswater","drive":{"off":39,"peak":61,"km":30.2,"sector":"E"}},{"name":"ABB Australia","cat":"elec","sub":"Electrification, drives, robotics","note":"Victorian office in the Monash/Notting Hill area. Roles in electrification products, drives and motion, and e-mobility service. Confirm the site before visiting.","lat":-37.905582,"lng":145.1455616,"suburb":"Notting Hill","drive":{"off":26,"peak":42,"km":22.7,"sector":"SE"}},{"name":"NHP Electrical Engineering Products","cat":"elec","sub":"Switchgear, automation, switchboards","note":"Australian-owned electrical distributor and switchboard manufacturer with its HQ in Richmond. Common entry point for electrical sales-engineering and design roles.","lat":-37.80745,"lng":144.9907213,"suburb":"Richmond","drive":{"off":7,"peak":12,"km":3.3,"sector":"E"}},{"name":"Nexans Olex (Tottenham)","cat":"elec","sub":"Power cable manufacturing","note":"Large power-cable factory in Tottenham. Roles in process, quality and electrical maintenance.","lat":-37.799268,"lng":144.863206,"suburb":"Tottenham","drive":{"off":16,"peak":25,"km":10.0,"sector":"W"}},{"name":"Wilson Transformer Company","cat":"elec","sub":"Power transformers","note":"Australian transformer maker with its HQ and engineering in Glen Waverley (main factory in Wodonga). Hires transformer design and test engineers.","lat":-37.8796677,"lng":145.1629162,"suburb":"Glen Waverley","drive":{"off":28,"peak":45,"km":24.5,"sector":"SE"}},{"name":"Bosch Australia (HQ)","cat":"elec","sub":"Automotive electronics, power tools, security","note":"National HQ and engineering in Clayton, in the Monash employment cluster.","lat":-37.9158025,"lng":145.1313859,"suburb":"Clayton","drive":{"off":26,"peak":42,"km":21.8,"sector":"SE"}},{"name":"Downer / Evolution Rail - Pakenham East Depot","cat":"elec","sub":"HCMT train fleet maintenance","note":"Maintenance depot for the High Capacity Metro Trains. Rolling-stock electrical and electronics technicians.","lat":-38.0855590632506,"lng":145.4868630723397,"suburb":"Pakenham","drive":{"off":56,"peak":74,"km":60.3,"sector":"SE"}},{"name":"Alstom (Dandenong)","cat":"mech","sub":"Rolling stock","note":"Former Bombardier rolling-stock site, now Alstom. Its X'Trapolis 2.0 trains are built mainly in Ballarat. Confirm current activity at the Dandenong site.","lat":-37.990119,"lng":145.2098421,"suburb":"Dandenong","drive":{"off":37,"peak":59,"km":36.0,"sector":"SE"}},{"name":"NEXTDC M1 / M4 (Port Melbourne)","cat":"elec","sub":"Data centres - critical power","note":"M1 is operating. M4 (127 Todd Rd, Fishermans Bend) is a planned AI campus of about 150-162 MW, approved in January 2026. Data centres need lots of HV, critical-power and commissioning staff.","lat":-37.836,"lng":144.925,"suburb":"Port Melbourne","drive":{"off":8,"peak":13,"km":5.0,"sector":"W"}},{"name":"NEXTDC M2 (Tullamarine)","cat":"elec","sub":"Data centre - critical power","note":"Operating data centre.","lat":-37.704658,"lng":144.8717732,"suburb":"Tullamarine","drive":{"off":22,"peak":33,"km":17.8,"sector":"N"}},{"name":"NEXTDC M3 (West Footscray)","cat":"elec","sub":"Data centre - critical power","note":"Data centre campus, operating and expanding.","lat":-37.8017428,"lng":144.8840533,"suburb":"West Footscray","drive":{"off":14,"peak":23,"km":8.4,"sector":"W"}},{"name":"AirTrunk MEL1 (Derrimut)","cat":"elec","sub":"Hyperscale data centre","note":"Hyperscale campus. Later phases add more than 100 MW of IT load.","lat":-37.7987978,"lng":144.776051,"suburb":"Derrimut","drive":{"off":29,"peak":46,"km":24.8,"sector":"W"}},{"name":"CDC Data Centres (Brooklyn)","cat":"elec","sub":"Data centre campus","note":"CDC's first Victorian campus, officially opened in 2026. A larger campus is under construction in Laverton North.","lat":-37.8160898,"lng":144.8414748,"suburb":"Brooklyn","drive":{"off":18,"peak":29,"km":13.6,"sector":"W"}},{"name":"Melbourne Renewable Energy Hub (Plumpton)","cat":"elec","sub":"Grid battery (1.6 GWh class)","note":"Large grid battery. The Coalition plans to SELL the state's stake, but the asset itself stays in operation.","lat":-37.6727808,"lng":144.6993618,"suburb":"Plumpton","drive":{"off":36,"peak":53,"km":33.3,"sector":"N"}},{"name":"Victorian Big Battery (Moorabool, Geelong)","cat":"elec","sub":"Grid battery (Neoen)","note":"300 MW battery next to Moorabool Terminal Station. Few permanent staff, but it signals grid work in the Geelong area.","lat":-38.035,"lng":144.305,"suburb":"Moorabool","drive":{"off":73,"peak":90,"km":74.3,"sector":"W"}},{"name":"Toyota Australia (HQ)","cat":"mech","sub":"Automotive HQ, engineering","note":"National HQ in Port Melbourne.","lat":-37.8409307632506,"lng":144.92554137233972,"suburb":"Port Melbourne","drive":{"off":9,"peak":16,"km":5.4,"sector":"W"}},{"name":"Toyota Hydrogen Centre & Centre of Excellence (Altona)","cat":"mech","sub":"Hydrogen, training, R&D","note":"Former car-plant site, now a hydrogen refuelling and R&D and training centre.","lat":-37.8378229,"lng":144.8342853,"suburb":"Altona North","drive":{"off":24,"peak":38,"km":15.9,"sector":"W"}},{"name":"Ford Australia (HQ & product development)","cat":"mech","sub":"Vehicle engineering & design","note":"Ford's Asia-Pacific product-development hub (Ranger and Everest engineering). One of the biggest engineering employers in Melbourne's north.","lat":-37.6641298,"lng":144.959583,"suburb":"Campbellfield","drive":{"off":30,"peak":43,"km":20.3,"sector":"N"}},{"name":"Ford You Yangs Proving Ground","cat":"mech","sub":"Vehicle testing","note":"Vehicle test facility near Lara/Avalon.","lat":-38.0235346,"lng":144.4088294,"suburb":"Lara","drive":{"off":59,"peak":77,"km":60.6,"sector":"W"}},{"name":"Kenworth / PACCAR (Bayswater)","cat":"mech","sub":"Heavy truck manufacturing","note":"Last major truck assembly plant in Australia. Hires manufacturing, electrical and design engineers.","lat":-37.846669763250596,"lng":145.2686621723397,"suburb":"Bayswater","drive":{"off":40,"peak":62,"km":30.8,"sector":"E"}},{"name":"IVECO (Dandenong)","cat":"mech","sub":"Truck manufacturing","note":"Truck assembly plant.","lat":-37.9950497632506,"lng":145.21038347233971,"suburb":"Dandenong","drive":{"off":37,"peak":60,"km":36.5,"sector":"SE"}},{"name":"Volgren (Dandenong South)","cat":"mech","sub":"Bus body manufacturing","note":"Bus builder (bodies, including electric buses).","lat":-38.0279936,"lng":145.2209236,"suburb":"Dandenong South","drive":{"off":41,"peak":63,"km":41.0,"sector":"SE"}},{"name":"Nissan Casting Australia Plant","cat":"mech","sub":"Aluminium casting (EV parts)","note":"Makes cast parts for Nissan EVs. Hires maintenance, electrical and process roles.","lat":-38.0329243632506,"lng":145.2214649723397,"suburb":"Dandenong South","drive":{"off":41,"peak":62,"km":42.3,"sector":"SE"}},{"name":"Jayco (Dandenong South)","cat":"mech","sub":"Caravan / RV manufacturing","note":"Australia's biggest RV maker.","lat":-38.023182244274174,"lng":145.22553351731207,"suburb":"Dandenong South","drive":{"off":41,"peak":63,"km":40.4,"sector":"SE"}},{"name":"ARB 4x4 Accessories (HQ)","cat":"mech","sub":"Vehicle accessories manufacturing","note":"HQ, engineering and manufacturing.","lat":-37.8037844,"lng":145.3134593,"suburb":"Kilsyth","drive":{"off":43,"peak":66,"km":36.4,"sector":"E"}},{"name":"Boeing Aerostructures Australia","cat":"mech","sub":"Aerospace composites","note":"Composite flight-control surfaces for Boeing aircraft.","lat":-37.826,"lng":144.912,"suburb":"Fishermans Bend","drive":{"off":10,"peak":18,"km":6.1,"sector":"W"}},{"name":"Marand Precision Engineering","cat":"mech","sub":"Defence / aerospace / rail","note":"F-35 tooling and defence/rail engineering. Hires electrical and mechanical engineers.","lat":-37.9343641,"lng":145.0367934,"suburb":"Moorabbin","drive":{"off":23,"peak":38,"km":16.3,"sector":"SE"}},{"name":"DuluxGroup - Merrifield paint factory","cat":"mech","sub":"Process manufacturing","note":"Highly automated paint plant. Group HQ is in Clayton. Automation and electrical maintenance roles.","lat":-37.5344793,"lng":144.9120372,"suburb":"Mickleham","drive":{"off":44,"peak":62,"km":38.7,"sector":"N"}},{"name":"BlueScope Western Port Steelworks","cat":"mech","sub":"Steel processing","note":"Steel coating and rolling works. Large electrical and mechanical maintenance workforce.","lat":-38.3056058,"lng":145.1859934,"suburb":"Hastings","drive":{"off":68,"peak":79,"km":72.5,"sector":"S"}},{"name":"Viva Energy Geelong Refinery","cat":"mech","sub":"Refinery / process","note":"Victoria's only fuel refinery. Hires for electrical, instrumentation and mechanical process roles.","lat":-38.074088,"lng":144.3586481,"suburb":"Corio","drive":{"off":63,"peak":80,"km":66.0,"sector":"W"}},{"name":"Carbon Revolution (Waurn Ponds)","cat":"mech","sub":"Carbon-fibre wheels","note":"Advanced composites maker. The company has had financial strain, so check its current status.","lat":-38.2158244,"lng":144.3061193,"suburb":"Waurn Ponds","drive":{"off":80,"peak":97,"km":86.2,"sector":"W"}},{"name":"CSL (Global HQ)","cat":"logi","sub":"Biotech HQ","note":"Global HQ in the Parkville biomedical precinct.","lat":-37.7871148,"lng":144.9515533,"suburb":"Parkville","drive":{"off":9,"peak":15,"km":4.2,"sector":"N"}},{"name":"CSL Behring (Broadmeadows)","cat":"logi","sub":"Plasma fractionation plant","note":"Large biotech manufacturing site. Hires for electrical/instrumentation, automation, validation and HVAC.","lat":-37.6830526,"lng":144.9194859,"suburb":"Broadmeadows","drive":{"off":23,"peak":34,"km":16.7,"sector":"N"}},{"name":"CSL Seqirus (Tullamarine)","cat":"logi","sub":"Vaccine manufacturing","note":"New cell-based influenza vaccine facility in the Melbourne Airport business park.","lat":-37.6809307632506,"lng":144.8455413723397,"suburb":"Melbourne Airport","drive":{"off":29,"peak":42,"km":22.7,"sector":"N"}},{"name":"Moderna (Clayton)","cat":"logi","sub":"mRNA vaccine plant","note":"mRNA manufacturing plant on the Monash University campus.","lat":-37.9207332632506,"lng":145.1319272723397,"suburb":"Clayton","drive":{"off":28,"peak":46,"km":23.1,"sector":"SE"}},{"name":"Pfizer (Mulgrave)","cat":"logi","sub":"Sterile injectables plant","note":"Pharmaceutical manufacturing site.","lat":-37.9261741,"lng":145.1723107,"suburb":"Mulgrave","drive":{"off":30,"peak":49,"km":26.7,"sector":"SE"}},{"name":"Coles Automated DC (Truganina)","cat":"logi","sub":"Automated distribution centre","note":"Highly automated warehouse. Hires automation, PLC and electrical maintenance technicians.","lat":-37.8089015,"lng":144.721139,"suburb":"Truganina","drive":{"off":29,"peak":47,"km":24.0,"sector":"W"}},{"name":"Woolworths Melbourne South DC","cat":"logi","sub":"Regional distribution centre","note":"Major grocery distribution centre.","lat":-38.029213887468565,"lng":145.2123075812618,"suburb":"Dandenong South","drive":{"off":41,"peak":63,"km":40.9,"sector":"SE"}},{"name":"Amazon Fulfilment (Dandenong South)","cat":"logi","sub":"Fulfilment centre","note":"Fulfilment centre with automation and reliability engineering roles.","lat":-38.03219294731837,"lng":145.2291788523148,"suburb":"Dandenong South","drive":{"off":40,"peak":61,"km":41.5,"sector":"SE"}},{"name":"Australia Post Parcel Facility","cat":"logi","sub":"Parcel sortation hub","note":"Large automated parcel sorting site. Hires automation and electrical maintenance.","lat":-37.7983442,"lng":144.8110919,"suburb":"Sunshine West","drive":{"off":23,"peak":36,"km":15.6,"sector":"W"}},{"name":"Melbourne Airport","cat":"logi","sub":"Airport, freight, aviation maintenance","note":"Major employment hub: airlines, freight, baggage systems and airfield electrical.","lat":-37.673635878868076,"lng":144.8417739024945,"suburb":"Melbourne Airport","drive":{"off":29,"peak":42,"km":23.8,"sector":"N"}},{"name":"Port of Melbourne","cat":"logi","sub":"Container port & logistics","note":"Australia's busiest container port, with container terminals, rail and logistics work.","lat":-37.83722028746856,"lng":144.91638398126182,"suburb":"Port Melbourne","drive":{"off":8,"peak":15,"km":5.7,"sector":"W"}},{"name":"Melbourne Market (Epping)","cat":"logi","sub":"Wholesale fruit & veg market","note":"The Coalition plans to SELL the market.","lat":-37.6523847,"lng":145.0315487,"suburb":"Epping","drive":{"off":33,"peak":48,"km":20.6,"sector":"N"}},{"name":"Mondelez / Cadbury (Ringwood)","cat":"logi","sub":"Food manufacturing","note":"Chocolate manufacturing plant.","lat":-37.8158726,"lng":145.2291113,"suburb":"Ringwood","drive":{"off":34,"peak":53,"km":28.7,"sector":"E"}},{"name":"Bega - Vegemite plant (Port Melbourne)","cat":"logi","sub":"Food manufacturing","note":"Vegemite factory.","lat":-37.82772120913456,"lng":144.92221566272295,"suburb":"Port Melbourne","drive":{"off":11,"peak":19,"km":6.0,"sector":"W"}},{"name":"CUB / Asahi Abbotsford Brewery","cat":"logi","sub":"Beverage manufacturing","note":"Large brewery with process automation.","lat":-37.8045508,"lng":144.9988542,"suburb":"Abbotsford","drive":{"off":9,"peak":15,"km":4.3,"sector":"E"}},{"name":"Avalon Airport","cat":"logi","sub":"Airport, freight, aviation maintenance","ll":[-38.039,144.469],"note":"Geelong-region airport with freight and aircraft maintenance.","lat":-38.039,"lng":144.469,"suburb":"Avalon Airport","drive":{"off":61,"peak":80,"km":58.0,"sector":"W"}},{"name":"GeelongPort (Corio Quay)","cat":"logi","sub":"Port logistics","note":"Geelong's bulk and general cargo port.","lat":-38.0790187632506,"lng":144.35918947233972,"suburb":"Corio","drive":{"off":63,"peak":80,"km":66.5,"sector":"W"}}],"suburbs":[{"name":"Werribee","price":640000,"region":"West","transport":"Werribee line; near the East Werribee precinct (being sold off); WGT benefits","lat":-37.8995007,"lng":144.6609036,"drive":{"off":37,"peak":59,"km":32.5,"sector":"W"}},{"name":"Hoppers Crossing","price":650000,"region":"West","transport":"Werribee line; West Gate Tunnel benefits","lat":-37.8832314,"lng":144.7010882,"drive":{"off":32,"peak":51,"km":28.4,"sector":"W"}},{"name":"Tarneit","price":670000,"region":"West","transport":"Regional (Geelong) line station; WIFT nearby long term; battery-train promise","lat":-37.8321522,"lng":144.69462,"drive":{"off":33,"peak":52,"km":27.1,"sector":"W"}},{"name":"Truganina","price":700000,"region":"West","transport":"Next to western logistics jobs; WIFT; no rail station","lat":-37.8089015,"lng":144.721139,"drive":{"off":29,"peak":47,"km":24.0,"sector":"W"}},{"name":"Point Cook","price":850000,"region":"West","transport":"No rail; West Gate Tunnel helps","lat":-37.9064862,"lng":144.7533059,"drive":{"off":32,"peak":51,"km":27.0,"sector":"W"}},{"name":"Wyndham Vale","price":590000,"region":"West","transport":"Wyndham Vale line; battery-electric train promise","lat":-37.8722432,"lng":144.6084185,"drive":{"off":44,"peak":68,"km":38.4,"sector":"W"}},{"name":"Manor Lakes","price":620000,"region":"West","transport":"Wyndham Vale line","lat":-37.8686285,"lng":144.5950127,"drive":{"off":46,"peak":69,"km":39.7,"sector":"W"}},{"name":"Melton","price":540000,"region":"West","transport":"Melton line; battery-electric train promise","lat":-37.6835714,"lng":144.5828446,"drive":{"off":46,"peak":62,"km":44.0,"sector":"N"}},{"name":"Melton South","price":520000,"region":"West","transport":"Melton line","lat":-37.7060279,"lng":144.5717723,"drive":{"off":49,"peak":70,"km":45.7,"sector":"W"}},{"name":"Cobblebank","price":570000,"region":"West","transport":"New station; Melton Hospital (~2029)","lat":-37.7063004,"lng":144.6025657,"drive":{"off":43,"peak":64,"km":41.9,"sector":"W"}},{"name":"Rockbank","price":600000,"region":"West","transport":"Melton line; near the Ravenhall/Mt Atkinson jobs","lat":-37.7312767,"lng":144.6607316,"drive":{"off":38,"peak":60,"km":34.6,"sector":"W"}},{"name":"Deer Park","price":660000,"region":"West","transport":"Near Derrimut / Ravenhall industry","lat":-37.7686602,"lng":144.7713077,"drive":{"off":27,"peak":43,"km":19.0,"sector":"W"}},{"name":"St Albans","price":700000,"region":"West","transport":"Sunbury line; Airport Rail / Sunshine hub nearby","lat":-37.744556,"lng":144.7996864,"drive":{"off":27,"peak":39,"km":23.0,"sector":"N"}},{"name":"Sunshine","price":830000,"region":"West","transport":"Sunshine Superhub, Airport Rail, Metro Tunnel","lat":-37.7893319,"lng":144.8342699,"drive":{"off":21,"peak":33,"km":13.3,"sector":"W"}},{"name":"Altona Meadows","price":720000,"region":"West","transport":"Near Laverton North industry","lat":-37.8814419,"lng":144.7845482,"drive":{"off":29,"peak":46,"km":23.8,"sector":"W"}},{"name":"Footscray","price":900000,"region":"Inner West","transport":"Close to the CBD; West Gate Tunnel","lat":-37.7981339,"lng":144.897345,"drive":{"off":12,"peak":21,"km":6.9,"sector":"W"}},{"name":"Sunbury","price":680000,"region":"North-West","transport":"Sunbury line (Metro Tunnel)","lat":-37.5796938,"lng":144.7295281,"drive":{"off":42,"peak":59,"km":38.3,"sector":"N"}},{"name":"Craigieburn","price":690000,"region":"North","transport":"Craigieburn line; Hume Fwy; near northern industry","lat":-37.6022613,"lng":144.9430882,"drive":{"off":37,"peak":54,"km":27.6,"sector":"N"}},{"name":"Mickleham","price":700000,"region":"North","transport":"Next to Merrifield employment / Dulux; future data centres","lat":-37.5344793,"lng":144.9120372,"drive":{"off":44,"peak":62,"km":38.7,"sector":"N"}},{"name":"Kalkallo","price":640000,"region":"North","transport":"Near the future Beveridge freight terminal","lat":-37.5309523,"lng":144.9496539,"drive":{"off":45,"peak":65,"km":37.1,"sector":"N"}},{"name":"Donnybrook","price":620000,"region":"North","transport":"Donnybrook station (V/Line)","lat":-37.5427836,"lng":144.9702565,"drive":{"off":45,"peak":64,"km":37.4,"sector":"N"}},{"name":"Beveridge","price":630000,"region":"North","transport":"Beveridge Interstate Freight Terminal","lat":-37.4712651,"lng":144.9745663,"drive":{"off":49,"peak":66,"km":43.2,"sector":"N"}},{"name":"Wallan","price":600000,"region":"North","transport":"V/Line; long commute","lat":-37.4138855,"lng":144.9774549,"drive":{"off":55,"peak":70,"km":49.7,"sector":"N"}},{"name":"Wollert","price":700000,"region":"North","transport":"No rail; near Epping industry","lat":-37.5939889,"lng":145.0337333,"drive":{"off":40,"peak":59,"km":26.5,"sector":"N"}},{"name":"Epping","price":700000,"region":"North","transport":"Mernda line; Melbourne Market (to be sold)","lat":-37.6523847,"lng":145.0315487,"drive":{"off":33,"peak":48,"km":20.6,"sector":"N"}},{"name":"Thomastown","price":680000,"region":"North","transport":"Mernda line; inside the northern industrial area","lat":-37.6832672,"lng":145.0081104,"drive":{"off":28,"peak":40,"km":16.9,"sector":"N"}},{"name":"Broadmeadows","price":650000,"region":"North","transport":"Craigieburn line; Ford, CSL Behring; SRL North (uncertain)","lat":-37.6830526,"lng":144.9194859,"drive":{"off":23,"peak":34,"km":16.7,"sector":"N"}},{"name":"Coburg","price":1050000,"region":"Inner North","transport":"Upfield line: level crossing removals SCRAPPED","lat":-37.7449752,"lng":144.9643314,"drive":{"off":16,"peak":24,"km":8.1,"sector":"N"}},{"name":"Dandenong","price":700000,"region":"South-East","transport":"Pakenham/Cranbourne lines (Metro Tunnel); Dandenong South jobs","lat":-37.990119,"lng":145.2098421,"drive":{"off":37,"peak":59,"km":36.0,"sector":"SE"}},{"name":"Keysborough","price":1000000,"region":"South-East","transport":"Near Dandenong South industry","lat":-38.0053607,"lng":145.1674069,"drive":{"off":39,"peak":64,"km":33.6,"sector":"SE"}},{"name":"Springvale","price":850000,"region":"South-East","transport":"Pakenham line","lat":-37.9496947,"lng":145.1539118,"drive":{"off":31,"peak":51,"km":28.1,"sector":"SE"}},{"name":"Clayton","price":1200000,"region":"South-East","transport":"Monash NEIC; SRL East station (paused)","lat":-37.9158025,"lng":145.1313859,"drive":{"off":26,"peak":42,"km":21.8,"sector":"SE"}},{"name":"Glen Waverley","price":1600000,"region":"East","transport":"SRL East station (paused); Wilson Transformer","lat":-37.8796677,"lng":145.1629162,"drive":{"off":28,"peak":45,"km":24.5,"sector":"SE"}},{"name":"Cranbourne","price":680000,"region":"South-East","transport":"Cranbourne line (duplicated, Metro Tunnel)","lat":-38.0997308,"lng":145.2807256,"drive":{"off":48,"peak":69,"km":48.7,"sector":"SE"}},{"name":"Clyde North","price":760000,"region":"South-East","transport":"No rail yet; Casey growth","lat":-38.0949384,"lng":145.3628251,"drive":{"off":54,"peak":74,"km":53.8,"sector":"SE"}},{"name":"Clyde","price":700000,"region":"South-East","transport":"No rail yet; Casey growth","lat":-38.1326419,"lng":145.3380884,"drive":{"off":55,"peak":75,"km":56.1,"sector":"SE"}},{"name":"Narre Warren","price":780000,"region":"South-East","transport":"Pakenham line","lat":-38.0275167,"lng":145.3037408,"drive":{"off":42,"peak":63,"km":43.0,"sector":"SE"}},{"name":"Berwick","price":900000,"region":"South-East","transport":"Pakenham line","lat":-38.0398297,"lng":145.3451089,"drive":{"off":45,"peak":66,"km":46.1,"sector":"SE"}},{"name":"Officer","price":750000,"region":"South-East","transport":"Pakenham line; Officer industrial","lat":-38.0662897,"lng":145.4116963,"drive":{"off":51,"peak":71,"km":53.6,"sector":"SE"}},{"name":"Pakenham","price":710000,"region":"South-East","transport":"Pakenham line (Metro Tunnel); HCMT depot","lat":-38.0806283,"lng":145.4863217,"drive":{"off":57,"peak":76,"km":61.5,"sector":"SE"}},{"name":"Frankston","price":760000,"region":"South","transport":"Frankston line","lat":-38.1457064,"lng":145.1263742,"drive":{"off":51,"peak":65,"km":54.4,"sector":"S"}},{"name":"Carrum Downs","price":720000,"region":"South","transport":"Near Carrum Downs / Seaford industry; Seaford crossing PAUSED","lat":-38.1003312,"lng":145.1788657,"drive":{"off":47,"peak":68,"km":48.3,"sector":"SE"}},{"name":"Hastings","price":680000,"region":"South","transport":"Port of Hastings / BlueScope; offshore-wind port (uncertain)","lat":-38.3056058,"lng":145.1859934,"drive":{"off":68,"peak":79,"km":72.5,"sector":"S"}},{"name":"Bayswater","price":900000,"region":"East","transport":"Belgrave line; Kenworth / Siemens jobs","lat":-37.841739,"lng":145.2681208,"drive":{"off":39,"peak":61,"km":30.2,"sector":"E"}},{"name":"Boronia","price":900000,"region":"East","transport":"Belgrave line","lat":-37.8606621,"lng":145.2848442,"drive":{"off":41,"peak":64,"km":32.0,"sector":"E"}},{"name":"Ringwood","price":1100000,"region":"East","transport":"Lilydale/Belgrave lines; Eastland; NEL benefits","lat":-37.8158726,"lng":145.2291113,"drive":{"off":34,"peak":53,"km":28.7,"sector":"E"}},{"name":"Box Hill","price":1500000,"region":"East","transport":"SRL East station (paused)","lat":-37.8215116,"lng":145.1261267,"drive":{"off":25,"peak":39,"km":15.6,"sector":"E"}},{"name":"Corio","price":480000,"region":"Geelong","transport":"V/Line; Viva refinery and northern industry","lat":-38.074088,"lng":144.3586481,"drive":{"off":63,"peak":80,"km":66.0,"sector":"W"}},{"name":"Norlane","price":440000,"region":"Geelong","transport":"Near Corio industry","lat":-38.0918861,"lng":144.3536879,"drive":{"off":65,"peak":82,"km":67.7,"sector":"W"}},{"name":"Lara","price":700000,"region":"Geelong","transport":"Lara station; Avalon Airport","lat":-38.0235346,"lng":144.4088294,"drive":{"off":59,"peak":77,"km":60.6,"sector":"W"}},{"name":"Geelong West","price":1000000,"region":"Geelong","transport":"Near Geelong CBD (NDIA, WorkSafe, TAC HQs)","lat":-38.1392967,"lng":144.3450387,"drive":{"off":73,"peak":90,"km":73.4,"sector":"W"}},{"name":"Armstrong Creek","price":680000,"region":"Geelong","transport":"Growth area","lat":-38.2341184,"lng":144.3709512,"drive":{"off":85,"peak":104,"km":83.9,"sector":"W"}},{"name":"Waurn Ponds","price":700000,"region":"Geelong","transport":"Deakin / Carbon Revolution; Waurn Ponds station","lat":-38.2158244,"lng":144.3061193,"drive":{"off":80,"peak":97,"km":86.2,"sector":"W"}}],"precincts":[{"name":"Western State-Significant Industrial Precinct","kind":"industrial","lat":-37.825,"lng":144.775,"r":6500,"note":"Melbourne's largest industrial area (Laverton North, Derrimut, Truganina, Altona North, Brooklyn). It covers logistics, data centres (AirTrunk, CDC) and manufacturing, and took about half of Melbourne's industrial leasing in Q2 2026.","drive":{"off":26,"peak":42,"km":19.5,"sector":"W"}},{"name":"Ravenhall / Mt Atkinson / Truganina growth industrial","kind":"industrial","lat":-37.765,"lng":144.7,"r":4500,"note":"Newer western industrial land, including the proposed 630 ha Ravenhall quarry precinct (about 2.5M m\u00b2 of floor space over the long term).","drive":{"off":36,"peak":57,"km":32.4,"sector":"W"}},{"name":"Northern State-Significant Industrial Precinct","kind":"industrial","lat":-37.655,"lng":144.965,"r":5000,"note":"Campbellfield, Somerton, Thomastown and Epping, covering Ford, manufacturing, food and logistics.","drive":{"off":32,"peak":46,"km":21.7,"sector":"N"}},{"name":"Melbourne Airport business precinct","kind":"industrial","lat":-37.69,"lng":144.855,"r":3500,"note":"Airport, freight, CSL Seqirus, and the NEXTDC and AirTrunk MEL2 data centres.","drive":{"off":25,"peak":37,"km":20.6,"sector":"N"}},{"name":"Northern growth industrial (Mickleham / Kalkallo / Beveridge)","kind":"industrial","lat":-37.52,"lng":144.95,"r":5000,"note":"Merrifield and Cloverton employment land, the Dulux plant, and the future Beveridge Interstate Freight Terminal.","drive":{"off":52,"peak":72,"km":40.5,"sector":"N"}},{"name":"Southern State-Significant Industrial Precinct","kind":"industrial","lat":-38.03,"lng":145.205,"r":5000,"note":"Dandenong South, Lyndhurst and Keysborough. Melbourne's manufacturing heartland (trucks, buses, RVs, Nissan casting) plus big distribution centres.","drive":{"off":41,"peak":63,"km":40.0,"sector":"SE"}},{"name":"Officer - Pakenham State-Significant Industrial Precinct","kind":"industrial","lat":-38.075,"lng":145.47,"r":4000,"note":"A growing south-east industrial corridor that includes the HCMT train depot.","drive":{"off":58,"peak":76,"km":61.0,"sector":"SE"}},{"name":"Bayswater / Kilsyth / Scoresby industrial","kind":"industrial","lat":-37.86,"lng":145.26,"r":4000,"note":"Eastern manufacturing belt: Kenworth, Siemens HQ and ARB.","drive":{"off":38,"peak":59,"km":29.7,"sector":"E"}},{"name":"Moorabbin / Braeside / Cheltenham industrial","kind":"industrial","lat":-37.965,"lng":145.08,"r":3500,"note":"Precision engineering, defence and aerospace suppliers such as Marand. Next to SRL Cheltenham.","drive":{"off":31,"peak":52,"km":22.5,"sector":"SE"}},{"name":"Port of Melbourne & Fishermans Bend","kind":"industrial","lat":-37.832,"lng":144.915,"r":2800,"note":"Port, Boeing, Toyota HQ, and the new Fishermans Bend Innovation Precinct (Uni Melb engineering campus, NEXTDC M4).","drive":{"off":16,"peak":26,"km":12.3,"sector":"W"}},{"name":"Port of Hastings (State-Significant)","kind":"industrial","lat":-38.31,"lng":145.21,"r":3500,"note":"BlueScope Western Port, and the proposed offshore-wind terminal (VRET).","drive":{"off":69,"peak":81,"km":73.6,"sector":"S"}},{"name":"Geelong North industrial (Corio / Norlane / Lara)","kind":"industrial","lat":-38.075,"lng":144.38,"r":4000,"note":"Viva refinery, port-related industry, and the Avalon airport corridor.","drive":{"off":63,"peak":81,"km":65.3,"sector":"W"}},{"name":"Avalon Airport precinct","kind":"industrial","lat":-38.03,"lng":144.47,"r":3000,"note":"Airport, aerospace maintenance and freight.","drive":{"off":62,"peak":81,"km":58.2,"sector":"W"}},{"name":"Waurn Ponds / Deakin (Geelong)","kind":"neic","lat":-38.2,"lng":144.3,"r":2200,"note":"Deakin University, Carbon Nexus and Carbon Revolution: an advanced-manufacturing cluster.","drive":{"off":82,"peak":99,"km":86.2,"sector":"W"}},{"name":"Melbourne CBD / Docklands / Southbank","kind":"cbd","lat":-37.817,"lng":144.958,"r":2200,"note":"Largest job centre in the state. Head offices of network businesses (AusNet, CitiPower/Powercor, AEMO, Jemena, EnergyAustralia) and of consultancies (Aurecon, GHD, Jacobs, AECOM, Arup, WSP).","drive":{"off":2,"peak":4,"km":0.7,"sector":"W"}},{"name":"Parkville biomedical & Arden precinct","kind":"neic","lat":-37.8,"lng":144.945,"r":1500,"note":"Hospitals, universities and CSL HQ. Arden (on the Metro Tunnel) is planned for about 34,000 jobs over the long term.","drive":{"off":6,"peak":11,"km":2.7,"sector":"N"}},{"name":"Monash NEIC (Clayton / Notting Hill / Mulgrave)","kind":"neic","lat":-37.912,"lng":145.14,"r":3500,"note":"Melbourne's biggest suburban job cluster: Monash Uni, CSIRO, the Synchrotron, Moderna, Bosch, ABB and Pfizer. On SRL East if it goes ahead.","drive":{"off":25,"peak":42,"km":23.4,"sector":"SE"}},{"name":"La Trobe NEIC (Bundoora / Heidelberg)","kind":"neic","lat":-37.722,"lng":145.05,"r":2500,"note":"University, hospitals and research. On the proposed SRL North.","drive":{"off":29,"peak":44,"km":16.7,"sector":"NE"}},{"name":"Sunshine NEIC","kind":"neic","lat":-37.785,"lng":144.83,"r":2500,"note":"Western health, education and transport hub. The Sunshine Station Superhub is being built with Airport Rail.","drive":{"off":22,"peak":35,"km":13.7,"sector":"W"}},{"name":"Dandenong NEIC","kind":"neic","lat":-37.988,"lng":145.215,"r":2200,"note":"Revitalised Dandenong centre next to the southern industrial precinct.","drive":{"off":36,"peak":58,"km":34.5,"sector":"SE"}},{"name":"Werribee NEIC / East Werribee","kind":"neic","lat":-37.885,"lng":144.7,"r":3000,"note":"Planned big employment precinct (health, education, research). The Coalition plans to sell government land in East Werribee, which may speed up or change the plans.","drive":{"off":31,"peak":50,"km":28.4,"sector":"W"}}],"projects":[{"name":"Suburban Rail Loop East (Cheltenham - Box Hill)","type":"rail","status":"atrisk","when":"Rail services planned by 2035","lat":-37.913,"lng":145.134,"path":[[-37.967,145.054],[-37.924,145.12],[-37.913,145.134],[-37.879,145.162],[-37.85,145.115],[-37.819,145.122]],"note":"Under construction (about $13.2B of contracts signed). The NEW COALITION GOVERNMENT PAUSED it in Dec 2026: no new contracts, and an independent review (Eddington) is due by the end of Feb 2027. Station suburbs: Cheltenham, Clayton, Monash, Glen Waverley, Burwood and Box Hill.","drive":{"off":26,"peak":43,"km":22.2,"sector":"SE"}},{"name":"Suburban Rail Loop North (Box Hill - Airport) - indicative","type":"rail","status":"atrisk","when":"2040s (unfunded)","lat":-37.721,"lng":145.048,"path":[[-37.819,145.122],[-37.785,145.125],[-37.757,145.067],[-37.721,145.048],[-37.717,145.007],[-37.712,144.97],[-37.683,144.919],[-37.669,144.841]],"note":"Long-term stage, with an indicative alignment only. Very uncertain given the review of SRL East.","drive":{"off":26,"peak":40,"km":15.5,"sector":"NE"}},{"name":"Melbourne Airport Rail + Sunshine Superhub","type":"rail","status":"construction","when":"Keilor East 2031; airport ~2033 (no firm date)","lat":-37.788,"lng":144.833,"path":[[-37.818,144.952],[-37.801,144.903],[-37.801,144.885],[-37.788,144.833],[-37.777,144.824],[-37.735,144.82],[-37.669,144.841]],"note":"Stage 1 (West Footscray to Albion, $4.1B) is under way. Stage 2 (Albion to a new Keilor East station) is due in 2031. Stage 3 (the airport station) has no confirmed date, and the total cost could exceed $13B. Good for Sunshine, Albion, St Albans and Keilor East.","drive":{"off":21,"peak":34,"km":13.4,"sector":"W"}},{"name":"North East Link","type":"road","status":"construction","when":"~2028 (check - tunnelling paused early 2026 after a sinkhole)","lat":-37.745,"lng":145.08,"path":[[-37.7,145.088],[-37.723,145.085],[-37.745,145.08],[-37.77,145.083],[-37.787,145.087],[-37.8,145.12],[-37.81,145.155]],"note":"Links the M80 at Greensborough to the Eastern Freeway. Will cut north-to-south-east truck trips, which helps the Bayswater and Dandenong industrial areas.","drive":{"off":24,"peak":36,"km":16.6,"sector":"NE"}},{"name":"West Gate Tunnel","type":"road","status":"completed","when":"Opened late 2025","lat":-37.815,"lng":144.9,"path":[[-37.835,144.88],[-37.818,144.885],[-37.81,144.915],[-37.807,144.945]],"note":"Second river crossing for the west, which improves CBD and port access from Werribee, Point Cook, Tarneit and Truganina.","drive":{"off":11,"peak":19,"km":7.1,"sector":"W"}},{"name":"Metro Tunnel","type":"rail","status":"completed","when":"Opened late 2025","lat":-37.81,"lng":144.963,"path":[[-37.799,144.925],[-37.799,144.94],[-37.799,144.958],[-37.81,144.963],[-37.816,144.967],[-37.833,144.975],[-37.838,144.993]],"note":"New CBD rail tunnel for the Sunbury, Cranbourne and Pakenham lines. It boosts frequency to Sunshine, Sunbury, Dandenong, Cranbourne and Pakenham.","drive":{"off":4,"peak":6,"km":1.3,"sector":"N"}},{"name":"Western Interstate Freight Terminal (WIFT), Truganina","type":"freight","status":"planned","when":"Long term (land being protected)","lat":-37.845,"lng":144.7,"note":"Future interstate rail freight terminal. Land is being protected through the Chartwell East PSP. Expect more logistics jobs in Truganina and Tarneit North over the long term.","drive":{"off":34,"peak":53,"km":27.5,"sector":"W"}},{"name":"Beveridge Interstate Freight Terminal (Inland Rail)","type":"freight","status":"planned","when":"Rezoning under way; tied to Inland Rail timing","lat":-37.475,"lng":144.99,"note":"Melbourne end of Inland Rail. A large future logistics hub for Beveridge, Wallan, Kalkallo and Donnybrook.","drive":{"off":54,"peak":71,"km":45.3,"sector":"N"}},{"name":"Outer Metropolitan Ring Road / E6 - indicative","type":"road","status":"planned","when":"Unfunded; reservation only","lat":-37.62,"lng":144.7,"path":[[-37.93,144.62],[-37.8,144.6],[-37.7,144.62],[-37.62,144.7],[-37.54,144.86],[-37.48,144.98],[-37.6,145.02],[-37.68,145.03]],"note":"Long-term freeway reserve from Werribee to Beveridge, with the E6 heading south to the M80. Indicative line only. Don't bank on it before the late 2030s.","drive":{"off":38,"peak":54,"km":36.2,"sector":"N"}},{"name":"Western Renewables Link (to Sydenham)","type":"energy","status":"atrisk","when":"Coalition pledged to pause","lat":-37.687,"lng":144.766,"note":"500 kV line from western Victoria ending at Sydenham Terminal Station. The Coalition promised to pause it. VNI West, further north and off this map, is to be SCRAPPED. Both affect transmission-engineering jobs.","drive":{"off":31,"peak":44,"km":26.2,"sector":"N"}},{"name":"Victorian Renewable Energy Terminal (offshore wind port), Port of Hastings","type":"energy","status":"planned","when":"Construction late 2027 at earliest, if approved","lat":-38.315,"lng":145.235,"note":"Assembly port for offshore wind, with $124.5M in the 2026-27 budget. Federal environmental approval is not final, and the new government's support is uncertain. If built: big demand for marine, electrical and HV staff.","drive":{"off":72,"peak":91,"km":74.5,"sector":"SE"}},{"name":"NEXTDC M4 AI campus (Fishermans Bend)","type":"datacentre","status":"construction","when":"Approved Jan 2026; staged build","lat":-37.836,"lng":144.905,"note":"About $2B, 150-162 MW AI data-centre campus at 127 Todd Rd. Expect years of HV, critical-power and cooling work.","drive":{"off":11,"peak":18,"km":6.9,"sector":"W"}},{"name":"AirTrunk MEL2 (Tullamarine)","type":"datacentre","status":"construction","when":"First building ~2027, expansions to 2030","lat":-37.705,"lng":144.88,"note":"$5B+ hyperscale campus, 345-354 MW. Address listed as Sharps Rd.","drive":{"off":22,"peak":32,"km":17.4,"sector":"N"}},{"name":"CDC Laverton North campus","type":"datacentre","status":"construction","when":"Under construction since 2025","lat":-37.825,"lng":144.785,"note":"$2.7B campus adding about 150 MW (Leakes Rd).","drive":{"off":24,"peak":39,"km":18.6,"sector":"W"}},{"name":"Hyperscale data-centre proposal (Mickleham)","type":"datacentre","status":"planned","when":"Proposed","lat":-37.525,"lng":144.9,"note":"Seven-building data-centre proposal at Donnybrook Rd, Mickleham.","drive":{"off":45,"peak":63,"km":38.5,"sector":"N"}},{"name":"Fishermans Bend Innovation Precinct + Uni Melb Engineering","type":"precinct","status":"construction","when":"Uni Melb Stage 1 2026","lat":-37.831,"lng":144.917,"note":"On the former Holden site, with the University of Melbourne engineering and design campus as anchor. The Coalition plans to sell some government land at Fishermans Bend.","drive":{"off":16,"peak":26,"km":12.5,"sector":"W"}},{"name":"Arden Precinct (North Melbourne)","type":"precinct","status":"construction","when":"Station open; precinct build 2025-2040s","lat":-37.799,"lng":144.94,"note":"New innovation and health precinct planned for about 34,000 jobs.","drive":{"off":7,"peak":13,"km":3.2,"sector":"N"}},{"name":"Ravenhall industrial precinct (630 ha)","type":"precinct","status":"planned","when":"Long term","lat":-37.765,"lng":144.745,"note":"Conversion of the former quarry. About 2.5M m\u00b2 of future industrial floor space.","drive":{"off":32,"peak":51,"km":22.1,"sector":"W"}},{"name":"East Werribee Employment Precinct","type":"precinct","status":"atrisk","when":"Govt land to be sold (Coalition)","lat":-37.885,"lng":144.705,"note":"Planned major jobs precinct. The Coalition will sell the Development Victoria land, so private buyers will shape the outcome and timing.","drive":{"off":33,"peak":52,"km":28.7,"sector":"W"}},{"name":"New Melton Hospital (Cobblebank)","type":"health","status":"construction","when":"Due ~2029","lat":-37.705,"lng":144.6,"note":"Major new hospital: a big local employer and a boost for Cobblebank, Strathtulloh and Thornhill Park.","drive":{"off":44,"peak":65,"km":42.0,"sector":"W"}},{"name":"Battery-electric trains: Melton & Wyndham Vale lines","type":"rail","status":"planned","when":"Coalition promise, by 2030-31","lat":-37.7,"lng":144.57,"path":[[-37.787,144.833],[-37.74,144.73],[-37.7,144.57]],"note":"Promise of 25 battery-electric trains for the Melton and Wyndham Vale lines ($766M over four years). Not yet funded in a budget.","drive":{"off":47,"peak":67,"km":45.5,"sector":"W"}},{"name":"Level crossing removals SCRAPPED: Upfield line","type":"rail","status":"atrisk","when":"Cancelled by Coalition","lat":-37.745,"lng":144.963,"note":"Planned Upfield-line removals are dropped, along with those at Yarraville and Spotswood. Seaford is paused until at least 2030.","drive":{"off":16,"peak":24,"km":8.2,"sector":"N"}},{"name":"Level crossings SCRAPPED: Yarraville & Spotswood","type":"rail","status":"atrisk","when":"Cancelled by Coalition","lat":-37.823,"lng":144.888,"note":"Cancelled removals.","drive":{"off":15,"peak":24,"km":9.0,"sector":"W"}},{"name":"Level crossing removal PAUSED: Seaford","type":"rail","status":"atrisk","when":"Paused to at least 2030","lat":-38.104,"lng":145.128,"note":"Paused.","drive":{"off":50,"peak":70,"km":51.0,"sector":"SE"}},{"name":"Melbourne Airport third runway","type":"freight","status":"planned","when":"Check current status","lat":-37.655,"lng":144.825,"note":"Planned parallel runway to grow airport capacity, which would bring more aviation and logistics jobs. Check the current approval and construction status.","drive":{"off":34,"peak":49,"km":28.1,"sector":"N"}}],"growth":[{"name":"Wyndham growth area","lat":-37.855,"lng":144.645,"r":7000,"note":"Tarneit, Truganina, Wyndham Vale, Manor Lakes and Werribee West: big new estates. Close to western industry; peak traffic is the downside."},{"name":"Melton growth area","lat":-37.715,"lng":144.655,"r":7000,"note":"Rockbank, Cobblebank, Thornhill Park, Aintree and Fraser Rise: Melbourne's cheapest new-house land. New hospital due ~2029."},{"name":"Sunbury growth area","lat":-37.57,"lng":144.735,"r":4000,"note":"Sunbury South and Lancefield Rd PSPs."},{"name":"Hume growth area","lat":-37.545,"lng":144.93,"r":7000,"note":"Mickleham, Kalkallo, Donnybrook, Greenvale and north Craigieburn. Close to the northern industrial area and the airport."},{"name":"Mitchell growth area (Beveridge / Wallan)","lat":-37.45,"lng":144.985,"r":6000,"note":"Future Beveridge freight terminal. Cheapest northern land, but long commutes."},{"name":"Whittlesea growth area","lat":-37.6,"lng":145.05,"r":6000,"note":"Wollert, Mernda, Doreen and Epping North."},{"name":"Casey growth area","lat":-38.1,"lng":145.33,"r":6500,"note":"Clyde, Clyde North and Cranbourne East/West. Close to Dandenong South industry."},{"name":"Cardinia growth area","lat":-38.065,"lng":145.48,"r":6000,"note":"Officer and Pakenham East. Next to the Officer-Pakenham industrial precinct."},{"name":"Armstrong Creek / Mt Duneed (Geelong)","lat":-38.235,"lng":144.355,"r":4500,"note":"Geelong's main southern growth area. The Coalition plans to sell some government land at Mt Duneed."},{"name":"Northern & Western Geelong growth areas","lat":-38.075,"lng":144.3,"r":5000,"note":"Lara, Batesford, Fyansford and the western Geelong PSPs."}],"nopin":["Downer (Utilities, Rail)","UGL","Ventia","Service Stream","Zinfra","Nilsen","Fredon","Stowe Australia","Schneider Electric","Hitachi Energy","GE Vernova","Mitsubishi Electric","Laing O'Rourke / CPB (transmission & rail)"],"built":"12 Dec 2026"};
+document.getElementById('built').textContent = DATA.built;
+document.getElementById('nopin').textContent = DATA.nopin.join(', ');
+
+const map = L.map('map', {zoomControl: true, preferCanvas: false}).setView([-37.88, 144.92], 10);
+const grey = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 16
+}).addTo(map);
+const greyRef = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom: 16, pane: 'shadowPane'}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap contributors', maxZoom: 19});
+L.control.layers({'Light grey (default)': L.layerGroup([grey, greyRef]), 'OpenStreetMap (detailed streets)': osm}, null, {position: 'topright'}).addTo(map);
+map.on('baselayerchange', e => { if (e.name.startsWith('Open')) { map.removeLayer(grey); map.removeLayer(greyRef); } else { map.removeLayer(osm); grey.addTo(map); greyRef.addTo(map); } });
+map.createPane('areas'); map.getPane('areas').style.zIndex = 350;
+map.createPane('lines'); map.getPane('lines').style.zIndex = 420;
+
+const C = {elec:'#d97706', mech:'#2563eb', logi:'#059669', industrial:'#7c3aed', neic:'#db2777', cbd:'#0f172a',
+           completed:'#16a34a', construction:'#ea580c', planned:'#0284c7', atrisk:'#dc2626', grow:'#65a30d'};
+const CATNAME = {elec:'Electrical / power', mech:'Mechanical / manufacturing', logi:'Logistics / food / pharma'};
+const STATUS = {completed:'Recently completed', construction:'Under construction', planned:'Planned / proposed', atrisk:'Paused / cut / at risk'};
+const TYPEICON = {rail:'R', road:'H', freight:'F', energy:'⚡', datacentre:'D', precinct:'P', health:'+'};
+const money = v => v >= 1e6 ? '$' + (v/1e6).toFixed(2).replace(/0$/,'') + 'M' : '$' + Math.round(v/1000) + 'k';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function km(a, b) {
+  const R = 6371, dLat = (b.lat-a.lat)*Math.PI/180, dLng = (b.lng-a.lng)*Math.PI/180;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function ttHtml(d) {
+  if (!d) return '';
+  if (d.km < 3) return `<div class="tt"><div><b>In / next to the CBD</b><br>walk, tram or train; driving not needed</div></div>`;
+  return `<div class="tt"><div>Off-peak<br><b>${d.off} min</b></div><div>Peak<br><b>${d.peak} min</b></div><div>Road<br><b>${d.km} km</b></div></div>
+          <div class="small">Car from Melbourne CBD (estimate; peak = weekday 7:30–9am inbound / 4:30–6:30pm outbound)</div>`;
+}
+
+// ---------------- layers
+const groups = {};
+['elec','mech','logi','industrial','neic','cbd','completed','construction','planned','atrisk','suburbs','growth']
+  .forEach(k => groups[k] = L.layerGroup().addTo(map));
+const searchIndex = [];
+
+// employers
+DATA.employers.forEach(e => {
+  const icon = L.divIcon({className:'', html:`<div class="pin" style="width:22px;height:22px;background:${C[e.cat]}">${e.cat==='elec'?'⚡':e.cat==='mech'?'M':'L'}</div>`, iconSize:[22,22], iconAnchor:[11,11]});
+  const m = L.marker([e.lat, e.lng], {icon, title: e.name, riseOnHover: true});
+  e._m = m;
+  m.bindPopup(() => {
+    const near = DATA.suburbs.map(s => ({s, d: km(e, s)})).filter(x => x.d <= 15).sort((a,b) => a.d-b.d).slice(0,6);
+    return `<div class="pop"><h3>${esc(e.name)}</h3>
+      <span class="tag" style="background:${C[e.cat]}">${CATNAME[e.cat]}</span><span class="tag" style="background:#64748b">${esc(e.sub)}</span>
+      <div>${esc(e.note)}</div>
+      ${ttHtml(e.drive)}
+      <div class="small">📍 Pin at suburb level: ${esc(e.suburb)}</div>
+      ${near.length ? `<div class="small" style="margin-top:6px"><b>Suburbs within 15 km (median house):</b></div><ul>${near.map(x => `<li>${esc(x.s.name)}: ${money(x.s.price)} · ${x.d.toFixed(0)} km</li>`).join('')}</ul>` : ''}
+    </div>`;
+  });
+  m.addTo(groups[e.cat]);
+  searchIndex.push({label: e.name, kind: CATNAME[e.cat], obj: e});
+});
+
+// precincts
+DATA.precincts.forEach(p => {
+  const c = C[p.kind];
+  const circ = L.circle([p.lat, p.lng], {radius: p.r, color: c, weight: 1.5, fillColor: c, fillOpacity: .10, dashArray: p.kind==='industrial' ? null : '4 4', pane: 'areas'});
+  circ.bindPopup(`<div class="pop"><h3>${esc(p.name)}</h3><span class="tag" style="background:${c}">${p.kind==='industrial'?'Industrial precinct':p.kind==='neic'?'Employment & innovation cluster':'CBD / head offices'}</span><div>${esc(p.note)}</div>${ttHtml(p.drive)}</div>`);
+  circ.bindTooltip(p.name, {sticky: true, direction: 'top', opacity: .9});
+  circ.addTo(groups[p.kind]);
+  p._m = circ;
+  searchIndex.push({label: p.name, kind: 'Precinct', obj: p});
+});
+
+// projects
+DATA.projects.forEach(p => {
+  const c = C[p.status];
+  const icon = L.divIcon({className:'', html:`<div class="proj" style="background:${c}"><span>${TYPEICON[p.type]||'•'}</span></div>`, iconSize:[18,18], iconAnchor:[9,9]});
+  const html = `<div class="pop"><h3>${esc(p.name)}</h3>
+    <span class="tag" style="background:${c}">${STATUS[p.status]}</span><span class="tag" style="background:#64748b">${esc(p.type)}</span>
+    <div><b>Timing:</b> ${esc(p.when)}</div><div style="margin-top:4px">${esc(p.note)}</div>${ttHtml(p.drive)}</div>`;
+  const m = L.marker([p.lat, p.lng], {icon, title: p.name, zIndexOffset: 500}).bindPopup(html);
+  m.addTo(groups[p.status]);
+  if (p.path) {
+    const dashed = p.status === 'planned' || p.status === 'atrisk';
+    L.polyline(p.path, {color: c, weight: p.type==='rail' ? 5 : 6, opacity: .75, dashArray: dashed ? '8 8' : null, pane: 'lines'})
+      .bindPopup(html).bindTooltip(p.name, {sticky: true}).addTo(groups[p.status]);
+  }
+  p._m = m;
+  searchIndex.push({label: p.name, kind: 'Project · ' + STATUS[p.status], obj: p});
+});
+
+// growth corridors
+DATA.growth.forEach(g => {
+  const circ = L.circle([g.lat, g.lng], {radius: g.r, color: C.grow, weight: 1.5, fillColor: C.grow, fillOpacity: .12, dashArray: '2 6', pane: 'areas'});
+  circ.bindPopup(`<div class="pop"><h3>${esc(g.name)}</h3><span class="tag" style="background:${C.grow}">Growth corridor</span><div>${esc(g.note)}</div></div>`);
+  circ.bindTooltip(g.name, {sticky: true});
+  circ.addTo(groups.growth);
+  g._m = circ;
+  searchIndex.push({label: g.name, kind: 'Growth corridor', obj: g});
+});
+
+// suburbs
+const regions = new Set();
+DATA.suburbs.forEach(s => {
+  regions.add(s.region);
+  const near = DATA.employers.map(e => ({e, d: km(s, e)})).filter(x => x.d <= 15).sort((a,b) => a.d-b.d);
+  s.nElec = near.filter(x => x.e.cat==='elec').length;
+  s.nAll = near.length;
+  s._near = near;
+  searchIndex.push({label: s.name, kind: 'Suburb · ' + money(s.price), obj: s});
+});
+const regSel = document.getElementById('f-region');
+[...regions].forEach(r => regSel.insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
+
+let colorBy = 'price';
+function priceColor(p) { return p < 600e3 ? '#15803d' : p < 700e3 ? '#65a30d' : p < 800e3 ? '#ca8a04' : p < 1e6 ? '#ea580c' : '#b91c1c'; }
+function peakColor(m) { return m <= 30 ? '#15803d' : m <= 45 ? '#65a30d' : m <= 60 ? '#ca8a04' : m <= 75 ? '#ea580c' : '#b91c1c'; }
+function jobsColor(n) { return n >= 8 ? '#15803d' : n >= 5 ? '#65a30d' : n >= 3 ? '#ca8a04' : n >= 1 ? '#ea580c' : '#b91c1c'; }
+function subLabel(s) {
+  if (colorBy === 'peak') return [peakColor(s.drive.peak), s.drive.peak + ' min'];
+  if (colorBy === 'jobs') return [jobsColor(s.nElec), s.nElec + '⚡'];
+  return [priceColor(s.price), money(s.price)];
+}
+function drawSuburbs() {
+  groups.suburbs.clearLayers();
+  DATA.suburbs.forEach(s => {
+    if (!s._show) return;
+    const [col, txt] = subLabel(s);
+    const compact = map.getZoom() <= 10;
+    const icon = compact
+      ? L.divIcon({className:'', html:`<div class="sub-pin" style="background:${col};padding:0 3px;font-size:9px;opacity:.92">${txt}</div>`, iconSize:[44,14], iconAnchor:[22,-4]})
+      : L.divIcon({className:'', html:`<div class="sub-pin" style="background:${col}">${esc(s.name)}<br>${txt}</div>`, iconSize:[86,26], iconAnchor:[43,-6]});
+    const m = L.marker([s.lat, s.lng], {icon, title: s.name, zIndexOffset: -100});
+    m.bindPopup(() => {
+      const cats = {elec:0, mech:0, logi:0}; s._near.forEach(x => cats[x.e.cat]++);
+      return `<div class="pop"><h3>${esc(s.name)}</h3>
+        <span class="tag" style="background:${priceColor(s.price)}">Median house ≈ ${money(s.price)}</span><span class="tag" style="background:#64748b">${esc(s.region)}</span>
+        ${ttHtml(s.drive)}
+        <div><b>Transport / projects:</b> ${esc(s.transport)}</div>
+        <div style="margin-top:6px"><b>Mapped employers within 15 km:</b> ${s.nAll} (⚡ ${cats.elec} · M ${cats.mech} · L ${cats.logi})</div>
+        <ul>${s._near.slice(0,6).map(x => `<li><span style="color:${C[x.e.cat]}">●</span> ${esc(x.e.name)} · ${x.d.toFixed(0)} km</li>`).join('')}</ul>
+        <div class="small">Price is a rough 2026 guide (±10–15%). Verify before buying.</div></div>`;
+    });
+    if (compact) m.bindTooltip(`${s.name}: ${money(s.price)} · peak ${s.drive.peak} min`, {direction: 'top'});
+    m.addTo(groups.suburbs);
+    s._m = m;
+  });
+}
+
+// ---------------- filters
+const fPrice = document.getElementById('f-price'), fPeak = document.getElementById('f-peak'), fPeakEmp = document.getElementById('f-peak-emp');
+function applyFilters() {
+  const maxP = +fPrice.value, maxT = +fPeak.value, reg = regSel.value;
+  document.getElementById('v-price').textContent = maxP >= 1700000 ? 'any' : money(maxP);
+  document.getElementById('v-peak').textContent = maxT >= 120 ? 'any' : maxT + ' min';
+  let shown = 0;
+  DATA.suburbs.forEach(s => {
+    s._show = s.price <= maxP && (maxT >= 120 || s.drive.peak <= maxT) && (!reg || s.region === reg);
+    if (s._show) shown++;
+  });
+  drawSuburbs();
+  let eShown = 0;
+  DATA.employers.forEach(e => {
+    const ok = !fPeakEmp.checked || maxT >= 120 || e.drive.peak <= maxT;
+    const g = groups[e.cat];
+    if (ok && !g.hasLayer(e._m)) g.addLayer(e._m);
+    if (!ok && g.hasLayer(e._m)) g.removeLayer(e._m);
+    if (ok) eShown++;
+  });
+  document.getElementById('filter-count').innerHTML = `Showing <b>${shown}</b> of ${DATA.suburbs.length} suburbs and <b>${eShown}</b> of ${DATA.employers.length} employers.`;
+}
+[fPrice, fPeak, fPeakEmp, regSel].forEach(el => el.addEventListener('input', applyFilters));
+document.querySelectorAll('#colorby button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#colorby button').forEach(x => x.classList.toggle('on', x === b));
+  colorBy = b.dataset.v; drawSuburbs(); updateLegend();
+}));
+
+// layer toggles + counts
+const counts = {elec:0, mech:0, logi:0, industrial:0, neic:0, cbd:0, completed:0, construction:0, planned:0, atrisk:0};
+DATA.employers.forEach(e => counts[e.cat]++); DATA.precincts.forEach(p => counts[p.kind]++); DATA.projects.forEach(p => counts[p.status]++);
+counts.suburbs = DATA.suburbs.length; counts.growth = DATA.growth.length;
+Object.entries(counts).forEach(([k, v]) => { const el = document.getElementById('n-' + k); if (el) el.textContent = v; });
+document.querySelectorAll('input[data-layer]').forEach(cb => cb.addEventListener('change', () => {
+  const g = groups[cb.dataset.layer]; cb.checked ? map.addLayer(g) : map.removeLayer(g);
+}));
+
+// ---------------- search
+const sIn = document.getElementById('search'), sOut = document.getElementById('results');
+sIn.addEventListener('input', () => {
+  const q = sIn.value.trim().toLowerCase();
+  sOut.innerHTML = '';
+  if (q.length < 2) return;
+  searchIndex.filter(x => x.label.toLowerCase().includes(q)).slice(0, 12).forEach(x => {
+    const d = document.createElement('div');
+    d.innerHTML = `<b>${esc(x.label)}</b> <span style="color:#64748b">· ${esc(x.kind)}</span>`;
+    d.onclick = () => {
+      const o = x.obj;
+      map.setView([o.lat, o.lng], Math.max(map.getZoom(), 13));
+      if (o._m) { if (o._m.openPopup) o._m.openPopup([o.lat, o.lng]); }
+      document.getElementById('side').classList.remove('open');
+    };
+    sOut.appendChild(d);
+  });
+});
+
+// ---------------- legend
+const legend = L.control({position: 'bottomright'});
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.addTo(map);
+function updateLegend() {
+  const el = document.getElementById('legend');
+  const scale = colorBy === 'peak'
+    ? [['#15803d','≤30 min'],['#65a30d','31–45'],['#ca8a04','46–60'],['#ea580c','61–75'],['#b91c1c','>75 min']]
+    : colorBy === 'jobs'
+    ? [['#15803d','8+ ⚡ employers ≤15 km'],['#65a30d','5–7'],['#ca8a04','3–4'],['#ea580c','1–2'],['#b91c1c','none']]
+    : [['#15803d','< $600k'],['#65a30d','$600–700k'],['#ca8a04','$700–800k'],['#ea580c','$800k–1M'],['#b91c1c','> $1M']];
+  el.innerHTML = `<b>Suburb tags: ${colorBy === 'peak' ? 'peak drive from CBD' : colorBy === 'jobs' ? 'electrical employers nearby' : 'median house'}</b><br>` +
+    scale.map(([c,t]) => `<i style="background:${c}"></i>${t}`).join('<br>') +
+    `<br><b>Project lines</b><br><i style="background:${C.construction}"></i>solid = building/done<br><i style="background:repeating-linear-gradient(90deg,${C.planned} 0 6px,transparent 6px 10px)"></i>dashed = planned/at risk` +
+    `<br><span style="color:#64748b">R rail · H road · F freight · D data centre · P precinct · ⚡ energy</span>`;
+}
+updateLegend();
+applyFilters();
+let lastCompact = map.getZoom() <= 10;
+map.on('zoomend', () => { const c = map.getZoom() <= 10; if (c !== lastCompact) { lastCompact = c; drawSuburbs(); } });
+
+document.getElementById('toggle').onclick = () => document.getElementById('side').classList.toggle('open');
+</script>
+</body>
+</html>

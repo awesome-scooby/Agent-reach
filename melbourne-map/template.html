@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greater Melbourne & Geelong - Jobs, Industry, Projects & Housing Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{--elec:#d97706;--mech:#2563eb;--logi:#059669;--ind:#7c3aed;--neic:#db2777;--cbd:#0f172a;
+        --done:#16a34a;--build:#ea580c;--plan:#0284c7;--risk:#dc2626;--grow:#65a30d;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+  #app{display:flex;height:100%}
+  #side{width:350px;min-width:350px;height:100%;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:14px 16px 40px}
+  #map{flex:1;height:100%}
+  h1{font-size:17px;margin:0 0 2px}
+  .sub{color:var(--mute);font-size:12px;margin-bottom:10px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:16px 0 6px;border-top:1px solid var(--line);padding-top:12px}
+  label.row{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+  label.row .n{margin-left:auto;color:var(--mute);font-size:12px}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .sq{width:12px;height:12px;transform:rotate(45deg);display:inline-block;flex:none}
+  .ring{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;border:2px solid}
+  input[type=range]{width:100%}
+  .val{font-weight:600}
+  #search{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px}
+  #results{max-height:160px;overflow:auto;font-size:13px}
+  #results div{padding:3px 4px;cursor:pointer;border-radius:4px}
+  #results div:hover{background:#f1f5f9}
+  .seg{display:flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;margin-top:4px}
+  .seg button{flex:1;border:0;background:#fff;padding:5px;font-size:12px;cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff}
+  .note{font-size:12px;color:#334155;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px 9px;margin-top:6px}
+  .warn{background:#fef2f2;border-color:#fecaca}
+  .note ul{margin:4px 0 0 16px;padding:0}
+  .pop h3{margin:0 0 2px;font-size:15px}
+  .pop .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;color:#fff;margin:2px 4px 4px 0}
+  .pop .tt{display:flex;gap:10px;margin:6px 0;font-size:13px}
+  .pop .tt div{background:#f1f5f9;border-radius:6px;padding:3px 8px}
+  .pop .tt b{font-size:15px}
+  .pop .small{font-size:12px;color:var(--mute)}
+  .pop ul{margin:4px 0 0 16px;padding:0;font-size:12px}
+  .leaflet-popup-content{margin:12px 14px;max-width:320px}
+  .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .proj{display:flex;align-items:center;justify-content:center;width:18px;height:18px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .proj span{transform:rotate(-45deg);color:#fff;font-size:10px;font-weight:700}
+  .sub-pin{border-radius:4px;color:#fff;font-size:10px;font-weight:700;padding:1px 4px;white-space:nowrap;border:1px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);text-align:center}
+  .legend{background:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.6}
+  .legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+  #toggle{display:none}
+  @media (max-width:800px){
+    #side{position:absolute;z-index:1000;left:0;top:0;width:88%;min-width:0;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 10px rgba(0,0,0,.3)}
+    #side.open{transform:none}
+    #toggle{display:block;position:absolute;z-index:1001;top:10px;left:56px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:8px 12px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Melbourne & Geelong: Jobs × Industry × Housing</h1>
+    <div class="sub">Electrical-engineering focus · Built <span id="built"></span> · Click any pin for details</div>
+
+    <input id="search" placeholder="Search employer, suburb, project…" autocomplete="off">
+    <div id="results"></div>
+
+    <h2>Employers</h2>
+    <label class="row"><input type="checkbox" data-layer="elec" checked><span class="dot" style="background:var(--elec)"></span>Electrical, power & data centres<span class="n" id="n-elec"></span></label>
+    <label class="row"><input type="checkbox" data-layer="mech" checked><span class="dot" style="background:var(--mech)"></span>Mechanical & manufacturing<span class="n" id="n-mech"></span></label>
+    <label class="row"><input type="checkbox" data-layer="logi" checked><span class="dot" style="background:var(--logi)"></span>Logistics, food & pharma<span class="n" id="n-logi"></span></label>
+
+    <h2>Precincts & hubs</h2>
+    <label class="row"><input type="checkbox" data-layer="industrial" checked><span class="ring" style="border-color:var(--ind);background:#ede9fe"></span>Industrial precincts<span class="n" id="n-industrial"></span></label>
+    <label class="row"><input type="checkbox" data-layer="neic" checked><span class="ring" style="border-color:var(--neic);background:#fce7f3"></span>Employment & innovation clusters<span class="n" id="n-neic"></span></label>
+    <label class="row"><input type="checkbox" data-layer="cbd" checked><span class="ring" style="border-color:var(--cbd);background:#e2e8f0"></span>CBD / head offices<span class="n" id="n-cbd"></span></label>
+
+    <h2>Future & recent projects</h2>
+    <label class="row"><input type="checkbox" data-layer="construction" checked><span class="sq" style="background:var(--build)"></span>Under construction<span class="n" id="n-construction"></span></label>
+    <label class="row"><input type="checkbox" data-layer="planned" checked><span class="sq" style="background:var(--plan)"></span>Planned / proposed<span class="n" id="n-planned"></span></label>
+    <label class="row"><input type="checkbox" data-layer="atrisk" checked><span class="sq" style="background:var(--risk)"></span>Paused / cut / at risk (new govt)<span class="n" id="n-atrisk"></span></label>
+    <label class="row"><input type="checkbox" data-layer="completed" checked><span class="sq" style="background:var(--done)"></span>Recently completed<span class="n" id="n-completed"></span></label>
+
+    <h2>House buying</h2>
+    <label class="row"><input type="checkbox" data-layer="suburbs" checked><span class="sub-pin" style="background:#475569">$</span>Suburbs: median house price<span class="n" id="n-suburbs"></span></label>
+    <label class="row"><input type="checkbox" data-layer="growth" checked><span class="ring" style="border-color:var(--grow);background:#ecfccb"></span>Growth corridors / new estates<span class="n" id="n-growth"></span></label>
+    <div style="margin-top:8px">Colour suburb tags by:
+      <div class="seg" id="colorby"><button data-v="price" class="on">Price</button><button data-v="peak">Peak drive</button><button data-v="jobs">Elec. jobs nearby</button></div>
+    </div>
+
+    <h2>Filters</h2>
+    <div>Max median house price: <span class="val" id="v-price"></span></div>
+    <input type="range" id="f-price" min="400000" max="1700000" step="25000" value="1700000">
+    <div style="margin-top:8px">Max <b>peak</b> drive from CBD: <span class="val" id="v-peak"></span></div>
+    <input type="range" id="f-peak" min="15" max="120" step="5" value="120">
+    <label class="row" style="margin-top:4px"><input type="checkbox" id="f-peak-emp">Apply drive-time filter to employers too</label>
+    <div style="margin-top:8px">Region:
+      <select id="f-region" style="width:100%;padding:5px;border-radius:6px;border:1px solid #cbd5e1">
+        <option value="">All</option>
+      </select>
+    </div>
+    <div class="note" id="filter-count"></div>
+
+    <h2>Read this first</h2>
+    <div class="note warn"><b>Political change, Dec 2026:</b> the new Wilson Coalition government has:
+      <ul>
+        <li><b>paused Suburban Rail Loop East</b> (no new contracts; Eddington review due end of Feb 2027)</li>
+        <li>pledged to <b>scrap VNI West</b> and <b>pause the Western Renewables Link</b></li>
+        <li>cut the Upfield, Yarraville and Spotswood level-crossing removals, and paused Seaford</li>
+        <li>plans to sell the Plumpton battery, Melbourne Market and government land at Fishermans Bend, East Werribee and Mt Duneed</li>
+      </ul>
+      Projects marked red may change.</div>
+    <div class="note"><b>Buyer note:</b> the Coalition plans to raise the <b>first-home-buyer stamp-duty exemption to $1M</b>, replacing the First Home Owner Grant. Check whether it has been legislated and when it starts before you sign.</div>
+    <div class="note"><b>Drive times (car only):</b>
+      <ul>
+        <li><b>Off-peak</b> = OSRM road-routing time from the CBD (Bourke St) × 1.10.</li>
+        <li><b>Peak</b> = routed time × a corridor congestion factor: West 1.75, South-East 1.8, East / North-East 1.7, North / South 1.6, inner (&lt;8 km) 1.9, tapered for trips over 35 km.</li>
+        <li>These are <i>estimates</i>, not live traffic. Expect ±20%.</li>
+        <li>Counter-peak trips (CBD to suburbs in the AM) are much faster.</li>
+        <li>Check your actual commute in Google Maps with “Depart at 8:00 am”.</li>
+      </ul></div>
+    <div class="note"><b>Accuracy:</b>
+      <ul>
+        <li>Most employer pins sit at <b>suburb level</b>, not the exact site gate.</li>
+        <li>Median prices are rough 2026 guides (±10–15%) compiled from public sources that often disagree. Verify on realestate.com.au, Domain or Valuer-General Victoria data.</li>
+        <li>Employee numbers are not given because public figures are unreliable.</li>
+        <li>Indicative project lines (SRL North, OMR) are not final alignments.</li>
+      </ul></div>
+    <div class="note"><b>Electrical employers with many sites (no single pin).</b> Worth searching their careers pages: <span id="nopin"></span></div>
+    <div class="note"><b>Sources:</b> Big Build (bigbuild.vic.gov.au), vic.gov.au (freight precincts, Fishermans Bend), Victorian Auditor-General (SRL, Aug 2026), ABC News (Coalition costings 27 Nov 2026; new-government agenda 29 Nov 2026), Invest Victoria, energy.vic.gov.au (transmission, offshore wind), RenewEconomy, company and data-centre directories (Baxtel, DatacenterMap), Valuer-General / Domain / realestate summaries. Map tiles © Esri / OpenStreetMap contributors. Routing: OSRM.</div>
+  </aside>
+  <div id="map"></div>
+  <button id="toggle">☰ Layers & filters</button>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+document.getElementById('built').textContent = DATA.built;
+document.getElementById('nopin').textContent = DATA.nopin.join(', ');
+
+const map = L.map('map', {zoomControl: true, preferCanvas: false}).setView([-37.88, 144.92], 10);
+const grey = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 16
+}).addTo(map);
+const greyRef = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom: 16, pane: 'shadowPane'}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap contributors', maxZoom: 19});
+L.control.layers({'Light grey (default)': L.layerGroup([grey, greyRef]), 'OpenStreetMap (detailed streets)': osm}, null, {position: 'topright'}).addTo(map);
+map.on('baselayerchange', e => { if (e.name.startsWith('Open')) { map.removeLayer(grey); map.removeLayer(greyRef); } else { map.removeLayer(osm); grey.addTo(map); greyRef.addTo(map); } });
+map.createPane('areas'); map.getPane('areas').style.zIndex = 350;
+map.createPane('lines'); map.getPane('lines').style.zIndex = 420;
+
+const C = {elec:'#d97706', mech:'#2563eb', logi:'#059669', industrial:'#7c3aed', neic:'#db2777', cbd:'#0f172a',
+           completed:'#16a34a', construction:'#ea580c', planned:'#0284c7', atrisk:'#dc2626', grow:'#65a30d'};
+const CATNAME = {elec:'Electrical / power', mech:'Mechanical / manufacturing', logi:'Logistics / food / pharma'};
+const STATUS = {completed:'Recently completed', construction:'Under construction', planned:'Planned / proposed', atrisk:'Paused / cut / at risk'};
+const TYPEICON = {rail:'R', road:'H', freight:'F', energy:'⚡', datacentre:'D', precinct:'P', health:'+'};
+const money = v => v >= 1e6 ? '$' + (v/1e6).toFixed(2).replace(/0$/,'') + 'M' : '$' + Math.round(v/1000) + 'k';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function km(a, b) {
+  const R = 6371, dLat = (b.lat-a.lat)*Math.PI/180, dLng = (b.lng-a.lng)*Math.PI/180;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function ttHtml(d) {
+  if (!d) return '';
+  if (d.km < 3) return `<div class="tt"><div><b>In / next to the CBD</b><br>walk, tram or train; driving not needed</div></div>`;
+  return `<div class="tt"><div>Off-peak<br><b>${d.off} min</b></div><div>Peak<br><b>${d.peak} min</b></div><div>Road<br><b>${d.km} km</b></div></div>
+          <div class="small">Car from Melbourne CBD (estimate; peak = weekday 7:30–9am inbound / 4:30–6:30pm outbound)</div>`;
+}
+
+// ---------------- layers
+const groups = {};
+['elec','mech','logi','industrial','neic','cbd','completed','construction','planned','atrisk','suburbs','growth']
+  .forEach(k => groups[k] = L.layerGroup().addTo(map));
+const searchIndex = [];
+
+// employers
+DATA.employers.forEach(e => {
+  const icon = L.divIcon({className:'', html:`<div class="pin" style="width:22px;height:22px;background:${C[e.cat]}">${e.cat==='elec'?'⚡':e.cat==='mech'?'M':'L'}</div>`, iconSize:[22,22], iconAnchor:[11,11]});
+  const m = L.marker([e.lat, e.lng], {icon, title: e.name, riseOnHover: true});
+  e._m = m;
+  m.bindPopup(() => {
+    const near = DATA.suburbs.map(s => ({s, d: km(e, s)})).filter(x => x.d <= 15).sort((a,b) => a.d-b.d).slice(0,6);
+    return `<div class="pop"><h3>${esc(e.name)}</h3>
+      <span class="tag" style="background:${C[e.cat]}">${CATNAME[e.cat]}</span><span class="tag" style="background:#64748b">${esc(e.sub)}</span>
+      <div>${esc(e.note)}</div>
+      ${ttHtml(e.drive)}
+      <div class="small">📍 Pin at suburb level: ${esc(e.suburb)}</div>
+      ${near.length ? `<div class="small" style="margin-top:6px"><b>Suburbs within 15 km (median house):</b></div><ul>${near.map(x => `<li>${esc(x.s.name)}: ${money(x.s.price)} · ${x.d.toFixed(0)} km</li>`).join('')}</ul>` : ''}
+    </div>`;
+  });
+  m.addTo(groups[e.cat]);
+  searchIndex.push({label: e.name, kind: CATNAME[e.cat], obj: e});
+});
+
+// precincts
+DATA.precincts.forEach(p => {
+  const c = C[p.kind];
+  const circ = L.circle([p.lat, p.lng], {radius: p.r, color: c, weight: 1.5, fillColor: c, fillOpacity: .10, dashArray: p.kind==='industrial' ? null : '4 4', pane: 'areas'});
+  circ.bindPopup(`<div class="pop"><h3>${esc(p.name)}</h3><span class="tag" style="background:${c}">${p.kind==='industrial'?'Industrial precinct':p.kind==='neic'?'Employment & innovation cluster':'CBD / head offices'}</span><div>${esc(p.note)}</div>${ttHtml(p.drive)}</div>`);
+  circ.bindTooltip(p.name, {sticky: true, direction: 'top', opacity: .9});
+  circ.addTo(groups[p.kind]);
+  p._m = circ;
+  searchIndex.push({label: p.name, kind: 'Precinct', obj: p});
+});
+
+// projects
+DATA.projects.forEach(p => {
+  const c = C[p.status];
+  const icon = L.divIcon({className:'', html:`<div class="proj" style="background:${c}"><span>${TYPEICON[p.type]||'•'}</span></div>`, iconSize:[18,18], iconAnchor:[9,9]});
+  const html = `<div class="pop"><h3>${esc(p.name)}</h3>
+    <span class="tag" style="background:${c}">${STATUS[p.status]}</span><span class="tag" style="background:#64748b">${esc(p.type)}</span>
+    <div><b>Timing:</b> ${esc(p.when)}</div><div style="margin-top:4px">${esc(p.note)}</div>${ttHtml(p.drive)}</div>`;
+  const m = L.marker([p.lat, p.lng], {icon, title: p.name, zIndexOffset: 500}).bindPopup(html);
+  m.addTo(groups[p.status]);
+  if (p.path) {
+    const dashed = p.status === 'planned' || p.status === 'atrisk';
+    L.polyline(p.path, {color: c, weight: p.type==='rail' ? 5 : 6, opacity: .75, dashArray: dashed ? '8 8' : null, pane: 'lines'})
+      .bindPopup(html).bindTooltip(p.name, {sticky: true}).addTo(groups[p.status]);
+  }
+  p._m = m;
+  searchIndex.push({label: p.name, kind: 'Project · ' + STATUS[p.status], obj: p});
+});
+
+// growth corridors
+DATA.growth.forEach(g => {
+  const circ = L.circle([g.lat, g.lng], {radius: g.r, color: C.grow, weight: 1.5, fillColor: C.grow, fillOpacity: .12, dashArray: '2 6', pane: 'areas'});
+  circ.bindPopup(`<div class="pop"><h3>${esc(g.name)}</h3><span class="tag" style="background:${C.grow}">Growth corridor</span><div>${esc(g.note)}</div></div>`);
+  circ.bindTooltip(g.name, {sticky: true});
+  circ.addTo(groups.growth);
+  g._m = circ;
+  searchIndex.push({label: g.name, kind: 'Growth corridor', obj: g});
+});
+
+// suburbs
+const regions = new Set();
+DATA.suburbs.forEach(s => {
+  regions.add(s.region);
+  const near = DATA.employers.map(e => ({e, d: km(s, e)})).filter(x => x.d <= 15).sort((a,b) => a.d-b.d);
+  s.nElec = near.filter(x => x.e.cat==='elec').length;
+  s.nAll = near.length;
+  s._near = near;
+  searchIndex.push({label: s.name, kind: 'Suburb · ' + money(s.price), obj: s});
+});
+const regSel = document.getElementById('f-region');
+[...regions].forEach(r => regSel.insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
+
+let colorBy = 'price';
+function priceColor(p) { return p < 600e3 ? '#15803d' : p < 700e3 ? '#65a30d' : p < 800e3 ? '#ca8a04' : p < 1e6 ? '#ea580c' : '#b91c1c'; }
+function peakColor(m) { return m <= 30 ? '#15803d' : m <= 45 ? '#65a30d' : m <= 60 ? '#ca8a04' : m <= 75 ? '#ea580c' : '#b91c1c'; }
+function jobsColor(n) { return n >= 8 ? '#15803d' : n >= 5 ? '#65a30d' : n >= 3 ? '#ca8a04' : n >= 1 ? '#ea580c' : '#b91c1c'; }
+function subLabel(s) {
+  if (colorBy === 'peak') return [peakColor(s.drive.peak), s.drive.peak + ' min'];
+  if (colorBy === 'jobs') return [jobsColor(s.nElec), s.nElec + '⚡'];
+  return [priceColor(s.price), money(s.price)];
+}
+function drawSuburbs() {
+  groups.suburbs.clearLayers();
+  DATA.suburbs.forEach(s => {
+    if (!s._show) return;
+    const [col, txt] = subLabel(s);
+    const compact = map.getZoom() <= 10;
+    const icon = compact
+      ? L.divIcon({className:'', html:`<div class="sub-pin" style="background:${col};padding:0 3px;font-size:9px;opacity:.92">${txt}</div>`, iconSize:[44,14], iconAnchor:[22,-4]})
+      : L.divIcon({className:'', html:`<div class="sub-pin" style="background:${col}">${esc(s.name)}<br>${txt}</div>`, iconSize:[86,26], iconAnchor:[43,-6]});
+    const m = L.marker([s.lat, s.lng], {icon, title: s.name, zIndexOffset: -100});
+    m.bindPopup(() => {
+      const cats = {elec:0, mech:0, logi:0}; s._near.forEach(x => cats[x.e.cat]++);
+      return `<div class="pop"><h3>${esc(s.name)}</h3>
+        <span class="tag" style="background:${priceColor(s.price)}">Median house ≈ ${money(s.price)}</span><span class="tag" style="background:#64748b">${esc(s.region)}</span>
+        ${ttHtml(s.drive)}
+        <div><b>Transport / projects:</b> ${esc(s.transport)}</div>
+        <div style="margin-top:6px"><b>Mapped employers within 15 km:</b> ${s.nAll} (⚡ ${cats.elec} · M ${cats.mech} · L ${cats.logi})</div>
+        <ul>${s._near.slice(0,6).map(x => `<li><span style="color:${C[x.e.cat]}">●</span> ${esc(x.e.name)} · ${x.d.toFixed(0)} km</li>`).join('')}</ul>
+        <div class="small">Price is a rough 2026 guide (±10–15%). Verify before buying.</div></div>`;
+    });
+    if (compact) m.bindTooltip(`${s.name}: ${money(s.price)} · peak ${s.drive.peak} min`, {direction: 'top'});
+    m.addTo(groups.suburbs);
+    s._m = m;
+  });
+}
+
+// ---------------- filters
+const fPrice = document.getElementById('f-price'), fPeak = document.getElementById('f-peak'), fPeakEmp = document.getElementById('f-peak-emp');
+function applyFilters() {
+  const maxP = +fPrice.value, maxT = +fPeak.value, reg = regSel.value;
+  document.getElementById('v-price').textContent = maxP >= 1700000 ? 'any' : money(maxP);
+  document.getElementById('v-peak').textContent = maxT >= 120 ? 'any' : maxT + ' min';
+  let shown = 0;
+  DATA.suburbs.forEach(s => {
+    s._show = s.price <= maxP && (maxT >= 120 || s.drive.peak <= maxT) && (!reg || s.region === reg);
+    if (s._show) shown++;
+  });
+  drawSuburbs();
+  let eShown = 0;
+  DATA.employers.forEach(e => {
+    const ok = !fPeakEmp.checked || maxT >= 120 || e.drive.peak <= maxT;
+    const g = groups[e.cat];
+    if (ok && !g.hasLayer(e._m)) g.addLayer(e._m);
+    if (!ok && g.hasLayer(e._m)) g.removeLayer(e._m);
+    if (ok) eShown++;
+  });
+  document.getElementById('filter-count').innerHTML = `Showing <b>${shown}</b> of ${DATA.suburbs.length} suburbs and <b>${eShown}</b> of ${DATA.employers.length} employers.`;
+}
+[fPrice, fPeak, fPeakEmp, regSel].forEach(el => el.addEventListener('input', applyFilters));
+document.querySelectorAll('#colorby button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#colorby button').forEach(x => x.classList.toggle('on', x === b));
+  colorBy = b.dataset.v; drawSuburbs(); updateLegend();
+}));
+
+// layer toggles + counts
+const counts = {elec:0, mech:0, logi:0, industrial:0, neic:0, cbd:0, completed:0, construction:0, planned:0, atrisk:0};
+DATA.employers.forEach(e => counts[e.cat]++); DATA.precincts.forEach(p => counts[p.kind]++); DATA.projects.forEach(p => counts[p.status]++);
+counts.suburbs = DATA.suburbs.length; counts.growth = DATA.growth.length;
+Object.entries(counts).forEach(([k, v]) => { const el = document.getElementById('n-' + k); if (el) el.textContent = v; });
+document.querySelectorAll('input[data-layer]').forEach(cb => cb.addEventListener('change', () => {
+  const g = groups[cb.dataset.layer]; cb.checked ? map.addLayer(g) : map.removeLayer(g);
+}));
+
+// ---------------- search
+const sIn = document.getElementById('search'), sOut = document.getElementById('results');
+sIn.addEventListener('input', () => {
+  const q = sIn.value.trim().toLowerCase();
+  sOut.innerHTML = '';
+  if (q.length < 2) return;
+  searchIndex.filter(x => x.label.toLowerCase().includes(q)).slice(0, 12).forEach(x => {
+    const d = document.createElement('div');
+    d.innerHTML = `<b>${esc(x.label)}</b> <span style="color:#64748b">· ${esc(x.kind)}</span>`;
+    d.onclick = () => {
+      const o = x.obj;
+      map.setView([o.lat, o.lng], Math.max(map.getZoom(), 13));
+      if (o._m) { if (o._m.openPopup) o._m.openPopup([o.lat, o.lng]); }
+      document.getElementById('side').classList.remove('open');
+    };
+    sOut.appendChild(d);
+  });
+});
+
+// ---------------- legend
+const legend = L.control({position: 'bottomright'});
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.addTo(map);
+function updateLegend() {
+  const el = document.getElementById('legend');
+  const scale = colorBy === 'peak'
+    ? [['#15803d','≤30 min'],['#65a30d','31–45'],['#ca8a04','46–60'],['#ea580c','61–75'],['#b91c1c','>75 min']]
+    : colorBy === 'jobs'
+    ? [['#15803d','8+ ⚡ employers ≤15 km'],['#65a30d','5–7'],['#ca8a04','3–4'],['#ea580c','1–2'],['#b91c1c','none']]
+    : [['#15803d','< $600k'],['#65a30d','$600–700k'],['#ca8a04','$700–800k'],['#ea580c','$800k–1M'],['#b91c1c','> $1M']];
+  el.innerHTML = `<b>Suburb tags: ${colorBy === 'peak' ? 'peak drive from CBD' : colorBy === 'jobs' ? 'electrical employers nearby' : 'median house'}</b><br>` +
+    scale.map(([c,t]) => `<i style="background:${c}"></i>${t}`).join('<br>') +
+    `<br><b>Project lines</b><br><i style="background:${C.construction}"></i>solid = building/done<br><i style="background:repeating-linear-gradient(90deg,${C.planned} 0 6px,transparent 6px 10px)"></i>dashed = planned/at risk` +
+    `<br><span style="color:#64748b">R rail · H road · F freight · D data centre · P precinct · ⚡ energy</span>`;
+}
+updateLegend();
+applyFilters();
+let lastCompact = map.getZoom() <= 10;
+map.on('zoomend', () => { const c = map.getZoom() <= 10; if (c !== lastCompact) { lastCompact = c; drawSuburbs(); } });
+
+document.getElementById('toggle').onclick = () => document.getElementById('side').classList.toggle('open');
+</script>
+</body>
+</html>
