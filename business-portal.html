@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melbourne business picks</title>
+<meta name="claude:search" content="A dark, streaming-service-style browser of about 35 small business ideas for Melbourne, each a card in rows by category. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e10;--s1:#18181b;--s2:#232327;--ink:#f3f3f3;--mut:#a9a9b2;--red:#e50914;--line:#2e2e33;
+--go:#40c057;--maybe:#f59f00;--avoid:#fa5252;--later:#909296;--bench:#4dabf7;--fill:#c1c2c5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.05}
+a{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;background:linear-gradient(#0e0e10,#0e0e10ee);border-bottom:1px solid #1c1c20}
+.logo{font-family:Archivo;font-weight:900;color:var(--red);font-size:24px;letter-spacing:-.5px}
+nav .links{display:flex;gap:18px;overflow-x:auto;font-size:14px;color:var(--mut)}
+nav .links a{color:var(--mut);text-decoration:none;white-space:nowrap}
+nav .links a:hover{color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(78vh,620px);padding-block:40px;background:radial-gradient(120% 90% at 80% 40%,#3a0d10 0,#0e0e10 62%);overflow:hidden}
+.hero .art svg{width:100%;height:auto;max-height:440px;display:block}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-bottom:14px}
+.tag b{background:var(--red);color:#fff;font-family:Archivo;font-weight:800;font-size:12px;padding:3px 7px;border-radius:3px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;letter-spacing:-1px}
+.hero p.hook{font-size:clamp(17px,1.6vw,20px);color:#ddd;max-width:46ch;margin:16px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{background:#ffffff14;border:1px solid #ffffff22;border-radius:6px;padding:8px 12px;font-size:14px}
+.chip strong{display:block;font-family:Archivo;font-size:20px;font-weight:800}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:12px 22px;font-weight:700;font-size:16px;min-height:44px}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#ddd}
+.btn.g{background:#6d6d6eb3;color:#fff}.btn.g:hover{background:#6d6d6e}
+.note{font-size:13px;color:var(--mut)}
+.bar{position:sticky;top:60px;z-index:15;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;background:#0e0e10f2;border-bottom:1px solid #1c1c20}
+.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}
+#q{flex:1 1 180px;min-height:44px;background:var(--s1);border:1px solid var(--line);border-radius:999px;color:#fff;padding:0 16px;font-size:16px}
+.row{margin-top:34px}
+.row h2{font-size:clamp(19px,2vw,24px);font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+.row h2 small{font:500 14px Inter;color:var(--mut)}
+.rail{position:relative}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:8px 14px;scrollbar-width:thin}
+.card{flex:0 0 clamp(220px,24vw,290px);scroll-snap-align:start;border:0;padding:0;text-align:left;background:var(--s1);border-radius:8px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px) scale(1.02)}
+.thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:12px}
+.thumb svg{position:absolute;right:-6%;top:6%;width:58%;height:auto;opacity:.95}
+.thumb h3{position:relative;font-size:19px;font-weight:800;max-width:70%;text-shadow:0 2px 8px #0008}
+.rank{position:absolute;left:12px;top:10px;font:900 13px Archivo;background:var(--red);padding:2px 7px;border-radius:3px}
+.meta{padding:10px 12px 12px;display:grid;gap:7px;font-size:14px}
+.meta .l{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.meta .l b{color:#fff}
+.meter{height:5px;background:#333;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.v{font:700 12px Inter;padding:2px 8px;border-radius:3px;color:#000;white-space:nowrap}
+.v.Go{background:var(--go)}.v.Maybe{background:var(--maybe)}.v.Avoid{background:var(--avoid)}.v.Later{background:var(--later)}.v.Benchmark{background:var(--bench)}.v.Filler{background:var(--fill)}
+.nav2{position:absolute;top:8px;bottom:14px;width:44px;border:0;background:#0e0e10cc;font-size:28px;display:none}
+.rail:hover .nav2{display:block}.nav2.p{left:-4px}.nav2.n{right:-4px}
+.empty{color:var(--mut);font-size:15px;padding:16px 0}
+section.band{padding-block:clamp(36px,5vw,64px)}
+section.band>h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;margin-bottom:8px}
+section.band>p{color:var(--mut);max-width:70ch;margin:0 0 20px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:600 13px Inter;color:var(--mut);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{background:none;border:0;padding:0;font:inherit;color:inherit;min-height:32px}
+th button[aria-sort]{color:#fff}
+td{padding:10px 8px;border-bottom:1px solid #222;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:#1b1b1f}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{display:inline-block;width:60px;height:6px;background:#333;border-radius:3px;vertical-align:middle;margin-right:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--red)}
+.mult{display:grid;gap:10px;max-width:980px}
+.mrow{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.mrow .b{height:22px;border-radius:3px;background:#3a3a40}.mrow .b i{display:block;height:100%;border-radius:3px;background:var(--red)}
+.mrow .x{font:800 16px Archivo;text-align:right}
+.mrow.flag .b i{background:var(--maybe)}
+.friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fcard{background:var(--s1);border-radius:8px;padding:18px}
+.fcard .claim{font:800 26px Archivo}
+.fcard h3{font-size:17px;margin:4px 0 10px;color:var(--mut);font-family:Inter;font-weight:600}
+.fcard p{margin:0;font-size:15px;color:#ddd}
+footer{padding-block:36px 60px;color:var(--mut);font-size:14px;border-top:1px solid #1c1c20}
+footer p{max-width:80ch}
+dialog{border:0;padding:0;background:var(--s1);color:var(--ink);border-radius:10px;width:min(860px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000b}
+.mhead{position:relative;aspect-ratio:21/8;display:flex;align-items:flex-end;padding:20px 24px;overflow:hidden}
+.mhead svg{position:absolute;right:2%;top:4%;height:72%;width:auto}
+.mhead h2{position:relative;font-size:clamp(26px,4vw,40px);font-weight:900;max-width:70%;text-shadow:0 2px 10px #0009}
+.close{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#000a;font-size:22px}
+.mbody{padding:18px 24px 26px}
+.mbody .hook{font-size:18px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--s2);border-radius:6px;padding:10px 12px}
+.stat span{display:block;font-size:13px;color:var(--mut)}
+.stat b{font:800 19px Archivo}
+.stat span.v{display:inline-block;color:#000;font-size:13px}
+.why{background:#2a1416;border-left:3px solid var(--red);padding:10px 14px;border-radius:4px;margin-bottom:18px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.mbody h4{font:800 16px Archivo;margin:18px 0 8px}
+.mbody ul{margin:0;padding-left:20px}
+.mbody li{margin-bottom:6px;font-size:15px}
+.pro li::marker{color:var(--go)}.con li::marker{color:var(--avoid)}
+.src a{color:#9ec5fe;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;max-width:420px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 56px}.mrow .b{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.track{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="pad"><span class="logo">BIZFLIX</span><div class="links"><a href="#rows">Browse</a><a href="#compare">Compare all</a><a href="#multiples">Buy-in prices</a><a href="#friends">Your friends' numbers</a><a href="#method">How I scored</a></div></nav>
+
+<header class="hero pad" id="hero">
+  <div>
+    <div class="tag"><b>TOP PICK</b><span id="hRank">No. 1 for you</span></div>
+    <h1 id="hTitle">Loading picks</h1>
+    <p class="hook" id="hHook"></p>
+    <div class="chips" id="hChips"></div>
+    <div class="btns"><button class="btn w" id="hMore">More info</button><button class="btn g" id="hNext">Next pick</button></div>
+    <p class="note" style="margin-top:16px">Built for you: $20k–$100k to invest, a truck licence, sales and marketing skills, and AI tools. Melbourne. Researched December 2026.</p>
+  </div>
+  <div class="art" id="hArt" aria-hidden="true"></div>
+</header>
+
+<div class="bar pad" role="group" aria-label="Filters">
+  <div class="seg" id="fTime"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="part">Part-time</button><button aria-pressed="false" data-v="full">Full-time</button></div>
+  <div class="seg" id="fBud"><button aria-pressed="true" data-v="all">Any budget</button><button aria-pressed="false" data-v="in">In my budget</button></div>
+  <input id="q" type="search" placeholder="Search businesses" aria-label="Search businesses">
+</div>
+
+<main id="rows" class="pad"></main>
+
+<section class="band pad" id="compare">
+  <h2>Every business, side by side</h2>
+  <p>Click a column to sort, or a row to open the full breakdown. Profit is per year for one owner. “Chance” is my estimate for you, not a statistic (see how I scored at the bottom).</p>
+  <div class="scroll"><table class="stack" id="tbl"><thead><tr>
+    <th><button data-k="n">Business</button></th><th><button data-k="t">Time</button></th><th><button data-k="cost">Start cost</button></th><th><button data-k="p">Profit / yr</button></th><th><button data-k="ch">Chance</button></th><th><button data-k="v">Verdict</button></th>
+  </tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band pad" id="multiples" style="background:#141416">
+  <h2>Buying a business: you pay 1 to 5 years of profit</h2>
+  <p>Asking price divided by stated yearly profit, from real Victorian and Australian listings. Lower means each dollar of profit costs you less. These profits are the sellers' claims and often include the owner's own wage, so check the books before you trust any of them.</p>
+  <div class="mult" id="mult"></div>
+</section>
+
+<section class="band pad" id="friends">
+  <h2>Your friends' numbers, checked</h2>
+  <p>Revenue is not profit. Here is what each claim actually takes.</p>
+  <div class="friends">
+    <div class="fcard"><div class="claim">$300k a quarter</div><h3>Truck test business, Brisbane</h3><p>$1.2M a year means 470–730 students at $1,650–$2,550 each. One truck and one trainer tops out around $250k–$450k. So it needs 3+ trucks and several trainers. At the 25% margin of a real Melbourne school, that is about $300k profit, not $1.2M.</p></div>
+    <div class="fcard"><div class="claim">$150k a year</div><h3>Driving lessons</h3><p>At $75 an hour that is 2,000 paid hours: 40 a week for 50 weeks, with unpaid travel between students on top. Possible for a fully booked instructor. ATO costs of 32–45% leave about $82k–$100k before tax.</p></div>
+    <div class="fcard"><div class="claim">“Chinese products”</div><h3>Import and sell</h3><p>Could be a loss or seven figures. The typical Australian Amazon seller does about $50k in sales a year. Ask for gross margin and ad spend, not revenue.</p></div>
+  </div>
+</section>
+
+<footer class="pad" id="method">
+  <h3 style="font-size:20px;color:#fff;margin-bottom:10px">How I scored</h3>
+  <p><b>Chance</b> is my judgement of how likely you are to reach the “realistic profit” figure within about 18 months, given $20k–$100k, a truck licence, and sales, marketing and AI skills. I weighed entry barriers and licences, competition, how far the start cost is from your budget, how well it uses your skills, and how solid the demand evidence is. It is an estimate, not a measured success rate. No public data gives success rates by business type.</p>
+  <p><b>Profit</b> figures marked “calc” are my arithmetic on the published prices and ATO cost ratios. Listing figures are seller claims, not audited. “Est.” start costs are my estimates where no source gave one. ATO benchmarks are for 2023–24 tax returns. Sources sit inside each card.</p>
+  <p>Not financial advice. Get an accountant to check any business's books before you buy.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="mTitle"><button class="close" id="mx" aria-label="Close">✕</button><div id="mc"></div></dialog>
+
+<script>
+{
+const CAT={
+ truck:{n:"Use your truck licence",col:"#9e1b14"},
+ drive:{n:"Cars and driving",col:"#1559a3"},
+ home:{n:"Home services",col:"#2b6e2f"},
+ online:{n:"Online and AI",col:"#0b6b7d"},
+ buy:{n:"Buy a running business",col:"#8f1d4a"},
+ big:{n:"For later: big money, big price",col:"#3d4148"}
+};
+const ICON={
+ truck:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="108" rx="92" ry="7" fill="#0005"/><rect x="10" y="22" width="112" height="70" rx="5" fill="#f3f3f3"/><rect x="10" y="22" width="112" height="12" rx="5" fill="#d0d0d0"/><path d="M122 46h38l26 26v20h-64z" fill="#e50914"/><path d="M130 52h26l18 18h-44z" fill="#9fd3ff"/><rect x="122" y="86" width="64" height="8" fill="#a3070e"/><circle cx="42" cy="96" r="13" fill="#1b1b1b"/><circle cx="42" cy="96" r="5" fill="#888"/><circle cx="160" cy="96" r="13" fill="#1b1b1b"/><circle cx="160" cy="96" r="5" fill="#888"/></svg>',
+ drive:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="106" rx="88" ry="7" fill="#0005"/><path d="M20 80c0-12 8-18 20-20l26-24c6-5 12-7 20-7h36c8 0 14 3 19 8l20 23c14 2 22 8 22 20v8H20z" fill="#f3f3f3"/><path d="M74 40h30v24H52zM110 40h14c5 0 9 2 12 6l14 18h-40z" fill="#9fd3ff"/><rect x="20" y="78" width="162" height="10" fill="#c9c9c9"/><circle cx="56" cy="92" r="14" fill="#1b1b1b"/><circle cx="56" cy="92" r="5" fill="#888"/><circle cx="148" cy="92" r="14" fill="#1b1b1b"/><circle cx="148" cy="92" r="5" fill="#888"/><rect x="168" y="68" width="12" height="6" rx="2" fill="#ffd43b"/></svg>',
+ home:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="110" rx="90" ry="6" fill="#0005"/><path d="M30 56 100 12l70 44z" fill="#e50914"/><rect x="42" y="54" width="116" height="54" fill="#f3f3f3"/><rect x="88" y="72" width="24" height="36" fill="#7a4a2a"/><rect x="54" y="66" width="24" height="20" fill="#9fd3ff"/><rect x="122" y="66" width="24" height="20" fill="#9fd3ff"/><path d="M0 108h200v12H0z" fill="#3c9a40"/><path d="M150 18h10v24l-10-6z" fill="#bbb"/></svg>',
+ online:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="110" rx="90" ry="6" fill="#0005"/><rect x="36" y="14" width="128" height="80" rx="6" fill="#2b2b2b"/><rect x="44" y="22" width="112" height="64" rx="2" fill="#f3f3f3"/><rect x="54" y="32" width="50" height="8" rx="2" fill="#e50914"/><rect x="54" y="46" width="90" height="5" rx="2" fill="#bbb"/><rect x="54" y="56" width="74" height="5" rx="2" fill="#bbb"/><rect x="54" y="66" width="34" height="12" rx="3" fill="#0b6b7d"/><path d="M20 94h160l-10 12H30z" fill="#cfcfcf"/></svg>',
+ buy:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="28" y="40" width="144" height="70" fill="#f3f3f3"/><path d="M22 26h156l-6 22H28z" fill="#e50914"/><path d="M40 26h18l-3 22H43zM76 26h18l-1 22H79zM112 26h18l1 22h-16zM148 26h18l4 22h-15z" fill="#fff"/><rect x="44" y="60" width="52" height="34" fill="#9fd3ff"/><rect x="112" y="60" width="40" height="50" fill="#7a4a2a"/><rect x="60" y="8" width="80" height="16" rx="3" fill="#2b2b2b"/></svg>',
+ big:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="24" y="40" width="44" height="70" fill="#c9c9c9"/><rect x="78" y="12" width="52" height="98" fill="#f3f3f3"/><rect x="140" y="52" width="38" height="58" fill="#c9c9c9"/><g fill="#9fd3ff"><rect x="88" y="24" width="12" height="10"/><rect x="108" y="24" width="12" height="10"/><rect x="88" y="44" width="12" height="10"/><rect x="108" y="44" width="12" height="10"/><rect x="88" y="64" width="12" height="10"/><rect x="108" y="64" width="12" height="10"/><rect x="32" y="52" width="10" height="8"/><rect x="50" y="52" width="10" height="8"/><rect x="148" y="62" width="10" height="8"/><rect x="162" y="62" width="10" height="8"/></g><circle cx="160" cy="26" r="16" fill="#e50914"/><path d="M155 20h8a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h8M160 16v24" stroke="#fff" stroke-width="3" fill="none"/></svg>'
+};
+const S={
+ ato:["ATO small business benchmarks 2023–24 (mirror)","https://www.sharpdataflow.com.au/benchmarks/"],
+ tull:["Bsale: Tullamarine truck training school listing","https://bsale.com.au/listing/sold-rto-driver-tullamarine-vic-663448"],
+ trans:["Bsale: Victorian transport businesses for sale","https://bsale.com.au/transport-for-sale-business/vic"],
+ imp:["Bsale: import businesses for sale","https://bsale.com.au/import-for-sale-business"],
+ mob:["Bsale: Victorian mobile service businesses for sale","https://bsale.com.au/mobile-services-for-sale-business/vic"]
+};
+const B=[
+{id:"removals",n:"Removals: 2 people and a truck",c:"truck",t:"Either",cost:[55000,120000],p:[55000,95000],pe:1,ceil:"$300k profit (50-year storage and removals business)",ch:60,v:"Go",q:"Some",
+hook:"Melbourne pays $120–$180 an hour for two people and a truck. Your licence lets you run bigger trucks than most one-man movers.",
+why:"Steady demand you can see in published rates, low barrier beyond your licence and a truck, and online booking is where your marketing skills win. Hard physical work and a reliable helper are the risks.",
+f:["Two-person crew with truck, metro Melbourne: $120–$180 per hour (Quote Yard, Selectra).","Melbourne median $130/hr; 80% of quotes $110–$159/hr (Find a Mover).","2–3 hour minimum bookings are common; weekends add about $10–$40/hr.","ATO furniture removalists: total expenses 43%–65% of turnover ($50k–$125k band).","Calc: 25 billable hours a week × $140 × 48 weeks = $168k revenue → $59k–$96k after 43–65% costs.","Scale example: storage and removals business with $776,521 revenue and $300,503 profit, asking $1,599,000.","Used trucks seen: 2018 Hino 500 at $119,800; light trucks about $55,000."],
+pro:["Uses the licence you already have","People move every month; end of month and weekends are peaks","Pairs with rubbish removal in the same truck","Google reviews and ads decide who gets booked, which suits your skills"],
+con:["Truck finance and insurance before your first job","Damage claims and injury risk","Quiet mid-month weeks","Need a dependable second person"],
+s:[["Quote Yard removalist rates","https://www.thequoteyard.com.au/services/hire-removalist-melbourne-vic"],["Find a Mover Melbourne","https://www.findamover.com.au/removalists/melbourne"],["What's The Damage removalist cost","https://whatsthedamage.com.au/removalist-cost-melbourne/"],S.ato,S.trans,["Truckworld: 2018 Hino 500","https://www.truckworld.com.au/listing/for-sale/249878193/2018-hino-500gt1322-tray-trucks?print=1"]]},
+
+{id:"ai",n:"AI receptionist and automation for local trades",c:"online",t:"Either",cost:[500,3000],ce:1,p:[30000,120000],pe:1,ceil:"Agency size: no cap",ch:45,v:"Go",q:"Some",
+hook:"Set up AI phone answering and booking for driving schools, movers and mowing rounds. Clients pay a setup fee plus a monthly fee.",
+why:"Tiny start cost and recurring income, and it fits your sales and AI skills exactly. Score held back because hundreds of new ‘AI agencies’ are chasing the same clients, and selling is the hard part.",
+f:["AI receptionist plans: $99–$600 a month, some with $997–$3,500 setup (2026 pricing guide).","Gold Coast provider: AI receptionist from $1,500 + $200/mo; chatbot from $2,000 + $300/mo.","Brisbane-focused source: $1,500–$5,000 one-off plus $200–$600 a month maintenance.","Calc: 20 clients × $300 a month = $72k a year recurring, plus setup fees.","Software and AI usage costs are charged on top, so price them into your monthly fee."],
+pro:["Start this week with a laptop","Recurring monthly income that stacks up","Pick niches you know: driving schools, removalists, trades","Can run part-time beside a driving job"],
+con:["Crowded and noisy market","Clients cancel if they see no extra bookings","You carry support when something breaks","Income takes months to build"],
+s:[["AI agent pricing guide Australia 2026","https://flowtivity.pages.dev/blog/ai-agent-cost-pricing-guide-australia-2026"],["Gold Coast AI automation pricing","https://codingclave.com/australia/gold-coast/ai-automation"],["Brisbane AI agency costs","https://www.lilachbullock.com/find-good-ai-agency-brisbane/"]]},
+
+{id:"social",n:"Social media management for local businesses",c:"online",t:"Either",cost:[0,2000],ce:1,p:[20000,100000],pe:1,ceil:"$100k+ with 6+ clients",ch:50,v:"Go",q:"Some",
+hook:"Small businesses pay $1,000–$3,000 a month for someone to run their pages. Bundle it with the AI receptionist.",
+why:"Proven demand and near-zero cost, and your marketing skills are the product. Marketplace pricing is low, so you need direct clients to reach the top of the range.",
+f:["Retainers for small to mid clients: $1,500–$5,000 a month (SoloHourly).","Expert360: $1,000–$8,000+ a month, or $450–$1,000 a day.","Airtasker low end: a Melbourne caterer budgeted $400/month; a dental clinic posted $500.","Calc: 6 clients × $1,500 a month = $108k a year."],
+pro:["No capital","Part-time friendly","Results are visible, which wins referrals"],
+con:["Low-ball competition on marketplaces","Client churn","Content work every week"],
+s:[["SoloHourly rates Australia","https://solohourly.com/rates/social-media-manager-rates-in-australia"],["Expert360 social media managers","https://expert360.com/freelance/social-media-managers"],["Airtasker social media jobs Melbourne","https://www.airtasker.com/marketing/social-media-marketing/melbourne"]]},
+
+{id:"exterior",n:"Exterior washing: driveways, houses, gutters, windows",c:"home",t:"Either",cost:[3000,10000],ce:1,p:[25000,70000],pe:1,ceil:"$70k+ full-time with upsells",ch:65,v:"Go",q:"Some",
+hook:"One person, weekends, $150–$700 a job. Before-and-after photos sell it for you.",
+why:"Cheap to start, high dollars per hour, and every job makes marketing content. Weather and seasons are the limits.",
+f:["Hard surfaces: $3–$8 per m² in Melbourne; one provider $5–$6/m² with a $129 minimum.","Driveway: $105–$315 (Melbourne guide); single $150–$350, double $250–$550 (quote platform).","House soft wash: single-storey $350–$700, double-storey $600–$1,400 (quote platform).","Gutters, single-storey: $105–$295, typical about $190.","Windows, single-storey external: $80–$200; Airtasker $180–$330.","Calc: 4 jobs a weekend × $250 × 48 weekends = $48k revenue part-time."],
+pro:["Bundle gutters + windows + driveway into one bigger ticket","Weekend-only works","Before/after videos are free advertising"],
+con:["Rain and winter slow it","Working at height needs care and insurance","Price-shoppers on Airtasker"],
+s:[["Pressure washing cost Melbourne","https://whatsthedamage.com.au/pressure-washing-cost-melbourne/"],["Quote Yard pressure washing VIC","https://www.thequoteyard.com.au/services/pressure-washing-cost-vic"],["Gutter cleaning cost Melbourne","https://whatsthedamage.com.au/gutter-cleaning-cost-melbourne/"],["Window cleaning cost Melbourne","https://whatsthedamage.com.au/window-cleaning-cost-melbourne/"]]},
+
+{id:"ndis",n:"NDIS support work (sole trader)",c:"home",t:"Either",cost:[500,2000],ce:1,p:[45000,75000],pe:1,ceil:"Grow into a registered provider",ch:70,v:"Go",q:"Some",
+hook:"Paid by the hour to support NDIS participants. Steady demand, almost no start cost.",
+why:"High demand and a low start cost make income likely. It is really selling your hours, and NDIS pricing is being reformed, so the ceiling is limited.",
+f:["NDIS price limit for weekday community participation: $70.23/hr (2025–26). That is a maximum, not what you will get.","Price limits rose 3.95% from 1 July 2025; new 2026–27 pricing started 1 July 2026.","Independent workers are said to charge about $50–$65/hr (blog figure, not verified).","Calc: 25 hours a week × $50–$65 × 48 weeks = $60k–$78k gross."],
+pro:["Start with checks and insurance, little else","Flexible hours","Steady demand"],
+con:["Income stops when you stop","Pricing reform risk","Emotionally demanding work","Needs an NDIS worker screening check"],
+s:[["NDIS pricing arrangements","https://ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements"],["NDIS support worker rates blog","https://mdhomecare.com.au/blog/ndis-support-worker-hourly-rate-2025"]]},
+
+{id:"driving",n:"Driving instructor (car)",c:"drive",t:"Either",cost:[15000,45000],ce:1,p:[40000,100000],pe:1,ceil:"$280k–$350k revenue with 2+ cars",ch:55,v:"Go",q:"Strong",
+hook:"Melbourne learners pay $65–$85 an hour. Your friend's $150k means a fully booked diary.",
+why:"Low capital and steady learner demand, and your marketing fills the diary. Licence steps take a few months, and income is capped by your hours.",
+f:["Melbourne lessons $65–$85/hr; national automatic average $80.61/hr.","Driving Instructor Authority $605 for 3 years; needs a Cert IV in Transport and Logistics.","ATO driving schools: total expenses 32%–45% of turnover ($50k–$75k band).","Calc: 20 paid hrs/wk × $75 × 48 = $72k revenue (about $40k–$49k profit); 40 hrs/wk = $144k (about $79k–$98k).","A ‘fully booked’ Sydney school turning over $280k–$350k sold for just $99k.","VicRoads car test: $53.20 + $22.10 booking = $75.30."],
+pro:["One dual-control car to start","After-school and weekend hours suit part-time","Recurring demand from learners"],
+con:["Travel between students is unpaid","Business is worth little when you sell","Months of training and checks first"],
+s:[["Safe Transport Victoria: driving instructors","https://safetransport.vic.gov.au/on-the-road/driving-instructors/"],["EzLicence lesson costs","https://www.ezlicence.com.au/ultimate-guide-to-driving-lesson-costs-in-australia"],["Airtasker lesson costs","https://www.airtasker.com/au/costs/driving-lessons/how-much-do-driving-lessons-cost/"],["Bsale: driving schools for sale","https://bsale.com.au/driving-schools-for-sale-business"],["VicRoads licence fees","https://www.vicroads.vic.gov.au/licences/licence-fees/driver-licence-and-learner-permit-fees"],S.ato]},
+
+{id:"rubbish",n:"Rubbish removal",c:"truck",t:"Either",cost:[5000,60000],ce:1,p:[30000,70000],pe:1,ceil:"Add skip bins later",ch:60,v:"Go",q:"Some",
+hook:"About $116 a job in Melbourne, $50–$130 per cubic metre. Start with a trailer, grow into a tipper.",
+why:"Constant demand and a low entry cost; it shares the truck with removals. Tip fees are the unknown that decides your margin.",
+f:["Airtasker Melbourne: $80–$165 per job, median $116.","$50–$130 per m³ in Melbourne; one operator charges $100/m³.","Office clearances: median $150.","Calc: 15 jobs a week × $116 × 48 = about $83.5k revenue, before tip fees and fuel.","Tip fees not found in sources: check your local transfer station before pricing."],
+pro:["Start with a ute and trailer","Same truck as removals","Builders and agents give repeat work"],
+con:["Tip fees eat margin","Cheap competition on Airtasker","Heavy lifting"],
+s:[["Airtasker rubbish removal Melbourne","https://www.airtasker.com/rubbish/melbourne/"],["Airtasker rubbish removal cost","https://www.airtasker.com/rubbish-removal/price/rubbish-removal-cost"]]},
+
+{id:"eol",n:"End-of-lease cleaning",c:"home",t:"Either",cost:[2000,6000],ce:1,p:[30000,50000],pe:1,ceil:"Crew-based: higher revenue, thinner margin",ch:60,v:"Go",q:"Some",
+hook:"A 3-bedroom bond clean pays about $480–$590. Agents can feed you repeat work.",
+why:"Easy to start and demand is constant in a renters' city. Bond-back guarantees mean unpaid re-cleans when you miss something.",
+f:["Melbourne 3-bed bond clean: $370 low, $505 typical, $735 high.","Median published price $480 for 3 bedrooms across 26 companies; fixed-price provider $589.","Airtasker jobs as low as $260–$300.","ATO building cleaning: total expenses 30%–53% of turnover ($50k–$115k).","Calc: 3 cleans a week × $480 × 48 = $69k revenue → about $32k–$48k profit."],
+pro:["Weekend-friendly","Real estate agents refer repeat work","Cheap kit"],
+con:["Re-clean guarantees","Physically hard","Low-price competitors"],
+s:[["House cleaning cost Melbourne","https://whatsthedamage.com.au/house-cleaning-cost-melbourne/"],["Simply Maid end-of-lease prices","https://simplymaid.com.au/cleaning-101/end-of-lease-cleaning-cost"],S.ato]},
+
+{id:"comclean",n:"Buy a small commercial cleaning contract",c:"home",t:"Part-time",cost:[25000,25000],p:[28000,42000],pe:1,ceil:"Add contracts; hire cleaners",ch:60,v:"Go",q:"Some",
+hook:"A Melbourne listing sells $5,000 a month of cleaning contracts for $25,000. Evening work beside a day job.",
+why:"Income starts on day one and you pay about 5 months of revenue to buy it. A contract is only as safe as its notice period, so read it.",
+f:["Melbourne commercial cleaning business: $25,000 for $5,000/month turnover ($60k a year).","Hygiene services business: about $45k a year turnover for 5 days a month, no rent, no staff (EOI).","ATO building cleaning: total expenses 30%–53% of turnover.","Calc: $60k revenue → about $28k–$42k profit."],
+pro:["Income from the first week","Evenings, so it keeps your day free","Cheapest ‘buy’ in this list"],
+con:["Clients can leave on short notice","Low margin per site","You or a cleaner must show up every night"],
+s:[["Bsale: Victorian cleaning businesses for sale","https://bsale.com.au/cleaning-for-sale-business/vic"],S.ato]},
+
+{id:"lawn",n:"Lawn mowing round",c:"home",t:"Either",cost:[5000,15000],ce:1,p:[40000,85000],pe:1,ceil:"About $85k profit at $250k revenue with staff",ch:70,v:"Maybe",q:"Strong",
+hook:"$50–$100 a mow. ATO tax data says a solo round keeps about half its revenue.",
+why:"Easy to start and reliable income, so the chance is high. The ceiling is low and Melbourne winter slows growth, so it is a ‘Maybe’ for getting rich.",
+f:["Melbourne small lawn $47–$105 (typical about $74); medium $68–$160.","ATO: turnover $50k–$90k → costs 36%–51% (average 43%).","ATO: $90k–$175k → 41%–58% (avg 49%); over $175k → 58%–74% (avg 66%).","Calc at average costs: $70k revenue → ~$40k; $130k → ~$66k; $250k → ~$85k.","Jim's Group says its average Melbourne franchisee grosses $115,920 (franchisor claim).","Calc: $120k at $65 a mow needs about 37 mows a week, all year."],
+pro:["Cheap kit","Repeat customers","Part-time works"],
+con:["Crowded","Winter dip","Margins shrink once you hire"],
+s:[S.ato,["Lawn mowing cost Melbourne","https://whatsthedamage.com.au/lawn-mowing-cost-melbourne/"],["Jim's: average earnings","https://jims.net/?p=277858"],["Lawpath: lawn mowing business","https://lawpath.com.au/blog/how-to-start-a-lawn-mowing-business"]]},
+
+{id:"coffee",n:"Coffee van",c:"buy",t:"Either",cost:[16000,50000],p:[50000,55000],ceil:"$165k net with 3 vans (SE Melbourne listing)",ch:45,v:"Maybe",q:"Some",
+hook:"About $55k profit per van in a real south-east Melbourne business. Markets and events suit weekends.",
+why:"Proven numbers exist, but the site (where you park) is everything, and good sites are taken. Council permits add friction.",
+f:["South-east Melbourne, 3 vans: FY2026 revenue $436,574, net profit $165,171 (about $55k per van).","Noosa market van: $137,000 revenue, $50,600 profit, trading 2 days a week.","Independent start about $16k (van $10k–$25k); franchise turnkey $44k–$136k.","Industry profit margin averages 3.3% (coffee sector), so vans win on low rent, not price."],
+pro:["Weekend markets work part-time","Low rent compared with a café"],
+con:["Good sites are scarce","Weather","Early mornings","Food permits"],
+s:[["Bsale: SE Melbourne coffee vans","https://bsale.com.au/listing/profitable-mobile-melbourne-vic-687258"],["Seek: Noosa coffee van","https://www.seekbusiness.com.au/business-listing/coffee-van-business-at-noosas-leading-markets/755539"],["Coffee van start-up guide","https://www.profitableventure.com/au/start-coffee-van-business/"]]},
+
+{id:"franchise",n:"Home-service franchise territory",c:"buy",t:"Full-time",cost:[19950,248400],p:[100000,130000],ceil:"$130k+ owner benefit (listing)",ch:45,v:"Maybe",q:"Some",
+hook:"A Melbourne territory averaging $190k revenue and $130k owner benefit is listed at $248,400.",
+why:"The franchise brings leads, but these profit figures come from sellers and franchisors. The cheap end ($20k–$25k) comes with ‘guarantees’ that may mean little.",
+f:["Exclusive Melbourne territory: $190k average revenue over 5 years, $130k+ owner benefit, $248,400.","Appliance repair franchise: $19,950, ‘in excess of $100,000 pa’ (franchisor claim).","Handyman franchise territories: $55,000 (Hoppers Crossing), $99,000 (Caroline Springs).","Chem-Dry carpet cleaning: $24,900, ‘guaranteed profit up to $5,000 a month’. ‘Up to’ includes $0."],
+pro:["Brand and leads from day one","Training"],
+con:["Monthly fees for life","Territory limits","Read the franchise disclosure document before paying"],
+s:[S.mob,["Bsale: Victorian cleaning franchises","https://bsale.com.au/cleaning-for-sale-business/vic"]]},
+
+{id:"pool",n:"Pool servicing (franchise)",c:"buy",t:"Full-time",cost:[143000,197000],p:[120000,120000],ceil:"$120k+ owner income (listing claim)",ch:40,v:"Later",q:"Some",
+hook:"$60–$130 a pool clean. One Melbourne franchise claims $283k turnover and $120k+ owner income.",
+why:"Recurring customers and solid claimed income, but the buy-in is above your budget and the busy season is summer.",
+f:["Standard pool clean $60–$130; chemical treatment up to $200 (Jim's).","Poolwerx territory: $143k incl GST + 20% of last 12 months' revenue, plus a van.","Poolwerx Caroline Springs: $197,000 incl training, van and stock.","Jim's Pool Care Caroline Springs: turnover $283k, owner income $120k+ (seller claim)."],
+pro:["Regular repeat clients","Sells chemicals and parts on top of labour"],
+con:["Above your budget","Seasonal","Franchise fees"],
+s:[["Jim's Pool Care franchise","https://jims.net/how-to-start-a-jims-pool-care-franchise/"],["Seek: Poolwerx Melbourne","https://www.seekbusiness.com.au/business-listing/poolwerx-established-pool-mobile-franchises-melbourne-territories-ready-to-go/677170"]]},
+
+{id:"party",n:"Jumping castle and party hire",c:"buy",t:"Part-time",cost:[3000,15000],ce:1,p:null,ceil:"$432k profit (events hire business, $950k)",ch:50,v:"Maybe",q:"Thin",
+hook:"Weekend packages around $550 in Melbourne's west. Pure weekend income.",
+why:"Simple and weekend-only, but I found no income data for small operators, only prices and one large events hire business.",
+f:["Werribee-area weekend package (Fri–Sun): $550 incl delivery and setup.","Perth mega dome: $425 + GST for 1–2 hours; $575 + GST overnight.","Events equipment hire business (Melbourne): $690k–$740k revenue, about $432k average profit, asking $950,000."],
+pro:["Weekends only","Asset you can resell","Your truck licence covers bigger gear"],
+con:["Winter is quiet","Public liability insurance","No small-operator income data"],
+s:[["Werribee castle hire","https://app.gohighlevel.com/v2/preview/N8iYlDABqYPEfXVGp6iV"],["Perth mega dome hire","https://www.perthbouncycastlehire.com.au/jumping-castle-choice/mega-dome"],S.trans]},
+
+{id:"vending",n:"Vending machines",c:"buy",t:"Part-time",cost:[5000,50000],ce:1,p:[3600,7200],ceil:"Per good machine: $300–$600 a month",ch:35,v:"Maybe",q:"Some",
+hook:"A good snack or drink machine nets about $300–$600 a month. Location is everything.",
+why:"Mostly passive, but good locations are hard to win and sellers push ‘guaranteed locations’. Payback is around 2.5 years per machine.",
+f:["Industry source: about $400–$500 net a month on $650–$750 gross.","Forum view: minimum $160 a week per machine; about 2.5-year payback.","Gumball/bulk machines: under $10 a month revenue.","Profit shown here is per machine per year."],
+pro:["Little daily time","Scales machine by machine"],
+con:["Location deals are hard","Vandalism and breakdowns","Seller hype"],
+s:[["realcommercial: vending side hustle","https://www.realcommercial.com.au/news/sad-reality-of-teens-12k-side-hustle"],["Vending Machines Australia","https://vendingmachinesaustralia.com.au/vending-machine-business-australia"]]},
+
+{id:"liquor",n:"Liquor delivery hub (‘$130k guarantee’)",c:"buy",t:"Full-time",cost:[85000,85000],p:[130000,130000],ceil:"Unknown after year one",ch:35,v:"Maybe",q:"Thin",
+hook:"$85,000 buys a Melbourne last-mile liquor hub with a ‘$130k minimum income guarantee’ for 12 months.",
+why:"In budget and the headline looks great, but a 12-month guarantee says nothing about year two. Treat it as marketing until a lawyer reads the contract.",
+f:["Investment $85,000; ‘$130k minimum income guarantee’ for 12 months on a greenfield site.","Online store launched 2018; hubs in Sydney, Gold Coast, Adelaide, Brisbane and Perth.","Listed in Coburg, Ivanhoe and Cranbourne."],
+pro:["Inside your budget","Delivery work suits your licence"],
+con:["Guarantee ends after 12 months","Liquor licensing rules","Franchisor-dependent"],
+s:[S.trans]},
+
+{id:"amazonflex",n:"Amazon Flex and courier blocks",c:"truck",t:"Part-time",cost:[0,0],p:[15000,30000],pe:1,ceil:"Capped by your hours",ch:95,v:"Filler",q:"Some",
+hook:"From $128 for a 4-hour block in your own car. Cash now while you build something else.",
+why:"Almost certain to pay, but it is gig work, not a business. Use it to fund the real one.",
+f:["Sedan: from $128 per 4-hour block (about $32/hr gross).","Cargo van: from $270 per 8-hour block, with a 30-minute unpaid break.","You pay fuel and car costs.","Calc: 3 blocks a week × $128 × 50 = $19,200 gross a year."],
+pro:["Start straight away","No investment"],
+con:["Not a business: nothing to sell","Car wear","Pay set by Amazon"],
+s:[["Amazon Flex: sedans","https://flex.amazon.com.au/sedans"],["Amazon Flex: cargo vans","https://flex.amazon.com.au/get-started/vehicle-types/cargo-vans/"]]},
+
+{id:"mcdriver",n:"MC truck driver (employed): your benchmark",c:"truck",t:"Either",cost:[0,0],p:[103800,116000],ceil:"Higher with overtime and interstate work",ch:90,v:"Benchmark",q:"Some",
+hook:"MC drivers in Victoria earn about $104k–$116k. Most businesses here don't beat that in year one.",
+why:"You already hold the licence and need no capital. Any business you choose has to beat this number to be worth the risk.",
+f:["MC drivers, Victoria: about $60.53/hr, or $103,798–$115,997 a year (Jooble, modelled from ads).","HC drivers: about $43.70/hr, or $83,033 a year.","Melbourne truck drivers overall: $37.20/hr average (Indeed, 39 salaries)."],
+pro:["Paid from week one","Casual shifts can fund a side business"],
+con:["No asset to sell later","Income tied to your hours"],
+s:[["Jooble: MC driver Victoria","https://au.jooble.org/salary/mc-driver/Victoria"],["Jooble: HC driver Victoria","https://au.jooble.org/salary/hc-driver/Victoria"],["Indeed: truck driver Melbourne","https://au.indeed.com/salaries/truck-driver-Salaries,-Melbourne-VIC"]]},
+
+{id:"ownerdriver",n:"Owner-driver: your own truck on contract",c:"truck",t:"Full-time",cost:[55000,120000],p:[50000,100000],pe:1,ceil:"Fleet owner with 2+ trucks and drivers",ch:45,v:"Maybe",q:"Thin",
+hook:"Buy a rigid truck and subcontract to freight companies. Often pays less than being employed, once truck costs are in.",
+why:"The hirer sets the rate, and finance, fuel and tyres come out of your pocket. It only beats employment once you run more than one truck.",
+f:["Victoria publishes owner-driver rates and costs schedules (4.5t, 8t rigid, prime movers). They show typical costs; they are not minimum rates.","Payscale: truck owner/operators earn about $34.60–$60 an hour.","Used trucks: 2018 Hino 500 $119,800; light trucks about $55,000.","Profit range shown is my estimate; no source gave owner-driver net income."],
+pro:["Uses your licence","Asset you own"],
+con:["Rate set by the hirer","Idle truck still costs money","Could earn less than an MC job"],
+s:[["Victoria owner-driver rates and costs schedules","https://www.vic.gov.au/owner-driver-rates-and-costs-schedules/print-all"],["Payscale: truck owner/operator","https://www.payscale.com/research/AU/Job=Truck_Owner_%2F_Operator/Hourly_Rate"],["Truckworld: 2018 Hino 500","https://www.truckworld.com.au/listing/for-sale/249878193/2018-hino-500gt1322-tray-trucks?print=1"]]},
+
+{id:"rideshare",n:"Rent cars to rideshare drivers",c:"drive",t:"Part-time",cost:[25000,40000],ce:1,p:null,ceil:"Fleet of many cars",ch:35,v:"Maybe",q:"Some",
+hook:"Melbourne rideshare rentals go for $185–$240 a week, competing with big fleet companies.",
+why:"Big players set the price at $185 a week, and insurance, damage and empty weeks eat the margin. Capital-heavy for small returns.",
+f:["Uber Marketplace Melbourne: new cars from $185/week.","Finder: Splend $188, Europcar $195, Atlas $199, Stride $219 a week.","Calc: $220/week × 48 weeks = about $10.6k revenue per car per year, before insurance, servicing and depreciation.","Car purchase cost is my estimate."],
+pro:["Semi-passive","Scales by car"],
+con:["Competes with large fleets","Rideshare insurance","Damage and unpaid rent"],
+s:[["Finder: Uber car rental Melbourne","https://www.finder.com.au/uber-car-rental-melbourne"],["Uber Marketplace Melbourne","https://www.uber.com/en-AU/blog/melbourne/uber-marketplace-melbourne/"]]},
+
+{id:"detail",n:"Mobile car detailing",c:"drive",t:"Either",cost:[5000,15000],ce:1,p:null,ceil:"Shopfront detail bay",ch:50,v:"Maybe",q:"Thin",
+hook:"A shopping-centre detailing business in Traralgon turned over $115k and sold for $70k.",
+why:"Cheap to start and easy to market with video, but I found little income data for mobile detailers.",
+f:["Traralgon car detailing and car wash: turnover $115,000, sold for $70,000 (negotiable)."],
+pro:["Low start cost","Great content for social media"],
+con:["Weather","Thin income data","Lots of competitors"],
+s:[["Bsale: Victorian car wash listings","https://bsale.com.au/car-wash-for-sale-business/vic"]]},
+
+{id:"carflip",n:"Car flipping",c:"drive",t:"Part-time",cost:[10000,50000],ce:1,p:null,ceil:"Licensed dealer yard",ch:30,v:"Maybe",q:"Thin",
+hook:"Buy, fix, resell. In Victoria you need a dealer licence (LMCT) at 4 or more cars in 12 months.",
+why:"No reliable margin data, the licence requirement comes quickly, and fines for unlicensed trading are severe.",
+f:["Licence needed if you buy, sell or exchange 4+ cars in any 12 months (Consumer Affairs Victoria).","Maximum penalties up to $19,000 or 15% of the sale price per car (campaign page; may be out of date).","A Clayton man was charged for allegedly trading 84 cars unlicensed.","Licensed traders must give cooling-off periods and statutory warranties."],
+pro:["Can start with one car"],
+con:["Licence and compliance","Hidden faults","No reliable margin data"],
+s:[["CAV: apply for a motor car trader licence","https://www.consumer.vic.gov.au/licensing-and-registration/motor-car-traders/licensing/apply-for-a-licence"],["CAV: penalties","https://www.consumer.vic.gov.au/licensing-and-registration/motor-car-traders/penalties"],["CAV: Clayton case","https://www.consumer.vic.gov.au/latest-news/clayton-man-faces-unlicensed-car-trading-charges"]]},
+
+{id:"import",n:"Import from China and sell online",c:"online",t:"Either",cost:[10000,50000],ce:1,p:[-20000,300000],ceil:"$2M+ profit (Gold Coast importer)",ch:20,v:"Maybe",q:"Some",
+hook:"Highest ceiling of anything here, worst average. The typical Australian Amazon seller does about $50k in sales a year.",
+why:"Your marketing skills help a lot here, but most sellers stay small or lose money on stock and ads. Test small before buying bulk.",
+f:["Australian Amazon third-party seller sales: $1.14bn in 2025, up from $839m.","Average Australian Amazon seller: about $50,000 in sales a year (Amazon report, about 2022).","WA import-and-assemble business: $319,000 profit, $797,500 (under offer).","Gold Coast direct importer: $10M revenue, $2M+ profit, $5.9M.","Rosebud online parts store: $4.73M revenue, $355,892 earnings (about 7.5% margin).","The Oodie: started 2018 with $500, over $600M in sales (Forbes). The rare winner, not the norm."],
+pro:["Uses your marketing skills","Huge upside"],
+con:["Stock risk","Ad costs","Product safety rules","Most sellers stay small"],
+s:[S.imp,["The Nightly: Amazon Australia 2025","https://thenightly.com.au/business/online-retail-behemoth-amazon-racks-up-another-1b-in-sales-in-australia-c-22198124"],["Amazon Australian SMB report","https://assets.aboutamazon.com/e8/6c/80ff5eea49e9b9b7d1df89c61537/amazon-australian-smb-empowerment-report.pdf"],["Forbes Australia: Davie Fogarty","https://www.forbes.com.au/?p=108733"]]},
+
+{id:"tutor",n:"Private tutoring",c:"online",t:"Part-time",cost:[0,500],ce:1,p:[10000,40000],pe:1,ceil:"Tutoring centre",ch:40,v:"Maybe",q:"Some",
+hook:"VCE maths tutors charge $40–$80 an hour. Only if you're strong in a subject.",
+why:"Easy to start if you have the subject knowledge. Without it, skip this one.",
+f:["Established VCE maths tutors list $80/hr.","Airtasker VCE requests: $35–$60/hr.","Needs a Working With Children Check.","Calc: 10 hrs/week × $60 × 40 weeks = $24k."],
+pro:["No capital","Evenings and weekends"],
+con:["Needs real subject skill","School-term seasonality"],
+s:[["High School Tutors listing","https://highschooltutors.com.au/listings/43685"],["Airtasker maths tutor Melbourne","https://www.airtasker.com/tutoring/maths-tutor/melbourne"]]},
+
+{id:"airbnb",n:"Airbnb co-hosting",c:"online",t:"Part-time",cost:[0,2000],ce:1,p:null,ceil:"Manage many properties",ch:30,v:"Maybe",q:"Thin",
+hook:"Manage other people's short-stay homes for a fee. Victoria now adds a 7.5% levy to every booking.",
+why:"The new levy squeezes owners' returns, and I found no reliable co-host fee data for Melbourne.",
+f:["Victoria's short stay levy: 7.5% of the total booking fee, collected by platforms on bookings from 1 January 2025.","Co-host fee percentages for Melbourne: not found in sources."],
+pro:["No capital","Uses marketing skills"],
+con:["Levy hurts the market","Thin data","Cleaning logistics"],
+s:[["SRO: short stay levy","https://www.sro.vic.gov.au/short-stay-levy"]]},
+
+{id:"uber",n:"Uber or rideshare driving",c:"drive",t:"Either",cost:[0,0],p:[15000,40000],pe:1,ceil:"Capped by your hours",ch:90,v:"Avoid",q:"Some",
+hook:"Uber's own Sydney study put net pay at $21 an hour after costs. You can do better with your truck licence.",
+why:"It pays, but less than an MC driving job for the same hours, and it builds nothing you can sell.",
+f:["Uber's AlphaBeta study (Sydney): $29.46/hr gross, $8.46/hr costs, about $21/hr net.","Australia Institute (2020): simulated average net income below the $18.29 minimum wage at the time.","Melbourne estimates: roughly $12–$25/hr after costs (blogs)."],
+pro:["Flexible"],
+con:["Earns less than your MC licence","Car wear","No business value"],
+s:[["Uber AlphaBeta report","https://www.uber.com/au/en/newsroom/alphabetareportaustralia/"],["Australia Institute report","https://australiainstitute.org.au/wp-content/uploads/2020/12/Subsidizing_Billionaires_Final.pdf"]]},
+
+{id:"laundry",n:"Laundromat or dry cleaner",c:"big",t:"Full-time",cost:[210000,299000],p:null,ceil:"Semi-passive with automation",ch:45,v:"Later",q:"Thin",
+hook:"A Keilor dry cleaner turning over $6,500–$7,000 a week is listed at $210,000.",
+why:"Above your budget, and the listings didn't disclose profit.",
+f:["Keilor dry cleaner: $210,000, $6,500–$7,000 a week turnover, same owner 10 years.","Moonee Ponds automated laundromat with café fit-out: $299,000 (no financials disclosed)."],
+pro:["Automated models need little labour"],
+con:["Above budget","Lease risk","No profit disclosed"],
+s:[["Bsale: Victorian laundry and dry cleaning","https://bsale.com.au/dry-cleaning-for-sale-business/vic"]]},
+
+{id:"carwash",n:"Hand car wash",c:"big",t:"Full-time",cost:[450000,499000],p:null,ceil:"$1.7M turnover (managed car wash and café)",ch:40,v:"Later",q:"Thin",
+hook:"Point Cook car wash: $50k+ a month turnover against $9,000 a month rent. Sold for $450k.",
+why:"Big buy-in, labour-heavy, and none of these listings disclosed profit.",
+f:["Point Cook: $50k+ monthly turnover, $9,000/month rent, $450,000 (sold).","Bacchus Marsh hand wash and tyres: about $12,000 a week, $499,000 + stock.","Melbourne west car wash and café: $1.7M turnover, sold for $879,000."],
+pro:["Cash business with high traffic"],
+con:["Above budget","Staff-heavy","Lease and rent"],
+s:[["Bsale: Victorian car washes","https://bsale.com.au/car-wash-for-sale-business/vic"]]},
+
+{id:"petrol",n:"Petrol station",c:"big",t:"Full-time",cost:[220000,695000],p:[238000,238000],ceil:"$238k SDE (regional, fully managed)",ch:45,v:"Later",q:"Strong",
+hook:"Melbourne fuel sites start around $220,000. A fully managed regional servo earns $238k a year on a $695k price.",
+why:"Real numbers and good buy-in multiples, but even the cheapest is double your top budget, and it's a 7-day business.",
+f:["Melbourne city-fringe commission agent: $220,000; shop sales $69,000+ a month.","Wodonga Shell commission site: $390,000; shop $80k/month, 350,000 litres fuel/month.","Preston dealership: $599,000 + stock; shop $47k/month, about 200,000 litres/month.","Yarra Valley independent: $360,000; 18c per litre fuel margin; lease to 2039.","Regional fully managed: $695,000 + stock; shop $848,610 + fuel $3.6M a year; SDE $238,000.","ATO fuel retailing: cost of sales 65%–79% of turnover."],
+pro:["Profit/price multiple about 2.9 years (regional site)","Commission-agent sites are the cheapest way in"],
+con:["2–7× your budget","7-day trading and staff","Theft and long hours","Long-term EV risk"],
+s:[["Bsale: Victorian petrol stations","https://bsale.com.au/petrol-station-for-sale-business/vic"],S.ato]},
+
+{id:"3pl",n:"E-commerce fulfilment warehouse (3PL)",c:"big",t:"Full-time",cost:[250000,250000],p:[204000,204000],ceil:"Add trucking and your own import brand",ch:50,v:"Later",q:"Some",
+hook:"$852k turnover and $204k adjusted profit, asking $250,000. The cheapest profit per dollar in these listings.",
+why:"The numbers fit your truck licence and e-commerce interest, and you pay about 1.2 years of profit. It needs $250k (finance) and the books need checking.",
+f:["Melbourne's north: turnover about $852,000 (FY2026).","Adjusted net profit about $204,000 before owner's wages.","Asking $250,000: about 1.2× profit."],
+pro:["Best price-to-profit in the listings","Fits import + delivery + licence"],
+con:["Above your budget","Profit is before your wage","Client concentration unknown"],
+s:[S.trans]},
+
+{id:"skip",n:"Skip bin hire (buy existing)",c:"big",t:"Either",cost:[645000,645000],p:[100000,270000],ceil:"$270k profit (western Melbourne listing)",ch:40,v:"Later",q:"Some",
+hook:"One Melbourne skip business claims about $100k a year for under 15 hours a week of owner time.",
+why:"Your licence lets you drive the hook-lift truck yourself, but buy-in is far above budget.",
+f:["SE Melbourne mobile skip business: about $100k net a year for under 15 hrs/week (seller claim).","Western Melbourne: $270k profit, rent $48k + GST.","Moorabbin skip business asking $645,000.","Melbourne 2m³ bin about $170; 6m³ $630–$760."],
+pro:["You can drive the trucks","Asset-backed"],
+con:["Far above budget","Council permits","Truck and bin wear"],
+s:[["Bsale: Moorabbin skip bins","https://bsale.com.au/listing/profitable-skip-bin-moorabbin-vic-630762"],["Seek: SE Melbourne mobile skip","https://www.seekbusiness.com.au/business-listing/profitable-mobile-skip-bin-business-for-sale-flexible-hours-growth-potential/719487"],["Seek: western Melbourne skips","https://www.seekbusiness.com.au/business-listing/skip-bins-business-for-sale-in-western-melbourne-region/707817"],["Airtasker skip hire cost","https://www.airtasker.com/au/costs/skip-hire/skip-hire-cost"]]},
+
+{id:"truckschool",n:"Truck licence training school",c:"big",t:"Full-time",cost:[2000000,2000000],p:[750000,750000],ceil:"$750k+ profit (Tullamarine)",ch:15,v:"Later",q:"Strong",
+hook:"A Tullamarine school made $3M+ revenue and $750k+ profit training 300+ people a month. Offers started at $2M.",
+why:"The best proven profit here and you hold the licences, but it's 20× your budget and Victoria has only 17 accredited providers. Start by working as a trainer at one.",
+f:["Turnover over $3,000,000; adjusted net profit over $750,000.","300+ trainees a month; one of 17 accredited heavy vehicle providers in Victoria.","Offers over $2M were being considered.","Course prices: HR $1,650–$1,950; HC $1,850–$2,550.","Only DTP-accredited providers can run heavy vehicle tests in Victoria."],
+pro:["Highest proven profit","Matches your licences"],
+con:["$2M+","Accreditation barrier","Staff of assessors"],
+s:[S.tull,["Victorian truck course prices 2026","https://cdapress.com/news/2026/sep/21/best-truck-driver-license-trainers-in-victoria/"],["Transport Victoria: heavy vehicle assessment","https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/licences/heavy-vehicle-licences/heavy-vehicle-licence-assessment"]]},
+
+{id:"freight",n:"Home-based freight business",c:"big",t:"Full-time",cost:[2500000,2500000],p:[700000,700000],ceil:"$700k+ owner earnings",ch:10,v:"Later",q:"Some",
+hook:"A B2B shipping and freight business run from home earned over $700k for its owner in FY2026. Asking $2.5M.",
+why:"Shows how big freight brokering can get, but it's 25× your budget.",
+f:["Owner earnings over $700,000 in FY2026.","Asking $2,500,000: about 3.6× profit."],
+pro:["No warehouse","Huge earnings"],
+con:["25× your budget"],
+s:[S.trans]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>{const a=Math.abs(n),sg=n<0?"−":"";return sg+(a>=1e6?"$"+(a/1e6).toFixed(a%1e6?1:0)+"M":a>=1000?"$"+Math.round(a/1000)+"k":"$"+a)};
+const range=r=>!r?"No data":r[0]===r[1]?money(r[0]):money(r[0])+"–"+money(r[1]);
+const costTxt=b=>b.cost[1]===0?"$0":range(b.cost)+(b.ce?" est.":"");
+const profTxt=b=>b.p?range(b.p)+(b.pe?" calc":""):"No reliable data";
+const inBud=b=>b.cost[0]<=100000;
+const mid=b=>b.p?(b.p[0]+b.p[1])/2:0;
+const score=b=>b.ch/100*mid(b);
+const st={time:"all",bud:"all",q:""};
+const pass=b=>(st.time==="all"||(st.time==="part"?b.t!=="Full-time":b.t!=="Part-time"))&&(st.bud==="all"||inBud(b))&&(!st.q||(b.n+" "+b.hook).toLowerCase().includes(st.q));
+
+const ROWS=[
+ {n:"Top picks for you",sub:"Ranked by chance × realistic profit, within budget",f:b=>(b.v==="Go")&&inBud(b),sort:(a,b)=>score(b)-score(a),rank:1},
+ {n:"Use your truck licence",f:b=>b.c==="truck"||b.id==="skip"||b.id==="truckschool"},
+ {n:"Part-time side income",sub:"Keep your job, start on weekends",f:b=>b.t!=="Full-time"&&inBud(b)&&b.v!=="Avoid",sort:(a,b)=>b.ch-a.ch},
+ {n:"Online and AI",sub:"Your sales and AI skills",f:b=>b.c==="online"},
+ {n:"Home services",f:b=>b.c==="home"},
+ {n:"Cars and driving",f:b=>b.c==="drive"},
+ {n:"Buy a running business",sub:"Under $300k",f:b=>(b.c==="buy"||b.c==="big")&&b.cost[0]<=300000,sort:(a,b)=>a.cost[0]-b.cost[0]},
+ {n:"For later: big money, big price",sub:"Above your budget today",f:b=>!inBud(b),sort:(a,b)=>mid(b)-mid(a)},
+ {n:"Skip these",f:b=>b.v==="Avoid"||b.v==="Filler"}
+];
+
+function card(b,i,rank){
+ const c=CAT[b.c];
+ return `<button class="card" data-id="${b.id}" aria-label="${esc(b.n)}">
+ <div class="thumb" style="background:${c.col}">${ICON[b.c]}${rank?`<span class="rank">#${i+1}</span>`:""}<h3>${esc(b.n)}</h3></div>
+ <div class="meta"><div class="l"><span>Profit / yr</span><b>${esc(profTxt(b))}</b></div>
+ <div class="l"><span>Chance ${b.ch}%</span><span class="v ${b.v}">${b.v}</span></div>
+ <div class="meter"><i style="width:${b.ch}%"></i></div>
+ <div class="l"><span>Start</span><b>${esc(costTxt(b))}</b></div></div></button>`;
+}
+function renderRows(){
+ const out=ROWS.map((r,ri)=>{
+  let list=B.filter(b=>r.f(b)&&pass(b));
+  if(r.sort)list=list.slice().sort(r.sort);
+  const body=list.length?`<div class="rail"><button class="nav2 p" data-r="${ri}" data-d="-1" aria-label="Scroll left">‹</button><div class="track" id="tr${ri}">${list.map((b,i)=>card(b,i,r.rank)).join("")}</div><button class="nav2 n" data-r="${ri}" data-d="1" aria-label="Scroll right">›</button></div>`:`<p class="empty">Nothing here with these filters.</p>`;
+  return `<div class="row"><h2>${esc(r.n)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</h2>${body}</div>`;
+ }).join("");
+ $("#rows").innerHTML=out;
+}
+
+let tk="ch",dir=-1;
+const vOrder={Go:0,Maybe:1,Benchmark:2,Filler:3,Later:4,Avoid:5};
+function renderTable(){
+ const key={n:b=>b.n,t:b=>b.t,cost:b=>b.cost[0],p:b=>b.p?mid(b):-1e9,ch:b=>b.ch,v:b=>vOrder[b.v]}[tk];
+ const list=B.filter(pass).sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*dir});
+ $("#tbl tbody").innerHTML=list.map(b=>`<tr data-id="${b.id}" tabindex="0"><td><b>${esc(b.n)}</b></td><td>${esc(b.t)}</td><td class="num">${esc(costTxt(b))}</td><td class="num">${esc(profTxt(b))}</td><td class="num"><span class="mini"><i style="width:${b.ch}%"></i></span>${b.ch}%</td><td><span class="v ${b.v}">${b.v}</span></td></tr>`).join("");
+ document.querySelectorAll("#tbl th button").forEach(x=>{if(x.dataset.k===tk)x.setAttribute("aria-sort",dir>0?"ascending":"descending");else x.removeAttribute("aria-sort")});
+}
+
+const MULT=[
+ ["Liquor hub (12-month guarantee only)",85000,130000,1],
+ ["3PL fulfilment warehouse, Melbourne",250000,204000],
+ ["Online parts store, Rosebud",599000,355892],
+ ["Franchise territory, Melbourne",248400,130000],
+ ["Events equipment hire, Melbourne",950000,432000],
+ ["Import and assemble, WA",797500,319000],
+ ["Truck training school, Tullamarine",2000000,750000],
+ ["Regional servo, fully managed",695000,238000],
+ ["Direct importer, Gold Coast",5900000,2000000],
+ ["Home-based freight, Melbourne",2500000,700000],
+ ["Storage and removals, Melbourne",1599000,300503]
+];
+function renderMult(){
+ const mx=Math.max(...MULT.map(m=>m[1]/m[2]));
+ $("#mult").innerHTML=MULT.map(m=>{const x=m[1]/m[2];return `<div class="mrow${m[3]?" flag":""}"><span>${esc(m[0])}<br><small class="note">${money(m[1])} for ${money(m[2])}/yr</small></span><div class="b"><i style="width:${(x/mx*100).toFixed(1)}%"></i></div><span class="x">${x.toFixed(1)}×</span></div>`}).join("")+`<p class="note">Orange: the liquor hub's figure is a 12-month guarantee, not proven profit.</p>`;
+}
+
+function openB(id){
+ const b=B.find(x=>x.id===id);if(!b)return;
+ const c=CAT[b.c];
+ $("#mc").innerHTML=`<div class="mhead" style="background:${c.col}">${ICON[b.c]}<h2 id="mTitle">${esc(b.n)}</h2></div>
+ <div class="mbody"><p class="hook">${esc(b.hook)}</p>
+ <div class="stats">
+  <div class="stat"><span>Start cost</span><b>${esc(costTxt(b))}</b></div>
+  <div class="stat"><span>Realistic profit / yr</span><b>${esc(profTxt(b))}</b></div>
+  <div class="stat"><span>Chance for you</span><b>${b.ch}%</b><div class="meter" style="margin-top:6px"><i style="width:${b.ch}%"></i></div></div>
+  <div class="stat"><span>Verdict</span><b><span class="v ${b.v}">${b.v}</span></b></div>
+  <div class="stat"><span>Time</span><b>${esc(b.t==="Either"?"Part or full-time":b.t)}</b></div>
+  <div class="stat"><span>Ceiling</span><b style="font-size:15px">${esc(b.ceil)}</b></div>
+ </div>
+ <div class="why"><b>Why ${b.ch}%:</b> ${esc(b.why)}</div>
+ <h4>The numbers <span class="note">· data quality: ${b.q}</span></h4><ul>${b.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <div class="cols"><div><h4>For it</h4><ul class="pro">${b.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Against it</h4><ul class="con">${b.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+ <h4>Sources</h4><ul class="src">${b.s.map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join("")}</ul></div>`;
+ const d=$("#dlg");if(!d.open)d.showModal();d.scrollTop=0;
+}
+
+const picks=B.filter(b=>b.v==="Go"&&inBud(b)).sort((a,b)=>score(b)-score(a)).slice(0,5);
+let hi=0;
+function hero(){
+ const b=picks[hi];
+ $("#hRank").textContent="No. "+(hi+1)+" for you";
+ $("#hTitle").textContent=b.n;
+ $("#hHook").textContent=b.hook;
+ $("#hChips").innerHTML=`<div class="chip">Profit / yr<strong>${esc(profTxt(b))}</strong></div><div class="chip">Chance<strong>${b.ch}%</strong></div><div class="chip">Start<strong>${esc(costTxt(b))}</strong></div>`;
+ $("#hArt").innerHTML=ICON[b.c];
+}
+
+document.addEventListener("click",e=>{
+ const cd=e.target.closest("[data-id]");if(cd&&!e.target.closest("a")){openB(cd.dataset.id);return}
+ const nv=e.target.closest(".nav2");if(nv){const t=$("#tr"+nv.dataset.r);t.scrollBy({left:t.clientWidth*.85*+nv.dataset.d,behavior:"smooth"});return}
+ const sb=e.target.closest(".seg button");if(sb){const g=sb.parentElement;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===sb));if(g.id==="fTime")st.time=sb.dataset.v;else st.bud=sb.dataset.v;renderRows();renderTable();return}
+ const th=e.target.closest("th button");if(th){if(tk===th.dataset.k)dir*=-1;else{tk=th.dataset.k;dir=th.dataset.k==="n"||th.dataset.k==="t"||th.dataset.k==="v"?1:-1}renderTable();}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr[data-id]"))openB(e.target.dataset.id)});
+$("#q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();renderRows();renderTable()});
+$("#mx").addEventListener("click",()=>$("#dlg").close());
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()});
+$("#hNext").addEventListener("click",()=>{hi=(hi+1)%picks.length;hero()});
+$("#hMore").addEventListener("click",()=>openB(picks[hi].id));
+
+hero();renderRows();renderTable();renderMult();
+}
+</script>
+</body>
+</html>
