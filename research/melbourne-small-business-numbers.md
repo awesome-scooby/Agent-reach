@@ -1,0 +1,226 @@
+# Solo / 2-person businesses in Australia: the numbers
+
+Melbourne focus. Researched 12 December 2026 using Scrapling (Bsale listings and benchmark mirrors) and web search.
+Everything below is a sourced figure or arithmetic on sourced figures. Arithmetic is marked **(calc)**.
+
+---
+
+## 1. The baseline: what "normal" looks like
+
+| Fact | Number | Source |
+|---|---|---|
+| Actively trading businesses in Australia (June 2025) | 2,729,648 | ABS Counts of Australian Businesses |
+| Of those, employing | 994,178 | ABS |
+| Non-employing (solo, no staff) | ~64% | ASBFEO, Aug 2025 |
+| Businesses with turnover under $50k | 24.2% | ASBFEO / ABS |
+| $50k–$200k | 32.4% | ASBFEO / ABS |
+| $200k–$2m | 35.0% | ASBFEO / ABS |
+
+**Takeaway:** more than half of all businesses turn over less than $200k. Revenue of $600k–$1.2M a year puts you in the top third, and a business that size is almost never run by one person alone.
+
+---
+
+## 2. Truck licence training (heavy vehicle): Melbourne
+
+### Prices students pay (2026)
+| Course | Price | Source |
+|---|---|---|
+| HR automatic | $1,650 | cdapress 2026 roundup (Integral Training, Shepparton) |
+| HR non-synchro | from $1,950 | same |
+| HC automatic | $1,850 | same |
+| HC non-synchro | $2,550 | same |
+| HR, 1.5 days incl. assessment | $1,800 | Integral Training 2026 |
+| HC (Dandenong, Yugo) | $2,290, 1 day | search result |
+| HR (Melbourne aggregator) | from $1,300 | courses.com.au |
+| HC (Wodonga TAFE) | $1,800 full tuition | Wodonga TAFE |
+
+### The hard data point: a real Melbourne operator's books
+Bsale listing "RTO – Driver and Safety Training – Melbourne" (Tullamarine, now **SOLD**):
+- **Turnover: over $3,000,000.** Adjusted net profit: **over $750,000.**
+- **Over 300 trainees a month**, covering HR, HC, MC, forklift, EWP and other high-risk work licences.
+- "One of **17** VicRoads-accredited providers in Victoria", and in the "top 4" for heavy vehicle licences issued.
+- Two directors, but it **employs several assessors and admin staff** on full-time, part-time and casual terms. It is not a 2-person business.
+- Asking price: EOI, offers **over $2M**.
+- **(calc)** $3M ÷ 3,600 trainees ≈ **$830 revenue per trainee** (the mix includes cheap forklift tickets). Net margin ≈ **25%**.
+
+### Regulatory barrier in Victoria (this is the big one)
+- In VIC, heavy vehicle licence tests are run only by **DTP-accredited providers**. VicRoads doesn't publish a heavy vehicle test fee; it points you to those providers.
+- Per the listing above, there are **17 accredited providers in the whole state**. A newcomer can't just buy a truck and start testing.
+- I found **no public notice** saying whether DTP is accepting new provider applications. You'd have to ask DTP's heavy vehicle team directly.
+- Test vehicles can't be dual-control or on trade plates, and they need VicRoads-approved cabin technology (Transport Victoria).
+- Realistic entry routes: work as a trainer under an existing accredited RTO, or buy an existing provider (the one above was priced at $2M+).
+
+### Your friend's claim: "$300k revenue every quarter, truck tests, Brisbane"
+- $300k a quarter = **$1.2M a year**. **(calc)**
+- At $1,650–$2,550 per course, that's **~470–730 students a year**, or **9–14 a week**. **(calc)**
+- One truck and one trainer doing 1–1.5-day HR courses can handle about **3–5 students a week**, which is **~$250k–$450k a year at most**. **(calc)**
+- **Verdict:** $1.2M is believable, but only with **3+ trucks and several trainers/assessors**, or with lots of cheaper short assessments. It's not a solo business. And **that's revenue, not profit.** Using the Tullamarine margin (~25%), $1.2M revenue means roughly **$300k profit**. **(calc)**
+- QLD rules differ from VIC: training and assessment go through an RTO, and pre-licence training for reward needs TMR driver-trainer accreditation (TMR). Brisbane HR courses typically cost **$1,000–$2,500** before government fees.
+
+### Startup capital (truck)
+- Used medium/heavy rigid trucks seen: 2018 Hino 500 **$119,800**, light trucks **~$55,000** (truckworld listings). A prime mover plus trailer for HC/MC training costs more again.
+- You also need an RTO (or a partnership with one), Cert IV TAE-qualified trainers, insurance, and an off-road training area.
+
+---
+
+## 3. Car driving lessons: Melbourne
+
+### Prices
+| Item | Number | Source |
+|---|---|---|
+| Automatic lesson, national average | $80.61/hr | EzLicence |
+| Manual, national average | $83.87/hr | EzLicence |
+| Melbourne range | $65–$85/hr | Airtasker |
+| School range | $60–$95/hr | Yellow Pages |
+| VicRoads car practical test | $53.20 + $22.10 booking = $75.30 | VicRoads |
+
+### Entry requirements (VIC)
+- **Driving Instructor Authority** from Safe Transport Victoria: **$605 for 3 years**.
+- **Cert IV in Transport & Logistics** (TLI41222 or equivalent) from an RTO, a full VIC licence, and a fit-and-proper/criminal check.
+- Process takes "a few months" (EzLicence).
+- Capital: one dual-control car. That's far cheaper than a truck.
+
+### Real listings
+| Listing | Revenue | Price | Note |
+|---|---|---|---|
+| "Fully booked" driving school, Sydney | **$280k–$350k/yr** ($5,800–$7,250/wk) | **$99,000** | Profit not disclosed |
+| North Brisbane school, 100+ active learners, dual-control cars | n/d | $100,000 | |
+| Gold Coast, 29 years | n/d | $50,000 WIWO | |
+| Port Douglas/Mossman | n/d | $85,000 | |
+| Rockhampton, 30+ yrs (sold) | n/d | $65,000 | |
+| Gleneagle QLD, 39 yrs | n/d | $350,000 | |
+| Melbourne specialist driver-training RTO (sold) | $175k | n/d | |
+| Regional VIC school, husband-and-wife team | n/d | $195,000 | |
+
+**Read this:** a school turning over **$280k–$350k sold for $99k**, which is **under 0.35× revenue**. Buyers pay that little because the income walks out the door with the instructor. There's no lock-in.
+
+### ATO benchmark (2023–24 tax returns)
+- Driving schools, turnover **$50k–$75k**: total expenses **32%–45%** of turnover (average 38%). Motor vehicle costs alone are 16–22% in the lowest band and 6–14% in the highest. I couldn't extract the expense ratios for higher bands; the ATO pages blocked automated reads.
+
+### Your friend's claim: "$150k from driving lessons"
+- At $75/hr, $150k = **2,000 paid hours a year** = **40 paid hours a week for 50 weeks**. **(calc)**
+- That's **achievable for one fully booked instructor**, but it's the ceiling, not the average. Travel time between students isn't paid.
+- Expenses at 32–45% leave **~$82k–$100k pre-tax** on $150k. **(calc, applying the lowest-band ratio; real costs at $150k may be lower as a %)**
+- Bigger figures (the $280k–$350k school) need a second instructor or car.
+
+---
+
+## 4. Lawn mowing / grass cutting: Melbourne
+
+### Prices
+| Lawn | Price | Source |
+|---|---|---|
+| Small (<100m²) | $47–$105, typical ~$74 | whatsthedamage.com.au |
+| Medium (100–250m²) | $68–$160 | same |
+| Large (250–500m²) | $94–$220 | same |
+| Small lawn, VIC provider | $50–$80 | thequoteyard.com.au |
+| Typical Airtasker Melbourne jobs | $50–$100 | Airtasker |
+
+### ATO benchmark: the best hard data (2023–24 tax returns)
+| Annual turnover | Total expenses / turnover | Average | Profit left **(calc, at average)** |
+|---|---|---|---|
+| $50k–$90k | 36%–51% | 43% | $70k revenue → **~$40k** |
+| $90k–$175k | 41%–58% | 49% | $130k revenue → **~$66k** |
+| > $175k | 58%–74% | 66% | $250k revenue → **~$85k** |
+
+Labour is 20–37% of turnover across bands; motor vehicle costs are 5–14%.
+**Notice:** past $175k your margin collapses because you're paying staff. Going from $130k to $250k revenue only lifts profit from ~$66k to ~$85k.
+
+### Other data
+- Jim's Group (franchisor marketing, so treat it as a best case): average Melbourne franchisee gross earnings **$115,920** (survey); "average profit just over $100,000" after fees. Franchise fees run ~**$800/month**.
+- A Jim's franchisee reports weeks of about **$5,000 revenue with costs over 50%**.
+- Lawpath: established solo operators net **$70k–$95k**.
+- Gardening services industry, Australia: **$4.1bn** in 2025, **−1.3%** growth (IBISWorld).
+- **(calc)** To gross $120k at $65 a mow, you need **~1,850 mows a year ≈ 37 a week ≈ 7–8 a day, 5 days a week**, all year. Melbourne grass growth drops sharply in winter, so summer has to carry the year.
+
+**Verdict:** a solid $60k–$95k a year for one person. It's not "big money" unless you build a team, and the ATO data shows margins thin out when you do.
+
+---
+
+## 5. Importing from China and selling in Australia
+
+| Fact | Number | Source |
+|---|---|---|
+| Amazon AU third-party seller sales, 2025 (total) | **$1.14bn** (up from $839m) | The Nightly, from ASIC filings |
+| Average Australian Amazon seller sales | **~$50,000/yr** | Amazon Australian SMB report (~2022) |
+| The Oodie (Davie Fogarty): started 2018 with $500, imported weighted blankets from China | **>$600M in sales** by age 29 | Forbes Australia |
+
+### Real import businesses for sale (Bsale)
+| Business | Turnover | Profit | Price |
+|---|---|---|---|
+| WA "import, assemble and sell", grown since 2023 | n/d | **$319,000** | $797,500 (under offer) |
+| Gold Coast direct importer, online | **$10M** | **$2M+** | $5.9M |
+| Gold Coast "popular products" importer/retailer | n/d | **$1.0M–$1.2M** | $3.3M |
+| Williamstown VIC importer/wholesaler (since 2007) | ~$350k | n/d | $295,000 |
+| Hervey Bay truck/auto parts wholesale | n/d | **$210k avg** | $498,000 |
+| Rosebud VIC online power-equipment parts | **$4.73M** FY26 (from $400k FY19) | PEBITDA **$355,892** | $599,000 + SAV |
+
+**Blunt read:**
+- Importing has the **highest ceiling** of anything here. The Gold Coast businesses make $1–2M profit, and none of the service businesses come close.
+- It also has the **worst average**: the typical Amazon AU seller does ~$50k in *sales*, not profit. The Oodie is survivorship bias; you hear about the one that worked.
+- On thin margins, revenue means little. Rosebud: $4.73M revenue → $356k earnings (**~7.5%**). **(calc)**
+- Your friend's "Chinese products" income could be anything from a loss to seven figures. Ask for gross margin and ad spend, not revenue.
+
+---
+
+## 6. Other solo/small businesses with disclosed numbers (VIC listings, Bsale)
+
+| Business | Revenue | Owner earnings | Price |
+|---|---|---|---|
+| Melbourne exclusive franchise territory (building/construction) | $190k avg over 5 yrs | **$130k+** incl. salary/addbacks | $248,400 |
+| Mobile tool sales, Wendouree | n/d | **$175k** adjusted | Offers |
+| Warrnambool "essential" business | $1M | **$400k+** | $1M |
+| Appliance repair franchise, Melbourne | n/d | "$100k+" (franchisor claim) | $19,950 |
+| Chem-Dry carpet cleaning | n/d | "guaranteed **up to** $5k/month" | $24,900 |
+
+**Note:** "Guaranteed up to $5k/month" guarantees nothing. "Up to" includes $0.
+
+ATO benchmarks (2023–24) show the **lowest cost ratios**, meaning the most of each dollar kept, in solo trades: painting (cost of sales 13–19%), tiling (12–19%), plastering (12–22%), plumbing (20–33%), electrical (22–34%). All of these need a licence or trade qualification.
+
+---
+
+## 7. Ranking (from the data above)
+
+| Business | Realistic solo profit | Ceiling with staff | Capital to start | Barrier |
+|---|---|---|---|---|
+| Truck licence training (VIC) | n/a: can't test solo without accreditation | $750k+ (Tullamarine) | $100k+ truck, or $2M+ to buy in | **Very high**: 17 accredited providers |
+| Car driving instructor | ~$80k–$100k at full booking | $280k–$350k revenue, 2+ cars | Car + ~$605 DIA + Cert IV | Medium |
+| Lawn mowing | ~$40k–$66k (ATO), $70–95k claimed | ~$85k profit at $250k revenue | Trailer + gear | Low (hence crowded) |
+| Import/e-commerce | −$ to $300k+ | $1–2M profit (Gold Coast) | Stock + ads | Low entry, high failure |
+
+---
+
+## Gaps and limits
+- Seek Business, BusinessForSale.com.au, VicRoads/Transport Victoria and ATO pages blocked automated reads. Their figures here come from search-result extracts or mirrors (SharpDataFlow mirrors the ATO's 2023–24 benchmarks). More listings with numbers sit on Seek Business.
+- Listing figures are seller claims, not audited.
+- I found no published list of the 17 VIC accredited providers' revenues, and no public statement on whether DTP accepts new providers.
+
+## Sources
+- Bsale: Tullamarine RTO — https://bsale.com.au/listing/sold-rto-driver-tullamarine-vic-663448
+- Bsale: driving schools — https://bsale.com.au/driving-schools-for-sale-business
+- Bsale: lawn mowing VIC — https://bsale.com.au/lawn-mowing-for-sale-business/vic
+- Bsale: import — https://bsale.com.au/import-for-sale-business
+- Bsale: mobile services VIC — https://bsale.com.au/mobile-services-for-sale-business/vic
+- ATO benchmarks (mirror, 2023–24) — https://www.sharpdataflow.com.au/benchmarks/
+- ATO driving schools — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/driving-schools-and-instructors
+- ATO lawn mowing — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/lawn-mowing-and-garden-services
+- ABS business counts — https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits
+- ASBFEO small business numbers — https://asbfeo.gov.au/sites/default/files/2025-12/Number%20of%20small%20businesses%20in%20Australia_Aug%202025.pdf
+- Transport Victoria heavy vehicle assessment — https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/licences/heavy-vehicle-licences/heavy-vehicle-licence-assessment
+- Transport Victoria accredited providers — https://transport.vic.gov.au/road-and-active-transport/registration-and-licensing/licences/heavy-vehicle-licences/accredited-heavy-vehicle-training-and-assessors-providers
+- VIC truck course prices 2026 — https://cdapress.com/news/2026/sep/21/best-truck-driver-license-trainers-in-victoria/
+- Wodonga TAFE HC — https://www.wodongatafe.edu.au/courses/IA14HC/Heavy-Combination-Licence
+- QLD HR prices — https://bestdrivingschoolbrisbane.blogspot.com/2025/08/how-much-does-hr-licence-cost-in.html
+- TMR accredited driver trainer — https://www.tmr.qld.gov.au/business-industry/Accreditations/Driver-and-rider-trainers/Becoming-an-accredited-driver-trainer.aspx
+- Driving instructor authority VIC — https://safetransport.vic.gov.au/on-the-road/driving-instructors/
+- EzLicence lesson costs — https://www.ezlicence.com.au/ultimate-guide-to-driving-lesson-costs-in-australia
+- Airtasker lesson costs — https://www.airtasker.com/au/costs/driving-lessons/how-much-do-driving-lessons-cost/
+- VicRoads licence fees — https://www.vicroads.vic.gov.au/licences/licence-fees/driver-licence-and-learner-permit-fees
+- Lawn mowing cost Melbourne — https://whatsthedamage.com.au/lawn-mowing-cost-melbourne/
+- Jim's earnings — https://jims.net/?p=315335 , https://jims.net/?p=277858
+- Lawpath mowing — https://lawpath.com.au/blog/how-to-start-a-lawn-mowing-business
+- IBISWorld gardening services — https://www.ibisworld.com/australia/industry/gardening-services/676/
+- Amazon AU 3P sales 2025 — https://thenightly.com.au/business/online-retail-behemoth-amazon-racks-up-another-1b-in-sales-in-australia-c-22198124
+- Amazon AU SMB report — https://assets.aboutamazon.com/e8/6c/80ff5eea49e9b9b7d1df89c61537/amazon-australian-smb-empowerment-report.pdf
+- Forbes AU on Davie Fogarty — https://www.forbes.com.au/?p=108733
+- Truck prices — https://www.truckworld.com.au/listing/for-sale/249878193/2018-hino-500gt1322-tray-trucks?print=1
