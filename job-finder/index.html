@@ -88,7 +88,30 @@ textarea{min-height:90px;resize:vertical}
 ol.steps{padding-left:20px;margin:6px 0 0}
 ol.steps li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{min-height:32px;margin-left:12px;padding:2px 10px;border-color:var(--bg);background:transparent;color:var(--bg);font-size:14px}
+.setup{border:2px solid var(--ink);border-radius:8px;padding:12px 14px;margin:16px 0 0;display:grid;gap:6px}
+.setup h2{margin:0;font-size:18px}
+.setup ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.setup li::before{content:"\25CB  ";color:var(--pen);font-weight:800}
+.setup li.done{color:var(--soft)}
+.setup li.done::before{content:"\2713  ";color:var(--ok)}
+.setup a{color:var(--ink)}
+.q{flex:1 1 12em;max-width:22em;min-height:40px;padding:8px 10px}
+.closes{font-weight:600}
+.closes.soon{color:var(--pen)}
+.sugg{display:grid;gap:8px;margin-top:10px}
+.sugg div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px}
+.sugg p{margin:0;font-size:15px}
+.sugg p span{display:block;color:var(--soft);font-size:14px}
+.links{display:grid;gap:8px;margin-top:8px}
+.links div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.links b{flex:1 1 100%;font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.chk .hint{display:block}
+.chk input{width:22px;height:22px;min-height:0}
+.status a{color:var(--ink)}
 [hidden]{display:none!important}
 @keyframes draw{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}
 .circ{stroke-dasharray:190;animation:draw .6s ease-out both}
@@ -108,11 +131,13 @@ ol.steps li{margin-bottom:4px}
   </nav>
 </div></header>
 <main class="wrap">
+  <div class="setup" id="setup" hidden></div>
   <section id="v-list">
     <div class="bar" id="filters">
       <button class="chip" type="button" data-f="good" aria-pressed="true">Good fits (4+)</button>
       <button class="chip" type="button" data-f="new" aria-pressed="false">All new</button>
       <button class="chip" type="button" data-f="skipped" aria-pressed="false">Skipped</button>
+      <input class="q" id="q1" type="search" placeholder="Search title or company" aria-label="Search the shortlist">
       <span class="meta" id="count"></span>
     </div>
     <div class="list" id="jobs"></div>
@@ -125,7 +150,9 @@ ol.steps li{margin-bottom:4px}
       <button class="chip" type="button" data-t="interview" aria-pressed="false">Interviews</button>
       <button class="chip" type="button" data-t="closed" aria-pressed="false">Closed</button>
       <button class="chip" type="button" data-t="all" aria-pressed="false">All</button>
-      <button type="button" id="addbtn" style="margin-left:auto">+ Add application</button>
+      <input class="q" id="q2" type="search" placeholder="Search applications" aria-label="Search applications">
+      <button type="button" id="addbtn">+ Add application</button>
+      <button type="button" id="export">Export CSV</button>
     </div>
     <form id="addf" class="ed" hidden>
       <div class="row2">
@@ -143,13 +170,16 @@ ol.steps li{margin-bottom:4px}
   </section>
   <section id="v-prof" hidden>
     <div class="note"><b>How jobs arrive.</b> Once a day, and whenever you press Search now, a Claude search reads your job-alert emails and scans the company career sites you list below, then scores each new ad against your CV.
+      <div class="links" id="alerts"></div>
       <ol class="steps">
         <li>Connect Gmail in claude.ai Settings, Connectors.</li>
-        <li>Create job alerts sent to that Gmail on SEEK, LinkedIn and Indeed, for the roles and places below.</li>
+        <li>Create job alerts sent to that Gmail on SEEK, LinkedIn and Indeed. After you save your roles, the buttons above open each site’s search, ready for you to tap “Save search” or “Create alert”.</li>
         <li>Fill in this form and save.</li>
       </ol></div>
     <form id="pf">
-      <div><label for="roles">Roles you want <span class="hint">one per line</span></label><textarea id="roles" rows="3"></textarea></div>
+      <div><label for="roles">Roles you want <span class="hint">one per line</span></label><textarea id="roles" rows="3"></textarea>
+        <div class="acts" style="grid-column:auto"><button type="button" id="suggest">Suggest job titles from my CV</button></div>
+        <div class="sugg" id="sugg"></div></div>
       <div class="row2">
         <div><label for="locs">Locations <span class="hint">cities, or Remote</span></label><input id="locs" type="text"></div>
         <div><label for="sal">Minimum salary <span class="hint">AUD a year</span></label><input id="sal" type="text" inputmode="numeric"></div>
@@ -162,12 +192,13 @@ ol.steps li{margin-bottom:4px}
         <div><label for="fu2">Next follow-up after <span class="hint">days</span></label><input id="fu2" type="number" min="1" max="60" placeholder="7"></div>
         <div><label for="fu3">Mark “No reply” after <span class="hint">days</span></label><input id="fu3" type="number" min="7" max="120" placeholder="30"></div>
       </div>
+      <label class="chk" for="web"><input id="web" type="checkbox" checked><span>Also search the web for ads<span class="hint">Government, not-for-profit and employer sites. Each ad is opened to check it is still open.</span></span></label>
       <div><label for="cv">Your CV <span class="hint">paste the text</span></label><textarea id="cv"></textarea></div>
       <div><button class="go" type="submit" id="save">Save profile</button> <span class="meta" id="saved"></span></div>
     </form>
   </section>
 </main>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="undo" hidden>Undo</button></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -178,10 +209,13 @@ const LABEL=Object.fromEntries(STAGES);
 const TRACKED=new Set(STAGES.map(s=>s[0]));
 const ACTIVE=new Set(['saved','applied','screening','assessment','interview','offer']);
 const WAITING=new Set(['applied','screening','assessment']);
-let db=null,mcp=null,jobs=[],run=null,profile=null,runner=null,filter='good',tfilter='active',busy=false,openId=null,pending=false;
-const drafts={},fdrafts={};
+let db=null,mcp=null,jobs=[],run=null,profile=null,runner=null,filter='good',tfilter='active',busy=false,openId=null,pending=false,fireFailed=false,undoFn=null,sugg=null;
+const drafts={},fdrafts={},preps={};
 const toastEl=$('#toast');let tt;
-const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3500)};
+const toast=(m,undo)=>{$('#tmsg').textContent=m;undoFn=undo||null;$('#undo').hidden=!undo;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{toastEl.classList.remove('on');undoFn=null},undo?6000:3500)};
+$('#undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;toastEl.classList.remove('on');if(f)f()});
+const match=(j,q)=>!q||[j.title,j.company,j.location,j.source,j.notes].join(' ').toLowerCase().includes(q);
+const closesTxt=j=>{if(!j.closes)return'';const n=-days(j.closes);if(n===null||isNaN(n))return'';if(n<0)return'<span class="closes soon">Closed '+esc(nice(j.closes))+'</span>';return`<span class="closes${n<=3?' soon':''}">${n===0?'Closes today':n===1?'Closes tomorrow':'Closes in '+n+' days'}</span>`};
 const ago=iso=>{if(!iso)return'';const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<36)return h+' h ago';return Math.round(h/24)+' days ago'};
 const when=iso=>iso?new Date(iso).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):'';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -217,7 +251,7 @@ function ad(j){
   return `<article class="ad" data-id="${esc(j._id)}">
     <div class="score">${s>=4?circle(j._id.length+s):''}<div>${s||'–'}<small>of 5</small></div></div>
     <div><h3>${esc(j.title)}</h3>
-      <div class="meta">${isNew?'<span class="new">New</span> ':''}${meta}${j.source?' · via '+esc(j.source):''}${j.foundAt?' · found '+esc(ago(j.foundAt)):''}</div>
+      <div class="meta">${isNew?'<span class="new">New</span> ':''}${meta}${j.source?' · via '+esc(j.source):''}${j.foundAt?' · found '+esc(ago(j.foundAt)):''}${j.closes?' · '+closesTxt(j):''}${j.verified==='unchecked'?' · not yet confirmed open':''}</div>
       ${j.why?`<p class="why">${esc(j.why)}</p>`:''}${j.gaps?`<p class="gaps">Gaps: ${esc(j.gaps)}</p>`:''}</div>
     <div class="acts">
       ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open ad</a>`:''}
@@ -231,15 +265,17 @@ function ad(j){
 function renderJobs(){
   const box=$('#jobs');
   if(!db){box.innerHTML='<div class="empty"><h2>Waiting for your data…</h2><p>Open this page in the Claude app while signed in.</p></div>';return}
-  let list=jobs.filter(j=>filter==='skipped'?j.status==='skipped':j.status==='new'&&(filter==='new'||(Number(j.score)||0)>=4));
-  list.sort((a,b)=>(b.score||0)-(a.score||0)||String(b.foundAt).localeCompare(String(a.foundAt)));
+  const q=$('#q1').value.trim().toLowerCase();
+  let list=jobs.filter(j=>(filter==='skipped'?j.status==='skipped':j.status==='new'&&(filter==='new'||(Number(j.score)||0)>=4))&&match(j,q));
+  const cl=j=>j.closes?String(j.closes):'9999';
+  list.sort((a,b)=>(b.score||0)-(a.score||0)||cl(a).localeCompare(cl(b))||String(b.foundAt).localeCompare(String(a.foundAt)));
   $('#count').textContent=list.length?list.length+(list.length===1?' job':' jobs'):'';
   if(!list.length){const noProfile=!profile||!profile.cv;box.innerHTML=`<div class="empty"><h2>${noProfile?'Start with your profile':'Nothing here yet'}</h2><p>${noProfile?'Add your CV and the roles you want in the Profile tab, then press Search now.':filter==='good'?'No new good fits right now. Try “All new”, or press Search now.':'No jobs in this view.'}</p></div>`;return}
   box.innerHTML=list.map(ad).join('');
 }
 function nextLine(j){
   const f=followState(j);
-  if(j.status==='saved')return['Not applied yet.',''];
+  if(j.status==='saved'){const n=j.closes?-days(j.closes):null;return[n!==null&&n>=0?`Not applied yet. ${n===0?'Closes today.':n===1?'Closes tomorrow.':'Closes in '+n+' days.'}`:'Not applied yet.',n!==null&&n>=0&&n<=3?'due':'']}
   if(j.status==='interview'){if(j.interviewAt){const past=new Date(j.interviewAt)<new Date();return[past?`Interview was ${niceDT(j.interviewAt)}. How did it go? Update the stage.`:`Interview ${niceDT(j.interviewAt)}.`,past?'due':'']}return['Add the interview date and time.','due']}
   if(j.status==='offer')return[`Offer${j.salaryOffer?': '+j.salaryOffer:''}. Decide, or negotiate.`,''];
   if(f?.kind==='stale')return[`No reply in ${f.total} days, after ${f.n} follow-up${f.n>1?'s':''}. Consider marking “No reply”.`,'due'];
@@ -267,6 +303,8 @@ function editor(j){
     <div class="acts" style="grid-column:auto;margin:0"><button class="go" type="submit">Save</button><button type="button" data-a="close">Close</button></div>
     ${WAITING.has(j.status)?`<div><b>Follow-ups</b> <span class="meta">${(j.followups||[]).length?'sent '+(j.followups||[]).map(x=>esc(nice(x))).join(', '):'none sent yet'}</span>
       <div class="acts" style="grid-column:auto"><button type="button" data-a="fdraft">Draft follow-up email</button><button type="button" data-a="fsent">I sent a follow-up today</button></div>${draftBlock(fdrafts,j._id,'fcopy')}</div>`:''}
+    ${j.status==='interview'||j.status==='screening'||j.status==='assessment'?`<div><b>Prepare</b> <span class="meta">likely questions and answers drawn from your CV</span>
+      <div class="acts" style="grid-column:auto"><button type="button" data-a="prep">Prepare for this ${j.status==='interview'?'interview':j.status}</button></div>${draftBlock(preps,j._id,'pcopy')}</div>`:''}
     ${h?`<div><b>History</b><ul class="hist">${h}</ul></div>`:''}
   </form>`;
 }
@@ -297,7 +335,8 @@ function renderTrack(){
   const heard=t.filter(j=>['screening','assessment','interview','offer','rejected'].includes(j.status)).length;
   $('#strip').innerHTML=[['Applied',applied,''],['Waiting',t.filter(j=>WAITING.has(j.status)).length,''],['Follow-ups due',due.length,due.length?'hot':''],['Interviews',cnt('interview'),''],['Offers',cnt('offer'),''],['Heard back',applied?Math.round(heard/applied*100)+'%':'–','']].map(([l,v,c])=>`<div class="${c}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
   const dot=$('#duedot');dot.hidden=!due.length;dot.textContent=due.length;
-  let list=tfilter==='due'?due:tfilter==='interview'?t.filter(j=>j.status==='interview'):tfilter==='closed'?t.filter(j=>!ACTIVE.has(j.status)):tfilter==='active'?t.filter(j=>ACTIVE.has(j.status)):t;
+  const q=$('#q2').value.trim().toLowerCase();
+  let list=(tfilter==='due'?due:tfilter==='interview'?t.filter(j=>j.status==='interview'):tfilter==='closed'?t.filter(j=>!ACTIVE.has(j.status)):tfilter==='active'?t.filter(j=>ACTIVE.has(j.status)):t).filter(j=>match(j,q));
   const rank=j=>isDue(j)?0:j.status==='interview'?1:j.status==='offer'?2:WAITING.has(j.status)?3:j.status==='saved'?4:5;
   list.sort((a,b)=>rank(a)-rank(b)||String(b.appliedAt||b.updatedAt||'').localeCompare(String(a.appliedAt||a.updatedAt||'')));
   box.innerHTML=list.length?list.map(app).join(''):`<div class="empty"><h2>${t.length?'Nothing in this view':'No applications yet'}</h2><p>${t.length?'Try another filter.':'Press “I applied” on a job in the shortlist, or add one you applied to elsewhere.'}</p></div>`;
@@ -313,7 +352,29 @@ function renderStatus(){
   if(run?.finishedAt){el.innerHTML=`Last search <b>${esc(when(run.finishedAt))}</b>: ${esc(run.added??0)} new of ${esc(run.found??0)} found.${run.message?' '+esc(run.message):''}`;return}
   el.textContent=runner?.schedule?'Searches '+runner.schedule+'.':'No search has run yet.';
 }
-function renderAll(){renderJobs();renderTrack();renderStatus()}
+function renderStatusExtra(){const el=$('#status');if(fireFailed&&runner?.triggerId&&/^trig_[A-Za-z0-9]+$/.test(runner.triggerId))el.insertAdjacentHTML('beforeend',` <a href="https://claude.ai/code/routines/${runner.triggerId}" target="_blank" rel="noopener">Run the search from Claude Code</a>`)}
+function renderSetup(){
+  const box=$('#setup');if(!db){box.hidden=true;return}
+  const prof=!!(profile?.cv&&profile?.roles);
+  const src=run?.sources||{};
+  const gmail=src.gmail==='ok';
+  const ran=run?.state==='done';
+  const items=[[prof,'Add your CV and roles in the Profile tab'],[gmail,gmail?'Gmail connected':'Connect Gmail in claude.ai Settings, Connectors'+(src.gmail?'':' (checked on the next search)')],[ran,'Run a first search: press Search now']];
+  if(items.every(i=>i[0])){box.hidden=true;return}
+  box.hidden=false;box.innerHTML='<h2>Finish setting up</h2><ul>'+items.map(([d,t])=>`<li class="${d?'done':''}">${esc(t)}</li>`).join('')+'</ul>';
+}
+function renderAlerts(){
+  const box=$('#alerts');const roles=(profile?.roles||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+  const loc=(profile?.locs||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x&&!/remote/i.test(x))[0]||'';
+  if(!roles.length){box.innerHTML='';return}
+  const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const e=encodeURIComponent;
+  box.innerHTML='<b>Open a search to save as an alert'+(loc?' ('+esc(loc)+')':'')+'</b>'+roles.map(r=>`<div><span class="meta" style="flex:1 1 100%">${esc(r)}</span>
+    <a href="https://www.seek.com.au/${e(slug(r))}-jobs${loc?'/in-'+e(loc.replace(/\s+/g,'-')):''}" target="_blank" rel="noopener">SEEK</a>
+    <a href="https://www.linkedin.com/jobs/search/?keywords=${e(r)}&location=${e(loc||'Australia')}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://au.indeed.com/jobs?q=${e(r)}&l=${e(loc)}" target="_blank" rel="noopener">Indeed</a></div>`).join('');
+}
+function renderAll(){renderJobs();renderTrack();renderStatus();renderStatusExtra();renderSetup();renderAlerts()}
 
 async function patch(id,fields,note){
   const j=jobs.find(x=>x._id===id);if(!j||!db)return false;
@@ -324,7 +385,8 @@ async function patch(id,fields,note){
 async function setStatus(id,status){
   const j=jobs.find(x=>x._id===id);if(!j)return;
   const f={status};if(status==='applied'&&!j.appliedAt)f.appliedAt=today();
-  if(await patch(id,f))toast(status==='applied'?'Tracked as applied. Follow-up reminder set.':status==='saved'?'Saved to Applications':status==='skipped'?'Skipped':'Back on the shortlist');
+  const prev={status:j.status,appliedAt:j.appliedAt||'',history:j.history||[]};
+  if(await patch(id,f))toast(status==='applied'?'Tracked as applied. Follow-up reminder set.':status==='saved'?'Saved to Applications':status==='skipped'?'Skipped':'Back on the shortlist',async()=>{try{await db.doc('jobs/'+id).update({...prev,updatedAt:new Date().toISOString()});toast('Undone')}catch(e){toast('Could not undo.')}});
 }
 async function ask(map,id,prompt){
   const sample=await claude.use('sample');if(!sample){toast('Drafting needs the Claude app.');return}
@@ -341,10 +403,43 @@ function fdraft(id){
   const j=jobs.find(x=>x._id===id);if(!j)return;const n=(j.followups||[]).length;
   ask(fdrafts,id,`Write a follow-up email from a job applicant. Human, friendly, professional and short: under 110 words, Australian English, no clichés, no grovelling, no invented facts. Start with "Subject:" on its own line.\n\nRole: ${j.title}\nCompany: ${j.company||''}\nApplied on: ${j.appliedAt||'unknown'}\nCurrent stage: ${LABEL[j.status]}\nThis is follow-up number ${n+1}.\nContact: ${j.contact||'unknown (use "Hi there" or the hiring team)'}\nOne fact from the CV that fits this role, if useful: ${j.why||''}\nApplicant's name and details are in this CV:\n${(profile?.cv||'').slice(0,1500)}\n\nReturn only the email.`);
 }
+function prep(id){
+  const j=jobs.find(x=>x._id===id);if(!j)return;
+  if(!profile?.cv){toast('Add your CV in the Profile tab first.');return}
+  ask(preps,id,`Prepare a candidate for the ${LABEL[j.status]} stage of this job application. Australian English, plain and practical, under 450 words. Give: 1) three things to find out about the employer before the call; 2) six likely questions for this role, each with a short answer outline using a real example from the CV (STAR style: situation, task, action, result) and never inventing experience; 3) two good questions to ask them; 4) one gap from the CV to be ready to address honestly.\n\nJOB\nTitle: ${j.title}\nCompany: ${j.company||''}\nAbout the role: ${j.summary||''}\nFit notes: ${j.why||''} ${j.gaps?'Gaps: '+j.gaps:''}\nOwner's notes: ${j.notes||''}\n\nCV\n${profile.cv}\n\nReturn plain text with short headings.`);
+}
+function renderSugg(){const box=$('#sugg');if(!sugg){box.innerHTML='';return}if(typeof sugg==='string'){box.innerHTML=`<p class="meta">${esc(sugg)}</p>`;return}
+  const have=new Set(($('#roles').value||'').split('\n').map(x=>x.trim().toLowerCase()));
+  box.innerHTML=sugg.map((x,i)=>`<div><p>${esc(x.title)}<span>${esc(x.why||'')}</span></p>${have.has(String(x.title).toLowerCase())?'<span class="meta">Added</span>':`<button type="button" data-sg="${i}">Add</button>`}</div>`).join('');}
+$('#suggest').addEventListener('click',async()=>{
+  const cv=$('#cv').value.trim()||profile?.cv||'';
+  if(!cv){toast('Paste your CV below first.');return}
+  const sample=await claude.use('sample');if(!sample){toast('Suggestions need the Claude app.');return}
+  sugg='Reading your CV…';renderSugg();
+  try{
+    const v=await sample.json(`From this CV, suggest 8 job titles this person could realistically apply for in Australia now, as employers actually advertise them on SEEK and LinkedIn. Mix: their current title and close variants, adjacent roles their experience transfers to, and one step up if the CV supports it. Avoid titles already listed. Each with a reason of at most 12 words naming the CV evidence. Return JSON only: [{"title": "...", "why": "..."}].\n\nALREADY LISTED\n${$('#roles').value}\n\nLOCATIONS\n${$('#locs').value}\n\nCV\n${cv}`,{modelTier:'default'});
+    sugg=Array.isArray(v)?v.filter(x=>x&&typeof x.title==='string').slice(0,10):'No suggestions came back. Try again.';
+  }catch(e){sugg=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':'Could not get suggestions right now.'}
+  renderSugg();
+});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button[data-sg]');if(!b||!Array.isArray(sugg))return;const t=sugg[+b.dataset.sg].title;const ta=$('#roles');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+t;renderSugg();toast('Added. Save your profile to keep it.')});
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('#export').addEventListener('click',async()=>{
+  const t=jobs.filter(j=>TRACKED.has(j.status));if(!t.length){toast('No applications to export yet.');return}
+  const dl=await claude.use('downloads');if(!dl){toast('Export needs the Claude app or claude.ai.');return}
+  const head=['Job title','Company','Location','Stage','Applied on','Source','Link','Contact','Contact details','Interview','Salary offered','Sent with','Follow-ups sent','Notes'];
+  const rows=t.map(j=>[j.title,j.company,j.location,LABEL[j.status],j.appliedAt,j.source,j.url,j.contact,j.contactInfo,j.interviewAt,j.salaryOffer,j.sentWith,(j.followups||[]).join(' '),j.notes]);
+  const csv=[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  try{await dl.save({filename:'job-applications-'+today()+'.csv',data:'\ufeff'+csv});toast('Exported')}
+  catch(e){toast(e?.code==='declined'?'Export cancelled.':e?.code==='host_unavailable'?'This app can’t save files. Open the page in a browser.':'Could not export right now.')}
+});
+$('#q1').addEventListener('input',renderJobs);$('#q2').addEventListener('input',renderTrack);
 document.querySelector('main').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('[data-id]')?.dataset.id;const a=b.dataset.a;
   if(a==='cover')return cover(id);
   if(a==='fdraft')return fdraft(id);
+  if(a==='prep')return prep(id);
+  if(a==='pcopy'){try{await navigator.clipboard.writeText(preps[id]||'');toast('Copied')}catch(err){toast('Copy failed; select the text instead.')}return}
   if(a==='copy'||a==='fcopy'){try{await navigator.clipboard.writeText((a==='copy'?drafts:fdrafts)[id]||'');toast('Copied')}catch(err){toast('Copy failed; select the text instead.')}return}
   if(a==='edit'){openId=openId===id?null:id;renderTrack();return}
   if(a==='close'){openId=null;pending=false;renderTrack();return}
@@ -384,19 +479,19 @@ async function search(){
   try{
     await mcp.callTool(server,'fire_trigger',{trigger_id:runner.triggerId,text:'Manual search requested from the Job Finder page.'});
     await db.doc('runs/latest').set({...(prev||{}),state:'queued',requestedAt:run.requestedAt,message:''});
-    toast('Search started. Results in about 5–15 minutes.');
+    fireFailed=false;toast('Search started. Results in about 5–15 minutes.');
   }catch(e){
-    run=prev;renderStatus();const c=e?.code;
+    run=prev;fireFailed=true;renderStatus();renderStatusExtra();const c=e?.code;
     toast(c==='server_not_connected'||c==='needs_reauth'?'Claude Code isn’t connected for this page. Check claude.ai Settings, Connectors.':c==='approval_required'||c==='not_in_manifest'?'Allow this page to start your search task, then try again.':c==='blocked_by_policy'?'Starting a search isn’t available here. The daily search still runs.':c==='server_unavailable'||c==='upstream_error'?'The search may or may not have started. Check back in a few minutes.':'Could not start the search.');
   }
 }
 $('#go').addEventListener('click',search);
 
 const F=['roles','locs','sal','must','deal','cos','cv','fu1','fu2','fu3'];
-function fillForm(){if(!profile)return;for(const k of F){const el=$('#'+k);if(document.activeElement!==el&&profile[k]!==undefined)el.value=profile[k]}}
+function fillForm(){if(!profile)return;for(const k of F){const el=$('#'+k);if(document.activeElement!==el&&profile[k]!==undefined)el.value=profile[k]}$('#web').checked=profile.web!=='off'}
 $('#pf').addEventListener('submit',async e=>{
   e.preventDefault();if(!db){toast('Not connected to your saved data.');return}
-  const p={};for(const k of F)p[k]=$('#'+k).value.trim();p.updatedAt=new Date().toISOString();
+  const p={};for(const k of F)p[k]=$('#'+k).value.trim();p.web=$('#web').checked?'on':'off';p.updatedAt=new Date().toISOString();
   if(!p.cv||!p.roles){toast('Add at least your roles and CV.');return}
   try{await db.doc('profile/main').set(p);profile=p;$('#saved').textContent='Saved '+when(p.updatedAt);toast('Profile saved');renderAll()}
   catch(err){toast('Could not save. Try again.')}
@@ -409,10 +504,10 @@ const timer=setTimeout(()=>{if(!db){$('#status').textContent='Could not reach yo
   db=await claude.use('db');clearTimeout(timer);
   if(!db){renderAll();return}
   db.collection('jobs').onSnapshot(s=>{jobs=s.docs.map(d=>({...d.data(),_id:d.id}));for(const j of jobs){if(j.status==='applied'&&!j.appliedAt)j.appliedAt=(j.updatedAt||j.foundAt||'').slice(0,10)}renderJobs();renderTrack()},()=>toast('Could not load jobs.'));
-  db.doc('runs/latest').onSnapshot(s=>{run=s.exists?s.data():null;renderStatus()},()=>{});
+  db.doc('runs/latest').onSnapshot(s=>{run=s.exists?s.data():null;renderStatus();renderStatusExtra();renderSetup()},()=>{});
   db.doc('settings/runner').onSnapshot(s=>{runner=s.exists?s.data():null;renderStatus()},()=>{});
-  db.doc('profile/main').onSnapshot(s=>{profile=s.exists?s.data():null;fillForm();renderJobs();renderTrack()},()=>{});
-  setInterval(renderStatus,60000);
+  db.doc('profile/main').onSnapshot(s=>{profile=s.exists?s.data():null;fillForm();renderJobs();renderTrack();renderSetup();renderAlerts()},()=>{});
+  setInterval(()=>{renderStatus();renderStatusExtra()},60000);
 })();
 }
 </script>
