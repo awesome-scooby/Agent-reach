@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychology rooms buy or rent</title>
+<meta name="claude:search" content="A decision page for a psychologist weighing whether to buy a small one- or two-room commercial suite under $300k around Melbourne and Geelong, rent a sessional room, or buy a home first. It lists scraped sale listings and rent benchmarks in a ruled table, compares the three options, and includes an own-versus-rent cost calculator. Also called a buy vs lease analysis or practice premises feasibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#57524c,#aaa39a);--panel:light-dark(#fff,#221f1c);--brick:light-dark(#c8371e,#ef6a4f);--rule:light-dark(#141210,#eeeae4);--hair:light-dark(#cfcac3,#3a3632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+.lede{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+small,.small{font-size:13px}
+nav.scroll{display:flex;gap:22px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:2px solid var(--rule);font-weight:600;font-size:15px}
+nav.scroll a{text-decoration:none}
+nav.scroll a:hover{color:var(--brick)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.verdict{background:var(--ink);color:var(--bg);padding:22px}
+.verdict h3{font-size:22px;line-height:1.15;margin-bottom:10px}
+.verdict .fig{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);padding:12px 0 4px}
+.verdict .fig b{display:block;font-size:30px;line-height:1.05;color:light-dark(#ff8a70,#c8371e)}
+:root[data-theme=dark] .verdict .fig b{color:#c8371e}:root[data-theme=light] .verdict .fig b{color:#ff8a70}
+.verdict .fig span{font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--hair)}
+thead th{border-bottom:2px solid var(--rule);font-size:14px}
+tr.grp td{background:var(--bg);font-weight:800;border-bottom:2px solid var(--rule);padding-top:18px}
+td.price{font-weight:700;min-width:7.5em}
+th:first-child,td:first-child{width:24%}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--ink)}.tag.warn{color:var(--brick)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
+.opts>div{padding:18px 18px 8px 0;border-right:1px solid var(--hair);margin-right:18px}
+.opts>div:last-child{border-right:0;margin-right:0}
+@media(max-width:820px){.opts{grid-template-columns:minmax(0,1fr)}.opts>div{border-right:0;margin-right:0;border-bottom:1px solid var(--hair)}}
+.opts h3{font-size:20px}
+.score{font-weight:800;color:var(--brick);font-size:15px;margin-bottom:8px}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:5px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:var(--panel);padding:clamp(16px,3vw,28px);border-top:2px solid var(--rule)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:420px){.inputs{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600}
+input{width:100%;font:inherit;font-size:16px;padding:10px;min-height:44px;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);border-radius:0}
+input:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bar{margin:10px 0 16px}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.bar .track{height:30px;background:var(--bg);margin-top:4px}
+.bar .fill{height:100%;background:var(--ink);transition:width .3s}
+.bar.own .fill{background:var(--brick)}
+@media(prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.big{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.05}
+.break{border-top:1px solid var(--hair);padding-top:12px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps .when{font-weight:800;color:var(--brick)}
+.checks{columns:2 320px;column-gap:40px}
+.checks li{break-inside:avoid}
+footer{border-top:2px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{display:none}.stack tbody tr{border-bottom:1px solid var(--hair)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#listings">Listings</a><a href="#options">Three options</a><a href="#calculator">Own vs rent calculator</a><a href="#plan">Recommended plan</a><a href="#checks">Before you buy</a><a href="#method">Method and sources</a>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Don't buy a suite under $300k yet. Rent a room and buy your home first.</h1>
+    <p class="lede">I searched for 1–2 room shops and offices for sale within about 40 km of Melbourne and Geelong for a psychology practice. Under $300k there is almost nothing where your clients are likely to be: the cheap stock is old strata on St Kilda Rd, Queens Rd and in the CBD. At current interest rates, owning one costs more each year than renting a room.</p>
+    <p class="small mute">Research done 12 December 2026. Prices are asking prices and some listings may be stale, so confirm each one with the agent. This is general information, not financial advice. Check the numbers with your accountant and broker.</p>
+  </div>
+</header>
+
+<section class="band" id="listings" style="padding-top:0">
+  <div class="wrap top">
+    <div>
+      <h2>What's actually for sale</h2>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Property</th><th>Size and layout</th><th>Price</th><th>Fit for a 1–2 room practice</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Under $300k: all inner Melbourne strata, none in the corridor</td></tr>
+          <tr><td>Suite, 1 Queens Rd, Melbourne 3004<br><span class="small mute">CBD fringe, ~3 km</span></td><td>~27–29 m², private entrance lobby, open plan</td><td class="price">$125,000</td><td><span class="tag ok">1 room</span> Cheapest workable single consulting room. Older tower, so check fees and sound.</td></tr>
+          <tr><td>Level 9, 1 Queens Rd, Melbourne 3004</td><td>~37 m², reception + 3 small rooms, bay views</td><td class="price">$199,000</td><td><span class="tag ok">2 rooms</span> Only sub-$200k listing with a true 2-room layout. Parking costs extra.</td></tr>
+          <tr><td>Queens Rd, Melbourne 3004</td><td>Size not stated. Seller relocating.</td><td class="price">$110–120k + GST</td><td><span class="tag warn">Unclear</span> Ask for the floor plan.</td></tr>
+          <tr><td>75 Tulip St, Cheltenham 3192<br><span class="small mute">Bayside, ~20 km SE</span></td><td>49 m², lift, 2 basement car parks, shared kitchen</td><td class="price">$238,500</td><td><span class="tag ok">2 rooms</span> Best suburban option found. Price already dropped, so make an offer.</td></tr>
+          <tr><td>413/220 Collins St, Melbourne 3000</td><td>~28 m²</td><td class="price">$230–250k</td><td><span class="tag ok">1 room</span> Prime CBD address. No parking, so not ideal for clients.</td></tr>
+          <tr><td>511/566 St Kilda Rd, Melbourne 3004</td><td>88 m²</td><td class="price">$245,000</td><td><span class="tag ok">2–3 rooms</span> Most floor area per dollar. Find out why it's cheap (fees, building age).</td></tr>
+          <tr><td>370 St Kilda Rd, Melbourne 3004 (several suites)</td><td>44 m² + 1 car park · 51 m² · 60 m² reception + 3 offices · 64 m² + car park</td><td class="price">$275k – $297.5k</td><td><span class="tag ok">2–3 rooms</span> Refurbished, near Anzac station. Car park attracts a ~$1,590/yr congestion levy.</td></tr>
+          <tr><td>934/1 Queens Rd, Melbourne 3004</td><td>Not stated</td><td class="price">ESP $280–307k</td><td><span class="tag warn">At ceiling</span></td></tr>
+          <tr><td>480 Collins St, Melbourne 3000</td><td>~34 m², tenanted on a new lease</td><td class="price">$225,000 ono</td><td><span class="tag warn">Investment only</span> You can't move in until the lease ends.</td></tr>
+
+          <tr class="grp"><td colspan="4">Corridor and Geelong: where your clients are, but over budget</td></tr>
+          <tr><td>22–30 Wallace Ave, Point Cook 3030</td><td>New suites 48–300 m²</td><td class="price">From $391,000 + GST</td><td><span class="tag warn">Over budget</span> Realistic entry price for a 2-room suite in the corridor. Price last updated July 2025.</td></tr>
+          <tr><td>Suites 8 and 10, 40D Wallace Ave, Point Cook</td><td>52 m² strata office</td><td class="price">Contact agent</td><td><span class="tag ok">2 rooms</span> Suite 8 leased for $16,500 net/yr, which puts the price at roughly $275–330k on a 5–6% yield (my estimate).</td></tr>
+          <tr><td>277 Heaths Rd, Werribee 3030</td><td>208 m² office</td><td class="price">$960,000 + GST</td><td><span class="tag warn">Too big</span> About $4,600/m².</td></tr>
+          <tr><td>89 Princes Hwy, Werribee 3030</td><td>217 m² medical/consulting</td><td class="price">$950–995k</td><td><span class="tag warn">Too big</span></td></tr>
+          <tr><td>229 Moorabool St, Geelong 3220</td><td>~210 m², 9 consulting rooms</td><td class="price">$975,000 (sold 2026)</td><td><span class="tag warn">Too big</span> Geelong has no sub-$300k suites listed.</td></tr>
+
+          <tr class="grp"><td colspan="4">Rent benchmarks (live Gumtree ads, Nov–Dec 2026)</td></tr>
+          <tr><td>4/251 Latrobe Tce, Geelong</td><td>50 m² suite aimed at consultants</td><td class="price">$18,000/yr + GST + outgoings</td><td>Full-time lease of a suite you could own</td></tr>
+          <tr><td>Sessional consulting rooms, Geelong region</td><td>Geelong CBD (serviced), Geelong West, Belmont, East Geelong</td><td class="price">$100–$150/day · $280–$385/wk</td><td>Room-by-the-day or weekly. Confirm the rate unit with each ad.</td></tr>
+          <tr><td>Allied health rooms, Melbourne</td><td>Psychology room Bundoora, Yarraville, Tullamarine, Northcote, Templestowe. Werribee, Point Cook, Tarneit and Hoppers Crossing listed as negotiable.</td><td class="price">$85–$150/day</td><td>Cheapest way to test a location</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <aside class="verdict" aria-label="Verdict">
+      <h3>Verdict: not worth it right now</h3>
+      <p>The budget and the location pull against each other. $300k buys an old CBD-fringe suite, while the growing family catchments of Werribee, Point Cook and Geelong start at about $390k + GST.</p>
+      <div class="fig"><b>~0</b><span>sub-$300k suites found in the Werribee–Geelong corridor</span></div>
+      <div class="fig"><b id="vOwn">$25k</b><span>a year to own a $290k suite (cash costs + lost interest − growth)</span></div>
+      <div class="fig"><b id="vRent">$17k</b><span>a year to rent a sessional room 3 days a week at $120/day</span></div>
+      <div class="fig"><b id="vBreak">4.6%</b><span>yearly price growth the suite needs just to break even. Strata offices rarely achieve that.</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="options" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Three options compared: rent now, buy a home next, buy rooms later</h2>
+    <div class="opts">
+      <div>
+        <h3>A. Buy a commercial suite now</h3>
+        <div class="score">Weakest option at this budget</div>
+        <ul>
+          <li>Commercial loans usually need a 30–40% deposit. On $290k that's about $87–116k, plus ~$12.5k stamp duty, all before your home deposit.</li>
+          <li>Rental yields on small strata offices (~5–6%) sit below commercial loan rates (~8–9%), so you pay to own.</li>
+          <li>Sub-$300k stock is older inner-city strata. Owners' corporation fees are high, capital growth has been weak since work-from-home took hold, and the suites are hard to resell.</li>
+          <li>Banks count the commercial loan against you when you later apply for a home loan.</li>
+          <li>What you'd gain: control, no rent rises, the right to sublet the second room, and later an asset you could hold in a super fund or trust.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>B. Rent a sessional room</h3>
+        <div class="score">Best start: lowest risk</div>
+        <ul>
+          <li>$85–150 a day with no capital tied up. You pay only for the days you see clients.</li>
+          <li>You can try Werribee, Point Cook and Geelong before committing to one, because the location of GP referrals matters more than owning the room.</li>
+          <li>Rooms in a GP or allied-health clinic come with reception, waiting room and referral flow.</li>
+          <li>Downsides: less control over décor and soundproofing, and rates rise over time.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>C. Buy a home with a consulting room</h3>
+        <div class="score">Best long-term wealth path</div>
+        <ul>
+          <li>Median houses: Werribee about $520–677k (sources disagree), Tarneit ~$650–675k, Melton ~$500k, Geelong ~$720–780k.</li>
+          <li>First-home-buyer help applies only to a home, not commercial property. The federal 5% Deposit Scheme has a Victorian metro cap of $850k or $950k (sources disagree). Victoria's first-home stamp duty exemption applies up to $600k. Confirm both with Housing Australia and the State Revenue Office.</li>
+          <li>Home loans are about 1.5–2 points cheaper than commercial loans and need a much smaller deposit.</li>
+          <li>Seeing clients at home is allowed without a permit only if you meet Clause 52.11 (home-based business): it must be your main residence, at most 2 non-resident staff, and a floor-area cap applies. Check with Wyndham or Greater Geelong council.</li>
+          <li>Real downsides: clients learn your address, which is unsuitable for high-risk or forensic clients. Your family's privacy, a separate entrance, toilet access and parking all matter. Claiming occupancy costs makes part of the home liable for capital gains tax on sale.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calculator">
+  <div class="wrap">
+    <h2>Own vs rent: change the numbers</h2>
+    <p class="mute">The defaults use the 370 St Kilda Rd price band and the Gumtree room rates. Interest rates are an estimate: the RBA cash rate is 4.85% (December 2026), but published averages for new home loans range from about 6.5% to 7.4%, and commercial loans run higher. Enter your broker's quote.</p>
+    <div class="calc">
+      <div>
+        <div class="presets" role="group" aria-label="Presets">
+          <button type="button" data-p="cbd">CBD-fringe suite $290k</button>
+          <button type="button" data-p="che">Cheltenham $238.5k</button>
+          <button type="button" data-p="pc">Point Cook suite $391k</button>
+        </div>
+        <div class="inputs">
+          <label for="price">Purchase price ($)<input id="price" type="number" inputmode="numeric" step="1000" value="290000"></label>
+          <label for="dep">Deposit (%)<input id="dep" type="number" inputmode="decimal" step="1" value="30"></label>
+          <label for="rate">Commercial loan rate (%)<input id="rate" type="number" inputmode="decimal" step="0.05" value="8.5"></label>
+          <label for="hold">Fees, rates, land tax, insurance ($/yr)<input id="hold" type="number" inputmode="numeric" step="500" value="8000"></label>
+          <label for="grow">Expected price growth (%/yr)<input id="grow" type="number" inputmode="decimal" step="0.5" value="1.5"></label>
+          <label for="opp">Interest your cash would earn (%)<input id="opp" type="number" inputmode="decimal" step="0.25" value="4.5"></label>
+          <label for="sub">Sublet income from 2nd room ($/yr)<input id="sub" type="number" inputmode="numeric" step="1000" value="0"></label>
+          <label for="day">Rent alternative: $ per day<input id="day" type="number" inputmode="numeric" step="5" value="120"></label>
+          <label for="days">Days per week you see clients<input id="days" type="number" inputmode="decimal" step="0.5" value="3"></label>
+          <label for="wks">Working weeks per year<input id="wks" type="number" inputmode="numeric" step="1" value="46"></label>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <div class="small mute">Cash needed up front to buy</div>
+        <div class="big" id="up">$0</div>
+        <div class="small mute" id="upd"></div>
+        <div class="bar own"><div class="lab"><span>Own: yearly economic cost</span><span id="ownT">$0</span></div><div class="track"><div class="fill" id="ownB"></div></div><div class="small mute" id="ownD"></div></div>
+        <div class="bar"><div class="lab"><span>Rent a sessional room: yearly cost</span><span id="rentT">$0</span></div><div class="track"><div class="fill" id="rentB"></div></div><div class="small mute" id="rentD"></div></div>
+        <div class="break"><div class="big" id="res">–</div><p id="resD" class="mute"></p></div>
+      </div>
+    </div>
+    <p class="small mute" style="margin-top:10px">Assumptions: interest-only loan; Victorian general stamp duty rates; $3,000 for legal and building reports. If the price is "+ GST" and you register for GST, you can generally claim it back (psychology is GST-free, which still allows credits), but you need the cash in the meantime. Ask your accountant.</p>
+  </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Recommended plan: three moves in order</h2>
+    <div class="steps">
+      <div><div class="when">Now – 6 months</div><h3>Rent sessional rooms in two catchments</h3><p>Book 1–2 days a week in Werribee/Point Cook and 1 day in Geelong, at $100–150/day, and add telehealth for the rest. Track which location fills from GP referrals. Choose a room inside a GP clinic where you can.</p></div>
+      <div><div class="when">6 – 18 months</div><h3>Buy your home first</h3><p>Use the first-home-buyer concessions, which commercial property doesn't get. If you want home sessions, look for a front room with its own entry and a nearby toilet, and check Clause 52.11 with council first. Keep risky clients at the clinic.</p></div>
+      <div><div class="when">2+ years</div><h3>Then buy a 2–3 room suite</h3><p>Once you have two years of practice financials (lenders want them), rates have fallen, and you fill four or more days a week, buy in the corridor at about $350–450k. Use one room and sublet the others. Consider holding it in a super fund or trust that leases it to your practice.</p></div>
+    </div>
+    <p style="margin-top:18px"><b>When buying now would make sense:</b> the calculator shows owning at or below renting, which needs roughly a loan rate under 6.5%, a sublet second room, and a 30%+ deposit that doesn't come from your home deposit.</p>
+  </div>
+</section>
+
+<section class="band" id="checks">
+  <div class="wrap">
+    <h2>Before you buy any suite, check these</h2>
+    <ul class="checks">
+      <li><b>Soundproofing.</b> Old office partitions leak speech, and confidentiality is non-negotiable. Do a talk test before you offer.</li>
+      <li><b>Owners' corporation.</b> Get the fees, sinking fund balance, special levies, minutes, and any cladding or lift works planned.</li>
+      <li><b>Permitted use.</b> Confirm "office" or "medical centre" is allowed in that zone and building. Some St Kilda Rd towers are part residential.</li>
+      <li><b>Access.</b> Client parking, wheelchair access, after-hours entry, and heating and cooling that runs at 7pm.</li>
+      <li><b>Taxes.</b> Stamp duty, land tax (no home exemption on commercial), and Victoria's commercial and industrial property tax (CIPT), which charges an annual tax in place of future stamp duty once a property has entered the scheme. Check whether the suite already has.</li>
+      <li><b>GST.</b> A "+ GST" price adds 10% up front. Registering lets you claim it back, unless the sale is a going concern or uses the margin scheme.</li>
+      <li><b>Lending.</b> Commercial loans run 15–25 years, need a 30–40% deposit, and often need business financials. Ask a broker how the loan affects your later home loan.</li>
+      <li><b>Medicare.</b> You need a provider number for each practice location, and your professional indemnity insurer should know if you see clients from home.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band" id="method">
+  <div class="wrap">
+    <h2>Method and sources</h2>
+    <p><b>Tools.</b> I used Scrapling (HTTP fetcher plus stealth browser) on the listing portals. realcommercial.com.au returned 429 (rate-limited), and commercialrealestate.com.au and commercialready.com.au returned 403 (bot blocking), so I couldn't pull their full result lists. I scraped commercialproperty2sell.com.au and Gumtree directly, and filled gaps with web searches that show snippets from the blocked portals. Agent-Reach (Panniantong/Agent-Reach) was not installed in this session, so all collection was done with Scrapling and web search. Expect gaps: the full portal results would show more listings.</p>
+    <p><b>Caveats.</b> Some commercialproperty2sell listings carry 2024 dates and may have sold. Gumtree rate units (per day or per week) vary by ad. House medians come from agency blogs that disagree. The two Point Cook sub-$300k estimates are my calculations, not quoted prices.</p>
+    <p class="small"><b>Sources:</b>
+      <a href="https://www.commercialproperty2sell.com.au/for-sale/vic/medical-consulting">commercialproperty2sell VIC medical/consulting</a> ·
+      <a href="https://www.commercialproperty2sell.com.au/details/beautifully-presented-office-with-car-park---or--year-lease-90407.php">370 St Kilda Rd listing</a> ·
+      <a href="https://www.commercialproperty2sell.com.au/details/modern-office-space-buy-or-lease-the-choice-is-yours-96205.php">75 Tulip St Cheltenham listing</a> ·
+      <a href="https://www.gumtree.com.au/s-office-space-commercial/geelong/consulting+room/k0c18365l3000884">Gumtree consulting rooms Geelong</a> ·
+      <a href="https://www.commercialrealestate.com.au/for-sale/werribee-vic-3030/medical-consulting/">CRE Werribee medical</a> ·
+      <a href="https://www.commercialrealestate.com.au/property/22-30-wallace-avenue-point-cook-vic-3030-2020033366">22–30 Wallace Ave Point Cook</a> ·
+      <a href="https://www.realcommercial.com.au/leased/property-suite-8-40d-wallace-avenue-point-cook-vic-3030-504592784">Suite 8, 40D Wallace Ave (leased)</a> ·
+      <a href="https://www.commercialrealestate.com.au/property/4-251-latrobe-terrace-geelong-vic-3220-18133855">4/251 Latrobe Tce Geelong</a> ·
+      <a href="https://www.commercialrealestate.com.au/for-sale/melbourne-vic-3004/medical-consulting/">CRE Melbourne 3004</a> ·
+      <a href="https://www.colliers.com.au/en-au/australia/cities/geelong">Colliers Geelong</a> ·
+      <a href="https://www.rba.gov.au/media-releases/2026/mr-26-33.html">RBA December 2026 decision</a> ·
+      <a href="https://www.canstar.com.au/home-loans/average-interest-rates-home-loans/">Canstar average rates</a> ·
+      <a href="https://www.finder.com.au/home-loans/the-average-home-loan-interest-rate">Finder average rates</a> ·
+      <a href="https://housingaustralia.gov.au/media/unlimited-places-higher-property-price-caps-first-home-buyers-1-october-2025">Housing Australia 5% Deposit Scheme</a> ·
+      <a href="https://www.aussie.com.au/insights/articles/first-home-guarantee-5-percent-deposit-guide-by-state/">Aussie state caps</a> ·
+      <a href="https://www.obrienrealestate.com.au/posts/western-melbourne-real-estate-insights-2026">O'Brien western Melbourne 2026</a> ·
+      <a href="https://www.knox.vic.gov.au/sites/default/files/2025-08/Planning%20Handout%20-%20Home%20Based%20Business%20-%20January%202025%20%28D25-4609%29.pdf">Clause 52.11 handout (Knox)</a> ·
+      <a href="https://www.geelongcity.vic.gov.au/services/business-and-investment/home-based-business-guidelines">Geelong home-based business guidelines</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ids=['price','dep','rate','hold','grow','opp','sub','day','days','wks'];
+const presets={cbd:{price:290000,hold:8000,grow:1.5},che:{price:238500,hold:6500,grow:2},pc:{price:391000,hold:7000,grow:3}};
+const money=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-AU');
+const duty=v=>v<=25000?v*.014:v<=130000?350+(v-25000)*.024:v<=960000?2870+(v-130000)*.06:v<=2e6?v*.055:110000+(v-2e6)*.065;
+const KEY='psychRoomsCalc';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)for(const k of ids)if(s[k]!=null)$(k).value=s[k]}catch(e){}
+function calc(){
+  const v={};for(const k of ids)v[k]=parseFloat($(k).value)||0;
+  try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+  const d=duty(v.price),depAmt=v.price*v.dep/100,loan=v.price-depAmt,up=depAmt+d+3000;
+  const interest=loan*v.rate/100,opp=up*v.opp/100,growth=v.price*v.grow/100;
+  const own=interest+v.hold+opp-growth-v.sub;
+  const rent=v.day*v.days*v.wks;
+  const be=(interest+v.hold+opp-v.sub-rent)/v.price*100;
+  $('up').textContent=money(up);
+  $('upd').textContent=money(depAmt)+' deposit + '+money(d)+' stamp duty + $3,000 legal and reports';
+  const mx=Math.max(own,rent,1);
+  $('ownT').textContent=money(own);$('rentT').textContent=money(rent);
+  $('ownB').style.width=Math.max(0,own/mx*100)+'%';$('rentB').style.width=Math.max(0,rent/mx*100)+'%';
+  $('ownD').textContent=money(interest)+' interest + '+money(v.hold)+' holding + '+money(opp)+' lost interest on cash − '+money(growth)+' growth'+(v.sub?' − '+money(v.sub)+' sublet':'');
+  $('rentD').textContent=money(v.day)+' × '+v.days+' days × '+v.wks+' weeks';
+  const diff=own-rent;
+  $('res').textContent=diff>0?'Owning costs '+money(diff)+' more a year':'Owning saves '+money(-diff)+' a year';
+  $('resD').textContent='Break-even needs '+be.toFixed(1)+'% price growth a year. Over 5 years the stamp duty and buying costs ('+money(d+3000)+') add about '+money((d+3000)/5)+' a year on top.';
+  $('vOwn').textContent=money(own);$('vRent').textContent=money(rent);$('vBreak').textContent=be.toFixed(1)+'%';
+}
+for(const k of ids)$(k).addEventListener('input',calc);
+for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{const p=presets[b.dataset.p];for(const k in p)$(k).value=p[k];calc()});
+calc();
+}
+</script>
+</body>
+</html>
