@@ -33,7 +33,19 @@ python3 -I tools/melbourne/add_abs.py tools/melbourne/hunter-data.json tools/mel
 
    Do not pull the whole BA_SA2 dataflow: it is 5.5 GB.
 
-4. Replace the `const DATA = {...};` object in the HTML with `hunter-data-abs.json`, and update the
+4. Add rents and suburb size. Download Homes Victoria's "Moving annual median rent by suburb and
+   town" workbook (data.vic.gov.au, Rental Report; the dffh.vic.gov.au host refuses automated downloads,
+   so use a browser). Suburb areas come from the ABS geography service, populations from Census G01:
+
+```
+<venv>/python -I tools/melbourne/parse_rent.py <rent.xlsx> rent.json
+curl -o <geo>/sal_0.json    'https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SAL/MapServer/0/query?where=STATE_CODE_2021%3D%272%27&outFields=SAL_CODE_2021,SAL_NAME_2021,AREA_ALBERS_SQKM&returnGeometry=false&resultOffset=0&resultRecordCount=2000&f=json'
+curl -o <geo>/sal_2000.json '...same query with resultOffset=2000'
+curl -H "$H" -o <abs>/g01_vic.csv 'https://data.api.abs.gov.au/rest/data/ABS,C21_G01_SAL,1.0.0/3.P_1..SAL.2'
+python3 -I tools/melbourne/add_rent_area.py tools/melbourne/hunter-data-abs.json rent.json <abs> <geo> tools/melbourne/hunter-data-full.json
+```
+
+5. Replace the `const DATA = {...};` object in the HTML with `hunter-data-full.json`, and update the
    market figures in `MKT` and the "fall so far" default.
 
 `build_data.py` also holds the hand-compiled geography for each suburb — region, approximate
@@ -60,7 +72,8 @@ Factors were always measured before the period they were asked to predict.
 | Past volatility (v1 beta) | 2022→23 change | LOO error 3.77 vs 3.64 no-model | — | — | Dropped |
 | Fall in 2017→19 dip | 2022→23 change | +0.36 | +0.16 | −0.06 | Dropped (didn't generalise) |
 | Price ÷ household income | 2022→23 change | −0.44 | −0.23 | −0.08 | Kept: beta = 1 + 0.15·z, 0.75–1.3 |
-| Rent ÷ price | 2021→25 CAGR | — | +0.54 | +0.73 | Kept: growth-signal score |
+| Rent ÷ price (Census rents) | 2021→25 CAGR | — | +0.54 | +0.73 | One good window… |
+| Rent ÷ price (3-bed house rents, 156 metro suburbs) | 4-yr CAGR, 7 start years 2015–22 | — | — | avg +0.15 (−0.08 to +0.59) | …kept weakly: score squeezed to 20–80 |
 | Ten-year momentum | 2021→25 CAGR | +0.06 | +0.12 | — | Dropped |
 | Population growth 2016–21 | 2021→25 CAGR | +0.07 | — | — | Context only |
 | Approvals per capita | 2021→25 CAGR | −0.09 | — | — | Context only |
@@ -72,3 +85,10 @@ deeper than average (annual medians); halved to 0.15 for noise. 1 SD higher rent
 
 Price anchor: the latest VG quarter, unless it rests on fewer than 10 sales; then the median of
 the last four quarters.
+
+Rent-yield windows (`backtest/rent_backtest.py`): start year 2015 r +0.59, 2016 +0.11, 2017 −0.08,
+2019 −0.07, 2020 +0.26 (+0.52 under $900k), 2021 +0.06, 2022 +0.19. It helped in 2015–19 and
+2021–25, not in the 2017–21 low-rate boom, so it carries a small weight.
+
+Thin samples: under 10 sales last quarter costs 8 match points, and the headline pick and Start-here
+shortlists only use suburbs with 10+ sales.
