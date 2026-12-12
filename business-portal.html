@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Melbourne business picks</title>
-<meta name="claude:search" content="A dark, streaming-service-style browser of about 90 small business ideas for Melbourne, each a card in rows by category, with tabs for essential and boring services, side gigs with demand, three plans to run beside a full-time job, remote work paid in US dollars, quick licences, and upcoming opportunities with 90-day plans. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
+<meta name="claude:search" content="A dark, streaming-service-style browser of about 90 small business ideas for Melbourne, each a card in rows by category, with tabs for essential and boring services, side gigs with demand, three plans to run beside a full-time job, remote work paid in US dollars, quick licences, upcoming opportunities with 90-day plans, and a tax-saving tab comparing sole trader, partnership, company, family trust and bucket company structures, with a calculator, deductions including home office and garage, and common traps. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -141,11 +141,34 @@ dialog::backdrop{background:#000b}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;max-width:420px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 56px}.mrow .b{grid-column:1/-1;grid-row:2}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.track{scroll-behavior:auto}}
+.sdl{margin:10px 0;font-size:14px}.sdl dt{font:700 12px Inter;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}.sdl dd{margin:2px 0 0;color:#ddd}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px;background:var(--s1);border-radius:10px;padding:18px;max-width:1100px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#ddd}
+.calc input[type=number],.calc select{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:#fff;padding:0 12px;font:16px Inter}
+.calc input[type=range]{min-height:44px;accent-color:var(--red)}
+.calc output{color:#fff}
+.calc .chk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 24px}
+.calc .chk label{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.calc .chk input{width:20px;height:20px;accent-color:var(--red);flex:0 0 auto}
+.verdict{font:700 17px Inter;color:#fff!important;max-width:80ch;margin:18px 0 10px!important;padding:12px 14px;background:var(--s2);border-left:4px solid var(--go);border-radius:4px}
+#taxOut tbody tr,#taxLv tbody tr,#dedTbl tbody tr{cursor:default}#taxOut tbody tr:hover,#taxLv tbody tr:hover,#dedTbl tbody tr:hover{background:none}
+#taxOut tr.best td{background:#12301c}
+#taxLv td small{display:block;font-size:12px;color:var(--mut);white-space:normal}
+#taxLv td.best{background:#12301c}
+.up{color:var(--go)}.dn{color:var(--avoid)}
+#dedTbl td:nth-child(3),#dedTbl td:nth-child(4),#dedTbl td:nth-child(5){font-size:14px;color:#ddd;min-width:200px}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.trap{position:relative;background:var(--s1);border-radius:8px;padding:18px 18px 16px 56px;border-left:3px solid var(--red)}
+.trap .tn{position:absolute;left:16px;top:16px;font:900 24px Archivo;color:var(--red)}
+.trap h3{font-size:18px;margin-bottom:8px}
+.trap p{margin:0 0 8px;font-size:14px;color:#ddd}.trap .safe{margin:0;color:#b2f2bb}
+.tsrc{columns:2 320px;font-size:14px;margin:0;padding-left:20px}.tsrc li{margin-bottom:6px;break-inside:avoid}.tsrc a{color:#9ec5fe;overflow-wrap:anywhere}
+@media(max-width:600px){.stack td.num{white-space:normal}#dedTbl td:nth-child(n){min-width:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="pad"><span class="logo">BIZFLIX</span><div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">All<span class="lg"> businesses</span></button><button role="tab" id="t-ess" aria-controls="p-ess" aria-selected="false" tabindex="-1">Essential<span class="lg"> &amp; boring</span></button><button role="tab" id="t-gig" aria-controls="p-gig" aria-selected="false" tabindex="-1">Side gigs</button><button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Job + side<span class="lg"> mix</span></button><button role="tab" id="t-usd" aria-controls="p-usd" aria-selected="false" tabindex="-1">Remote<span class="lg"> USD</span></button><button role="tab" id="t-lic" aria-controls="p-lic" aria-selected="false" tabindex="-1"><span class="lg">Quick </span>Licences</button><button role="tab" id="t-opp" aria-controls="p-opp" aria-selected="false" tabindex="-1">Shortcuts</button></div></nav>
+<nav class="pad"><span class="logo">BIZFLIX</span><div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">All<span class="lg"> businesses</span></button><button role="tab" id="t-ess" aria-controls="p-ess" aria-selected="false" tabindex="-1">Essential<span class="lg"> &amp; boring</span></button><button role="tab" id="t-gig" aria-controls="p-gig" aria-selected="false" tabindex="-1">Side gigs</button><button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Job + side<span class="lg"> mix</span></button><button role="tab" id="t-usd" aria-controls="p-usd" aria-selected="false" tabindex="-1">Remote<span class="lg"> USD</span></button><button role="tab" id="t-lic" aria-controls="p-lic" aria-selected="false" tabindex="-1"><span class="lg">Quick </span>Licences</button><button role="tab" id="t-opp" aria-controls="p-opp" aria-selected="false" tabindex="-1">Shortcuts</button><button role="tab" id="t-tax" aria-controls="p-tax" aria-selected="false" tabindex="-1">Tax<span class="lg"> saving</span></button></div></nav>
 
 <div id="p-all" role="tabpanel" aria-labelledby="t-all">
 <header class="hero pad" id="hero">
@@ -338,10 +361,77 @@ dialog::backdrop{background:#000b}
 </section>
 </div>
 
+<div id="p-tax" role="tabpanel" aria-labelledby="t-tax" hidden>
+<header class="thero pad">
+  <div class="tag"><b>TAX SAVING</b><span>2026–27 rules · general information, not tax advice</span></div>
+  <h1>Keep more of what you make</h1>
+  <p>How the structures really compare for a couple on two similar wages, a calculator for your own numbers, every deduction worth claiming (home office and garage included), and the traps that catch people. Have a registered tax agent check your setup before you sign anything.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <h2>The blunt truth</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Splitting saves little</div><h3>You both earn similar wages</h3><p>You're both in the 30% bracket (32% with Medicare). Moving profit between you barely changes the tax until one of you passes $135,000. At $50k profit a 50/50 split saves about $1,100, and the extra accounting costs about $700 of that.</p></div>
+    <div class="fcard"><div class="claim">Company = later, not less</div><h3>25% now, the rest when you take it out</h3><p>A company pays 25% on profit you leave in it, against your 32–47%. When you take it out as dividends you pay the difference. That's worth it if you reinvest (a second truck, a van, stock) or plan a low-income year.</p></div>
+    <div class="fcard"><div class="claim">Under $50k profit</div><h3>Stay a sole trader</h3><p>A company or trust costs about $2,000–$4,500 a year to run. Below roughly $50k profit that eats the saving. Get an ABN and a separate account, and claim everything in the deductions table below.</p></div>
+    <div class="fcard"><div class="claim">Uber via a company</div><h3>Mostly a waste</h3><p>Rideshare is mostly paid for your driving, so the personal services income rules probably send the profit straight back to you. Even if they don't, part-time profit is too small to cover the running costs. Register for GST before your first trip.</p></div>
+    <div class="fcard"><div class="claim">Truck owner-driver</div><h3>A company can work</h3><p>Income produced mainly by an asset isn't personal services income. The ATO's own example is a family company with a truck and a backhoe. If your truck earns the money, the 25% company rate is open to you.</p></div>
+    <div class="fcard"><div class="claim">Easiest big wins</div><h3>Super, hospital cover, novated EV</h3><p>A $10k super top-up saves about $1,700 at your rate. Once your combined income passes $210k, hospital cover can cost less than the surcharge. A novated EV through your job saves thousands while the FBT exemption lasts.</p></div>
+    <div class="fcard"><div class="claim">Watch 2028</div><h3>Trust splitting may end</h3><p>The 2026–27 Budget proposes a 30% minimum tax on discretionary trusts from 1 July 2028, and a bucket company couldn't use the credit. It isn't law yet, so don't build a 10-year plan on trust splitting.</p></div>
+  </div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>The structures, side by side</h2>
+  <p>What each costs, how it's taxed and who it suits. Running costs marked as estimates are mine; the others come from the sources at the bottom.</p>
+  <div class="plans" id="strs"></div>
+</section>
+<section class="band pad" id="taxcalc" style="padding-top:0">
+  <h2>Calculator: your numbers</h2>
+  <p>Shows the extra tax your side profit adds this year under each structure, on top of the tax on your wages. Defaults are a guess at your situation; change them.</p>
+  <form class="calc" id="taxForm">
+    <label>Your wage or salary ($)<input id="tw1" type="number" inputmode="numeric" min="0" step="1000" value="90000"></label>
+    <label>Partner's wage ($)<input id="tw2" type="number" inputmode="numeric" min="0" step="1000" value="100000"></label>
+    <label>Side profit after expenses ($)<input id="tP" type="number" inputmode="numeric" min="0" step="1000" value="60000"></label>
+    <label>Profit kept in the company: <output id="tRv" for="tR">50%</output><input id="tR" type="range" min="0" max="100" step="10" value="50"></label>
+    <label>Bucket company rate<select id="tB"><option value="0.25">25% (trading income)</option><option value="0.3">30% (mostly rent or interest)</option></select></label>
+    <div class="chk"><label><input id="tPsi" type="checkbox"> Mostly paid for my personal effort (Uber, contract driving, one-client work)</label><label><input id="tCover" type="checkbox" checked> We have private hospital cover</label></div>
+  </form>
+  <p class="verdict" id="taxV" aria-live="polite"></p>
+  <div class="scroll"><table class="stack" id="taxOut"><thead><tr><th>Structure</th><th>Extra tax now</th><th>Running cost</th><th>Total this year</th><th>Against sole trader</th><th>Tax waiting for later</th><th>If you take it all out later</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">How it works: 2026–27 rates (nil to $18,200, then 15%, 30%, 37% and 45%), the 2% Medicare levy with the low-income reduction, the low income tax offset, the small business offset (16%, up to $1,000 each), and the surcharge if you untick hospital cover. Trading company at 25%. Profit paid out of a company goes to you both 50/50 as franked dividends. The family trust picks the cheapest split between you two. “Later” assumes you take the kept profit out in one year at today's wages; spread over low-income years it can be far less. Running costs are my estimates. Not modelled: HELP debt, children or other beneficiaries, capital gains, payroll tax, the proposed 2028 trust rules.</p>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Every profit level</h2>
+  <p>Your wage $90k, half the profit kept in the company, hospital cover held. Each cell is the extra tax plus running costs this year, then the difference against sole trader. Company cells also show the tax waiting for later. Green marks the cheapest this year.</p>
+  <div class="seg" id="tLv" role="group" aria-label="Partner's wage" style="display:inline-flex;margin-bottom:14px"><button type="button" aria-pressed="true" data-v="100000">Partner earns $100k</button><button type="button" aria-pressed="false" data-v="20000">Partner earns $20k</button></div>
+  <div class="scroll"><table class="stack" id="taxLv"><thead><tr><th>Profit</th><th>Sole trader</th><th>Partnership 50/50</th><th>Family trust</th><th>Company</th><th>Trust + bucket</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Switch to “Partner earns $20k” to see when splitting really pays: it's the gap between your tax rates that saves money, not the structure itself.</p>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Every deduction and small win</h2>
+  <p>Example savings use 32% (the 30% bracket plus Medicare) unless they say otherwise. Records are what make these stick.</p>
+  <div class="seg" id="dedSeg" role="group" aria-label="Filter deductions" style="display:inline-flex;flex-wrap:wrap;margin-bottom:14px"><button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="home">Home &amp; garage</button><button type="button" aria-pressed="false" data-v="car">Car &amp; truck</button><button type="button" aria-pressed="false" data-v="gear">Gear &amp; costs</button><button type="button" aria-pressed="false" data-v="super">Super &amp; timing</button><button type="button" aria-pressed="false" data-v="offset">Offsets &amp; GST</button></div>
+  <div class="scroll"><table class="stack" id="dedTbl"><thead><tr><th>Area</th><th>Win</th><th>The rule</th><th>Example</th><th>The catch</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>What gets people caught</h2>
+  <p>The mistakes behind most ATO adjustments for small businesses and side hustles.</p>
+  <div class="traps" id="traps"></div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>The order I'd do it</h2>
+  <div class="plans" id="stages"></div>
+</section>
+<section class="band pad" style="padding-top:0;padding-bottom:40px">
+  <h2>Sources</h2>
+  <ul class="tsrc" id="taxSrc"></ul>
+</section>
+</div>
+
 <footer class="pad" id="method">
   <h3 style="font-size:20px;color:#fff;margin-bottom:10px">How I scored</h3>
   <p><b>Chance</b> is my judgement of how likely you are to reach the “realistic profit” figure within about 18 months, given $20k–$100k, a truck licence, and sales, marketing and AI skills. I weighed entry barriers and licences, competition, how far the start cost is from your budget, how well it uses your skills, and how solid the demand evidence is. It is an estimate, not a measured success rate. No public data gives success rates by business type.</p>
   <p><b>Profit</b> figures marked “calc” are my arithmetic on the published prices and ATO cost ratios. Listing figures are seller claims, not audited. “Est.” start costs are my estimates where no source gave one. ATO benchmarks are for 2023–24 tax returns. Sources sit inside each card.</p>
+  <p><b>Tax</b> figures use 2026–27 rates and rules as published by December 2026. Proposed measures are marked as not yet law. The tax tab is general information, not personal tax advice.</p>
   <p><b>US dollar</b> figures are converted at US$1 = A$1.51 (AUD about US$0.66, December 2026). Exchange rates move.</p>
   <p>Not financial advice. Get an accountant to check any business's books before you buy.</p>
 </footer>
@@ -1183,7 +1273,7 @@ function hero(){
 document.addEventListener("click",e=>{
  const cd=e.target.closest("[data-id]");if(cd&&!e.target.closest("a")){openB(cd.dataset.id);return}
  const nv=e.target.closest(".nav2");if(nv){const t=$("#tr"+nv.dataset.r);t.scrollBy({left:t.clientWidth*.85*+nv.dataset.d,behavior:"smooth"});return}
- const sb=e.target.closest(".seg button");if(sb){const g=sb.parentElement;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===sb));if(g.id==="fTime")st.time=sb.dataset.v;else st.bud=sb.dataset.v;renderRows();renderTable();return}
+ const sb=e.target.closest("#fTime button,#fBud button");if(sb){const g=sb.parentElement;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===sb));if(g.id==="fTime")st.time=sb.dataset.v;else st.bud=sb.dataset.v;renderRows();renderTable();return}
  const th=e.target.closest("th button");if(th){if(tk===th.dataset.k)dir*=-1;else{tk=th.dataset.k;dir=th.dataset.k==="n"||th.dataset.k==="t"||th.dataset.k==="v"?1:-1}renderTable();}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr[data-id]"))openB(e.target.dataset.id)});
@@ -1434,7 +1524,171 @@ function renderOpp(){
  <h4>Related cards</h4><div class="rel">${o.links.map(id=>{const b=B.find(x=>x.id===id);return b?`<button class="lnk" data-id="${b.id}">${esc(b.n)}</button>`:""}).join("")}</div>
  <p class="src2">Sources: ${o.src.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</p></article>`).join("");
 }
-const TABS=["all","ess","gig","mix","usd","lic","opp"];
+const TX={brk:[[18200,0],[45000,.15],[135000,.30],[190000,.37],[Infinity,.45]],co:.25,cost:{sole:300,part:1000,trust:2000,co:2500,bucket:4500}};
+function incTax(x){let t=0,lo=0;for(const[hi,r]of TX.brk){if(x>lo)t+=(Math.min(x,hi)-lo)*r;lo=hi}return t}
+function lito(x){return x<=37500?700:x<=45000?700-(x-37500)*.05:x<=66667?325-(x-45000)*.015:0}
+function medi(x){return x<=28011?0:x<=35013?(x-28011)*.1:x*.02}
+function mlsRate(f){return f<=210000?0:f<=246000?.01:f<=328000?.0125:.015}
+function sbito(x,sb){return sb>0&&x>0?Math.min(1000,.16*incTax(x)*Math.min(1,sb/x)):0}
+function ptax(x,sb,m){return Math.max(0,incTax(x)-lito(x)-sbito(x,sb))+medi(x)+x*m}
+function taxCalc(o){
+ const{w1,w2,P,r,psi,cover,bRate}=o;
+ const pair=(a,b,sa,sb)=>{const m=cover?0:mlsRate(a+b);return ptax(a,sa,m)+ptax(b,sb,m)};
+ const base=pair(w1,w2,0,0);
+ const best=(amt,sb)=>{let lo=Infinity,s0=0;const st=Math.max(100,amt/400);for(let s=0;s<=amt+1e-6;s+=st){const t=pair(w1+s,w2+amt-s,sb?s:0,sb?amt-s:0);if(t<lo-0.01){lo=t;s0=s}}return[lo,s0]};
+ const sole=pair(w1+P,w2,psi?0:P,0)-base;
+ const rows=[];
+ rows.push({k:"sole",now:sole,later:0});
+ rows.push({k:"part",now:psi?sole:pair(w1+P/2,w2+P/2,P/2,P/2)-base,later:0});
+ if(psi){rows.push({k:"trust",now:sole,later:0});}
+ else{const[t]=best(P,1);rows.push({k:"trust",now:t-base,later:0,})}
+ if(psi)rows.push({k:"co",now:sole,later:0});
+ else{const R=r*P,pd=P-R,now=TX.co*R+pair(w1+pd/2,w2+pd/2,0,0)-base,later=pair(w1+P/2,w2+P/2,0,0)-pair(w1+pd/2,w2+pd/2,0,0)-TX.co*R;rows.push({k:"co",now,later})}
+ if(psi)rows.push({k:"bucket",now:sole,later:0});
+ else{const R=r*P,pd=P-R;const[t,s]=best(pd,1);const now=bRate*R+t-base;const later=pair(w1+s+R/2,w2+pd-s+R/2,s,pd-s)-t-bRate*R;rows.push({k:"bucket",now,later})}
+ rows.forEach(x=>{x.cost=TX.cost[x.k];x.total=x.now+x.cost});
+ const s0=rows[0].total;rows.forEach(x=>x.vs=s0-x.total);
+ return rows;
+}
+const TXN={sole:"Sole trader",part:"Partnership 50/50",trust:"Family trust",co:"Company",bucket:"Trust + bucket company"};
+const STRS=[
+ {k:"sole",col:"#2b8a3e",pk:"Start here",n:"Sole trader",what:"You with an ABN. Business profit is added to your wage and taxed as yours.",tax:"Your rate: 32% on income from $45k to $135k, 39% to $190k, 47% above (Medicare included). Plus the small business offset, up to $1,000.",set:"ABN is free. A business name is optional (small ASIC fee).",run:"About $300 a year extra for the business schedule (my estimate).",best:"Side gigs, Uber, testing an idea, profit under about $50k.",catch:"No asset protection: business debts and claims are yours personally. Insure."},
+ {k:"part",col:"#1971c2",pk:"Two owners",n:"Partnership with your partner",what:"You both own the business and split the profit by agreement, usually 50/50.",tax:"Each pays their own rate on their share. Both get the $1,000 offset.",set:"Partnership agreement ($0–$1,000) and its own ABN and TFN.",run:"About $1,000 a year for the extra return (my estimate).",best:"A business you both genuinely work in, or where one of you earns much less.",catch:"Both of you are liable for all its debts. Income from your personal effort can't be split. With similar wages it saves little."},
+ {k:"co",col:"#9c36b5",pk:"25% now",n:"Company (Pty Ltd)",what:"A separate legal entity. You are director and shareholder.",tax:"25% if turnover is under $50M and no more than 80% of income is passive. You pay the top-up when you take profit out as dividends (franking credits count the 25% already paid).",set:"ASIC registration $636 plus adviser fees. Set-up costs are deductible for a small business.",run:"ASIC annual review $342 plus accounts and return, about $1,500–$3,000.",best:"Profit you will reinvest (a truck, a van, stock). Asset-heavy work. Buying a business.",catch:"Company money is not your money (Division 7A). No 50% CGT discount inside a company. Directors can be personally liable for unpaid PAYG, super and GST."},
+ {k:"trust",col:"#e8590c",pk:"Flexible",n:"Family (discretionary) trust",what:"A trustee runs the business and decides each year who gets the profit: you, your partner, adult children, a company.",tax:"Taxed at each beneficiary's rate. Profit not distributed by 30 June is taxed at 47%.",set:"Deed $1,000–$1,800 (Sleek; corporate trustee option). A company as trustee is safer.",run:"About $1,000–$3,000 a year in accounting (Sleek, Bentleys).",best:"Families with low-income adults, asset protection, and businesses you may sell (the 50% CGT discount flows through).",catch:"Losses stay trapped in the trust. Section 100A if money goes to someone other than the beneficiary. Proposed 30% minimum tax from 1 July 2028."},
+ {k:"bucket",col:"#c92a2a",pk:"$150k+ profit",n:"Trust + bucket company",what:"The trust pays people up to a target, then sends the rest to a company beneficiary.",tax:"The overflow is taxed at the company rate: 25% if the trust earns trading income, 30% if mostly rent and interest. Top-up when the company pays dividends.",set:"Trust plus company, about $3,000–$4,000 (my estimate).",run:"About $3,000–$6,000 a year (my estimate).",best:"Profit above about $150k a year that you don't need to spend.",catch:"The High Court's Bendel decision (June 2026) means unpaid entitlements aren't automatically Div 7A loans, but section 100A still applies. The proposed 2028 rules stop a company using the trust's 30% credit, which would end most of the benefit."}
+];
+const DED=[
+ ["home","Home office: fixed rate","70c for each hour you work from home (latest ATO rate, 2025–26). Covers power, phone, internet and stationery. Claim desk and computer depreciation on top.","10 hours a week for 48 weeks: $336 deduction, about $108 back.","You need a record of every hour worked at home for the whole year: timesheet, diary or roster."],
+ ["home","Home office: actual cost","Business share of power, internet, phone and cleaning, plus depreciation of furniture and equipment.","Often beats the fixed rate if you have a dedicated room and use it a lot.","Needs bills and a 4-week diary showing how much you use each thing."],
+ ["home","Garage or workshop (occupancy)","If part of your home is a place of business (set up as a workshop and used only for the business), claim that floor-area share of rent or mortgage interest, council rates and home insurance.","Garage is 15% of the floor area; $30,000 a year of interest, rates and insurance: $4,500 deduction, about $1,440 back a year.","You lose that share of the main residence CGT exemption for those years. Get a valuation the day it starts: the cost base resets to market value then."],
+ ["home","Garage: the CGT maths","When you sell, the business share of the gain is taxable, with the 50% discount.","10 years of claims: about $14,400 back. If the home rises $300,000 in that time: 15% is $45,000, halved is $22,500, about $8,800 tax at 39%. Still ahead, by less than people think (calc).","The CGT hit applies when the area is a place of business, claimed or not. If it qualifies, claim it."],
+ ["car","Car: cents per km","91c a km for 2026–27 (draft rate; 88c in 2025–26), up to 5,000 business km. No logbook.","5,000 km: $4,550 deduction, about $1,456 back.","Business trips only. Home to your regular workplace doesn't count. Be able to show how you worked out the km."],
+ ["car","Car: logbook","Keep a 12-week logbook (valid 5 years) and claim the business share of fuel, rego, insurance, servicing, interest and depreciation.","A car costing $20,000 a year at 70% business use: $14,000 deduction, about $4,480 back. Rideshare drivers usually do better this way.","The logbook must be typical of the year. The ATO matches rideshare platform data against returns."],
+ ["car","Fuel tax credits (truck over 4.5 t)","A GST-registered business claims back part of the diesel excise for heavy vehicles on public roads: about 20c a litre (ATO table for fuel bought from 3 August 2026).","25,000 litres a year: about $5,000 back.","The rate depends on the date you bought the fuel and changed several times in 2026. Use the ATO calculator."],
+ ["car","Truck driver meals on overnight trips","Claim what you actually spend on meals when away overnight. The ATO sets reasonable amounts (TD 2026/4) with a separate table for truck drivers.","Depends on trips. Within the reasonable amounts you don't need every receipt.","You must have spent it and been away overnight. Claiming the full allowance without spending it is a common ATO adjustment."],
+ ["car","Novated EV lease (through your job)","Electric cars under the luxury car tax threshold are FBT-exempt until 31 March 2027. After that, EVs over $75,000 get only a 25% discount. Existing leases keep the exemption (announced, not yet law).","If $15,000 a year of lease and running costs comes out of pre-tax pay: about $4,800 less tax at 32% (calc).","Your employer has to offer it, and you're locked into a lease with a balloon payment. Plug-in hybrids lost the exemption from 1 April 2025."],
+ ["gear","Instant asset write-off","Small businesses (turnover under $10M) deduct each asset under $20,000 in full in the year it's first used. Made permanent from 1 July 2026.","$15,000 of tools, a trailer and a mower: $15,000 deduction, about $4,800 back this year.","It brings the deduction forward; there's nothing to depreciate later. Sale proceeds are income. $1 spent saves 32c, so don't buy what you don't need."],
+ ["gear","Phone and internet","Business share of the bills, set by a 4-week diary.","$1,800 a year at 50%: $900 deduction, about $288 back.","Already inside the 70c rate if you use that. Don't claim twice."],
+ ["gear","AI tools and software","ChatGPT, Claude, Canva, Xero, Google Workspace and hosting: 100% if used only for the business.","$1,500 a year: about $480 back.","The personal-use share isn't deductible."],
+ ["gear","Set-up costs","Small businesses deduct accountant and lawyer fees for setting up the structure, and government fees such as ASIC company registration, in the year they're paid.","$2,500 of set-up costs: about $800 back.","Doesn't cover buying assets. Must relate to a business you're about to start."],
+ ["gear","Licences and courses","A course that keeps or improves skills for work you already earn from is deductible, for example a DG licence while you drive trucks.","$700 for a course and licence fee: about $224 back.","A course for work you don't do yet (mortgage broking before you're a broker) isn't deductible."],
+ ["gear","Work clothes and safety gear","Hi-vis, steel caps, protective and sun gear, compulsory uniforms.","$500 a year: about $160 back.","Plain clothes aren't deductible, even if you only wear them to work."],
+ ["gear","Income protection insurance","Premiums for cover held outside super.","$1,500 premium: about $480 back, and you're insured.","Not if the cover is inside super. Life and trauma cover aren't deductible."],
+ ["gear","Tax agent fees","The cost of managing your tax is deductible in the year you pay it.","$600: about $192 back.","Keep the invoice."],
+ ["super","Personal super contribution","Concessional cap $32,500 for 2026–27, including your employer's contributions. Pay in from savings, lodge a notice of intent, then claim the deduction.","$10,000: $3,200 less income tax, $1,500 contributions tax, about $1,700 net. About $2,400 at 39%, $3,200 at 47%.","Locked until preservation age (60). Lodge the notice before your return. Above $250k income, Division 293 adds 15%."],
+ ["super","Carry-forward unused cap","Unused caps from the last 5 years can be used if your super balance was under $500,000 on 30 June last year.","Use $40,000 of unused cap in a big-profit year taxed at 47%: about $12,800 less tax (calc).","Unused amounts expire after 5 years. Check your balance in myGov first."],
+ ["super","Prepay before 30 June","Small businesses can deduct up to 12 months of prepaid insurance, subscriptions, rent or interest in the year paid.","$6,000 prepaid: about $1,920 back a year earlier.","One-off timing gain. The service period must end in the next income year."],
+ ["super","Write off bad debts and dead stock","Write off invoices you've given up on, and value stock at the lowest of cost, market or replacement value, before 30 June.","$3,000 written off: about $960 back.","It must be written off in your records before 30 June."],
+ ["offset","Small business income tax offset","16% of the tax on your net small business income, up to $1,000 each. For sole traders, partners and trust beneficiaries. Not companies, and not personal services income.","Up to $1,000 each, so up to $2,000 for a couple who split the profit.","Automatic if the income goes in the business section of your return."],
+ ["offset","Medicare levy surcharge","Families pay 1%–1.5% extra on each income when combined income is over $210,000 and they have no private hospital cover.","Combined $260,000 with no cover: 1.25%, about $3,250 a year.","Extras-only cover doesn't count. Price a basic hospital policy for two against the surcharge."],
+ ["offset","GST registration","Below $75k turnover, register only if your customers are businesses. You claim 1/11 of your costs back, and they claim yours.","A $22,000 ute used fully for the business: $2,000 GST credit.","Rideshare and taxi must register before the first trip at any income. Selling to households, registering adds 10% to your price."],
+ ["offset","Loss carry-back (companies)","Now law: a company can carry a tax loss from 2026–27 onwards back to the 2 previous years and get a refund of tax paid.","Only helps a company that has already paid tax.","Limited by the franking account balance. Revenue losses only."],
+ ["offset","Family wages","Pay family members a market wage for real work.","Little use for you: your partner already earns a similar wage.","Real work at a real rate, with payroll records and super."]
+];
+const DEDA={home:"Home & garage",car:"Car & truck",gear:"Gear & costs",super:"Super & timing",offset:"Offsets & GST"};
+const TRAPS=[
+ {t:"Uber or contracting through a company",w:"If most of the pay is for your personal effort, the personal services income rules attribute the profit back to you. The company becomes a cost with no saving, the $1,000 offset is lost, and some deductions (home rent or interest, paying your partner) are denied. Whether rideshare passes the results test (paid per trip, own car) is arguable, and I found no ATO ruling on it.",s:"Stay a sole trader until profit is high and an asset (a truck, a fleet) earns the money."},
+ {t:"Rideshare GST from the first trip",w:"Rideshare drivers must register for GST before their first trip, whatever they earn. The ATO can backdate registration and charge the GST plus penalties. Platforms report driver income to the ATO twice a year.",s:"Register on day one, charge GST and claim GST credits on the car's business share."},
+ {t:"Using company money for yourself",w:"Money taken from a company that isn't a wage or a dividend (paying the mortgage, the family car) is treated as an unfranked dividend at your full rate (Division 7A).",s:"Pay a dividend, or sign a written loan at the 8.77% benchmark rate for 2026–27 and make the minimum yearly repayments."},
+ {t:"Trust money that goes to someone else",w:"Distributing to a low-income adult child or parent while you keep the money can be caught by section 100A. The trustee is then taxed at 47%.",s:"Beneficiaries must receive the money and use it for themselves."},
+ {t:"Missing the 30 June trust resolution",w:"With no valid resolution by 30 June, income goes to the default beneficiaries or is taxed in the trustee's hands at 47%.",s:"Sign the distribution resolution before 30 June every year."},
+ {t:"Side-hustle losses against your wage",w:"A business loss only reduces wage tax if your income is under $250,000 and you pass one of four tests: $20,000 of business income, profit in 3 of the last 5 years, $500,000 of real property, or $100,000 of other assets. Otherwise the loss is deferred.",s:"Assume early losses won't cut your wage tax in year one."},
+ {t:"Home office with no records",w:"The 70c rate needs a record of every hour worked at home. Estimates get disallowed.",s:"Keep a simple timesheet or calendar entry for every session."},
+ {t:"Garage claims, then selling the house",w:"Claiming a place of business at home means part of the gain is taxable when you sell.",s:"Get a valuation on day one and keep the floor plan and photos."},
+ {t:"The family car as 100% business",w:"Without a logbook the ATO cuts the claim back. A car owned by your company and used privately attracts fringe benefits tax.",s:"Keep a 12-week logbook. Think twice before the company buys the family car."},
+ {t:"Cash jobs off the books",w:"The ATO uses bank, card terminal and platform data, plus industry benchmarks. Businesses far from the benchmark get reviewed.",s:"Bank every dollar. Check your numbers against the ATO benchmark for your industry."},
+ {t:"Director debts become yours",w:"Every director needs a director ID. Unpaid PAYG withholding, super guarantee and GST can become your personal debt through director penalty notices.",s:"Lodge BAS and super reports on time even when you can't pay. Lodging late removes most of your ways out of a director penalty."},
+ {t:"Blowing the super cap",w:"Employer super, salary sacrifice and your own deductible contributions all count towards $32,500. The excess is taxed at your full rate. The deduction fails without an acknowledged notice of intent.",s:"Check the employer amount in myGov before you top up."},
+ {t:"Schemes that sound too good",w:"Part IVA lets the ATO cancel arrangements whose main purpose is a tax benefit. The base penalty is 50% of the tax avoided (25% if your position was reasonably arguable), plus interest.",s:"If a promoter's pitch is about tax rather than the business, walk away."},
+ {t:"Planning on rules that may change",w:"Proposed: a 30% minimum tax on discretionary trusts from 1 July 2028 and a separate minimum tax on capital gains from 1 July 2027. Electric car FBT changes from April 2027. None of the trust measures are law yet.",s:"Don't lock in a 10-year structure without checking the final rules."}
+];
+const STAGES=[
+ {col:"#2b8a3e",pk:"Sole trader",n:"Now: side profit under $50k",steps:["Get an ABN (free) and a separate bank account. Use one receipts app (the ATO app's myDeductions or Xero).","Start a home-hours timesheet and a car logbook on day one.","Buy tools and gear under $20,000 when you need them and write them off.","Register for GST if you do rideshare (you must) or sell to businesses.","At tax time, put spare profit into super and lodge a notice of intent.","Once combined income passes $210,000, price hospital cover against the surcharge."]},
+ {col:"#9c36b5",pk:"Company or trust",n:"Profit $50k–$150k and growing",steps:["Company if you will leave profit in to buy a truck, a van or stock: 25% against your 32–39%.","Family trust with a company as trustee if you want flexibility and asset protection.","Pay yourselves only what you need. Run payroll properly if you take wages: PAYG and super.","Put anything you take out of the company on a Div 7A loan agreement, or pay a dividend.","Budget $2,000–$3,000 a year for accounting, and check the saving beats it."]},
+ {col:"#c92a2a",pk:"Trust + company",n:"$150k+ profit, or buying a business",steps:["Trust with a corporate trustee owns the business; a separate entity holds big assets, to ring-fence risk.","A bucket company for the overflow, until the 2028 rules are settled.","Stay eligible for small business CGT concessions ($2M turnover or $6M net assets) so a sale can be largely tax-free: 15-year exemption, 50% active asset reduction, $500,000 retirement exemption.","Use the carry-forward super cap in the year you sell.","Pay for a good accountant. At this size, advice pays for itself."]}
+];
+const TAXSRC=[
+ ["ATO: individual tax rates and cuts","https://ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer"],
+ ["Budget: tax cuts and LITO explainer","https://budget.gov.au/content/factsheets/download/tax-explainers-new-tax-cuts-workers.pdf"],
+ ["ATO: Medicare levy low-income reduction","https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"],
+ ["ATO: Medicare levy surcharge thresholds","https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income,-thresholds-and-rates"],
+ ["ATO: company tax rates","https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes"],
+ ["ATO: base rate entity status","https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/tips-to-get-your-base-rate-entity-status-correct"],
+ ["ASIC: company annual review","https://asic.gov.au/for-business-and-companies/companies/company-annual-review/"],
+ ["ASIC fees 2026–27 summary","https://ausbusinessregister.com.au/asic-fees-australia/"],
+ ["Sleek: family trust set-up costs","https://sleek.com/au/resources/how-to-set-up-a-family-trust-in-australia/"],
+ ["Bentleys: is a family trust worth it","https://www.bentleys.com.au/insights/is-it-worth-setting-up-a-family-trust-in-australia-how-to-do-it-and-the-pros-and-cons/"],
+ ["ATO: small business income tax offset","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-income-tax-offset"],
+ ["ATO: do the PSI rules apply","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply"],
+ ["ATO: PSI results test","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/results-test"],
+ ["ATO: income that is not PSI (truck and backhoe example)","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/income-that-is-not-psi"],
+ ["ATO: anti-avoidance and PSI","https://ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/what-to-do-if-the-psi-rules-don-t-apply/general-anti-avoidance-rules-and-psi"],
+ ["ATO: ride-sourcing GST registration","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/ride-sourcing/registrations"],
+ ["Uber: tax for drivers in Australia","https://www.uber.com/en-AU/drive/resources/tax-au"],
+ ["ATO: working from home fixed rate","https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/fixed-rate-method"],
+ ["ATO: occupancy expenses","https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/occupancy-expenses"],
+ ["ATO: home-based business and CGT","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-business-and-cgt-implications"],
+ ["ATO: using your home for business (market value rule)","https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/your-main-residence-home/using-your-home-for-rental-or-business"],
+ ["CPA Australia: 91c per km for 2026–27","https://www.cpaaustralia.com.au/taxnews/4-june-2026"],
+ ["ATO: cents per km method","https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method"],
+ ["ATO: fuel tax credit rates 2026–27","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/fuel-schemes/fuel-tax-credits-business/rates-business/from-1-july-2026-to-30-june-2027"],
+ ["ATO: travel allowance record-keeping exceptions","https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/cars-transport-and-travel/overnight-travel-expenses-and-allowances/travel-allowances-for-overnight-travel/record-keeping-exceptions-for-travel-allowance-expenses"],
+ ["ATO: electric car FBT exemption","https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/types-of-fringe-benefits/fbt-on-cars-other-vehicles-parking-and-tolls/electric-cars-exemption"],
+ ["PwC: phased EV FBT changes","https://www.pwc.com.au/tax/tax-alerts/government-announces-phased-changes-to-the-FBT-electric-car-exemption.html"],
+ ["ATO: $20,000 instant asset write-off here to stay","https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/20000-instant-asset-writeoff-iawo-here-to-stay"],
+ ["ATO: start-up expenses immediately deductible","https://www.ato.gov.au/forms-and-instructions/depreciating-assets-guide-2026/certain-start-up-expenses-immediately-deductible"],
+ ["ATO: prepaid expenses for small business","https://www.ato.gov.au/forms-and-instructions/deductions-for-prepaid-expenses-2026/small-business-entities"],
+ ["ATO: concessional contributions cap","https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"],
+ ["ATO: loss carry-back now law","https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/tax-loss-carry-back-law-now-passed"],
+ ["ATO: non-commercial losses","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/offset-or-defer-the-loss-individuals-or-sole-traders"],
+ ["ATO: non-commercial losses four tests","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/four-tests"],
+ ["ATO: Division 7A benchmark rate","https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate"],
+ ["ATO: Bendel decision impact statement","https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/bendel-case-decision-impact-statement"],
+ ["RSM: High Court on UPEs (Bendel)","https://www.rsm.global/australia/insights/high-court-upes-not-division-7a-loans-bendel"],
+ ["ATO: section 100A reimbursement agreements","https://www.ato.gov.au/businesses-and-organisations/trusts/in-detail/trust-reimbursement-agreements/trust-taxation-reimbursement-agreement"],
+ ["ATO: proposed minimum tax on discretionary trusts","https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts"],
+ ["PwC: 30% minimum tax on discretionary trusts","https://www.pwc.com.au/tax/tax-alerts/2026-27-federal-budget-treasury-consults-on-30percent-minimum-tax-on-discretionary-trusts.html"],
+ ["ATO: small business CGT net asset test","https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/maximum-net-asset-value-test"],
+ ["RSM: ATO focus on income splitting","https://www.rsm.global/australia/insights/atos-new-focus-income-splitting-are-you-risk"]
+];
+const dol=n=>{const a=Math.round(Math.abs(n));return(n<-0.5?"−":"")+"$"+a.toLocaleString("en-AU")};
+const kd=n=>{const a=Math.abs(n);return(n<-0.5?"−":"")+"$"+(a>=1e5?Math.round(a/1000):(a/1000).toFixed(1))+"k"};
+const sv=n=>n>=0.5?`<span class="up">saves ${dol(n)}</span>`:n<=-0.5?`<span class="dn">costs ${dol(-n)} more</span>`:"same";
+const svk=n=>n>=0.5?`<span class="up">saves ${kd(n)}</span>`:n<=-0.5?`<span class="dn">costs ${kd(-n)} more</span>`:"same";
+function renderTaxLevels(w2){
+ const L=[20000,50000,100000,150000,200000,300000,500000],K=["sole","part","trust","co","bucket"];
+ $("#taxLv tbody").innerHTML=L.map(P=>{const rows=taxCalc({w1:90000,w2,P,r:.5,psi:false,cover:true,bRate:.25});const best=rows.reduce((a,b)=>b.total<a.total-0.5?b:a);
+  return `<tr><td class="num"><b>${money(P)}</b></td>${K.map(k=>{const x=rows.find(y=>y.k===k);return `<td class="num${x===best?" best":""}"><b>${kd(x.total)}</b>${k==="sole"?"":`<small>${svk(x.vs)}${x.later>=50?` · ${kd(x.later)} later`:""}</small>`}</td>`}).join("")}</tr>`}).join("");
+}
+function renderTax(){
+ $("#strs").innerHTML=STRS.map(s=>`<article class="plan" style="border-top-color:${s.col}"><div class="pk" style="background:${s.col}">${esc(s.pk)}</div><h3>${esc(s.n)}</h3><p>${esc(s.what)}</p><dl class="sdl"><dt>Tax</dt><dd>${esc(s.tax)}</dd><dt>Set up</dt><dd>${esc(s.set)}</dd><dt>Running cost</dt><dd>${esc(s.run)}</dd><dt>Best for</dt><dd>${esc(s.best)}</dd></dl><p class="catch"><b>The catch:</b> ${esc(s.catch)}</p></article>`).join("");
+ const ded=a=>{$("#dedTbl tbody").innerHTML=DED.filter(d=>a==="all"||d[0]===a).map(d=>`<tr><td>${esc(DEDA[d[0]])}</td><td><b>${esc(d[1])}</b></td><td>${esc(d[2])}</td><td>${esc(d[3])}</td><td>${esc(d[4])}</td></tr>`).join("")};
+ ded("all");
+ $("#dedSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#dedSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));ded(b.dataset.v)});
+ $("#traps").innerHTML=TRAPS.map((t,i)=>`<article class="trap"><div class="tn">${i+1}</div><h3>${esc(t.t)}</h3><p>${esc(t.w)}</p><p class="safe"><b>Stay safe:</b> ${esc(t.s)}</p></article>`).join("");
+ $("#stages").innerHTML=STAGES.map(s=>`<article class="plan" style="border-top-color:${s.col}"><div class="pk" style="background:${s.col}">${esc(s.pk)}</div><h3>${esc(s.n)}</h3><ol>${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></article>`).join("");
+ $("#taxSrc").innerHTML=TAXSRC.map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join("");
+ $("#tLv").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#tLv").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTaxLevels(+b.dataset.v)});
+ renderTaxLevels(100000);
+ const num=id=>{const v=+$(id).value;return isFinite(v)&&v>0?Math.min(v,5e6):0};
+ const run=()=>{
+  const o={w1:num("#tw1"),w2:num("#tw2"),P:num("#tP"),r:+$("#tR").value/100,psi:$("#tPsi").checked,cover:$("#tCover").checked,bRate:+$("#tB").value};
+  $("#tRv").textContent=$("#tR").value+"%";
+  const rows=taxCalc(o),best=rows.reduce((a,b)=>b.total<a.total-0.5?b:a),real=rows.reduce((a,b)=>b.vs-b.later>a.vs-a.later+0.5?b:a);
+  $("#taxOut tbody").innerHTML=rows.map(x=>`<tr${x===best?' class="best"':""}><td><b>${TXN[x.k]}</b>${x===best?' <span class="v Go">Cheapest now</span>':""}</td><td class="num">${dol(x.now)}</td><td class="num">${dol(x.cost)}</td><td class="num"><b>${dol(x.total)}</b></td><td class="num">${x.k==="sole"?"–":sv(x.vs)}</td><td class="num">${x.later>=50?dol(x.later):x.later<=-50?"refund "+dol(-x.later):"–"}</td><td class="num">${x.k==="sole"?"–":sv(x.vs-x.later)}</td></tr>`).join("");
+  let v;
+  if(!o.P)v="Enter a profit to compare.";
+  else if(o.psi)v="With personal-effort income, the PSI rules tax the profit as yours whatever the structure. Every structure just adds running costs, so stay a sole trader.";
+  else if(best.k==="sole")v=`At ${dol(o.P)} profit, sole trader is cheapest. A structure costs more to run than it saves.`;
+  else{v=`${TXN[best.k]} is cheapest this year: ${dol(best.vs)} less than sole trader.`;
+   if(best.later>0.5)v+=` But ${dol(best.later)} of that tax is only delayed until you take the profit out, unless you do it in a lower-income year.`;
+   if(real.k==="sole")v+=" If you take every dollar out at today's wages, sole trader comes out ahead.";else if(real!==best)v+=` If you take every dollar out at today's wages, ${TXN[real.k]} is best, saving ${dol(real.vs-real.later)} a year.`}
+  $("#taxV").textContent=v;
+ };
+ $("#taxForm").addEventListener("input",run);$("#taxForm").addEventListener("submit",e=>e.preventDefault());run();
+}
+const TABS=["all","ess","gig","mix","usd","lic","opp","tax"];
 function showTab(t,focus){
  TABS.forEach(x=>{const on=x===t;$("#t-"+x).setAttribute("aria-selected",on);$("#t-"+x).tabIndex=on?0:-1;$("#p-"+x).hidden=!on});
  if(focus)$("#t-"+t).focus();
@@ -1446,9 +1700,9 @@ $(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");i
 $(".tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(document.activeElement.id.slice(2));if(i<0)return;let j=null;const L=TABS.length;if(e.key==="ArrowRight")j=(i+1)%L;if(e.key==="ArrowLeft")j=(i+L-1)%L;if(e.key==="Home")j=0;if(e.key==="End")j=L-1;if(j!==null){e.preventDefault();showTab(TABS[j],1)}});
 document.querySelectorAll(".jump a").forEach(a=>a.addEventListener("click",()=>{if($("#p-all").hidden)showTab("all")}));
 
-hero();renderRows();renderTable();renderMult();renderEss();renderGig();renderMix();renderUsd();renderLic();renderOpp();
-{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp)$/);if(m)showTab(m[1]);}
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp)$/);if(m)showTab(m[1]);});
+hero();renderRows();renderTable();renderMult();renderEss();renderGig();renderMix();renderUsd();renderLic();renderOpp();renderTax();
+{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp|tax)$/);if(m)showTab(m[1]);}
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp|tax)$/);if(m)showTab(m[1]);});
 }
 </script>
 </body>

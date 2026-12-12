@@ -360,6 +360,100 @@ USD converted at US$1 = A$1.51 (AUD ≈ US$0.66, early December 2026: CommBank, 
 | Temporary fencing hire | $7–$12/m/week short hire; 50 m long hire $1,000–$1,200/yr; extras (waiver 10%, cleaning 5–10%, $70 lost panel) | $20k–$60k est. | No data | Maybe |
 | Street sweeper (wet hire) | $181–$204 + GST/hr wet; $148–$164 dry (iseekplant); council street cleaners $39–$45/hr | $100k–$250k est. | Calc ceiling: 20 billed hrs/wk ≈ $182k revenue | Later |
 
+## 11. Tax saving: structures, deductions and traps (round 6, December 2026)
+
+General information using 2026–27 rules, not personal tax advice. Have a registered tax agent confirm your setup before you sign anything.
+
+**Your situation as given:** you on a full-time wage, your partner on a similar or higher wage, and a side business. I used $90k for you and $100k for your partner as defaults.
+
+### 11a. The rates the numbers use
+
+| Item | 2026–27 figure | Status |
+|---|---|---|
+| Individual rates | Nil to $18,200; 15% to $45,000 (cut from 16%); 30% to $135,000; 37% to $190,000; 45% above | Law (ATO) |
+| Medicare levy | 2%, with a low-income reduction (published thresholds $28,011 / $35,013) | Thresholds announced in the May 2026 Budget, not yet law |
+| Low income tax offset | $700 up to $37,500, phasing out by $66,667 | Unchanged |
+| Company tax | 25% for a base rate entity (turnover under $50M, no more than 80% passive income); otherwise 30% | Law |
+| Small business income tax offset | 16% of the tax on net small business income, up to $1,000 a person. Not for companies or for personal services income | Law |
+| Medicare levy surcharge (families) | Over $210,000 combined with no private hospital cover: 1%; $246,000+: 1.25%; $328,000+: 1.5% | Law |
+| ASIC company fees | Registration $636; annual review $342 | Current |
+| Division 7A benchmark rate | 8.77% | Current |
+| Super concessional cap | $32,500; carry-forward of 5 years' unused cap if your balance is under $500,000 | Law |
+| Instant asset write-off | $20,000 per asset, made permanent from 1 July 2026 (turnover under $10M) | Law |
+| Car cents per km | 91c (draft determination; 88c in 2025–26), up to 5,000 km | Draft |
+| Working from home fixed rate | 70c an hour (latest published rate, 2025–26) | Current |
+
+### 11b. Structures compared (my calculations)
+
+Extra tax on the side profit plus running costs for the year. "Later" is the tax still owed when profit kept in the company is paid out at today's wages. Half the profit is kept in the company columns. Running costs are my estimates: sole trader $300, partnership $1,000, trust $2,000, company $2,500, trust plus bucket company $4,500.
+
+Partner wage $100k (your situation):
+
+| Profit | Sole trader | Partnership 50/50 | Family trust | Company (half kept in) | Trust + bucket (half kept in) |
+|---|---|---|---|---|---|
+| $20k | $6.0k | $6.7k (costs $0.7k more) | $7.7k (costs $1.7k more) | $8.2k (costs $2.2k more; $0.7k later) | $9.9k (costs $3.8k more; $0.7k later) |
+| $50k | $15.7k | $15.2k (saves $0.4k) | $16.2k (costs $0.6k more) | $16.8k (costs $1.1k more; $1.8k later) | $17.9k (costs $2.2k more; $1.9k later) |
+| $100k | $35.1k | $32.4k (saves $2.8k) | $33.4k (saves $1.8k) | $31.0k (saves $4.2k; $4.9k later) | $31.2k (saves $3.9k; $4.8k later) |
+| $150k | $58.6k | $51.9k (saves $6.8k) | $52.9k (saves $5.8k) | $45.4k (saves $13.2k; $10.0k later) | $45.3k (saves $13.4k; $10.2k later) |
+| $200k | $82.2k | $72.2k (saves $9.9k) | $73.2k (saves $8.9k) | $60.9k (saves $21.3k; $14.8k later) | $60.9k (saves $21.3k; $15.2k later) |
+| $300k | $129k | $119k (saves $9.9k) | $120k (saves $8.9k) | $92.9k (saves $36.3k; $29.8k later) | $92.9k (saves $36.3k; $29.8k later) |
+| $500k | $223k | $213k (saves $9.9k) | $214k (saves $8.9k) | $162k (saves $61.5k; $55.0k later) | $162k (saves $61.5k; $55.0k later) |
+
+For comparison, partner wage $20k (this shows when splitting really pays):
+
+| Profit | Sole trader | Partnership 50/50 | Family trust | Company (half kept in) | Trust + bucket (half kept in) |
+|---|---|---|---|---|---|
+| $20k | $6.0k | $5.0k (saves $1.0k) | $5.2k (saves $0.8k) | $6.9k (costs $0.9k more) | $8.2k (costs $2.2k more; $0.3k later) |
+| $50k | $15.7k | $12.4k (saves $3.3k) | $13.4k (saves $2.3k) | $14.6k (saves $1.0k; $0.5k later) | $15.0k (saves $0.7k; $1.8k later) |
+| $100k | $35.1k | $28.3k (saves $6.9k) | $28.9k (saves $6.2k) | $27.6k (saves $7.6k; $4.2k later) | $28.4k (saves $6.8k; $3.8k later) |
+| $150k | $58.6k | $46.0k (saves $12.6k) | $44.9k (saves $13.7k) | $42.0k (saves $16.6k; $7.5k later) | $42.1k (saves $16.5k; $7.1k later) |
+| $200k | $82.2k | $63.8k (saves $18.4k) | $63.7k (saves $18.4k) | $56.8k (saves $25.4k; $10.5k later) | $56.4k (saves $25.7k; $9.8k later) |
+
+**What the numbers say:**
+- Under about $50k profit, sole trader wins. Running costs eat any structure's saving.
+- With two similar wages, splitting saves little. Most of the partnership gain at $50k–$100k comes from the second $1,000 small business offset, plus keeping more of the profit below $135,000, where the rate jumps to 37%.
+- A company's headline saving is mostly deferral. At $200k profit with half kept in, it saves $21.3k this year, but $14.8k of that is owed when you take the money out. The real gain is about $6.5k a year, unless you take it out in a low-income year.
+- With a low-income partner the picture changes completely: splitting alone saves $6.9k at $100k profit.
+
+### 11c. Uber, rideshare and owner-drivers
+
+- **Personal services income (PSI):** income mainly for your personal effort is attributed back to you unless you pass the results test (paid for a result, own tools, fix defects) or the other personal services business tests. More than 80% from one client (Uber) leaves only the results test. I found no ATO ruling on rideshare, so whether drivers pass is arguable. Even if they do, part-time rideshare profit is too small to cover company costs. ([ATO PSI](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply), [results test](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/results-test))
+- **Rideshare GST:** you must register before your first trip, whatever you earn. Platforms report driver income to the ATO. ([ATO](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/ride-sourcing/registrations), [Uber](https://www.uber.com/en-AU/drive/resources/tax-au))
+- **Truck owner-drivers:** income generated mainly by an asset is not PSI. The ATO's example is a family company whose truck and backhoe produce the income. If your truck earns the money, a company can work. ([ATO](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/income-that-is-not-psi))
+- **Fuel tax credits:** about 20.2c a litre for heavy vehicles on public roads (ATO table for fuel bought from 3 August 2026). Rates changed several times in 2026, so check the date you bought the fuel. ([ATO](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/fuel-schemes/fuel-tax-credits-business/rates-business/from-1-july-2026-to-30-june-2027))
+
+### 11d. Home, office and garage
+
+- **Fixed rate:** 70c an hour covers power, phone, internet and stationery. You need a record of every hour.
+- **Occupancy (rent or interest, rates, insurance):** only for an area with the character of a place of business, such as a garage set up and used only as a workshop. Claim the floor-area share.
+- **The CGT trade-off:** that share loses the main residence exemption for those years. The impact applies even if you don't claim the interest. If business use starts after you bought the home, the cost base resets to market value at that date, so get a valuation. ([ATO occupancy](https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/occupancy-expenses), [ATO home business CGT](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-business-and-cgt-implications), [ATO market value rule](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/your-main-residence-home/using-your-home-for-rental-or-business))
+- **Worked example (calc):** a garage at 15% of the floor area, with $30,000 a year of interest, rates and insurance, gives a $4,500 deduction and about $1,440 back a year: $14,400 over 10 years. If the home rises $300,000 in that time, 15% is $45,000; with the 50% discount, $22,500 is taxable, about $8,800 at 39%. You stay ahead, but by less than people assume.
+
+### 11e. Other wins (full table with examples in the portal)
+
+- Super top-up of $10k at 32%: about $1,700 net saving. Carry-forward cap in a big year.
+- Hospital cover against the surcharge once combined income passes $210,000.
+- Novated EV lease through your job: FBT-exempt until 31 March 2027; EVs over $75,000 get only a 25% discount after that (announced, not law).
+- $20,000 instant asset write-off.
+- Prepaying up to 12 months before 30 June.
+- Set-up costs for a structure are immediately deductible for a small business.
+- Cents per km or a logbook, phone and internet, AI and software subscriptions.
+- Courses for your current work, safety gear, income protection premiums, tax agent fees.
+- Small business CGT concessions when you sell ($2M turnover or $6M net assets; 15-year exemption; $500,000 retirement exemption).
+- Company loss carry-back, now law.
+
+### 11f. Traps and changes coming
+
+- **Division 7A:** company money used personally is an unfranked dividend unless it's on a loan at 8.77% with minimum repayments.
+- **Bendel:** the High Court ruled in June 2026 (5:2) that a bucket company's unpaid trust entitlement isn't automatically a Div 7A loan. Section 100A still applies. ([ATO decision impact statement](https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/bendel-case-decision-impact-statement), [RSM](https://www.rsm.global/australia/insights/high-court-upes-not-division-7a-loans-bendel))
+- **Section 100A:** distributions to someone who doesn't benefit are taxed to the trustee at 47%.
+- **Missed 30 June trust resolutions.**
+- **Non-commercial losses:** a side-business loss reduces wage tax only if your income is under $250k and you pass one of four tests.
+- **Director penalty notices and director IDs.**
+- **Excess super contributions.**
+- **Part IVA schemes.**
+- **Proposed 30% minimum tax on discretionary trusts from 1 July 2028:** a corporate beneficiary can't use the credit, which would end most bucket-company benefits. It's not law; Treasury consultation closed on 31 July 2026. ([ATO](https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts), [PwC](https://www.pwc.com.au/tax/tax-alerts/2026-27-federal-budget-treasury-consults-on-30percent-minimum-tax-on-discretionary-trusts.html))
+
 ---
 
 ## Gaps and limits
@@ -369,6 +463,7 @@ USD converted at US$1 = A$1.51 (AUD ≈ US$0.66, early December 2026: CommBank, 
 - Round 4 gaps: no Melbourne weekly portable-toilet rate, no 2026 security award rate, no Victorian septic price, no shredding-facility gate fees, and casual weekend penalty maths for truck drivers needs checking against the award.
 - Round 3 gaps: no private pilot-vehicle rates, no per-load pool-fill prices, no storage-yard lease costs, no compliance-consultant fees and no Australian used-pallet prices.
 - Round 5 gaps: Agent Reach's Reddit search was down this round (the channel reported "upstream broken" and paused), so new Reddit evidence is limited to earlier rounds and search extracts. Not found: course prices for DG, celebrancy and pool inspection; tow-truck and asbestos job pay; battery lead commissions; Support at Home subcontract rates; temporary-fence panel and sweeper truck prices; an Australian resale price for offshore assistants. PayScale figures are modelled estimates.
+- Round 6 (tax) gaps: Agent Reach's Reddit search returned one thread (r/AusLegal: an employee starting weekend rideshare; the advice given was get an ABN and see an accountant) and then went down again ("upstream broken"), so no community evidence on structures. Not found: an ATO ruling on rideshare and PSI, the 2026–27 working from home rate, truck driver meal amounts from TD 2026/4, and confirmed 2026–27 Medicare low-income thresholds. Running costs for structures are my estimates where not sourced. The calculator ignores HELP debt, other beneficiaries, capital gains and the proposed 2028 trust rules.
 - I found no published list of the 17 VIC accredited providers' revenues, and no public statement on whether DTP accepts new providers.
 
 ## Sources
@@ -573,3 +668,51 @@ USD converted at US$1 = A$1.51 (AUD ≈ US$0.66, early December 2026: CommBank, 
 - iseekplant street sweeper Melbourne 2026 — https://www.iseekplant.com.au/blog/street-sweeper-hire-melbourne-2026-rates-guide
 - iseekplant road sweeper rates — https://www.iseekplant.com.au/blog/street-sweeper-hire-rates-guide
 - Randstad street cleaner Sunshine — https://www.randstad.com/jobs/street-cleanerlabourer_sunshine_46679371
+
+### Round 6 sources (tax)
+- ATO individual tax rates and cuts — https://ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer
+- Budget tax cuts and LITO explainer — https://budget.gov.au/content/factsheets/download/tax-explainers-new-tax-cuts-workers.pdf
+- ATO Medicare levy low-income reduction — https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- ATO Medicare levy surcharge thresholds — https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income,-thresholds-and-rates
+- Finder MLS 2026–27 — https://www.finder.com.au/news/new-mls-threshold-26-27
+- ATO company tax rates — https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes
+- ATO base rate entity tips — https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/tips-to-get-your-base-rate-entity-status-correct
+- ASIC company annual review — https://asic.gov.au/for-business-and-companies/companies/company-annual-review/
+- ASIC fees summary — https://ausbusinessregister.com.au/asic-fees-australia/
+- ATO Division 7A benchmark rate — https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
+- ATO small business income tax offset — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-income-tax-offset
+- ATO PSI rules — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply
+- ATO PSI results test — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/results-test
+- ATO income that is not PSI — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/income-that-is-not-psi
+- ATO anti-avoidance and PSI — https://ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/what-to-do-if-the-psi-rules-don-t-apply/general-anti-avoidance-rules-and-psi
+- RSM ATO focus on income splitting — https://www.rsm.global/australia/insights/atos-new-focus-income-splitting-are-you-risk
+- ATO ride-sourcing registration — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/ride-sourcing/registrations
+- Uber tax for drivers — https://www.uber.com/en-AU/drive/resources/tax-au
+- Reddit r/AusLegal weekend rideshare thread — https://www.reddit.com/r/AusLegal/comments/1dzqvsk/full_time_salaried_employee_wants_to_do_ride/
+- ATO working from home fixed rate — https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/fixed-rate-method
+- ATO occupancy expenses — https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/occupancy-expenses
+- ATO home-based business and CGT — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-business-and-cgt-implications
+- ATO using your home for rental or business — https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/your-main-residence-home/using-your-home-for-rental-or-business
+- CPA Australia tax news 4 June 2026 (91c/km) — https://www.cpaaustralia.com.au/taxnews/4-june-2026
+- ATO cents per km — https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method
+- ATO fuel tax credit rates 2026–27 — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/fuel-schemes/fuel-tax-credits-business/rates-business/from-1-july-2026-to-30-june-2027
+- ATO travel allowance record-keeping exceptions — https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/cars-transport-and-travel/overnight-travel-expenses-and-allowances/travel-allowances-for-overnight-travel/record-keeping-exceptions-for-travel-allowance-expenses
+- ATO electric cars FBT exemption — https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/types-of-fringe-benefits/fbt-on-cars-other-vehicles-parking-and-tolls/electric-cars-exemption
+- PwC EV FBT changes — https://www.pwc.com.au/tax/tax-alerts/government-announces-phased-changes-to-the-FBT-electric-car-exemption.html
+- NRMA EV tax breaks to shrink — https://www.mynrma.com.au/open-road/news/2026/ev-tax-breaks-to-shrink
+- ATO $20,000 instant asset write-off — https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/20000-instant-asset-writeoff-iawo-here-to-stay
+- business.gov.au Budget 2026–27 — https://business.gov.au/news/budget-2026-27
+- ATO start-up expenses — https://www.ato.gov.au/forms-and-instructions/depreciating-assets-guide-2026/certain-start-up-expenses-immediately-deductible
+- ATO prepaid expenses (small business) — https://www.ato.gov.au/forms-and-instructions/deductions-for-prepaid-expenses-2026/small-business-entities
+- ATO concessional contributions cap — https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+- ATO loss carry-back now law — https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/tax-loss-carry-back-law-now-passed
+- ATO non-commercial losses — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/offset-or-defer-the-loss-individuals-or-sole-traders
+- ATO non-commercial losses four tests — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/non-commercial-losses/four-tests
+- ATO section 100A — https://www.ato.gov.au/businesses-and-organisations/trusts/in-detail/trust-reimbursement-agreements/trust-taxation-reimbursement-agreement
+- ATO Bendel decision impact statement — https://www.ato.gov.au/businesses-and-organisations/business-bulletins-newsroom/bendel-case-decision-impact-statement
+- RSM High Court on UPEs — https://www.rsm.global/australia/insights/high-court-upes-not-division-7a-loans-bendel
+- ATO proposed minimum tax on discretionary trusts — https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
+- PwC 30% minimum tax on discretionary trusts — https://www.pwc.com.au/tax/tax-alerts/2026-27-federal-budget-treasury-consults-on-30percent-minimum-tax-on-discretionary-trusts.html
+- Sleek family trust costs — https://sleek.com/au/resources/how-to-set-up-a-family-trust-in-australia/
+- Bentleys family trust — https://www.bentleys.com.au/insights/is-it-worth-setting-up-a-family-trust-in-australia-how-to-do-it-and-the-pros-and-cons/
+- ATO small business CGT net asset test — https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/concessions-offsets-and-rebates/small-business-cgt-concessions/small-business-cgt-concessions-eligibility-conditions/maximum-net-asset-value-test
