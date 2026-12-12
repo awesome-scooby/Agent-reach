@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Melbourne business picks</title>
-<meta name="claude:search" content="A dark, streaming-service-style browser of about 50 small business ideas for Melbourne, each a card in rows by category. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
+<meta name="claude:search" content="A dark, streaming-service-style browser of about 60 small business ideas for Melbourne, each a card in rows by category, with tabs for essential and boring services, side gigs with demand, and three plans to run beside a full-time job. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,7 @@ nav .links a:hover{color:#fff}
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(78vh,620px);padding-block:40px;background:radial-gradient(120% 90% at 80% 40%,#3a0d10 0,#0e0e10 62%);overflow:hidden}
 .hero .art svg{width:100%;height:auto;max-height:440px;display:block}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-bottom:14px}
-.tag b{background:var(--red);color:#fff;font-family:Archivo;font-weight:800;font-size:12px;padding:3px 7px;border-radius:3px}
+.tag b{white-space:nowrap;background:var(--red);color:#fff;font-family:Archivo;font-weight:800;font-size:12px;padding:3px 7px;border-radius:3px}
 .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;letter-spacing:-1px}
 .hero p.hook{font-size:clamp(17px,1.6vw,20px);color:#ddd;max-width:46ch;margin:16px 0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
@@ -107,6 +107,32 @@ dialog::backdrop{background:#000b}
 .mbody li{margin-bottom:6px;font-size:15px}
 .pro li::marker{color:var(--go)}.con li::marker{color:var(--avoid)}
 .src a{color:#9ec5fe;font-size:14px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:none;color:var(--mut);padding:0 12px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;border-radius:0}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--red)}
+.jump{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}.jump a{color:var(--mut)}
+.thero{padding-block:40px 8px;background:radial-gradient(100% 120% at 85% 0,#3a0d10 0,#0e0e10 60%)}
+.thero h1{font-size:clamp(30px,4.6vw,52px);font-weight:900;letter-spacing:-1px;max-width:22ch}
+.thero p{color:#ddd;max-width:70ch;font-size:17px;margin:14px 0 18px}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;margin-top:12px}
+.fit{font:700 12px Inter;padding:2px 8px;border-radius:3px;color:#000;white-space:nowrap}
+.fit.f3{background:var(--go)}.fit.f2{background:#8ce99a}.fit.f1{background:var(--fill)}.fit.f0{background:var(--avoid)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding-block:20px 10px}
+.plan{background:var(--s1);border-radius:10px;padding:20px;border-top:5px solid}
+.plan .pk{display:inline-block;font:900 12px Archivo;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+.plan h3{font-size:24px;font-weight:900}
+.plan .tgt{font:800 22px Archivo;margin:6px 0 2px}
+.plan p{font-size:15px;color:#ddd}
+.plan .catch{background:#2a1416;border-left:3px solid var(--red);padding:8px 12px;border-radius:4px}
+.plan h4{font:800 15px Archivo;margin:14px 0 6px}
+.plan ol{margin:0;padding-left:20px;font-size:14px;color:#ddd}.plan li{margin-bottom:5px}
+.sched{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;margin:14px 0;font-size:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.sched .d{font-weight:600;white-space:nowrap}.sched .d small{display:block;color:var(--mut);font-weight:400}
+.sched .amt{font:700 14px Archivo;text-align:right;white-space:nowrap}
+.lnk{background:none;border:0;padding:0;text-align:left;color:#9ec5fe;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.logo{font-size:20px}.tabs .lg{display:none}nav{gap:8px}.tabs button{font-size:14px;padding:0 9px}.sched{grid-template-columns:minmax(0,1fr) auto}.sched .d{grid-column:1/-1}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;max-width:420px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 56px}.mrow .b{grid-column:1/-1;grid-row:2}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.track{scroll-behavior:auto}}
@@ -114,8 +140,9 @@ dialog::backdrop{background:#000b}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="pad"><span class="logo">BIZFLIX</span><div class="links"><a href="#rows">Browse</a><a href="#compare">Compare all</a><a href="#smart">Smart moves</a><a href="#multiples">Buy-in prices</a><a href="#friends">Your friends' numbers</a><a href="#method">How I scored</a></div></nav>
+<nav class="pad"><span class="logo">BIZFLIX</span><div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">All<span class="lg"> businesses</span></button><button role="tab" id="t-ess" aria-controls="p-ess" aria-selected="false" tabindex="-1">Essential<span class="lg"> &amp; boring</span></button><button role="tab" id="t-gig" aria-controls="p-gig" aria-selected="false" tabindex="-1">Side gigs</button><button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Job + side<span class="lg"> mix</span></button></div></nav>
 
+<div id="p-all" role="tabpanel" aria-labelledby="t-all">
 <header class="hero pad" id="hero">
   <div>
     <div class="tag"><b>TOP PICK</b><span id="hRank">No. 1 for you</span></div>
@@ -124,6 +151,7 @@ dialog::backdrop{background:#000b}
     <div class="chips" id="hChips"></div>
     <div class="btns"><button class="btn w" id="hMore">More info</button><button class="btn g" id="hNext">Next pick</button></div>
     <p class="note" style="margin-top:16px">Built for you: $20k–$100k to invest, a truck licence, sales and marketing skills, and AI tools. Melbourne. Researched December 2026.</p>
+    <div class="jump" aria-label="Jump to"><a href="#rows">Browse</a><a href="#compare">Compare all</a><a href="#smart">Smart moves</a><a href="#multiples">Buy-in prices</a><a href="#friends">Your friends' numbers</a><a href="#method">How I scored</a></div>
   </div>
   <div class="art" id="hArt" aria-hidden="true"></div>
 </header>
@@ -174,6 +202,62 @@ dialog::backdrop{background:#000b}
     <div class="fcard"><div class="claim">“Chinese products”</div><h3>Import and sell</h3><p>Could be a loss or seven figures. The typical Australian Amazon seller does about $50k in sales a year. Ask for gross margin and ad spend, not revenue.</p></div>
   </div>
 </section>
+
+</div>
+
+<div id="p-ess" role="tabpanel" aria-labelledby="t-ess" hidden>
+<header class="thero pad">
+  <div class="tag"><b>ESSENTIAL &amp; BORING</b><span>Paid for in good times and bad</span></div>
+  <h1>Services every home and business has to buy</h1>
+  <p>Pest control, cleaning, waste, testing, repairs. Nobody brags about these businesses, which is why fewer people compete for them. Click any card for the numbers, the case against, and sources.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <h2>My blunt advice</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Start here</div><h3>Exterior services round</h3><p>Windows, gutters, driveways, solar panels. Under $10k to start, weekend-friendly, and every customer can be booked again in 6–12 months. Best fit for your marketing skills.</p><button class="btn g sm" data-id="exterior">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Most income</div><h3>Pest control</h3><p>About $60k–$110k solo once licensed, with termite jobs worth thousands. You'll need a Department of Health licence and, realistically, a year under an operator first.</p><button class="btn g sm" data-id="pest">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Truck moat</div><h3>Dirty work later</h3><p>Grease traps, septic, portable toilets, skip bins. Legally required, recurring, and your heavy licence is the barrier. Above budget today: build cash with clearances first.</p><button class="btn g sm" data-id="liquidwaste">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Skip</div><h3>Bookkeeping and anything licensed you don't hold</h3><p>BAS work needs Tax Practitioners Board registration; electrical, plumbing and gas need trade licences. Not worth the years for you.</p><button class="btn g sm" data-id="bookkeeping">Why</button></div>
+  </div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Earning potential, essential services only</h2>
+  <p>Profit is per year for one owner. Click a row for the full card.</p>
+  <div class="scroll"><table class="stack" id="essTbl"><thead><tr><th>Business</th><th>Why it's essential</th><th>Customers pay</th><th>Profit / yr</th><th>Chance</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div id="essRows" class="pad" style="padding-bottom:40px"></div>
+</div>
+
+<div id="p-gig" role="tabpanel" aria-labelledby="t-gig" hidden>
+<header class="thero pad">
+  <div class="tag"><b>SIDE GIGS</b><span>Small jobs with proven demand</span></div>
+  <h1>Side gigs people are paying for right now</h1>
+  <p>Ranked by how well each fits evenings and weekends. “Year at 8 hrs a week” is my arithmetic on the published rates, not a promise. Gigs that only run on weekdays are marked as a poor fit.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <div class="scroll"><table class="stack" id="gigTbl"><thead><tr><th>Gig</th><th>When it fits</th><th>Typical rate</th><th>Demand evidence</th><th>Start cost</th><th>Year at 8 hrs a week</th><th>Fit</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div id="gigRows" class="pad" style="padding-bottom:40px"></div>
+</div>
+
+<div id="p-mix" role="tabpanel" aria-labelledby="t-mix" hidden>
+<header class="thero pad">
+  <div class="tag"><b>YOUR MIX</b><span>Full-time job + 15–25 hours a week</span></div>
+  <h1>Three plans you can run beside your job</h1>
+  <p>Built for weekends plus 2–3 evenings. Each plan shows the week, the money and the catch. Figures are before tax and are my calculations from the sourced rates in each card.</p>
+</header>
+<section class="pad plans" id="plans"></section>
+<section class="band pad">
+  <h2>Rules before you start any plan</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Fatigue</div><h3>If you drive trucks all week</h3><p>Heavy vehicle work and rest limits count your total work. Weekend truck shifts on top of a weekday driving job can break them. Pick a non-driving weekend plan if that's you.</p></div>
+    <div class="fcard"><div class="claim">Contract</div><h3>Check your employer's rules</h3><p>Some contracts restrict second jobs or competing work. Read yours before you take bookings.</p></div>
+    <div class="fcard"><div class="claim">Tax</div><h3>Side profit is taxed on top of your wage</h3><p>It's added to your salary at your top rate. Put aside about 30–35% (depends on your bracket). Register for GST once turnover reaches $75,000.</p></div>
+    <div class="fcard"><div class="claim">Insurance</div><h3>Before the first job</h3><p>Public liability for any service work; proper hire and goods-in-transit cover for trucks and trailers.</p></div>
+    <div class="fcard"><div class="claim">Energy</div><h3>53–63 hour weeks</h3><p>15–25 hours on top of a 38-hour job is a lot. Keep one fully free day each fortnight or you'll quit by month four.</p></div>
+  </div>
+</section>
+</div>
 
 <footer class="pad" id="method">
   <h3 style="font-size:20px;color:#fff;margin-bottom:10px">How I scored</h3>
@@ -239,10 +323,10 @@ s:[["SoloHourly rates Australia","https://solohourly.com/rates/social-media-mana
 {id:"exterior",n:"Exterior washing: driveways, houses, gutters, windows",c:"home",t:"Either",cost:[3000,10000],ce:1,p:[25000,70000],pe:1,ceil:"$70k+ full-time with upsells",ch:65,v:"Go",q:"Some",
 hook:"One person, weekends, $150–$700 a job. Before-and-after photos sell it for you.",
 why:"Cheap to start, high dollars per hour, and every job makes marketing content. Weather and seasons are the limits.",
-f:["Hard surfaces: $3–$8 per m² in Melbourne; one provider $5–$6/m² with a $129 minimum.","Driveway: $105–$315 (Melbourne guide); single $150–$350, double $250–$550 (quote platform).","House soft wash: single-storey $350–$700, double-storey $600–$1,400 (quote platform).","Gutters, single-storey: $105–$295, typical about $190.","Windows, single-storey external: $80–$200; Airtasker $180–$330.","Calc: 4 jobs a weekend × $250 × 48 weekends = $48k revenue part-time."],
+f:["Hard surfaces: $3–$8 per m² in Melbourne; one provider $5–$6/m² with a $129 minimum.","Driveway: $105–$315 (Melbourne guide); single $150–$350, double $250–$550 (quote platform).","House soft wash: single-storey $350–$700, double-storey $600–$1,400 (quote platform).","Gutters, single-storey: $105–$295, typical about $190.","Windows, single-storey external: $80–$200; Airtasker $180–$330.","Calc: 4 jobs a weekend × $250 × 48 weekends = $48k revenue part-time.","Windows 2026: single-storey external $80–$200, two-storey $200–$400, both sides $350–$600 (What's The Damage, July 2026)."],
 pro:["Bundle gutters + windows + driveway into one bigger ticket","Weekend-only works","Before/after videos are free advertising"],
 con:["Rain and winter slow it","Working at height needs care and insurance","Price-shoppers on Airtasker"],
-s:[["Pressure washing cost Melbourne","https://whatsthedamage.com.au/pressure-washing-cost-melbourne/"],["Quote Yard pressure washing VIC","https://www.thequoteyard.com.au/services/pressure-washing-cost-vic"],["Gutter cleaning cost Melbourne","https://whatsthedamage.com.au/gutter-cleaning-cost-melbourne/"],["Window cleaning cost Melbourne","https://whatsthedamage.com.au/window-cleaning-cost-melbourne/"]]},
+s:[["What's The Damage: window cleaning Melbourne","https://whatsthedamage.com.au/window-cleaning-cost-melbourne/"],["Pressure washing cost Melbourne","https://whatsthedamage.com.au/pressure-washing-cost-melbourne/"],["Quote Yard pressure washing VIC","https://www.thequoteyard.com.au/services/pressure-washing-cost-vic"],["Gutter cleaning cost Melbourne","https://whatsthedamage.com.au/gutter-cleaning-cost-melbourne/"],["Window cleaning cost Melbourne","https://whatsthedamage.com.au/window-cleaning-cost-melbourne/"]]},
 
 {id:"ndis",n:"NDIS support work (sole trader)",c:"home",t:"Either",cost:[500,2000],ce:1,p:[45000,75000],pe:1,ceil:"Grow into a registered provider",ch:70,v:"Go",q:"Some",
 hook:"Paid by the hour to support NDIS participants. Steady demand, almost no start cost.",
@@ -279,10 +363,10 @@ s:[["House cleaning cost Melbourne","https://whatsthedamage.com.au/house-cleanin
 {id:"comclean",n:"Buy a small commercial cleaning contract",c:"home",t:"Part-time",cost:[25000,25000],p:[28000,42000],pe:1,ceil:"Add contracts; hire cleaners",ch:60,v:"Go",q:"Some",
 hook:"A Melbourne listing sells $5,000 a month of cleaning contracts for $25,000. Evening work beside a day job.",
 why:"Income starts on day one and you pay about 5 months of revenue to buy it. A contract is only as safe as its notice period, so read it.",
-f:["Melbourne commercial cleaning business: $25,000 for $5,000/month turnover ($60k a year).","Hygiene services business: about $45k a year turnover for 5 days a month, no rent, no staff (EOI).","ATO building cleaning: total expenses 30%–53% of turnover.","Calc: $60k revenue → about $28k–$42k profit."],
+f:["Melbourne commercial cleaning business: $25,000 for $5,000/month turnover ($60k a year).","Hygiene services business: about $45k a year turnover for 5 days a month, no rent, no staff (EOI).","ATO building cleaning: total expenses 30%–53% of turnover.","Calc: $60k revenue → about $28k–$42k profit.","Melbourne office cleaning 2026: $35–$70/hr (typical $50); small offices pay $260–$600 a month (What's The Damage).","Reddit r/wealth: an Australian two-person commercial cleaning business made about $65k revenue in year one (found with Agent Reach)."],
 pro:["Income from the first week","Evenings, so it keeps your day free","Cheapest ‘buy’ in this list"],
 con:["Clients can leave on short notice","Low margin per site","You or a cleaner must show up every night"],
-s:[["Bsale: Victorian cleaning businesses for sale","https://bsale.com.au/cleaning-for-sale-business/vic"],S.ato]},
+s:[["What's The Damage: commercial cleaning Melbourne","https://whatsthedamage.com.au/commercial-cleaning-cost-melbourne/"],["Reddit r/wealth: growing a small cleaning company","https://www.reddit.com/r/wealth/comments/1uff1pa/grew_my_small_cleaning_company_to_decent_money/"],["Bsale: Victorian cleaning businesses for sale","https://bsale.com.au/cleaning-for-sale-business/vic"],S.ato]},
 
 {id:"lawn",n:"Lawn mowing round",c:"home",t:"Either",cost:[5000,15000],ce:1,p:[40000,85000],pe:1,ceil:"About $85k profit at $250k revenue with staff",ch:70,v:"Maybe",q:"Strong",
 hook:"$50–$100 a mow. ATO tax data says a solo round keeps about half its revenue.",
@@ -625,7 +709,94 @@ why:"The cheapest price-to-profit of anything in this portal, and it uses your o
 f:["Flippa H1 2026: ecommerce average profit multiple about 1.55×; top quartile 2.75×; down from 2.48× in H1 2023.","Content sites: average 2.32×; top quartile 4.68×; sales of content businesses fell 39% in H1 2026.","Flippa 2025: $10k–$100k deals averaged 1.8× profit (top quartile 3.9×).","Calc: $20k–$100k ÷ 1.55 = about $13k–$65k profit a year if the seller's numbers hold.","All figures are Flippa's own, and it profits from making them look good."],
 pro:["Cheapest profit you can buy","Run from home with AI tools","Your marketing skills can grow it"],
 con:["Fraud and inflated listings","Google, Amazon or Meta changes can kill it overnight","Low multiples signal high risk","Due diligence is hard work"],
-s:[["Flippa: ecommerce valuation multiples H1 2026","https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/"],["Flippa: H1 2026 insights report","https://flippa.com/blog/the-new-era-of-digital-ma-flippas-h1-2026-insights-report/"],["Flippa: digital business valuation multiples","https://flippa.com/blog/digital-business-valuation-multiples/"]]}
+s:[["Flippa: ecommerce valuation multiples H1 2026","https://flippa.com/blog/ecommerce-valuation-multiples-h1-2026-data/"],["Flippa: H1 2026 insights report","https://flippa.com/blog/the-new-era-of-digital-ma-flippas-h1-2026-insights-report/"],["Flippa: digital business valuation multiples","https://flippa.com/blog/digital-business-valuation-multiples/"]]},
+{id:"casualmc",nw:2,n:"Weekend casual HC/MC truck shifts",c:"truck",t:"Part-time",cost:[0,500],ce:1,p:[17000,27000],pe:1,ceil:"Capped by your hours and fatigue limits",ch:85,v:"Go",q:"Some",
+hook:"The award's casual rate for a heavy combination driver is $36.25 an hour before weekend penalties. It's the best-paid hour your licence can earn on a weekend, with no money at risk.",
+why:"Zero start cost and certain pay, so it's the safest side income you have. It's still a wage capped by your hours. If your weekday job is also heavy vehicle driving, the weekend shifts count toward the same fatigue limits.",
+f:["Road Transport and Distribution Award, from 1 July 2026: Grade 6 (rigid + heavy trailer, 22.4–53.4 t GCM) $29.00/hr base, $36.25/hr casual (FairWorkMate summary).","Saturday 1.5× base and Sunday 2× base for permanent drivers. How casual loading combines with penalties needs checking against the award; my estimate is roughly $45–$70 an hour on weekends.","Melbourne heavy truck driver market data (PayScale 2026): roughly $25–$35/hr base, so agency rates vary.","Calc: 9 hours × $40–$60 × 46 weekends ≈ $17k–$27k a year.","Fatigue: heavy vehicle work and rest limits apply to your total work, so weekend driving on top of a weekday driving job can break them."],
+pro:["No money at risk","Starts as soon as an agency or depot books you","Keeps your licence experience current","Weekend penalty rates"],
+con:["A wage, not an asset","Fatigue rules if you already drive all week","Shift availability not verified","Tiredness on a 6-day week"],
+s:[["FairWorkMate: truck driver pay rates VIC","https://fairworkmate.com.au/tools/pay-rates/truck-driver-vic"],["PayScale: heavy truck driver Melbourne","https://www.payscale.com/research/AU/Job=Heavy_%2F_Tractor-Trailer_Truck_Driver/Hourly_Rate/6abbae18/Melbourne"]]},
+
+{id:"handyman",nw:2,n:"Handyman, flat-pack and TV mounting",c:"home",t:"Either",cost:[3000,10000],ce:1,p:[25000,60000],pe:1,ceil:"Property maintenance contracts with agents",ch:60,v:"Go",q:"Some",
+hook:"Melbourne handymen charge $52–$145 an hour, averaging about $94. Flat-pack assembly jobs on Airtasker have a median of $120. Small fixes never stop.",
+why:"Every home needs small jobs, demand on Airtasker is constant, and weekends are when owners are home. Held back because rates on Airtasker are competitive, and licensed work (electrical, plumbing, gas, bigger building jobs) is off limits.",
+f:["Melbourne handyman: $52–$145/hr, most around $94 incl GST (What's The Damage, Dec 2026 index typical $94).","Quote Yard Melbourne 2026: $80–$130/hr; half-day $84–$525, full day $210–$590.","Airtasker Melbourne furniture assembly: $85–$180, median $120; flat-pack from $40–$60 an hour.","Example jobs: IKEA assembly $100; 2 IKEA wardrobes $150; desk $40.","Calc: 12 billable hours a week × $85 × 46 weeks ≈ $47k revenue → about $25k–$60k profit depending on hours and travel.","Electrical, plumbing and gas work need licences; larger domestic building jobs need registration with the VBA. Check before quoting."],
+pro:["Endless small jobs","Weekend-friendly","Cheap tools to start","Repeat customers and agent referrals"],
+con:["Airtasker price pressure","Licensed work excluded","Travel between small jobs","Physical"],
+s:[["What's The Damage: handyman cost Melbourne","https://whatsthedamage.com.au/handyman-cost-melbourne/"],["Quote Yard: handyman cost VIC","https://www.thequoteyard.com.au/services/handyman-cost-vic"],["Airtasker: furniture assembly Melbourne","https://airtasker.com/au/services/furniture-assembly/melbourne"]]},
+
+{id:"pest",nw:2,n:"Pest control",c:"home",t:"Full-time",cost:[10000,30000],ce:1,p:[60000,110000],pe:1,ceil:"Termite work and commercial contracts",ch:40,v:"Maybe",q:"Some",
+hook:"A general pest treatment in Melbourne costs about $190–$470, typically $315 a visit. Termite barriers run $2,100–$5,800. One Australian operator on Reddit says they take home over $180k.",
+why:"Truly essential and boring, with repeat yearly visits and high-ticket termite work. Held back because you need a Victorian Department of Health licence and training, and most owners work 1–2 years for a company before going solo.",
+f:["General interior + exterior treatment, Melbourne: $190–$470, typical $315 (What's The Damage, July 2026).","Quote Yard: $180–$400; Yellow Pages 2026: general $250–$300, full interior + exterior $450–$750.","Termite inspection $260–$525; full termite barrier $2,100–$5,800.","Pest controllers in Victoria are licensed by the Department of Health; pesticides must be APVMA-registered.","Reddit r/fiaustralia: one pest controller says ‘I take home over $180k’ (single anecdote, found with Agent Reach).","Calc: 3 jobs a day × $280 × 220 days ≈ $185k revenue → about $60k–$110k after chemicals, vehicle, insurance and ads (my estimate)."],
+pro:["Every house, every year","Termite work pays well","Licence keeps casual competitors out","Commercial contracts recur"],
+con:["Licence and training first","Chemical safety and liability","Best learned under an operator","Full-time to get the numbers"],
+s:[["What's The Damage: pest control cost Melbourne","https://whatsthedamage.com.au/pest-control-cost-melbourne/"],["Quote Yard: pest controller Melbourne","https://www.thequoteyard.com.au/services/hire-pest-controller-melbourne-vic"],["Yellow Pages: pest control cost 2026","https://www.yellowpages.com.au/articles/pest-control/how-much-does-pest-control-cost"],["Reddit r/fiaustralia: six-figure jobs people assume are low paid","https://www.reddit.com/r/fiaustralia/comments/qn1sy7/does_anyone_work_a_job_that_makes_six_figures_but/"]]},
+
+{id:"liquidwaste",nw:2,n:"Liquid waste: grease traps and septic pump-outs",c:"truck",t:"Full-time",cost:[150000,350000],ce:1,p:null,ceil:"Route of 300 restaurants pumped quarterly ≈ $720k revenue (calc)",ch:30,v:"Later",q:"Thin",
+hook:"Every restaurant's grease trap must be pumped by an EPA-licensed collector, usually every 1–3 months. Sydney pricing is about $0.20 a litre, so $600 for a 3,000 L trap. It's the most boring, most recurring business here.",
+why:"Mandatory, recurring and needs your heavy licence plus EPA permits, so few people can do it. But a vacuum tanker and permits cost well above your budget today, and the big players (Cleanaway and others) are already there.",
+f:["Melbourne water authorities require grease traps pumped by an EPA-licensed liquid waste collector at the frequency in the trade waste agreement, typically every 3 months (Greater Western Water).","Cleanaway: most Melbourne businesses need cleaning every 1–3 months.","Waster (Sydney): $0.20 per litre + GST, so about $600 for a 3,000 L trap; Melbourne pricing quoted on a minimum of 4 quarterly services.","Septic pump-outs: about $250–$600, average about $375 (Oneflare, June 2025); every 3–5 years.","Calc: 300 traps × $600 × 4 services = $720k revenue a year (before truck, disposal fees, fuel and wages).","Vacuum truck cost is my estimate; I found no listing."],
+pro:["Legally required, recurring work","Licence and permits block competition","Restaurants can't skip it","Septic adds regional work"],
+con:["$150k+ truck and EPA permits","Big competitors","Disposal fees","Smelly work"],
+s:[["Greater Western Water: grease traps","https://www.gww.com.au/water-waste/trade-waste/grease-traps"],["Cleanaway: grease trap cleaning Melbourne","https://www.cleanaway.com.au/grease-traps-cleaning-melbourne"],["Waster: grease trap price","https://waster.com.au/grease-trap-price/"],["Oneflare: septic tank cost","https://oneflare.com.au/costs/septic-tank"]]},
+
+{id:"toilets",nw:2,n:"Portable toilet hire for builders and events",c:"truck",t:"Either",cost:[50000,100000],ce:1,p:null,ceil:"Add temporary fencing hire to the same customers",ch:35,v:"Maybe",q:"Thin",
+hook:"Building sites must have toilets, serviced weekly. Short-term hire runs up to about $150 a day plus $60–$100 delivery. Nobody wants to do it, which is the point.",
+why:"Essential, recurring and boring, with builders as repeat customers. But I found no Melbourne weekly rates or profit data, the service truck and waste disposal add cost, and hire chains (Orange Hire, United Rentals) compete.",
+f:["Australian guide: big-city site toilets usually booked for a few weeks; short-term daily price up to about $150 (iSeekPlant).","Delivery typically $60–$100 (Yellow Pages).","Construction toilets are normally serviced weekly.","A combined portable toilet and temporary fencing hire business has been listed for sale in Victoria (no figures shown).","No 2026 Melbourne weekly rate or operator profit found."],
+pro:["Every building site needs them","Weekly recurring service","Pairs with fencing hire","Truck licence helps with the service truck"],
+con:["Unknown rates and margins","Waste disposal and EPA rules","Big hire chains","Grim work"],
+s:[["iSeekPlant: portaloo hire rates guide","https://blog.iseekplant.com.au/blog/portaloo-hire-rates-guide"],["Yellow Pages: portaloo hire cost","https://www.yellowpages.com.au/articles/bathroom-renovations/how-much-does-it-cost-to-hire-a-portaloo"],["Orange Hire: portable toilet","https://www.orangehire.com.au/products/fencing-portables/portable-toilets/portable-toilet"]]},
+
+{id:"testtag",nw:2,n:"Test and tag (electrical safety testing)",c:"smart",t:"Either",cost:[2000,5000],ce:1,p:[15000,60000],pe:1,ceil:"Construction sites retest every 3 months",ch:45,v:"Maybe",q:"Some",
+hook:"Workplaces pay about $2.50–$9.50 per item to have cords and appliances tested, with a $100–$250 minimum. The course costs about $395–$430, and offices prefer weekend testing.",
+why:"Boring, recurring and cheap to start, and it fits weekends because offices are empty. Held back because Reddit electricians call it crowded and low-priced, and you have to sell to businesses one by one.",
+f:["Melbourne per item: $3.50–$9.50 for 1–50 items, typical $5.50 (What's The Damage, Nov 2026).","Tester rates: $2.20–$3.90 per item + GST with a $125 minimum (Local Guys); PowerQ $3.50 a tag, $120 minimum.","Course: Victoria University UEESS00174 skill set $415 (2026); one-day course in Pakenham $395.","Reddit r/AusElectricians: ‘over-saturated market’; ‘paying someone $5 per tag to put a sticker on’ (found with Agent Reach).","Calc: 120 items a day × $4 = $480 a day; 1 day a week ≈ $22k, 3 days ≈ $66k revenue."],
+pro:["Cheap and quick to qualify","Recurring retests","Weekend work suits offices","AI can handle reminders and reports"],
+con:["Crowded, price-driven","Low price per item","You must sell business to business","Boring repetition"],
+s:[["What's The Damage: test and tag cost Melbourne","https://whatsthedamage.com.au/test-and-tag-cost-melbourne/"],["Local Guys: test and tag costs Melbourne","https://thelocalguystestandtag.com.au/blog/test-and-tag-costs-in-melbourne-prices-rates-charges-explained/"],["Victoria University: UEESS00174 skill set","https://www.vu.edu.au/courses/electrical-safety-testing-of-electrical-cord-connected-equipment-and-cord-assemblies-skill-set"],["Reddit r/AusElectricians: test and tag worthwhile?","https://www.reddit.com/r/AusElectricians/comments/j7sp8b/test_tag_worth_while/"]]},
+
+{id:"shredding",nw:2,n:"Secure document shredding route",c:"smart",t:"Either",cost:[10000,30000],ce:1,p:null,ceil:"Own a shred truck once the route is big",ch:30,v:"Maybe",q:"Thin",
+hook:"Offices, clinics and accountants pay about $30–$70 per 240 L locked bin collection, plus bin rental. One-off clean-outs pay about $138 a bin.",
+why:"Boring, recurring and contract-based. You can start collecting bins with a ute and pay a shredding facility. But margins between collection price and facility fee are unknown, and Cleanaway-sized firms dominate.",
+f:["Waster (Melbourne): scheduled secure destruction from $29.50 + GST per service; monthly $41.68; range $36.83–$71.15 per collection.","Waster one-off 240 L bin: $138.25; multi-bin $110.60 + GST each.","genU (Victoria): scheduled 240 L bin $50 a collection plus $70 a year bin rental; on-call $90.","No facility gate fees or operator profit found."],
+pro:["Recurring monthly contracts","Every office has paper","Low skill"],
+con:["Unknown margin","Large competitors","Security and chain-of-custody duties"],
+s:[["Waster: secure document shredding bins","https://waster.com.au/secure-document-shredding-bins/"],["Waster: 240 L confidential paper bin","https://waster.com.au/product/confidential-paper-shredding-240l/"],["genU: document shredding","https://www.genu.org.au/document-shredding/"]]},
+
+{id:"petcare",nw:2,n:"Dog walking and pet sitting",c:"home",t:"Part-time",cost:[100,500],ce:1,p:[6000,15000],pe:1,ceil:"Group walks and holiday boarding",ch:75,v:"Filler",q:"Some",
+hook:"Melbourne dog walks pay about $25–$40 for 30 minutes, and top Mad Paws walkers charge $27–$56. Holiday periods book out.",
+why:"Easy to start and genuinely in demand, especially around holidays. It's low pay per hour once you count travel and platform fees, so it's a top-up, not a business.",
+f:["Airtasker: Melbourne $25–$40 per 30-minute walk.","Mad Paws Melbourne walkers: from $27–$28 for top-rated, up to $56 per walk.","Pawshake: from $25 per 30 minutes plus $8–$10 per extra dog.","Reddit (found with Agent Reach): Melbourne walkers say flyers still win clients; pet sitting ‘books out over the holiday breaks’.","Calc: 10 walks a week × $30 × 46 weeks ≈ $14k, before platform fees."],
+pro:["Almost free to start","Evening and weekend friendly","Holiday demand spikes"],
+con:["Low pay per hour","Platform fees","Liability if a dog is hurt"],
+s:[["Airtasker: dog walking cost","https://www.airtasker.com/au/costs/dog-walking/dog-walking-cost"],["Mad Paws: dog walkers Melbourne","https://www.madpaws.com.au/dogwalkers/melbourne-vic"],["Pawshake: dog walking Melbourne","https://www.pawshake.com.au/dog-walking/melbourne-vic"],["Reddit r/fiaustralia: how did you find your side gig","https://www.reddit.com/r/fiaustralia/comments/s106vk/how_did_you_find_create_your_side_gig_how_do_you/"]]},
+
+{id:"doggroom",nw:2,n:"Mobile dog wash and grooming van",c:"home",t:"Either",cost:[30000,80000],ce:1,p:[25000,65000],pe:1,ceil:"Second van with a groomer",ch:45,v:"Maybe",q:"Some",
+hook:"A mobile dog wash in Melbourne has a median price of $80; full grooming runs $80–$140. Owners pay for convenience at the door.",
+why:"Recurring (every 4–8 weeks), pet spending is sticky, and weekends suit customers. Held back by the van fit-out cost, grooming skill for clips, and the van being idle while you work.",
+f:["Airtasker Melbourne mobile dog wash: $70–$90, median $80.","Oneflare Melbourne full grooming: $80–$140; Airtasker range $90–$185 per session.","Posted Melbourne jobs: wash and nail clip $60–$100.","Calc (part-time): 6 dogs a day × $85 × 2 days × 46 weeks ≈ $47k revenue → about $25k–$35k after van, water, products and fuel. Full-time with clips: up to about $65k.","Van fit-out cost is my estimate."],
+pro:["Repeat bookings every 4–8 weeks","Weekend demand","Premium over salons for convenience"],
+con:["Van fit-out cost","Clipping skill takes training","Dogs bite"],
+s:[["Airtasker: mobile dog grooming cost","https://airtasker.com/au/costs/mobile-dog-grooming/mobile-dog-grooming-cost"],["Airtasker: mobile dog wash Melbourne","https://www.airtasker.com/dog-care/mobile-dog-wash/melbourne"],["Oneflare: dog grooming cost","https://assets.oneflare.com.au/costs/dog-grooming"]]},
+
+{id:"security",nw:2,n:"Casual security guard (events and venues)",c:"smart",t:"Part-time",cost:[2000,2300],ce:1,p:null,ceil:"Own a security company (business licence)",ch:65,v:"Filler",q:"Thin",
+hook:"Weekend events and venues hire licensed guards. Getting licensed costs about $2,000: a Certificate II course at about $1,500–$1,750 plus a Victoria Police licence of about $460.",
+why:"Weekend and night shifts fit a full-time job. But I couldn't verify the 2026 award rate, from October 2026 renewal needs extra training, and it's a wage, not an asset.",
+f:["Certificate II in Security Operations: $1,500 metro, $1,750 regional (2025 provider listing).","Victoria Police private security individual licence: about $460 for one activity (2026–27 fee schedule).","From 5 October 2026, renewing an individual operator licence needs further training, including first aid.","Award hourly rate not found in this research."],
+pro:["Night and weekend work","Steady event demand","Short training"],
+con:["Pay rate unverified","Licence renewal training","Confrontation risk","A wage, not a business"],
+s:[["Victoria Police: private security fees 2026–27 (PDF)","https://www.police.vic.gov.au/sites/default/files/2026-07/Victoria-Police-Fees-and-Charges-Private-Security-2026-2027.pdf"],["Victoria Police: changes to private security licences","https://www.police.vic.gov.au/changes-private-security-licences-and-registrations"],["TAFE Gippsland: Certificate II in Security Operations","https://www.tafegippsland.edu.au/courses/find_a_course/courses/courses_by_department/security_operations/security/certificate_ii_in_security_operations"]]},
+
+{id:"bookkeeping",nw:2,n:"Bookkeeping for tradies",c:"online",t:"Part-time",cost:[1000,4000],ce:1,p:null,ceil:"Registered BAS agent practice",ch:20,v:"Avoid",q:"Some",
+hook:"Every small business needs its books done, but charging to do BAS work requires Tax Practitioners Board registration. Employed bookkeepers earn a median of about $32 an hour.",
+why:"Essential and boring, but it doesn't use your strengths, needs qualifications and supervised experience before you can lodge BAS for clients, and AI is squeezing basic bookkeeping prices. Skip it.",
+f:["Anyone providing BAS services for a fee must be registered with the Tax Practitioners Board unless an exemption applies.","Employed bookkeeper median about $32/hr in 2026 (PayScale); full-charge about $34/hr.","No reliable freelance rate found."],
+pro:["Every business needs it","Can run from home in the evenings"],
+con:["Registration and qualifications first","Not your skill set","AI tools pushing prices down"],
+s:[["Tax Practitioners Board: who needs to register","https://www.tpb.gov.au/registration"],["PayScale: bookkeeper Australia","https://www.payscale.com/research/AU/Job=Bookkeeper/Salary"]]}
 ];
 
 const $=s=>document.querySelector(s);
@@ -642,7 +813,7 @@ const pass=b=>(st.time==="all"||(st.time==="part"?b.t!=="Full-time":b.t!=="Part-
 
 const ROWS=[
  {n:"Top picks for you",sub:"Ranked by chance × realistic profit, within budget",f:b=>(b.v==="Go")&&inBud(b),sort:(a,b)=>score(b)-score(a),rank:1},
- {n:"New: smarter plays",sub:"Added this round from more research",f:b=>b.nw,sort:(a,b)=>score(b)-score(a)||b.ch-a.ch},
+ {n:"New: smarter plays",sub:"Added in round 3",f:b=>b.nw===1,sort:(a,b)=>score(b)-score(a)||b.ch-a.ch},
  {n:"Use your truck licence",f:b=>b.c==="truck"||b.id==="skip"||b.id==="truckschool"},
  {n:"Smart plays: niches most people miss",f:b=>b.c==="smart"},
  {n:"Part-time side income",sub:"Keep your job, start on weekends",f:b=>b.t!=="Full-time"&&inBud(b)&&b.v!=="Avoid",sort:(a,b)=>b.ch-a.ch},
@@ -746,7 +917,117 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
 $("#hNext").addEventListener("click",()=>{hi=(hi+1)%picks.length;hero()});
 $("#hMore").addEventListener("click",()=>openB(picks[hi].id));
 
-hero();renderRows();renderTable();renderMult();
+const ESS_TBL=[
+ ["exterior","Every house gets dirty: gutters block, windows fade","Gutters $105–$295; windows $100–$400; driveways $105–$315"],
+ ["lawn","Grass grows every week","$47–$105 a small lawn"],
+ ["pest","Every home, every year; termites wreck houses","$190–$470 a visit; termite barrier $2,100–$5,800"],
+ ["handyman","Things break; owners lack time or tools","$52–$145/hr (avg $94)"],
+ ["eol","Every renter moving out needs a bond clean","$370–$735 (3-bed)"],
+ ["comclean","Offices, clinics and shops are cleaned weekly","$35–$70/hr; small office $260–$600/month"],
+ ["rubbish","Every move, reno and clean-out makes waste","$80–$165 a job (median $116); $50–$130 per m³"],
+ ["estate","Every estate has a house to clear","$800–$3,500+; hoarder $3k–$15k"],
+ ["removals","Melburnians move all year","$120–$180/hr for 2 people + truck"],
+ ["ndis","Disability support is funded every week","Up to $70.23/hr (price limit)"],
+ ["testtag","Workplaces must test cords and tools","$2.50–$9.50 an item"],
+ ["liquidwaste","Restaurants must pump grease traps by law","About $600 per 3,000 L trap (Sydney rate)"],
+ ["toilets","Building sites must have toilets","Up to ~$150/day + delivery"],
+ ["skip","Builders and renovators fill bins daily","Skip bins: 2 m³ about $170; 6 m³ $630–$760"],
+ ["shredding","Clinics and offices must destroy records","$30–$70 a bin collection"],
+ ["bins","Bins smell; councils don't wash them","$17 a bin a month"],
+ ["petcare","Dogs need walking while owners work","$25–$40 a walk"],
+ ["doggroom","Dogs need washing every 4–8 weeks","$70–$140 a visit"],
+ ["laundry","People without machines wash every week","Dry cleaner turnover $6,500–$7,000 a week (Keilor listing)"],
+ ["petrol","Cars need fuel daily","Fuel margin about 18c a litre plus shop sales (listing)"],
+ ["bookkeeping","Every business must keep books and lodge BAS","Registration required"]
+];
+const ESS_ROWS=[
+ {n:"Every home pays for these",sub:"Daily and weekly household services",ids:["exterior","lawn","pest","handyman","eol","solar","bins","pool","petcare","doggroom","xmas"]},
+ {n:"Boring business-to-business money",sub:"Contracts that renew",ids:["comclean","testtag","shredding","linemark","hvcompliance","3pl","bookkeeping"]},
+ {n:"Dirty jobs nobody wants (your licence pays here)",sub:"Waste, water, toilets",ids:["rubbish","estate","scrap","toilets","water","skip","liquidwaste"]},
+ {n:"Care and health",ids:["ndis","driving","tutor"]},
+ {n:"Essential premises you can buy",sub:"Above budget today",ids:["laundry","petrol","storage","trailer"]}
+];
+const GIG=[
+ ["casualmc","Sat or Sun shift","$36.25/hr casual base + weekend penalties (est. $45–$70)","Award rates published; shift volume not verified","$0","$15k–$25k",3],
+ ["handyman","Weekends, some evenings","$52–$145/hr; flat-pack median $120 a job","Constant Airtasker posts in Melbourne","$3k–$10k","$18k–$28k",3],
+ ["exterior","Weekends (daylight)","Gutters ~$190; windows $100–$400; driveways $105–$315","Every home, repeat every 6–12 months","$3k–$10k","$15k–$28k",3],
+ ["eol","Weekends (move-out days)","$370–$735 per 3-bed bond clean","Every lease ending in Melbourne","$2k–$6k","$15k–$25k",3],
+ ["trafficctl","Night and weekend roadworks","$56–$58/hr on union jobs; less elsewhere","Big Victorian roadworks pipeline","$500–$1.5k","$12k–$22k",2],
+ ["charter","Weekends, school runs","$40–$50/hr","Weddings, sports clubs, schools","~$100","$15k–$18k",2],
+ ["testtag","Weekends (offices empty)","$2.50–$9.50 an item; $100–$250 minimum","Workplaces must retest; Reddit says crowded","$2k–$5k","$10k–$20k",2],
+ ["ai","Evenings","$99–$600 a month per client + setup","Every trade misses calls; crowded sellers","$500–$3k","$10k–$30k once 3–8 clients",2],
+ ["social","Evenings","$400–$1,500+ a month per client","Small businesses outsource posting","$0–$2k","$10k–$30k once 2–4 clients",2],
+ ["petcare","Mornings, evenings, holidays","$25–$40 a walk; holiday sitting","Mad Paws and Pawshake demand; holidays book out","$100–$500","$6k–$12k",2],
+ ["solar","Weekends (add-on)","$10–$20 a panel","Huge Victorian rooftop solar base","$1k–$4k","$5k–$12k",2],
+ ["xmas","Nov–Dec weekends","$80–$290 install; packages $400–$1,300","Seasonal; cheap Airtasker competition","$2k–$6k","$5k–$20k (season)",2],
+ ["amazonflex","Any block you choose","From $128 per 4-hr block (you pay fuel)","Always available","$0","$10k–$15k",1],
+ ["tutor","Evenings (school terms)","$35–$80/hr","VCE demand every year; WWCC needed","$0–$500","$11k–$20k",2],
+ ["security","Nights, events","Award rate not verified","Events and venues hire casuals","~$2k","Not verified",1],
+ ["propphoto","Mostly weekday daytime","$165–$420 a shoot","Agents book every week","$4k–$10k","Poor fit with a 9–5",0],
+ ["trailer","Hands-off; phone admin","$48–$107 a day per trailer","Steady weekend DIY demand","$15k–$40k","$10k–$20k (5 trailers)",3],
+ ["excavator","Hire it out on weekends","~$220 a day dry hire","Landscapers and DIYers","$30k–$60k","$10k–$25k",2],
+ ["uber","Nights","About $15–$40k a year gross; you pay the car","Always available","$0","Low after car costs",0]
+];
+const FIT=["Poor fit","OK","Good fit","Best fit"];
+const GIG_ROWS=[
+ {n:"Use your licence on weekends",ids:["casualmc","charter","trafficctl","pilot","amazonflex"]},
+ {n:"Weekend services with high demand",ids:["handyman","exterior","eol","testtag","solar","xmas","petcare","detail"]},
+ {n:"From home, in the evenings",ids:["ai","social","tutor","airbnb","import"]},
+ {n:"Assets that earn while you're at work",ids:["trailer","excavator","rideshare","vending","storage"]}
+];
+const PLANS=[
+ {k:"A",col:"#2b6e2f",n:"Safe top-up",tgt:"$27k–$39k a year",hrs:"About 17 hrs a week",cost:"$1.5k–$3k start",
+  week:[["Saturday","9 hrs","Casual HC/MC truck shift","$17k–$23k","casualmc"],["Sunday","5 hrs","Windows and gutters: 2 homes at ~$200","$10k–$16k","exterior"],["1 evening","2–3 hrs","Quotes, bookings, Google reviews","—",null]],
+  why:"No debt, money from the first month, and the exterior round builds a customer list you can grow later.",
+  risk:"If your weekday job is truck driving, drop the Saturday shift (fatigue limits) and do 2 days of handyman and exterior work instead: about $25k–$35k.",
+  steps:["Week 1: ABN, public liability insurance, sign up with 2 driver agencies.","Week 2: buy ladder, water-fed pole and gutter tools; set up Google Business profile.","Month 1–3: price every job, ask every customer for a review and a rebooking date."]},
+ {k:"B",col:"#9e1b14",n:"Push harder",tgt:"$45k–$85k a year at full pace",hrs:"About 22 hrs a week",cost:"$70k–$140k start (mostly truck finance)",
+  week:[["Saturday","8–9 hrs","Removals or estate clearance with your truck and a casual helper","$21k–$41k","estate"],["Sunday","6 hrs","Exterior washing, windows and gutters: 2–3 homes","$15k–$22k","exterior"],["All week","1–2 hrs","5 app-booked trailers earning while you work","$10k–$20k","trailer"],["All week","—","Scrap metal from every clearance","$3k–$8k","scrap"],["2–3 evenings","6 hrs","Quoting, marketing, AI receptionist answers calls while you work","—","ai"]],
+  why:"One truck and one brand earn four ways. Uses your licence, your marketing and AI at the same time.",
+  risk:"Truck loan before you've proven demand; needs a reliable Saturday helper; year one will sit at the low end while bookings build.",
+  steps:["Month 1: start exterior work and trailers first (under $25k) to prove you can get bookings.","Month 3–4: once weekends are full, finance the truck; line up 5 real estate agents and 2 conveyancers for estate leads.","Month 6: hire a casual helper; add scrap and rubbish runs to fill gaps."]},
+ {k:"C",col:"#5b3a8c",n:"Replace my job in 1–2 years",tgt:"Year 1: $25k–$45k · Year 2: $60k–$100k+ (with staff)",hrs:"About 20–25 hrs a week",cost:"$5k–$25k start",
+  week:[["Saturday","8 hrs","Exterior services jobs (windows, gutters, solar, driveways)","Year 1 core","exterior"],["Sunday","4–6 hrs","Jobs plus bin cleaning subscriptions on one route","Recurring","bins"],["2–3 evenings","6–8 hrs","Marketing, quoting, hiring; AI receptionist books jobs during work hours","—","ai"]],
+  why:"Only recurring, hireable services can replace a wage. Driving shifts and gigs stop when you stop; a route with staff doesn't.",
+  risk:"Year 2 depends on hiring a weekday worker you trust and keeping quality up. Stay employed until the quit test is met.",
+  steps:["Months 0–3: 3–4 jobs every weekend ($800–$1,000 a week revenue). Put every customer on a 6- or 12-month reminder.","Months 4–12: upsell solar, bins and Christmas lights to the same customers; add a casual Saturday helper. Aim for $1,500 a week.","Months 13–24: hire a weekday operator so jobs run while you're at work; you sell and manage in the evenings.","Quit test: 3 months in a row of side profit at or above your take-home pay, 3–6 months of expenses saved, and 8 weeks of bookings ahead."]}
+];
+function rowSet(el,rows,pre){
+ $(el).innerHTML=rows.map((r,ri)=>{
+  const list=r.ids.map(id=>B.find(b=>b.id===id)).filter(Boolean);
+  return `<div class="row"><h2>${esc(r.n)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</h2><div class="rail"><button class="nav2 p" data-r="${pre}${ri}" data-d="-1" aria-label="Scroll left">‹</button><div class="track" id="tr${pre}${ri}">${list.map((b,i)=>card(b,i)).join("")}</div><button class="nav2 n" data-r="${pre}${ri}" data-d="1" aria-label="Scroll right">›</button></div></div>`;
+ }).join("");
+}
+function renderEss(){
+ $("#essTbl tbody").innerHTML=ESS_TBL.map(([id,why,price])=>{const b=B.find(x=>x.id===id);if(!b)return"";return `<tr data-id="${b.id}" tabindex="0"><td><b>${esc(b.n)}</b></td><td>${esc(why)}</td><td>${esc(price)}</td><td class="num">${esc(profTxt(b))}</td><td class="num"><span class="mini"><i style="width:${b.ch}%"></i></span>${b.ch}%</td><td><span class="v ${b.v}">${b.v}</span></td></tr>`}).join("");
+ rowSet("#essRows",ESS_ROWS,"e");
+}
+function renderGig(){
+ $("#gigTbl tbody").innerHTML=GIG.slice().sort((a,b)=>b[6]-a[6]).map(([id,when,rate,dem,cost,yr,fit])=>{const b=B.find(x=>x.id===id);if(!b)return"";return `<tr data-id="${b.id}" tabindex="0"><td><b>${esc(b.n)}</b></td><td>${esc(when)}</td><td>${esc(rate)}</td><td>${esc(dem)}</td><td class="num">${esc(cost)}</td><td>${esc(yr)}</td><td><span class="fit f${fit}">${FIT[fit]}</span></td></tr>`}).join("");
+ rowSet("#gigRows",GIG_ROWS,"g");
+}
+function renderMix(){
+ $("#plans").innerHTML=PLANS.map(p=>`<article class="plan" style="border-top-color:${p.col}">
+ <div class="pk" style="background:${p.col}">Plan ${p.k}</div><h3>${esc(p.n)}</h3><div class="tgt">${esc(p.tgt)}</div>
+ <p class="note">${esc(p.hrs)} · ${esc(p.cost)}</p>
+ <div class="sched">${p.week.map(w=>`<div class="d">${esc(w[0])}<small>${esc(w[1])}</small></div><div>${w[4]?`<button class="lnk" data-id="${w[4]}">${esc(w[2])}</button>`:esc(w[2])}</div><div class="amt">${esc(w[3])}</div>`).join("")}</div>
+ <p><b>Why it works:</b> ${esc(p.why)}</p><p class="catch"><b>The catch:</b> ${esc(p.risk)}</p>
+ <h4>First steps</h4><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
+}
+const TABS=["all","ess","gig","mix"];
+function showTab(t,focus){
+ TABS.forEach(x=>{const on=x===t;$("#t-"+x).setAttribute("aria-selected",on);$("#t-"+x).tabIndex=on?0:-1;$("#p-"+x).hidden=!on});
+ if(focus)$("#t-"+t).focus();
+ $("#t-"+t).scrollIntoView({block:"nearest",inline:"nearest"});
+ window.scrollTo({top:0});
+ history.replaceState(null,"",t==="all"?location.pathname:"#tab-"+t);
+}
+$(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)showTab(b.id.slice(2))});
+$(".tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(document.activeElement.id.slice(2));if(i<0)return;let j=null;if(e.key==="ArrowRight")j=(i+1)%4;if(e.key==="ArrowLeft")j=(i+3)%4;if(e.key==="Home")j=0;if(e.key==="End")j=3;if(j!==null){e.preventDefault();showTab(TABS[j],1)}});
+document.querySelectorAll(".jump a").forEach(a=>a.addEventListener("click",()=>{if($("#p-all").hidden)showTab("all")}));
+
+hero();renderRows();renderTable();renderMult();renderEss();renderGig();renderMix();
+{const m=location.hash.match(/^#tab-(ess|gig|mix)$/);if(m)showTab(m[1]);}
 }
 </script>
 </body>

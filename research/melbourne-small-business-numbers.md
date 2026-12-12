@@ -241,10 +241,67 @@ I used Agent Reach (Reddit search) and web searches to find these. Chance scores
 
 ---
 
+## 9. Essential and boring services, side gigs, and plans beside a full-time job (December 2026)
+
+Chance scores and verdicts are in the portal tabs. "Calc" = my arithmetic on the published rates.
+
+### 9a. Essential and boring services (new data)
+
+| Business | Customers pay (source) | Start cost | Profit / yr | Verdict |
+|---|---|---|---|---|
+| **Pest control** | General treatment $190–$470, typical $315; termite barrier $2,100–$5,800 (What's The Damage, Jul 2026). Licensed by the Vic Department of Health. Reddit anecdote: "I take home over $180k". | $10k–$30k est. | Calc $60k–$110k (3 jobs/day × $280 × 220 days) | Maybe: needs a licence, best after 1 year under an operator |
+| **Handyman, flat-pack, TV mounting** | $52–$145/hr, avg $94; Airtasker flat-pack median $120 a job. Licensed trades and bigger building jobs are excluded. | $3k–$10k est. | Calc $25k–$60k | Go |
+| **Test and tag** | $2.50–$9.50 an item, $100–$250 minimum; course $395–$430. Reddit electricians call it crowded. | $2k–$5k est. | Calc $15k–$60k | Maybe |
+| **Liquid waste (grease traps, septic)** | Grease traps must be pumped by an EPA-licensed collector, typically every 3 months; ~$0.20/L (Sydney) ≈ $600 per 3,000 L trap. Septic $250–$600. | $150k–$350k est. | Calc ceiling: 300 traps quarterly ≈ $720k revenue | Later: your licence is the moat, the truck is the cost |
+| **Portable toilet hire** | Short-term up to ~$150/day; delivery $60–$100; weekly servicing on sites. | $50k–$100k est. | No data | Maybe |
+| **Secure document shredding route** | $29.50–$71 per 240 L bin collection (Waster); genU $50 + $70/yr rental; one-off $138. | $10k–$30k est. | No data | Maybe |
+| **Mobile dog wash / grooming** | Mobile wash median $80; full groom $80–$140. | $30k–$80k est. | Calc $25k–$65k | Maybe |
+| **Bookkeeping** | BAS services for a fee need TPB registration; employed bookkeeper median ~$32/hr. | $1k–$4k | No data | Avoid for you |
+| Office cleaning (update) | $35–$70/hr, typical $50; small offices $260–$600/month. A Reddit two-person cleaning business made ~$65k revenue in year one. | — | — | (See commercial cleaning card) |
+| Windows (update) | Single-storey external $80–$200; two-storey $200–$400; both sides $350–$600. | — | — | (In exterior washing card) |
+
+**Blunt read:** for you, start with exterior services (windows, gutters, driveways, solar): low cost, weekend-friendly, rebookable. Pest control pays the most but needs a licence and time under an operator. The dirty, licence-gated work (liquid waste, toilets, skips) is the long-term moat, but it's above budget today.
+
+### 9b. Side gigs with demand, ranked by fit with a 9–5
+
+| Gig | When | Rate (source) | Year at ~8 hrs/week (calc) | Fit |
+|---|---|---|---|---|
+| Weekend casual HC/MC shifts | Sat/Sun | Award Grade 6 casual $36.25/hr base + weekend penalties; my estimate $45–$70/hr (FairWorkMate summary) | $15k–$25k | Best (unless your weekday job is driving: fatigue limits) |
+| Handyman / flat-pack | Weekends | $52–$145/hr; median $120 a job | $18k–$28k | Best |
+| Exterior washing, windows, gutters | Weekends | Gutters ~$190; windows $100–$400 | $15k–$28k | Best |
+| End-of-lease cleaning | Weekends | $370–$735 per 3-bed | $15k–$25k | Best |
+| Automated trailer hire | Hands-off | $48–$107/day per trailer | $10k–$20k (5 trailers) | Best |
+| Traffic control | Nights, weekends | $56–$58/hr on union jobs only | $12k–$22k | Good |
+| Charter bus driving | Weekends | $40–$50/hr | $15k–$18k | Good |
+| Test and tag | Weekends | $2.50–$9.50 an item | $10k–$20k | Good |
+| AI receptionist / social media clients | Evenings | $99–$600 or $400–$1,500+ a month per client | $10k–$30k once clients build | Good |
+| Dog walking / pet sitting | Mornings, evenings, holidays | $25–$40 a walk | $6k–$12k | Good |
+| Solar panel cleaning, Christmas lights | Weekends / season | $10–$20 a panel; installs $80–$1,300 | $5k–$20k | Good |
+| Security (events) | Nights | Licence ~$460 + Cert II $1,500–$1,750; award rate not verified | Not verified | OK |
+| Property photography | Weekday daytime | $165–$420 a shoot | — | Poor fit with a 9–5 |
+| Uber | Nights | Low after car costs | — | Poor |
+
+### 9c. Three plans beside your full-time job (15–25 hrs: weekends + 2–3 evenings)
+
+| Plan | Week | Before-tax profit | Start cost | Catch |
+|---|---|---|---|---|
+| **A: Safe top-up** (~17 hrs) | Sat: casual HC/MC shift (9 h). Sun: windows and gutters, 2 homes (5 h). 1 evening: quotes and reviews. | $27k–$39k | $1.5k–$3k | If you drive trucks all week, swap the Saturday shift for handyman/exterior work (~$25k–$35k). |
+| **B: Push harder** (~22 hrs) | Sat: removals or estate clearance with your truck and a helper. Sun: exterior washing. 5 app-booked trailers. Scrap from clearances. Evenings: quoting, marketing, AI receptionist. | $45k–$85k at full pace (year one lower) | $70k–$140k (mostly truck finance) | Debt before proven demand; needs a reliable helper. Prove bookings with exterior and trailers before buying the truck. |
+| **C: Replace my job in 1–2 years** (20–25 hrs) | Weekends: exterior services route plus bin-cleaning subscriptions. Evenings: marketing and hiring; AI receptionist books jobs during work hours. | Year 1 $25k–$45k; Year 2 $60k–$100k+ with staff | $5k–$25k | Year 2 depends on hiring a weekday worker. Quit only when side profit ≥ take-home pay for 3 months straight, with 3–6 months of savings and 8 weeks of bookings ahead. |
+
+**Rules for any plan:**
+- **Fatigue limits** count your total heavy vehicle work.
+- **Check your employment contract** for second-job clauses.
+- **Tax:** side profit is taxed at your marginal rate, so set aside ~30–35%. GST registration is required from $75k turnover.
+- **Insurance:** get public liability before your first job.
+
+---
+
 ## Gaps and limits
 - Seek Business, BusinessForSale.com.au, VicRoads/Transport Victoria and ATO pages blocked automated reads. Their figures here come from search-result extracts or mirrors (SharpDataFlow mirrors the ATO's 2023–24 benchmarks). More listings with numbers sit on Seek Business.
 - Listing figures are seller claims, not audited.
 - Agent Reach: Reddit search (public backend) worked and found the threads cited. Opening full Reddit threads was blocked ("blocked by network security"), and YouTube subtitles hit a bot check, so no operator video transcripts were used.
+- Round 4 gaps: no Melbourne weekly portable-toilet rate, no 2026 security award rate, no Victorian septic price, no shredding-facility gate fees, and casual weekend penalty maths for truck drivers needs checking against the award.
 - Round 3 gaps: no private pilot-vehicle rates, no per-load pool-fill prices, no storage-yard lease costs, no compliance-consultant fees and no Australian used-pallet prices.
 - I found no published list of the 17 VIC accredited providers' revenues, and no public statement on whether DTP accepts new providers.
 
@@ -311,3 +368,24 @@ I used Agent Reach (Reddit search) and web searches to find these. Chance scores
 - Finder Uber car rental Melbourne — https://www.finder.com.au/uber-car-rental-melbourne
 - LHA licence fees — https://labourhireauthority.vic.gov.au/provider/licence-fees-and-costs
 - LHA 2026 law changes — https://www.labourhireauthority.vic.gov.au/about-us/labour-hire-law-changes-2026/
+- What's The Damage pest control Melbourne — https://whatsthedamage.com.au/pest-control-cost-melbourne/
+- Reddit r/fiaustralia six-figure jobs — https://www.reddit.com/r/fiaustralia/comments/qn1sy7/does_anyone_work_a_job_that_makes_six_figures_but/
+- What's The Damage handyman Melbourne — https://whatsthedamage.com.au/handyman-cost-melbourne/
+- Airtasker furniture assembly Melbourne — https://airtasker.com/au/services/furniture-assembly/melbourne
+- What's The Damage test and tag Melbourne — https://whatsthedamage.com.au/test-and-tag-cost-melbourne/
+- Victoria University test and tag skill set — https://www.vu.edu.au/courses/electrical-safety-testing-of-electrical-cord-connected-equipment-and-cord-assemblies-skill-set
+- Reddit r/AusElectricians test and tag — https://www.reddit.com/r/AusElectricians/comments/j7sp8b/test_tag_worth_while/
+- Greater Western Water grease traps — https://www.gww.com.au/water-waste/trade-waste/grease-traps
+- Waster grease trap price — https://waster.com.au/grease-trap-price/
+- Oneflare septic tank cost — https://oneflare.com.au/costs/septic-tank
+- iSeekPlant portaloo hire rates — https://blog.iseekplant.com.au/blog/portaloo-hire-rates-guide
+- Waster secure document shredding — https://waster.com.au/secure-document-shredding-bins/
+- genU document shredding — https://www.genu.org.au/document-shredding/
+- Airtasker mobile dog wash Melbourne — https://www.airtasker.com/dog-care/mobile-dog-wash/melbourne
+- Tax Practitioners Board registration — https://www.tpb.gov.au/registration
+- What's The Damage commercial cleaning Melbourne — https://whatsthedamage.com.au/commercial-cleaning-cost-melbourne/
+- What's The Damage window cleaning Melbourne — https://whatsthedamage.com.au/window-cleaning-cost-melbourne/
+- FairWorkMate truck driver pay VIC — https://fairworkmate.com.au/tools/pay-rates/truck-driver-vic
+- Airtasker dog walking cost — https://www.airtasker.com/au/costs/dog-walking/dog-walking-cost
+- Mad Paws Melbourne dog walkers — https://www.madpaws.com.au/dogwalkers/melbourne-vic
+- Victoria Police private security fees 2026–27 — https://www.police.vic.gov.au/sites/default/files/2026-07/Victoria-Police-Fees-and-Charges-Private-Security-2026-2027.pdf
