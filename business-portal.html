@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Melbourne business picks</title>
-<meta name="claude:search" content="A dark, streaming-service-style browser of about 60 small business ideas for Melbourne, each a card in rows by category, with tabs for essential and boring services, side gigs with demand, and three plans to run beside a full-time job. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
+<meta name="claude:search" content="A dark, streaming-service-style browser of about 90 small business ideas for Melbourne, each a card in rows by category, with tabs for essential and boring services, side gigs with demand, three plans to run beside a full-time job, remote work paid in US dollars, quick licences, and upcoming opportunities with 90-day plans. Open a card to see start cost, yearly profit, an estimated chance of success, the sourced numbers, and the case for and against. Also has a sortable comparison table and a price-to-profit chart for businesses for sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:60px;background:linear-gradient(#0e0e10,#0e0e10ee);border-bottom:1px solid #1c1c20}
-.logo{font-family:Archivo;font-weight:900;color:var(--red);font-size:24px;letter-spacing:-.5px}
+.logo{flex:0 0 auto;font-family:Archivo;font-weight:900;color:var(--red);font-size:24px;letter-spacing:-.5px}
 nav .links{display:flex;gap:18px;overflow-x:auto;font-size:14px;color:var(--mut)}
 nav .links a{color:var(--mut);text-decoration:none;white-space:nowrap}
 nav .links a:hover{color:#fff}
@@ -132,6 +132,11 @@ dialog::backdrop{background:#000b}
 .sched .d{font-weight:600;white-space:nowrap}.sched .d small{display:block;color:var(--mut);font-weight:400}
 .sched .amt{font:700 14px Archivo;text-align:right;white-space:nowrap}
 .lnk{background:none;border:0;padding:0;text-align:left;color:#9ec5fe;text-decoration:underline;text-underline-offset:2px}
+.plan ul{margin:0;padding-left:20px;font-size:14px;color:#ddd}.plan ul li{margin-bottom:5px}
+.opp .v{vertical-align:top;margin-left:4px}
+.opk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0}.opk div{background:var(--s2);border-radius:6px;padding:8px 10px}.opk span{display:block;font-size:12px;color:var(--mut)}.opk b{font:700 14px Inter}
+.rel{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.src2{font-size:13px;color:var(--mut);margin-top:12px}.src2 a{color:#9ec5fe;overflow-wrap:anywhere}
 @media(max-width:760px){.logo{font-size:20px}.tabs .lg{display:none}nav{gap:8px}.tabs button{font-size:14px;padding:0 9px}.sched{grid-template-columns:minmax(0,1fr) auto}.sched .d{grid-column:1/-1}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;max-width:420px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 56px}.mrow .b{grid-column:1/-1;grid-row:2}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -140,7 +145,7 @@ dialog::backdrop{background:#000b}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="pad"><span class="logo">BIZFLIX</span><div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">All<span class="lg"> businesses</span></button><button role="tab" id="t-ess" aria-controls="p-ess" aria-selected="false" tabindex="-1">Essential<span class="lg"> &amp; boring</span></button><button role="tab" id="t-gig" aria-controls="p-gig" aria-selected="false" tabindex="-1">Side gigs</button><button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Job + side<span class="lg"> mix</span></button></div></nav>
+<nav class="pad"><span class="logo">BIZFLIX</span><div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">All<span class="lg"> businesses</span></button><button role="tab" id="t-ess" aria-controls="p-ess" aria-selected="false" tabindex="-1">Essential<span class="lg"> &amp; boring</span></button><button role="tab" id="t-gig" aria-controls="p-gig" aria-selected="false" tabindex="-1">Side gigs</button><button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Job + side<span class="lg"> mix</span></button><button role="tab" id="t-usd" aria-controls="p-usd" aria-selected="false" tabindex="-1">Remote<span class="lg"> USD</span></button><button role="tab" id="t-lic" aria-controls="p-lic" aria-selected="false" tabindex="-1"><span class="lg">Quick </span>Licences</button><button role="tab" id="t-opp" aria-controls="p-opp" aria-selected="false" tabindex="-1">Shortcuts</button></div></nav>
 
 <div id="p-all" role="tabpanel" aria-labelledby="t-all">
 <header class="hero pad" id="hero">
@@ -217,6 +222,7 @@ dialog::backdrop{background:#000b}
     <div class="fcard"><div class="claim">Start here</div><h3>Exterior services round</h3><p>Windows, gutters, driveways, solar panels. Under $10k to start, weekend-friendly, and every customer can be booked again in 6–12 months. Best fit for your marketing skills.</p><button class="btn g sm" data-id="exterior">See the numbers</button></div>
     <div class="fcard"><div class="claim">Most income</div><h3>Pest control</h3><p>About $60k–$110k solo once licensed, with termite jobs worth thousands. You'll need a Department of Health licence and, realistically, a year under an operator first.</p><button class="btn g sm" data-id="pest">See the numbers</button></div>
     <div class="fcard"><div class="claim">Truck moat</div><h3>Dirty work later</h3><p>Grease traps, septic, portable toilets, skip bins. Legally required, recurring, and your heavy licence is the barrier. Above budget today: build cash with clearances first.</p><button class="btn g sm" data-id="liquidwaste">See the numbers</button></div>
+    <div class="fcard"><div class="claim">New add-ons</div><h3>Carpet, split-system and oven cleaning</h3><p>Each costs under $10k to start, runs on weekends, and sells to the same homeowners and property managers as your exterior round.</p><button class="btn g sm" data-id="carpet">See the numbers</button></div>
     <div class="fcard"><div class="claim">Skip</div><h3>Bookkeeping and anything licensed you don't hold</h3><p>BAS work needs Tax Practitioners Board registration; electrical, plumbing and gas need trade licences. Not worth the years for you.</p><button class="btn g sm" data-id="bookkeeping">Why</button></div>
   </div>
 </section>
@@ -259,10 +265,84 @@ dialog::backdrop{background:#000b}
 </section>
 </div>
 
+<div id="p-usd" role="tabpanel" aria-labelledby="t-usd" hidden>
+<header class="thero pad">
+  <div class="tag"><b>REMOTE · USD</b><span>US$1 ≈ A$1.51 (December 2026)</span></div>
+  <h1>Earn US dollars from Melbourne</h1>
+  <p>US businesses pay by the hour or the month for skills you can deliver from a laptop, and each US dollar is worth about A$1.51 right now. These options have real rates behind them. AUD figures are my conversions.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <h2>My advice</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Start this week</div><h3>AI training platforms</h3><p>No cost, any hour, US$15–$45 an hour. Treat it as paid practice and cash flow while you build something bigger. Apply to 3–4 platforms: acceptance from Australia varies.</p><button class="btn g sm" data-id="aitrain">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Best fit</div><h3>Setting and closing for US firms</h3><p>Phone sales is your strongest skill and US offers pay commission on US$10k+ deals. Only take offers with a real product and a base rate or proven close rates.</p><button class="btn g sm" data-id="closer">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Highest ceiling</div><h3>AI automation builds</h3><p>US$60–$110 an hour once you have 3–5 sample builds. The same skill sells to Melbourne trades, so nothing you learn is wasted.</p><button class="btn g sm" data-id="aiauto">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Time zones</div><h3>US hours are your nights</h3><p>US business hours land overnight in Melbourne. Book live calls 6–9am before work (US afternoon) and keep everything else async.</p></div>
+    <div class="fcard"><div class="claim">Tax</div><h3>GST-free, not tax-free</h3><p>Services to overseas clients are generally GST-free, but the income is taxed in Australia. You still register for GST once turnover hits $75,000. <a href="https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/australians-doing-business-overseas/exports-and-gst" target="_blank" rel="noopener">ATO</a></p></div>
+    <div class="fcard"><div class="claim">Skip</div><h3>Overnight dispatching and paid courses</h3><p>US truck dispatching suits your knowledge but runs through the night. And don't pay for any course that promises guaranteed clients.</p><button class="btn g sm" data-id="dispatch">Why</button></div>
+  </div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Remote work that pays in USD</h2>
+  <p>Click a row for the full card. Fit is how well it suits evenings and weekends beside your job.</p>
+  <div class="scroll"><table class="stack" id="usdTbl"><thead><tr><th>Work</th><th>Where to find it</th><th>Pay (USD)</th><th>In AUD</th><th>Hours</th><th>Fit</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div id="usdRows" class="pad" style="padding-bottom:40px"></div>
+</div>
+
+<div id="p-lic" role="tabpanel" aria-labelledby="t-lic" hidden>
+<header class="thero pad">
+  <div class="tag"><b>QUICK LICENCES</b><span>Days or weeks, not years</span></div>
+  <h1>Licences that unlock better money fast</h1>
+  <p>Your HC/MC is already the hardest licence on this page. These stack on top of it or open a new income. Costs are course plus government fees; pay is what the sources show.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <h2>My advice</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">Do first</div><h3>Dangerous goods licence</h3><p>$99.65 plus a course on top of the HC/MC you hold. Tanker ads start around $7,600 a month. The cheapest pay rise here.</p><button class="btn g sm" data-id="dg">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Weekend money</div><h3>Marriage celebrant</h3><p>Average $1,031 a wedding, almost all on Saturdays. Bookings come from marketing, which you already know.</p><button class="btn g sm" data-id="celebrant">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Biggest upside</div><h3>Mortgage broking</h3><p>Your sales skill plus trail income that grows every year. Expect a slow first year while the book builds.</p><button class="btn g sm" data-id="mortgage">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Construction stack</div><h3>EWP + dogging</h3><p>About $1,730 including WorkSafe fees at Holmesglen's subsidised rates, if you're eligible. Opens crane and site crews on the data-centre and tower builds.</p><button class="btn g sm" data-id="dogging">See the numbers</button></div>
+    <div class="fcard"><div class="claim">Skip for now</div><h3>Forklift</h3><p>Cheap and quick, but it pays less per hour than the truck licence you already have.</p><button class="btn g sm" data-id="forklift">Why</button></div>
+  </div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Licences compared</h2>
+  <p>New ones from this round plus the licences already in other tabs. WorkSafe charges $77.70 per high risk work licence class. Click a row for the full card.</p>
+  <div class="scroll"><table class="stack" id="licTbl"><thead><tr><th>Licence</th><th>Time to get</th><th>Cost</th><th>What it pays</th><th>Fits a day job</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div id="licRows" class="pad" style="padding-bottom:40px"></div>
+</div>
+
+<div id="p-opp" role="tabpanel" aria-labelledby="t-opp" hidden>
+<header class="thero pad">
+  <div class="tag"><b>SHORTCUTS</b><span>Dated triggers, each with a 90-day plan</span></div>
+  <h1>Shortcuts and waves coming in the next 1–3 years</h1>
+  <p>Each card has the trigger, the numbers, the play and a 90-day plan. Some figures are my arithmetic and say so. I've marked my call on each; you decide.</p>
+</header>
+<section class="band pad" style="padding-top:12px">
+  <h2>Shortcuts most people miss</h2>
+  <div class="friends">
+    <div class="fcard"><div class="claim">1. Use what you hold</div><h3>Your licence is already an asset</h3><p>Casual HC/MC weekend shifts pay $36.25 an hour before penalties. Add DG for tanker work. No money at risk.</p><button class="btn g sm" data-id="casualmc">See the numbers</button></div>
+    <div class="fcard"><div class="claim">2. Subsidised tickets</div><h3>Same licence, a third of the price</h3><p>Holmesglen dogging: $895 subsidised against $2,330 full fee. Boom lift: $600 against $1,195. Check your eligibility before paying full price.</p></div>
+    <div class="fcard"><div class="claim">3. Buy, don't build</div><h3>Retiring owners need buyers</h3><p>48% of boomer owners plan to exit within 1–5 years and only 24% have a plan. Ask for part of the price as vendor finance and a proper handover.</p></div>
+    <div class="fcard"><div class="claim">4. Currency</div><h3>Earn in US dollars</h3><p>Each US$1 is about A$1.51. The same hour of work pays half as much again when the client is in the US.</p><button class="btn g sm" data-id="closer">See the best fit</button></div>
+    <div class="fcard"><div class="claim">5. Deadlines</div><h3>New rules create buyers</h3><p>From 1 March 2027 rentals must meet energy standards before a renter moves in. Landlords will pay someone to sort it.</p><button class="btn g sm" data-id="compliance">See the numbers</button></div>
+    <div class="fcard"><div class="claim">My call</div><h3>If I were you</h3><p>Now: DG licence plus a weekend exterior round. Next 3 months: rental compliance for property managers before March 2027. Within 12 months: buy a retiring owner's round with vendor finance.</p></div>
+  </div>
+</section>
+<section class="band pad" style="padding-top:0">
+  <h2>Upcoming opportunities</h2>
+  <p>Ordered by my call. Related cards open the full numbers.</p>
+  <div class="plans" id="opps"></div>
+</section>
+</div>
+
 <footer class="pad" id="method">
   <h3 style="font-size:20px;color:#fff;margin-bottom:10px">How I scored</h3>
   <p><b>Chance</b> is my judgement of how likely you are to reach the “realistic profit” figure within about 18 months, given $20k–$100k, a truck licence, and sales, marketing and AI skills. I weighed entry barriers and licences, competition, how far the start cost is from your budget, how well it uses your skills, and how solid the demand evidence is. It is an estimate, not a measured success rate. No public data gives success rates by business type.</p>
   <p><b>Profit</b> figures marked “calc” are my arithmetic on the published prices and ATO cost ratios. Listing figures are seller claims, not audited. “Est.” start costs are my estimates where no source gave one. ATO benchmarks are for 2023–24 tax returns. Sources sit inside each card.</p>
+  <p><b>US dollar</b> figures are converted at US$1 = A$1.51 (AUD about US$0.66, December 2026). Exchange rates move.</p>
   <p>Not financial advice. Get an accountant to check any business's books before you buy.</p>
 </footer>
 
@@ -277,7 +357,9 @@ const CAT={
  online:{n:"Online and AI",col:"#0b6b7d"},
  buy:{n:"Buy a running business",col:"#8f1d4a"},
  big:{n:"For later: big money, big price",col:"#3d4148"},
- smart:{n:"Smart plays",col:"#5b3a8c"}
+ smart:{n:"Smart plays",col:"#5b3a8c"},
+ usd:{n:"Remote and global work",col:"#1d6b4f"},
+ lic:{n:"Quick licences",col:"#9a5b00"}
 };
 const ICON={
  truck:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="108" rx="92" ry="7" fill="#0005"/><rect x="10" y="22" width="112" height="70" rx="5" fill="#f3f3f3"/><rect x="10" y="22" width="112" height="12" rx="5" fill="#d0d0d0"/><path d="M122 46h38l26 26v20h-64z" fill="#e50914"/><path d="M130 52h26l18 18h-44z" fill="#9fd3ff"/><rect x="122" y="86" width="64" height="8" fill="#a3070e"/><circle cx="42" cy="96" r="13" fill="#1b1b1b"/><circle cx="42" cy="96" r="5" fill="#888"/><circle cx="160" cy="96" r="13" fill="#1b1b1b"/><circle cx="160" cy="96" r="5" fill="#888"/></svg>',
@@ -286,7 +368,9 @@ const ICON={
  online:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="110" rx="90" ry="6" fill="#0005"/><rect x="36" y="14" width="128" height="80" rx="6" fill="#2b2b2b"/><rect x="44" y="22" width="112" height="64" rx="2" fill="#f3f3f3"/><rect x="54" y="32" width="50" height="8" rx="2" fill="#e50914"/><rect x="54" y="46" width="90" height="5" rx="2" fill="#bbb"/><rect x="54" y="56" width="74" height="5" rx="2" fill="#bbb"/><rect x="54" y="66" width="34" height="12" rx="3" fill="#0b6b7d"/><path d="M20 94h160l-10 12H30z" fill="#cfcfcf"/></svg>',
  buy:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="28" y="40" width="144" height="70" fill="#f3f3f3"/><path d="M22 26h156l-6 22H28z" fill="#e50914"/><path d="M40 26h18l-3 22H43zM76 26h18l-1 22H79zM112 26h18l1 22h-16zM148 26h18l4 22h-15z" fill="#fff"/><rect x="44" y="60" width="52" height="34" fill="#9fd3ff"/><rect x="112" y="60" width="40" height="50" fill="#7a4a2a"/><rect x="60" y="8" width="80" height="16" rx="3" fill="#2b2b2b"/></svg>',
  big:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="90" ry="6" fill="#0005"/><rect x="24" y="40" width="44" height="70" fill="#c9c9c9"/><rect x="78" y="12" width="52" height="98" fill="#f3f3f3"/><rect x="140" y="52" width="38" height="58" fill="#c9c9c9"/><g fill="#9fd3ff"><rect x="88" y="24" width="12" height="10"/><rect x="108" y="24" width="12" height="10"/><rect x="88" y="44" width="12" height="10"/><rect x="108" y="44" width="12" height="10"/><rect x="88" y="64" width="12" height="10"/><rect x="108" y="64" width="12" height="10"/><rect x="32" y="52" width="10" height="8"/><rect x="50" y="52" width="10" height="8"/><rect x="148" y="62" width="10" height="8"/><rect x="162" y="62" width="10" height="8"/></g><circle cx="160" cy="26" r="16" fill="#e50914"/><path d="M155 20h8a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h8M160 16v24" stroke="#fff" stroke-width="3" fill="none"/></svg>',
- smart:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="80" ry="6" fill="#0005"/><path d="M100 10a38 38 0 0 0-22 69v13h44V79a38 38 0 0 0-22-69z" fill="#ffd43b"/><path d="M88 58l12 14 12-14" stroke="#7a5a00" stroke-width="4" fill="none"/><rect x="80" y="94" width="40" height="7" rx="3" fill="#cfcfcf"/><rect x="84" y="103" width="32" height="6" rx="3" fill="#a9a9a9"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M40 46h16M144 46h16M58 16l10 10M142 16l-10 10"/></g></svg>'
+ smart:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="80" ry="6" fill="#0005"/><path d="M100 10a38 38 0 0 0-22 69v13h44V79a38 38 0 0 0-22-69z" fill="#ffd43b"/><path d="M88 58l12 14 12-14" stroke="#7a5a00" stroke-width="4" fill="none"/><rect x="80" y="94" width="40" height="7" rx="3" fill="#cfcfcf"/><rect x="84" y="103" width="32" height="6" rx="3" fill="#a9a9a9"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M40 46h16M144 46h16M58 16l10 10M142 16l-10 10"/></g></svg>',
+ usd:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="80" ry="6" fill="#0005"/><circle cx="90" cy="56" r="46" fill="#4dabf7"/><path d="M62 30q16-6 24 6t-4 18q-10 6-4 16t-10 14q-14-12-14-28t8-26zM104 18q16 2 22 14t-6 16q-12 4-12 14t10 14q-8 10-18 2t0-22q-8-10 0-24t4-14z" fill="#2f9e44"/><circle cx="146" cy="82" r="28" fill="#ffd43b" stroke="#e8a500" stroke-width="4"/><path d="M155 70c-3-4-17-5-18 2s20 5 19 13-17 8-20 2M146 62v42" stroke="#7a5a00" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ lic:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="84" ry="6" fill="#0005"/><rect x="24" y="16" width="152" height="90" rx="8" fill="#f3f3f3"/><path d="M24 24a8 8 0 0 1 8-8h136a8 8 0 0 1 8 8v14H24z" fill="#e50914"/><circle cx="60" cy="62" r="13" fill="#adb5bd"/><path d="M38 98c2-14 12-20 22-20s20 6 22 20z" fill="#adb5bd"/><rect x="94" y="54" width="64" height="7" rx="3" fill="#868e96"/><rect x="94" y="68" width="50" height="7" rx="3" fill="#ced4da"/><rect x="94" y="82" width="38" height="7" rx="3" fill="#ced4da"/><circle cx="154" cy="88" r="11" fill="#ffd43b"/></svg>'
 };
 const S={
  ato:["ATO small business benchmarks 2023–24 (mirror)","https://www.sharpdataflow.com.au/benchmarks/"],
@@ -796,7 +880,196 @@ why:"Essential and boring, but it doesn't use your strengths, needs qualificatio
 f:["Anyone providing BAS services for a fee must be registered with the Tax Practitioners Board unless an exemption applies.","Employed bookkeeper median about $32/hr in 2026 (PayScale); full-charge about $34/hr.","No reliable freelance rate found."],
 pro:["Every business needs it","Can run from home in the evenings"],
 con:["Registration and qualifications first","Not your skill set","AI tools pushing prices down"],
-s:[["Tax Practitioners Board: who needs to register","https://www.tpb.gov.au/registration"],["PayScale: bookkeeper Australia","https://www.payscale.com/research/AU/Job=Bookkeeper/Salary"]]}
+s:[["Tax Practitioners Board: who needs to register","https://www.tpb.gov.au/registration"],["PayScale: bookkeeper Australia","https://www.payscale.com/research/AU/Job=Bookkeeper/Salary"]]},
+{id:"aitrain",nw:3,n:"AI training work paid in USD",c:"usd",t:"Part-time",cost:[0,0],p:[11500,27000],pe:1,ceil:"Coding or specialist tasks pay US$40+ an hour",ch:50,v:"Go",q:"Some",
+hook:"AI companies pay people to write, check and rate AI answers. Generalist work pays about US$15–$30 an hour and coding or STEM work US$25–$45. You log in whenever you like, so it fits any evening.",
+why:"Zero start cost, paid in US dollars and fully async. Held back because projects open and close without warning, acceptance from Australia varies by platform, and the pay is capped by your hours.",
+f:["Outlier: about US$15–$30/hr generalist, US$25–$45/hr coding (breakingeven, 2026).","DataAnnotation: from US$20/hr general, US$40/hr coding and STEM (DataAnnotation blog).","Reddit r/DataAnnotationTech: Australians report mixed acceptance. Platforms reported to take Australian contractors: Mercor, Outlier, RWS, Turing, micro1.","Calc: 8 hrs a week × 48 weeks × US$20 = US$7,680 ≈ A$11,600.","Calc: 15 hrs a week × 48 weeks × US$25 = US$18,000 ≈ A$27,200.","Converted at US$1 = A$1.51 (AUD about US$0.66, December 2026)."],
+pro:["No money at risk","Any hour of the day or night","Paid in USD","Start this week if accepted"],
+con:["Work can dry up overnight","Pay stops when you stop","Strict quality checks","Not a business you can sell"],
+s:[["breakingeven: what AI training platforms pay","https://breakingeven.online/blog/how-much-do-ai-training-platforms-actually-pay"],["DataAnnotation: rates and alternatives","https://dataannotation.tech/blog/dataannotation-alternatives"],["Reddit r/DataAnnotationTech: accepted from Australia?","https://www.reddit.com/r/DataAnnotationTech/comments/1jlkd4x/anyone_got_accepted_from_australia/"],["CommBank: AUD vs USD, December 2026","https://www.commbank.com.au/articles/newsroom/2026/12/commbank-view-currency-us-dollar-strength.html"]]},
+{id:"closer",nw:3,n:"Remote appointment setter and closer for US firms",c:"usd",t:"Either",cost:[0,1000],ce:1,p:[17000,72000],pe:1,ceil:"Top closers on US$10k+ offers claim US$150k–$200k (job ad)",ch:40,v:"Go",q:"Some",
+hook:"US coaches, agencies and software firms pay setters about US$24 an hour and closers 7.5–17.5% commission on deals worth US$10k–$100k. It's phone sales, which is your strongest skill.",
+why:"Best fit for your sales background, no stock, paid in USD. Held back because many offers are commission-only, some products are low quality, and live calls land in US hours.",
+f:["ZipRecruiter: remote high-ticket appointment setters average about US$24/hr (range US$15.87–$29.81).","ZipRecruiter: remote high-ticket closers average about US$48k a year.","Job ad (Workable): 7.5–17.5% commission on US$10k–$100k offers, claiming US$150k–$200k a year (an employer claim).","Calc: setter 10 hrs a week × 48 × US$24 = US$11,520 ≈ A$17,400.","Calc: full-time closer at the US$48k average ≈ A$72,500.","Timing: 6–9am in Melbourne is the US East Coast afternoon (2–5pm in December)."],
+pro:["Uses your sales skill directly","Paid in USD","Commission upside","Proof of income for your own business later"],
+con:["Commission-only offers are common","Refunds can claw back commission","Some ‘high-ticket’ products are junk","US call times are early mornings or late nights"],
+s:[["ZipRecruiter: remote high-ticket closing pay","https://www.ziprecruiter.com/Jobs/Remote-High-Ticket-Closing"],["ZipRecruiter: remote appointment setter pay","https://www.ziprecruiter.com/Jobs/Remote-High-Ticket-Appointment-Setter"],["Workable: remote closer job ad","https://apply.workable.com/6figurecreative/jobs/view/F508C7A41D.md"]]},
+{id:"aiauto",nw:3,n:"AI automation freelancer for US clients",c:"usd",t:"Either",cost:[0,2000],ce:1,p:[25000,117000],pe:1,ceil:"US$4,000 a month retainers per client",ch:35,v:"Maybe",q:"Some",
+hook:"US small businesses pay US$60–$110 an hour for people who connect their tools with n8n, Make or Zapier and add AI steps: lead follow-up, quoting, reporting. Freelance hiring tied to AI grew 109% in a year on Upwork.",
+why:"High hourly rate, async work and paid in USD. Held back because you compete with the whole world on Upwork, you need 3–5 sample builds before anyone pays, and the first reviews are slow to come.",
+f:["Typical AI automation consultant rate: US$60–$110/hr; one practitioner on a US$4,000/month retainer (dev.to, 2026).","YunoJuno: average AI automation specialist rate about $74/hr.","Upwork's own guide: AI and prompt engineers US$35–$60/hr.","Upwork charges freelancers a variable 0–15% per contract since May 2025, typically about 10%.","Calc: 8 billable hrs a week × 46 weeks × US$50 − 10% = US$16,560 ≈ A$25,000.","Calc: 25 billable hrs × 46 weeks × US$75 − 10% = US$77,625 ≈ A$117,000."],
+pro:["Highest hourly rate of the remote options","Async: build at night, deliver by morning","Retainers make it recurring","Same skill sells to Melbourne trades"],
+con:["Global competition on price","Needs a portfolio first","Clients expect fixes fast when something breaks","Upwork fee takes ~10%"],
+s:[["dev.to: AI automation consultant rates 2026","https://dev.to/jahanzaibai/ai-automation-consultant-hourly-rate-what-youll-actually-pay-in-2026-and-when-its-worth-it-55ln"],["YunoJuno: AI automation specialist rates","https://www.yunojuno.com/freelancer-rates-job-role/ai-automation-specialist"],["Upwork: hourly rates by skill 2026","https://www.upwork.com/resources/upwork-hourly-rates"],["Upwork: freelancer service fee","https://support.upwork.com/hc/en-us/articles/211062538"],["Elevatepay: Upwork's variable fee explained","https://www.elevatepay.co/blog/upwork-freelancer-service-fee"]]},
+{id:"usmkt",nw:3,n:"Ads and CRM management for US small businesses",c:"usd",t:"Either",cost:[0,3000],ce:1,p:[9000,54000],pe:1,ceil:"10–20% of a client's ad spend",ch:35,v:"Maybe",q:"Some",
+hook:"US firms pay freelancers US$500–$3,000 a month to run their Google or Meta ads, or 10–20% of ad spend. GoHighLevel CRM setup is a cheaper, crowded niche at US$15–$38 an hour.",
+why:"Uses your online marketing skills and pays monthly. Held back because results are visible every month, so clients churn when leads dip, and offshore freelancers undercut on price.",
+f:["Google Ads management: 10–20% of ad spend; freelancers US$50–$250+/hr or US$500–$3,000 a month (OuterBox; Upwork).","GoHighLevel jobs on Upwork: from US$3–$8/hr (offshore) to US$15–$38/hr; agencies on Clutch US$25–$49/hr.","Calc: 1 client × US$500 × 12 = US$6,000 ≈ A$9,000.","Calc: 3 clients × US$1,000 × 12 = US$36,000 ≈ A$54,000."],
+pro:["Monthly recurring fees","Work from anywhere, async","Skills transfer to local clients","Can add AI automation upsells"],
+con:["Clients leave when results dip","Cheap offshore competition in GHL","Ad accounts need care every week","You need case studies"],
+s:[["OuterBox: PPC management pricing","https://www.outerboxdesign.com/ppc-management"],["Upwork: PPC specialist cost","https://www.upwork.com/hire/ppc-specialists/cost/"],["Upwork: GoHighLevel specialist job","https://www.upwork.com/freelance-jobs/apply/GoHighLevel-Specialist_~022079974027296578193/"],["Clutch: GHL developer agency rates","https://clutch.co/profile/hire-ghl-developer"]]},
+{id:"coldemail",nw:3,n:"Cold email lead-gen agency for US B2B firms",c:"usd",t:"Either",cost:[1000,5000],ce:1,p:[20000,94000],pe:1,ceil:"Agencies charge US$3k–$10k a month per client",ch:25,v:"Maybe",q:"Some",
+hook:"US agencies charge B2B firms US$3,000–$10,000 a month to book sales meetings by cold email, usually with a 3–6 month minimum, or US$100–$500 per booked meeting.",
+why:"Big retainers and AI makes the writing cheap. Held back because email deliverability is technical, the market is crowded, and agency prices are for teams with proof, not a solo starter.",
+f:["Cold email agency retainers: US$3k–$10k a month with 3–6 month minimums; pay-per-meeting US$100–$500 (Tomba, LeadHaste, Prospeo).","Example: Cleverly lists US$1,997 a month.","Calc: 8 meetings a month × US$150 × 12 = US$14,400 ≈ A$21,700 (pay-per-meeting start).","Calc: 2 retainers × US$3,000 × 12 = US$72,000 ≈ A$108,700 revenue; minus about A$15k for tools and data (my estimate) ≈ A$94k."],
+pro:["High monthly fees","Fully remote","AI cuts writing time","Sales skill helps you sell your own service"],
+con:["Deliverability can break overnight","Crowded with agencies","Clients judge you on meetings booked","Needs case studies to charge agency prices"],
+s:[["Tomba: cold email agency pricing","https://tomba.io/blog/cold-email-agency-pricing"],["LeadHaste: cold email agency pricing 2026","https://leadhaste.com/blog/cold-email-agency-pricing-2026"],["Prospeo: cold email agency pricing","https://prospeo.io/s/cold-email-agency-pricing"]]},
+{id:"dispatch",nw:3,n:"Remote US truck dispatcher",c:"usd",t:"Full-time",cost:[0,2000],ce:1,p:[29000,108000],pe:1,ceil:"Each extra truck adds US$10k–$15k a year (vendor claim)",ch:20,v:"Maybe",q:"Some",
+hook:"Small US trucking companies pay dispatchers 5–10% of each load (6–7% is most common) or a flat US$150–$400 a week per truck. You understand trucks, which most overseas dispatchers don't.",
+why:"Your truck knowledge is a real edge and it's paid in USD. Held back because US business hours fall overnight in Melbourne (about 11pm–10am, depending on the season), and dispatchers in the Philippines and Latin America work for US$7–$10 an hour or 2–4% commission.",
+f:["Dispatch fees: 5–10% per load, 6–7% most common; or US$150–$400 a week per truck (otrucking; Truck Dispatch Experts).","One dispatcher handles 5–8 trucks well; 15–20+ is a red flag (dispatch company guide).","Overseas competition: Latin America postings pay US$7–$10/hr plus bonus; a Manila employer pays 2–4% commission.","Calc: 2 trucks × US$200 a week × 48 = US$19,200 ≈ A$29,000.","Calc: 6 trucks × US$250 × 48 = US$72,000 ≈ A$108,700.","Booking loads for a carrier is dispatching; arranging freight for shippers is brokering, which needs US federal broker authority."],
+pro:["Truck knowledge is a selling point","Commission scales with trucks","Paid in USD","No equipment"],
+con:["Overnight hours: clashes with a day job","Cheap overseas competition","Carriers churn when loads are thin","Many paid ‘dispatch courses’ sell the dream"],
+s:[["otrucking: what dispatchers charge","https://otrucking.com/resources/guides/how-much-do-dispatchers-charge/"],["Truck Dispatch Experts: dispatch rates","https://truckdispatchexperts.com/resources/truck-dispatch-rates/"],["Bubba: trucks per dispatcher","https://bubba.ai/resources/trucks-per-dispatcher"],["Get on Board: remote dispatcher posting (LatAm)","https://www.getonbrd.com/jobs/operations-management/experienced-freight-dispatcher-remote-latam-roadrunner-solutions-remote"]]},
+{id:"offshore",nw:3,n:"Offshore assistant agency: hire global, sell local",c:"usd",t:"Either",cost:[500,3000],ce:1,p:[18000,54000],pe:1,ceil:"10+ placed assistants",ch:30,v:"Maybe",q:"Thin",
+hook:"A full-time Filipino virtual assistant costs about US$1,600 a month. Melbourne tradies, agents and clinics need admin help they can't hire locally at that price. You recruit, train and manage, and charge a monthly fee on top.",
+why:"Uses your sales skills and AI to train staff, and margin grows with every placement. Held back because I found no published Australian resale price, quality control is on you, and a VA who quits can lose you the client.",
+f:["Filipino VAs through agencies: about US$6.50–$15/hr for most businesses; specialists US$18–$35/hr.","Example: full-time VA at US$10/hr = US$1,600 a month (40 hrs a week).","PayScale: early-career VA pay in the Philippines about ₱117–₱130 an hour.","Calc: charge A$20/hr, pay US$7/hr (≈A$10.60): margin ≈ A$9.40 × 40 hrs × 48 weeks ≈ A$18,000 a year per full-time VA. The A$20 price is my assumption.","Philippines is 2–3 hours behind Melbourne, so the working day overlaps."],
+pro:["Every placement adds monthly profit","Uses sales and AI skills","Time zone overlaps Australia","Clients stay if the VA is good"],
+con:["No published resale price: test it","You own every quality problem","Staff turnover","Check Philippine employment rules or use an agency"],
+s:[["VA Masters: cost of a Filipino VA","https://vamasters.com/hire-filipino-virtual-assistants-quality-lower-cost/"],["Stealth Agents: Philippines VA cost 2026","https://stealthagents.com/research/cost-of-hiring-a-virtual-assistant-in-the-philippines-2026"],["PayScale: VA pay in the Philippines","https://www.payscale.com/research/PH/Job=Virtual_Assistant/Hourly_Rate/549f697b/Early-Career"]]},
+{id:"dg",nw:3,n:"Dangerous goods licence on top of your HC/MC",c:"lic",t:"Full-time",cost:[100,1500],ce:1,p:[66000,91000],pe:1,ceil:"Top 10% of tanker drivers about $47.50 an hour",ch:55,v:"Go",q:"Some",
+hook:"A Victorian dangerous goods driver licence costs $99.65 plus an approved course and a medical. It opens fuel and chemical tanker work, where ads start around $7,600 a month.",
+why:"You already hold the hard part (HC/MC), so this is the cheapest pay rise on the page. Held back because tanker jobs often want experience, bulk work needs you to be 21+, and the hourly figures are modelled estimates.",
+f:["WorkSafe Victoria DG driver licence: $99.65 new; needs an approved course and a medical; 21+ for bulk; valid 5 years.","PayScale fuel tanker driver average A$34.51/hr (10th–90th percentile $26.20–$47.50); modelled, not employer data.","Indeed: a fuel tanker role advertised from $7,600 a month on a rotating roster.","Calc: $34.51 × 40 hrs × 48 weeks ≈ $66,000; $47.50 × 40 × 48 ≈ $91,000.","Course price not found in this research: ask approved RTOs."],
+pro:["Uses the licence you already have","Under $1,500 to get (est.)","Few drivers hold DG","Leads to tanker and FIFO work"],
+con:["Employers want DG experience","Shift rosters and early starts","Strict safety rules","Pay figures are estimates"],
+s:[["WorkSafe Victoria: dangerous goods driver licence","https://www.worksafe.vic.gov.au/dangerous-goods-driver-licence"],["WorkSafe Victoria: licence fees","https://www.worksafe.vic.gov.au/licence-types-and-fees"],["PayScale: fuel tanker driver pay","https://www.payscale.com/research/AU/Job=Fuel_Tanker_Driver/Hourly_Rate"],["Indeed: MC tanker driver jobs","https://au.indeed.com/Mc-Tanker-Driver-jobs"]]},
+{id:"forklift",nw:3,n:"Forklift licence (LF)",c:"lic",t:"Either",cost:[500,580],p:[11000,13400],pe:1,ceil:"Full-time about $53k–$64k (calc)",ch:75,v:"Filler",q:"Some",
+hook:"Two to three days and about $500 gets you a forklift licence. Melbourne forklift drivers earn about $29–$35 an hour.",
+why:"Easy and cheap, with steady warehouse demand. Marked filler because your HC/MC licence already pays more per hour on weekends ($36.25 base before penalties).",
+f:["Course: $420–$499 over 2–3 days (Programmed $499).","WorkSafe high risk work licence fee: $77.70 per class.","Melbourne forklift pay about $29–$35/hr (PayScale; Indeed).","Calc: 8 hrs a week × 48 × $29–$35 = $11,100–$13,400.","Calc: full-time 38 hrs × 48 × $29–$35 = $52,900–$63,800."],
+pro:["Cheap and quick","Weekend warehouse shifts exist","Adds to a transport CV","Pairs with truck work"],
+con:["Pays less than your truck licence","Low ceiling","Physical shift work","Not a business"],
+s:[["WorkSafe Victoria: high risk work licence","https://worksafe.vic.gov.au/high-risk-work-licence"],["Programmed: forklift course","https://training.programmed.com.au/?p=3743"],["PayScale: forklift driver pay Melbourne","https://www.payscale.com/research/AU/Job=Forklift_Driver/Hourly_Rate/1d3c3f17/Melbourne"],["Indeed: forklift operator salaries Melbourne","https://au.indeed.com/salaries/forklift-operator-Salaries,-Melbourne-VIC"]]},
+{id:"dogging",nw:3,n:"Dogging ticket: crane crew work",c:"lic",t:"Full-time",cost:[700,2400],p:[110000,110000],pe:1,ceil:"Rigging tickets and crane operation",ch:40,v:"Maybe",q:"Some",
+hook:"A 5-day dogging course costs $895 subsidised or $2,330 full fee at Holmesglen. The union crane wage sheet paid riggers and doggers $60.25 an hour (2022), or $75.31 casual.",
+why:"Biggest hourly rate of the short tickets, and Melbourne's data-centre and tower pipeline needs crane crews. Held back because union crane jobs are hard to get into without contacts, the work is weekday daytime, and the rate I found is from 2022.",
+f:["Holmesglen dogging, 5 days: $2,330 full fee, $895 subsidised, $179 concession.","MBA Victoria: $610–$720 after rebate.","WorkSafe high risk work licence fee: $77.70 per class.","CFMEU 2022 mobile crane wage sheet: rigger/dogman $60.25/hr, casual $75.31/hr (no 2026 sheet found).","Calc: $60.25 × 38 hrs × 48 weeks ≈ $110,000 at the 2022 union rate. Non-union pay is lower (no data)."],
+pro:["Highest pay of the quick tickets","Big construction pipeline","Stacks with HC/MC for crane trucks","Subsidised price if eligible"],
+con:["Hard to get onto union crews","Weekday daytime: replaces your job","Physically demanding","Rate is from 2022"],
+s:[["Holmesglen: licence to perform dogging","https://www.holmesglen.edu.au/explore-courses/building-and-construction/industrial-skills-training/vocational-education/licence-to-perform-dogging"],["CFMEU Victoria: 2022 mobile crane wage sheet","https://vic.cfmeu.org/wage-sheets/2022-mobile-crane-under-100-tonne"],["WorkSafe Victoria: high risk work licence","https://worksafe.vic.gov.au/high-risk-work-licence"]]},
+{id:"ewp",nw:3,n:"Boom lift licence (EWP 11 m+)",c:"lic",t:"Either",cost:[200,1300],p:null,ceil:"Commercial gutters, signage and facade cleaning",ch:55,v:"Go",q:"Some",
+hook:"A boom-type elevating work platform licence (boom 11 m or more) takes 3 days and costs $600 subsidised or $1,195 full fee at Holmesglen. It lets you price high jobs that ladder-only operators can't touch.",
+why:"Cheap add-on that lifts your exterior services business into commercial work. It doesn't earn on its own, so I can't give a profit figure.",
+f:["Holmesglen: 3 days, $1,195 full fee, $600 subsidised, $120 concession, plus $80 materials; WorkSafe fee extra.","Start Training (Melbourne): $645 on sale (was $939).","Wodonga TAFE: $750 government-funded in 2026, $150 concession.","WorkSafe high risk work licence fee: $77.70 per class.","You still need to hire the boom lift for each job."],
+pro:["Under $1,300","Opens commercial and two-storey work","Fewer competitors at height","Also wanted on construction sites"],
+con:["No income by itself","Hire costs per job","Height work needs proper insurance","Weather dependent"],
+s:[["Holmesglen: boom-type EWP licence","https://holmesglen.edu.au/Courses/Building-and-Construction/Industry-Skills-Training/Licence-to-operate-a-boom-type-elevated-work-platform-boom-length-11-metres-or-more/"],["Start Training: EWP course Melbourne","https://www.starttraining.com.au/ewp-training-melbourne"],["Wodonga TAFE: boom-type EWP licence","https://www.wodongatafe.edu.au/courses/CONISS016/Licence-to-operate-a-boomtype-elevated-work-platform-(boom-length-11m-or-more)"]]},
+{id:"excavticket",nw:3,n:"Excavator ticket (RIIMPO320F)",c:"lic",t:"Full-time",cost:[450,700],p:[53000,75000],pe:1,ceil:"Own and operate: wet hire your own machine",ch:50,v:"Maybe",q:"Some",
+hook:"A beginner excavator ticket costs about $650–$699 for 2 days. Melbourne excavator operators average $35.84 an hour. Pair it with your HR/HC licence to float your own machine.",
+why:"Cheap, quick and pairs with tipper and mini-excavator hire. Held back because operator jobs want seat hours, and the pay is close to what a truck driver already earns.",
+f:["Start Training (Ferntree Gully): beginner $699 (was $840), experienced $449.","Australian Vocational Training: $650; beginner 2 days, experienced 1 day.","PayScale Melbourne: average $35.84/hr; 10th–90th percentile about $29–$41.","Calc: $29–$41 × 38 hrs × 48 weeks ≈ $53,000–$75,000.","One guide says a ticket is no longer legally mandatory, but employers ask for it; check WorkSafe."],
+pro:["Under $700","Pairs with tipper and hire work","Construction demand","Weekend wet hire with your own machine"],
+con:["Employers want experience","Pay similar to truck driving","Weekday site hours","Machine ownership is expensive"],
+s:[["PayScale: excavator operator pay Melbourne","https://www.payscale.com/research/AU/Job=Excavator_Operator/Hourly_Rate/5b22954a/Melbourne"],["Start Training: excavator course Melbourne","https://starttraining.com.au/excavator-training-melbourne"],["Australian Vocational Training: excavator course","https://avtraining.edu.au/?p=13132"],["iseekplant: excavator ticket cost","https://blog.iseekplant.com.au/blog/how-to-get-your-excavator-license"]]},
+{id:"mortgage",nw:3,n:"Mortgage broker",c:"lic",t:"Either",cost:[2000,6000],ce:1,p:[31000,127000],pe:1,ceil:"Median broker: $126,941 upfront + $77,894 trail a year (gross)",ch:35,v:"Maybe",q:"Strong",
+hook:"Brokers wrote 81.6% of new Australian home loans in mid-2026. A $600k loan pays about $3,900 upfront plus about $1,200 a year in trail for as long as the loan runs. The course is a Certificate IV costing $1,560–$2,997.",
+why:"Your sales and marketing skills are exactly what brokers lack: brokers on Reddit say leads are the hard part. Held back because year one is slow, the trail book takes years to build, and you must work under an aggregator.",
+f:["Commission: upfront 0.65–0.70% + GST; trail 0.15–0.25% a year. ING moves to a flat 0.715% from August 2026.","Example: $600k loan ≈ $3,900 upfront + ≈ $1,200 a year trail (RateCity; Aussie).","MFAA 2026 medians per broker: gross upfront $126,941, gross trail $77,894.","Brokers wrote 81.6% of new home loans in the June 2026 quarter (MFAA).","Certificate IV FNS40821: Holmesglen $2,997 full fee; Monarch $1,560. MFAA membership needs the Diploma.","Calc: 8 settled loans a year × $3,900 = $31,200 upfront + about $9,600 trail a year from year 2 (gross, before aggregator split).","Reddit r/AskAnAussieBroker: ‘very hard to find leads’."],
+pro:["Trail income builds every year","Sales skill is the whole job","Evenings and weekends suit clients","Can be sold as a loan book later"],
+con:["Slow first 12 months","Aggregator takes a cut","Compliance and best-interests duty","Clawbacks if loans refinance early"],
+s:[["RateCity: average mortgage broker commission","https://www.ratecity.com.au/home-loans/articles/average-mortgage-broker-commission"],["Aussie: mortgage broker income","https://www.aussie.com.au/careers/broker-resources/mortgage-broker-income-australia/"],["MPA: MFAA state of broking 2026","https://www.mpamag.com/au/specialty/education/mfaas-state-of-mortgage-and-finance-broking-clawbacks-consolidation-and-commercial-growth/591179"],["ING: new broker commissions","https://newsroom.ing.com.au/ing-backs-brokers-with-simpler-fairer-commissions/"],["Holmesglen: Cert IV finance and mortgage broking","https://www.holmesglen.edu.au/explore-courses/business-and-finance/accounting-and-financial-services/vocational-education/certificate-iv-in-finance-and-mortgage-broking"],["Monarch: Cert IV finance and mortgage broking","https://www.monarch.edu.au/courses/finance-mortgage-broking/certificate-iv-in-finance-and-mortgage-broking"],["Reddit r/AskAnAussieBroker: broking career","https://www.reddit.com/r/AskAnAussieBroker/comments/1uwn09c/mortgage_broking_career/"]]},
+{id:"celebrant",nw:3,n:"Marriage celebrant",c:"lic",t:"Part-time",cost:[1500,4000],ce:1,p:[12000,41000],pe:1,ceil:"Premium celebrants charge $1,500+",ch:40,v:"Go",q:"Some",
+hook:"The average Australian celebrant charged $1,031 a wedding in 2026. You need a Certificate IV in Celebrancy and a $400 government application. Almost all the work is on weekends.",
+why:"The best weekend-only fit in the licences list, with no stock and almost no running costs. Held back because bookings come from marketing and reviews, and established celebrants take the best venues.",
+f:["Easy Weddings 2026: average celebrant fee $1,031.","Typical tiers: legal-only $400–$600; full personalised $800–$1,200; premium $1,500+.","Attorney-General's Department: Certificate IV in Celebrancy (CHC41015) required; application fee $400.","Annual registration charge about $240 (Lawpath; check the AGD page).","Calc: 15 weddings × $800 = $12,000; 40 weddings × $1,031 = $41,000.","Course price not found in this research."],
+pro:["Saturday work fits a day job","Low running cost","Sales and marketing skill helps","Add funerals and naming days"],
+con:["Bookings take a year or two to build","Wedding season peaks","Annual registration and training","Venues have favourite celebrants"],
+s:[["Easy Weddings: celebrant cost 2026","https://easyweddings.com.au/articles/marriage-celebrant-cost"],["Yellow Pages: marriage celebrant cost 2026","https://www.yellowpages.com.au/articles/wedding-planning/marriage-celebrant-cost"],["AGD: apply to be a marriage celebrant","https://www.ag.gov.au/families-and-marriage/marriage/become-marriage-celebrant/apply-be-marriage-celebrant"],["AGD: costs for registered celebrants","https://www.ag.gov.au/families-and-marriage/marriage/resources-marriage-celebrants/costs-commonwealth-registered-marriage-celebrants"],["Lawpath: how to become a celebrant","https://lawpath.com.au/blog/how-to-become-a-marriage-celebrant"]]},
+{id:"realestate",nw:3,n:"Real estate agent's representative",c:"lic",t:"Full-time",cost:[1600,2100],p:null,ceil:"Top sales agents earn well into six figures",ch:30,v:"Maybe",q:"Thin",
+hook:"In Victoria you can sell or lease property as an agent's representative after REIV's Certificate IV (about 8 months, $1,600–$2,000) and registration with Consumer Affairs.",
+why:"Uses your sales skills, and it's also a lead source for mortgage broking. Held back because new agents usually start on a base of about $50k plus commission, and income depends on listings you haven't won yet.",
+f:["REIV Certificate IV CPP41419: $1,600 members, $2,000 non-members, about 8 months.","Must register with Consumer Affairs Victoria before working as a representative.","Reddit threads: new agents typically start on about $50k base plus commission (found with Agent Reach).","No reliable commission data found for new agents."],
+pro:["Sales skill is the job","Feeds broking and estate clearance leads","Weekend open homes","Big upside if you list well"],
+con:["Weekends and evenings taken","Base pay is low","Listings take years to win","Not a part-time job"],
+s:[["REIV: Cert IV in real estate practice","https://reiv.com.au/learning/accredited-training/cpp41419-certificate-iv-in-real-estate-practice"],["Consumer Affairs Victoria: agent's representative registration","https://www.consumer.vic.gov.au/licensing-and-registration/estate-agents/agents-representatives/apply-for-registration-as-an-agents-representive"]]},
+{id:"lmct",nw:3,n:"Car dealer licence (LMCT)",c:"lic",t:"Either",cost:[13000,53000],ce:1,p:null,ceil:"Licensed yard or online dealer",ch:30,v:"Maybe",q:"Some",
+hook:"Victoria's motor car trader licence costs $2,965.20 for the application and first year (2026–27). Without it you can only buy and sell 3 cars in 12 months.",
+why:"Turns car flipping into a legal business and gives you trade buying access. Held back because profit per car is unpredictable and stock ties up cash.",
+f:["Consumer Affairs Victoria: LMCT application + first year $2,965.20 (2026–27).","A licence is required to buy or sell 4 or more vehicles in 12 months.","Start cost here adds $10k–$50k of stock (from the car flipping card)."],
+pro:["Legal to flip at volume","Pairs with car transport","Dealer auctions","Uses sales skill"],
+con:["Stock risk","Statutory warranty duties","Licence fee every year","Margins vary car to car"],
+s:[["Consumer Affairs Victoria: motor car trader fees","https://www.consumer.vic.gov.au/licensing-and-registration/motor-car-traders/fees-and-forms"]]},
+{id:"towtruck",nw:3,n:"Tow truck driver accreditation",c:"lic",t:"Either",cost:[120,1500],ce:1,p:null,ceil:"Own a heavy tow truck: your HR/HC licence is the barrier",ch:30,v:"Maybe",q:"Thin",
+hook:"Accident tow truck driver accreditation in Victoria costs $91, with a $29.80 trainee permit for 60 supervised days. Accident tow licences in Melbourne are limited and must be bought from existing holders.",
+why:"Cheap to start as a driver and your heavy licence fits heavy towing. Held back because I found no pay data, and owning an accident-towing truck in Melbourne means buying a scarce licence.",
+f:["Driver, operator or depot manager accreditation: $91 each; 60-day trainee permit $29.80; supervised by an accredited driver.","Annual regular tow truck licence: $1,211.10 in the Melbourne controlled area; $241.40 outside it.","Heavy tow truck licence (4 t+): $241.40 a year.","Accident tow licences are limited and bought from existing holders (price not found).","Earnings not found in this research."],
+pro:["Under $200 to start as a driver","Night and weekend shifts","Heavy towing uses your licence","Steady accident and breakdown work"],
+con:["No pay data found","Scarce Melbourne licences","Unsocial hours","Tough industry reputation"],
+s:[["Transport Victoria: accident towing fees","https://transport.vic.gov.au/road-and-active-transport/business-and-industry/tow-truck-operators/accident-towing-application-and-licence-fees"],["ABLIS: accident tow truck driver accreditation","https://ablis.business.gov.au/service/vic/accident-tow-truck-driver-accreditation/24392"]]},
+{id:"asbestos",nw:3,n:"Asbestos removal (Class B licence)",c:"lic",t:"Full-time",cost:[5000,20000],ce:1,p:null,ceil:"Demolition and renovation contracts",ch:30,v:"Maybe",q:"Thin",
+hook:"A Class B licence lets a business remove non-friable asbestos such as old cement sheeting. WorkSafe's fee is $1,025.55. Every pre-1990 renovation and shed demolition can need it.",
+why:"Boring, licensed and pairs with your rubbish removal and tipper options. Held back because I found no job price data, you need a trained supervisor, and every job must be notified to WorkSafe.",
+f:["WorkSafe Victoria: Class B (non-friable only) licence fee 64.5 fee units = $1,025.55 (fees are indexed each 1 July; check the current figure).","A supervisor must be readily accessible during removal work.","Licence holders must notify WorkSafe of asbestos removal work.","Training costs and job prices not found in this research."],
+pro:["Licence keeps casual competitors out","Renovation demand never stops","Links to rubbish and tipper work","Builders need reliable removers"],
+con:["Health risk if done badly","Paperwork for every job","Disposal costs","No price data found"],
+s:[["WorkSafe Victoria: asbestos removal licence","https://www.worksafe.vic.gov.au/asbestos-removal-licence"],["WorkSafe Victoria: licences and fees","https://www.worksafe.vic.gov.au/pdf/licence-types-and-fees"],["Asbestos Victoria: apply for a licence","https://www.asbestos.vic.gov.au/licensed-removalists/apply-for-a-licence"]]},
+{id:"poolinsp",nw:3,n:"Pool and spa barrier inspector",c:"lic",t:"Either",cost:[2000,6000],ce:1,p:null,ceil:"Contracts with councils and surveyors",ch:35,v:"Maybe",q:"Thin",
+hook:"Every registered pool and spa in Victoria needs a barrier inspection by a registered practitioner. Councils that do it charge about $420. The Building Inspector (Pool safety) class needs a VBA-approved course.",
+why:"Legally required, repeat work and Saturday-friendly. Held back because course prices weren't found and the registration takes time.",
+f:["Barrier inspections must be done by a registered building surveyor, building inspector, or the pool safety inspector class (VBA).","Pool safety class: a VBA-approved RTO course in pool and spa barrier inspection.","Cardinia Council charges $420 for an inspection; Boroondara lodges a compliance certificate for $22.50.","Non-compliance certificate fees: $424.60 (Boroondara), $437.10 (Yarra).","Inspectors set their own fees."],
+pro:["Required by law","Repeat inspections","Saturday bookings possible","Little equipment"],
+con:["Registration process first","Course price unknown","Liability if you miss a defect","Councils also compete"],
+s:[["VBA: pool and spa inspections and compliance","https://vba.vic.gov.au/consumers/swimming-pools/inspections-and-compliance"],["BPC: building inspector (pool safety) class","https://www.bpc.vic.gov.au/builders/builder-classes/building-inspector-pool-safety"],["Cardinia Shire: pool inspection services","https://www.cardinia.vic.gov.au/news/article/1324/pool_and_spa_safety_inspections_services_now_offered_through_council"],["Boroondara: pool, spa and barrier safety","https://www.boroondara.vic.gov.au/community-support/health-and-safety/pool-spa-and-barrier-safety"]]},
+{id:"carpet",nw:3,n:"Carpet steam cleaning",c:"home",t:"Either",cost:[3000,10000],ce:1,p:[13000,42000],pe:1,ceil:"Commercial carpets and end-of-lease contracts with agents",ch:55,v:"Go",q:"Some",
+hook:"Melbourne carpet steam cleaning costs $26–$52 a room, $160–$370 for a 3-bedroom house, and $210–$525 at end of lease. Every bond clean needs it.",
+why:"Cheap to start, weekend-friendly, and every end-of-lease clean is a referral source. Held back by plenty of competition and price shoppers on marketplaces.",
+f:["What's The Damage (July 2026): $26–$52 a room, average $37; 3-bed $160–$370; end of lease $210–$525.","Airtasker Melbourne: $120–$275 a job.","Calibre Cleaning: $40–$75 a room nationally.","Calc: 2 jobs a weekend × $200 × 48 = $19,200 revenue ≈ $13,400 after about 30% costs (my estimate).","Calc: 5 jobs × $250 × 48 = $60,000 ≈ $42,000 after costs."],
+pro:["Every rental moving out","Weekend work","Upsell couches and rugs","Pairs with end-of-lease cleaning"],
+con:["Crowded on Airtasker","Heavy machine to lift","Price shoppers","Drying time complaints"],
+s:[["What's The Damage: carpet cleaning cost Melbourne","https://whatsthedamage.com.au/carpet-cleaning-cost-melbourne/"],["Airtasker: carpet cleaning price guide","https://www.airtasker.com/carpet-cleaning/price/cost-of-carpet-cleaning-in-australia-price-guide"],["Calibre Cleaning: carpet steam cleaning price","https://www.calibrecleaning.com.au/blog/carpet-steam-cleaning-price/"]]},
+{id:"aircon",nw:3,n:"Split-system air conditioner cleaning",c:"home",t:"Part-time",cost:[500,2000],ce:1,p:[13500,40800],pe:1,ceil:"Strata and office contracts",ch:55,v:"Go",q:"Some",
+hook:"Melbourne households pay about $50–$150 to clean one split-system unit; Airtasker jobs in the south-east have a median of $170. Demand peaks before summer and winter.",
+why:"Under $2,000 to start and a perfect add-on to an exterior services round. Held back by seasonality, and you must stay away from refrigerant work, which needs an ARC licence.",
+f:["Airtasker South East Melbourne: $117–$267 a job, median $170.","Single-unit jobs: about $50–$120; 3 units in Vermont South $200.","Cleaning only: handling refrigerant needs an Australian Refrigeration Council licence.","Calc: 3 jobs a weekend × $150 × 30 weekends = $13,500.","Calc: 6 jobs × $170 × 40 weekends = $40,800."],
+pro:["Under $2k of gear","Repeat every year","Upsell with gutters and windows","Weekend jobs"],
+con:["Seasonal peaks","Water damage risk inside homes","No refrigerant work","Cheap competitors"],
+s:[["Airtasker: aircon cleaning South East Melbourne","https://www.airtasker.com/au/services/aircon-cleaning/south-east-melbourne"],["Airtasker: aircon cleaning Melbourne","https://www.airtasker.com/au/services/aircon-cleaning/melbourne"]]},
+{id:"oven",nw:3,n:"Oven and BBQ cleaning",c:"home",t:"Either",cost:[2000,6000],ce:1,p:[14000,43000],pe:1,ceil:"Real estate end-of-lease contracts",ch:50,v:"Go",q:"Some",
+hook:"Australians pay a median $203 for oven cleaning (Airtasker national guide); Melbourne single-oven jobs run about $50–$150. Nobody wants to do it, which is the point.",
+why:"Cheap, weekend-friendly and a natural add-on to bond cleans. Held back by low Melbourne prices on marketplaces and slow jobs (2–3 hours each).",
+f:["Airtasker national guide: $144–$260 a job, median $203; single oven $184, double $254.","Melbourne Airtasker jobs in 2026: $50 (CBD), $80 (Narre Warren), $120 (Kew, 90 cm Miele).","Calc: 2 ovens a weekend × $150 × 48 = $14,400.","Calc: 6 ovens × $150 × 48 = $43,200 (chemicals are cheap)."],
+pro:["Everyone hates the job","Weekend and evening bookings","Bond clean add-on","Low equipment cost"],
+con:["Slow per job","Low marketplace prices","Caustic chemicals","Hard to scale solo"],
+s:[["Airtasker: oven cleaning cost","https://www.airtasker.com/au/costs/oven-cleaning/oven-cleaning-cost/"],["Airtasker: oven cleaning Melbourne","https://www.airtasker.com/oven-cleaning/melbourne"]]},
+{id:"compliance",nw:3,n:"Rental safety compliance coordinator",c:"home",t:"Either",cost:[2000,8000],ce:1,p:[20000,60000],pe:1,ceil:"Thousands of properties on annual renewal",ch:30,v:"Maybe",q:"Thin",
+hook:"Every Victorian rental needs a smoke alarm check every year and gas and electrical checks every 2 years. Landlords pay about $499 + GST for the bundle. From March 2027 energy standards add more.",
+why:"Recurring, legally required and sold through property managers, which suits your sales skills. Held back because the gas and electrical work needs licensed trades, so your profit is a coordination margin I couldn't verify.",
+f:["Smoke alarms: checked at least once every year (Consumer Affairs Victoria); applies to all rentals since 25 November 2025 (Woodards).","Gas safety check every 2 years by a licensed gasfitter; electrical every 2 years by a licensed electrician.","Quoted prices: gas $299 + GST, electrical $219 + GST, smoke $99 + GST, bundle $499 + GST (OzBargain thread); RACV smoke check add-on $74.95.","Calc: 250–600 properties × $80–$100 kept per property = $20,000–$60,000 (my assumption on margin).","Check CAV rules on who may test alarms; hardwired alarm work needs an electrician."],
+pro:["Required by law, every year","Property managers buy in bulk","Recurring renewals","Grows with the March 2027 rules"],
+con:["Licensed trades do the regulated work","Margin not verified","Agencies have existing suppliers","Liability if a check is missed"],
+s:[["Consumer Affairs Victoria: smoke alarms","https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/keeping-the-property-safe/smoke-alarms-and-fire-safety"],["Consumer Affairs Victoria: gas and electrical safety","https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/gas-electrical-and-water-safety-standards/rental-providers-gas-and-electrical-safety"],["Woodards: compliance checks for investors","https://www.woodards.com.au/insights-inspiration/a-guide-for-victorian-property-investors/"],["OzBargain: rental compliance check prices","https://www.ozbargain.com.au/node/669018"],["RACV: property inspections","https://racv.com.au/home/property-inspections.html"]]},
+{id:"tempfence",nw:3,n:"Temporary fencing hire",c:"truck",t:"Either",cost:[20000,60000],ce:1,p:null,ceil:"Builder and event contracts",ch:30,v:"Maybe",q:"Thin",
+hook:"Short-term temporary fence hire in Melbourne costs about $7–$12 a metre a week. Long builder hires are far cheaper: a 50 m run is about $1,000–$1,200 a year.",
+why:"Every building site and many events need it, and your truck licence handles delivery. Held back because long hires pay very little per metre and I found no panel purchase prices to check payback.",
+f:["Short-term hire: $7–$12 a metre a week; gates and privacy mesh extra (supplier guides).","Long-term: a 50 m run averages $1,000–$1,200 a year.","Extras: damage waiver about 10%, cleaning 5–10%, admin $80–$100 an invoice, about $70 per lost panel.","Calc: 300 m on short hire at $8 a metre = $2,400 a week when fully booked; the same 300 m on long hire ≈ $6,000–$7,200 a year.","Panel purchase price not found in this research."],
+pro:["Every site needs it","Your truck licence delivers it","Events and emergencies pay short-hire rates","Damage fees add income"],
+con:["Long hires pay little","Panels get stolen and damaged","Big players dominate builders","Payback unverified"],
+s:[["iseekplant: temporary fence hire Melbourne","https://www.iseekplant.com.au/temporary-fence-hire/vic/melbourne"],["SiteTech: temporary fencing cost Melbourne","https://sitetech-shopify.vercel.app/blog/how-much-does-it-cost-to-hire-temporary-fencing-in-melbourne"],["United Rentals: temporary fencing hire","https://www.unitedrentals.com/en-au/project-uptime/equipment/temporary-fencing-hire-your-top-3-questions-answered"]]},
+{id:"sweeper",nw:3,n:"Street sweeper truck (wet hire)",c:"truck",t:"Full-time",cost:[100000,250000],ce:1,p:null,ceil:"20 billed hours a week ≈ $182k revenue (calc)",ch:30,v:"Later",q:"Some",
+hook:"Truck-mounted sweepers hire out with a driver for $181–$204 + GST an hour. Builders, civil sites and councils need them weekly, and you already hold the licence.",
+why:"High hourly rate and boring, recurring site work. Marked later because a sweeper truck costs well above your budget (my estimate; no price found) and maintenance is heavy.",
+f:["Road truck sweeper: $181–$204 + GST an hour wet (with driver); $148–$164 dry (iseekplant).","Driver cost benchmarks: about $28–$40 an hour.","Council street cleaner roles in Melbourne's north and west: $39–$45 an hour (Randstad).","Calc: 20 billed hours a week × $190 × 48 = $182,400 revenue before truck, fuel and maintenance."],
+pro:["High hourly rate","Uses your licence","Builders need weekly sweeps","Council and civil contracts"],
+con:["Truck price above budget","Expensive maintenance","Early starts","Contracts go to established fleets"],
+s:[["iseekplant: street sweeper hire Melbourne 2026","https://www.iseekplant.com.au/blog/street-sweeper-hire-melbourne-2026-rates-guide"],["iseekplant: road sweeper hire rates","https://www.iseekplant.com.au/blog/street-sweeper-hire-rates-guide"],["Randstad: street cleaner job, Sunshine","https://www.randstad.com/jobs/street-cleanerlabourer_sunshine_46679371"]]},
+{id:"graffiti",nw:3,n:"Graffiti removal",c:"home",t:"Either",cost:[3000,10000],ce:1,p:null,ceil:"Council and strata maintenance contracts",ch:35,v:"Maybe",q:"Thin",
+hook:"Private graffiti removal costs about $50–$100 a square metre. The City of Melbourne alone spends more than $2 million a year and cleared over 112,000 square metres in a year.",
+why:"Same pressure washer as your exterior round, and shop owners and strata pay fast. Held back because council work sits in big contracts and private demand is patchy.",
+f:["Airtasker guide: about $50–$100 per square metre, depending on surface and paint.","City of Melbourne: more than $2 million a year on graffiti removal; more than 112,000 m² cleared in a year.","Calc: $2M ÷ 112,000 m² ≈ $18 per m², so council rates are far below private ones (my rough calc).","Council work runs through a Clean City Services contract with a 1-hour target for offensive graffiti."],
+pro:["Same gear as pressure washing","Shops and strata repeat","Quick jobs","Weekend work"],
+con:["Councils use big contractors","Patchy private demand","Chemicals and surfaces vary","Price pressure"],
+s:[["Airtasker: graffiti removal cost","https://airtasker.com/au/costs/graffiti-removal/graffiti-removal-cost"],["City of Melbourne: graffiti removal","https://www.melbourne.vic.gov.au/residents/home-neighbourhood/graffiti/Pages/graffiti.aspx"],["City of Melbourne: graffiti blitz","https://www.melbourne.vic.gov.au/news-and-media/pages/major-graffiti-blitz-to-make-melbourne-sparkle.aspx"]]},
+{id:"mobiletyre",nw:3,n:"Mobile tyre fitting van",c:"drive",t:"Full-time",cost:[30000,110000],ce:1,p:null,ceil:"Jim's guarantees $1,700 a week while you start (franchisor claim)",ch:40,v:"Maybe",q:"Thin",
+hook:"Every car needs tyres, including the 1 in 4 new cars that are now electric. Mobile tyre jobs quote at about $111–$168 on AutoGuru. Jim's Mobile Tyres guarantees new franchisees $1,700 a week while they start.",
+why:"Essential, repeat work and a van-based business you can run from home. Held back because tyre margins are thin, online sellers compete on price, and I found no verified owner earnings.",
+f:["AutoGuru average mobile tyre quotes: Brisbane $111.33, Adelaide $130, Wollongong $167.92 (small samples).","Jim's Mobile Tyres: guaranteed $1,700 weekly income in the start-up phase (franchisor claim).","A mobile tyre franchise in Blacktown (NSW) was listed at $108,000, with fit-out extra.","UK benchmark: basic setup about £10,000 with a second-hand fitted van.","Battery EVs were 24.8% of new vehicle sales in November 2026 (FCAI)."],
+pro:["Essential and repeat","Fleets want on-site service","No shop rent","EV growth adds customers"],
+con:["Thin tyre margins","Heavy physical work","Franchise fees","No verified earnings"],
+s:[["SEEK Business: Jim's Mobile Tyres","https://www.seekbusiness.com.au/franchise/jims-mobile-tyres/22735"],["Bsale: mobile tyre shop, Blacktown","https://bsale.com.au/listing/mobile-tyre-shop-blacktown-nsw-643571"],["AutoGuru: mobile tyres Brisbane","https://www.autoguru.com.au/tyres/qld/brisbane/mobile"],["AutoGuru: mobile tyres Adelaide","https://www.autoguru.com.au/tyres/sa/adelaide/mobile"],["GEA: mobile tyre van business setup","https://gea.co.uk/how-to-run-a-mobile-tyre-fitting-van-business/"],["The EV Report: November 2026 VFACTS","https://theevreport.com/australia-ev-sales-november-2026-vfacts"]]}
 ];
 
 const $=s=>document.querySelector(s);
@@ -814,10 +1087,13 @@ const pass=b=>(st.time==="all"||(st.time==="part"?b.t!=="Full-time":b.t!=="Part-
 const ROWS=[
  {n:"Top picks for you",sub:"Ranked by chance × realistic profit, within budget",f:b=>(b.v==="Go")&&inBud(b),sort:(a,b)=>score(b)-score(a),rank:1},
  {n:"New: smarter plays",sub:"Added in round 3",f:b=>b.nw===1,sort:(a,b)=>score(b)-score(a)||b.ch-a.ch},
+ {n:"New: remote USD, licences and more essentials",sub:"Added in round 5",f:b=>b.nw===3,sort:(a,b)=>score(b)-score(a)||b.ch-a.ch},
  {n:"Use your truck licence",f:b=>b.c==="truck"||b.id==="skip"||b.id==="truckschool"},
  {n:"Smart plays: niches most people miss",f:b=>b.c==="smart"},
  {n:"Part-time side income",sub:"Keep your job, start on weekends",f:b=>b.t!=="Full-time"&&inBud(b)&&b.v!=="Avoid",sort:(a,b)=>b.ch-a.ch},
  {n:"Online and AI",sub:"Your sales and AI skills",f:b=>b.c==="online"},
+ {n:"Remote work paid in US dollars",sub:"US$1 ≈ A$1.51",f:b=>b.c==="usd"},
+ {n:"Quick licences",sub:"Days or weeks to get",f:b=>b.c==="lic"},
  {n:"Home services",f:b=>b.c==="home"},
  {n:"Cars and driving",f:b=>b.c==="drive"},
  {n:"Buy a running business",sub:"Under $300k",f:b=>(b.c==="buy"||b.c==="big")&&b.cost[0]<=300000,sort:(a,b)=>a.cost[0]-b.cost[0]},
@@ -938,14 +1214,26 @@ const ESS_TBL=[
  ["doggroom","Dogs need washing every 4–8 weeks","$70–$140 a visit"],
  ["laundry","People without machines wash every week","Dry cleaner turnover $6,500–$7,000 a week (Keilor listing)"],
  ["petrol","Cars need fuel daily","Fuel margin about 18c a litre plus shop sales (listing)"],
- ["bookkeeping","Every business must keep books and lodge BAS","Registration required"]
+ ["bookkeeping","Every business must keep books and lodge BAS","Registration required"],
+ ["carpet","Every bond clean includes the carpets","$26–$52 a room; end of lease $210–$525"],
+ ["aircon","Split systems clog every season","$50–$150 a unit (median job $170)"],
+ ["oven","Ovens get filthy; nobody wants the job","Median $203 nationally; Melbourne $50–$150"],
+ ["compliance","Rentals need yearly smoke and 2-yearly gas and electrical checks","Bundle $499 + GST"],
+ ["graffiti","Shops and councils must remove it fast","$50–$100 per m²"],
+ ["mobiletyre","Every car wears out tyres","$111–$168 a job (quotes)"],
+ ["tempfence","Every building site must be fenced","$7–$12 a metre a week (short hire)"],
+ ["sweeper","Sites and streets must be swept","$181–$204 + GST an hour with driver"],
+ ["asbestos","Old homes and sheds contain asbestos","Price not found; licence $1,025.55"],
+ ["poolinsp","Every pool barrier must be certified","Council charges ~$420 an inspection"],
+ ["towtruck","Crashes and breakdowns happen daily","Pay not found; accreditation $91"]
 ];
 const ESS_ROWS=[
  {n:"Every home pays for these",sub:"Daily and weekly household services",ids:["exterior","lawn","pest","handyman","eol","solar","bins","pool","petcare","doggroom","xmas"]},
  {n:"Boring business-to-business money",sub:"Contracts that renew",ids:["comclean","testtag","shredding","linemark","hvcompliance","3pl","bookkeeping"]},
  {n:"Dirty jobs nobody wants (your licence pays here)",sub:"Waste, water, toilets",ids:["rubbish","estate","scrap","toilets","water","skip","liquidwaste"]},
  {n:"Care and health",ids:["ndis","driving","tutor"]},
- {n:"Essential premises you can buy",sub:"Above budget today",ids:["laundry","petrol","storage","trailer"]}
+ {n:"Essential premises you can buy",sub:"Above budget today",ids:["laundry","petrol","storage","trailer"]},
+ {n:"New: more boring essentials",sub:"Added in round 5",ids:["carpet","aircon","oven","compliance","graffiti","mobiletyre","tempfence","sweeper","asbestos","poolinsp","towtruck"]}
 ];
 const GIG=[
  ["casualmc","Sat or Sun shift","$36.25/hr casual base + weekend penalties (est. $45–$70)","Award rates published; shift volume not verified","$0","$15k–$25k",3],
@@ -1014,7 +1302,139 @@ function renderMix(){
  <p><b>Why it works:</b> ${esc(p.why)}</p><p class="catch"><b>The catch:</b> ${esc(p.risk)}</p>
  <h4>First steps</h4><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
 }
-const TABS=["all","ess","gig","mix"];
+const USD_TBL=[
+ ["aitrain","Outlier, DataAnnotation, Mercor and similar","US$15–$45/hr","A$23–$68/hr","Any time, async",3],
+ ["closer","US coaches, agencies, software firms","Setter ~US$24/hr; closer 7.5–17.5% commission","Setter ~A$36/hr","Calls 6–9am Melbourne",2],
+ ["aiauto","Upwork and direct outreach","US$35–$110/hr","A$53–$166/hr","Async builds, some early calls",2],
+ ["usmkt","Upwork, agencies, direct","US$500–$3,000/mo per ads client; GHL US$15–$38/hr","A$755–$4,530/mo","Async",2],
+ ["offshore","Hire on OnlineJobs.ph or through an agency","You pay US$6.50–$15/hr","You pay A$10–$23/hr","Philippines is 2–3 hrs behind",2],
+ ["coldemail","Direct to US B2B firms","US$3k–$10k/mo agency retainers; US$100–$500 a meeting","A$4.5k–$15.1k/mo","Async",1],
+ ["dispatch","Small US carriers (1–10 trucks)","5–10% a load or US$150–$400/wk a truck","A$227–$604/wk a truck","Overnight in Melbourne",0]
+];
+const USD_ROWS=[
+ {n:"Paid in US dollars",sub:"Converted at US$1 = A$1.51",ids:["aitrain","closer","aiauto","usmkt","coldemail","dispatch"]},
+ {n:"Flip it: hire global, sell local",ids:["offshore","ai","social"]}
+];
+const LIC_TBL=[
+ ["dg","Short course + medical","$99.65 + course","Tanker avg $34.51/hr; ads from $7,600/month",1],
+ ["celebrant","Cert IV + AGD registration","$400 application + course; ~$240/yr","$400–$1,500 a wedding (avg $1,031)",3],
+ ["mortgage","Cert IV (Diploma for MFAA)","$1,560–$2,997 course","≈$3,900 upfront + $1,200/yr trail per $600k loan",2],
+ ["ewp","3 days","$600–$1,195 + $77.70","Unlocks high-reach jobs",2],
+ ["dogging","5 days","$895 subsidised, $2,330 full + $77.70","Union crane crews $60.25/hr (2022)",0],
+ ["excavticket","1–2 days","$449–$699","Avg $35.84/hr in Melbourne",1],
+ ["trafficctl","Short course","$500–$1,500 (est.)","$58.46/hr on union jobs (2026)",2],
+ ["testtag","1 day","$395–$430","$2.50–$9.50 an item",2],
+ ["charter","Accreditation","Under $70","$40–$50/hr",3],
+ ["security","Cert II + police licence","About $2,000","Award rate not verified",2],
+ ["driving","Cert IV + instructor authority","$605 for 3 years + Cert IV","$65–$85/hr",2],
+ ["pest","Course + Health licence","$10k–$30k to start (est.)","$190–$470 a visit",1],
+ ["forklift","2–3 days","$420–$499 + $77.70","$29–$35/hr",2],
+ ["lmct","Application","$2,965.20 (2026–27)","Needed to flip 4+ cars a year",2],
+ ["realestate","About 8 months","$1,600–$2,000","~$50k base + commission",0],
+ ["poolinsp","Approved course + registration","Course price not found","Councils charge ~$420 an inspection",1],
+ ["towtruck","60-day trainee permit","$91 + $29.80","Not found",1],
+ ["asbestos","Training + WorkSafe licence","$1,025.55 fee (check current)","Not found",0],
+ ["pilot","Vehicle fit-out","$5k–$15k (est.)","NHVR charges $275/hr for its own escorts",1]
+];
+const LIC_ROWS=[
+ {n:"Days, not years: under $1,000",ids:["dg","forklift","excavticket","ewp","testtag","trafficctl","charter"]},
+ {n:"Bigger money: weeks to months",ids:["mortgage","celebrant","dogging","realestate","driving","pest"]},
+ {n:"Licences that protect a business",sub:"The licence keeps competitors out",ids:["asbestos","poolinsp","towtruck","lmct","security","pilot"]}
+];
+const OPPS=[
+ {call:"Go",col:"#2b6e2f",when:"From 1 March 2027",n:"Rental energy rules",
+  trig:"Victorian rentals must meet minimum energy standards before a renter moves in: ceiling insulation to R5.0, draught-proofing, efficient heating and cooling, 4-star shower heads. Letting a non-compliant home is a criminal offence.",
+  nums:["About 60% of Victorian homes have no or too little ceiling insulation (Victorian Government).","Insulation discounts up to $1,500 in Melbourne through Victorian Energy Upgrades, expected by 1 January 2027.","Smoke alarms checked every year; gas and electrical every 2 years.","Quoted bundle: gas + electrical + smoke check $499 + GST."],
+  play:"Don't become an installer: insulation needs Essential Services Commission certification. Be the compliance coordinator for property managers: one booking, one report, licensed trades do the regulated work, you keep a margin.",
+  cost:"$2k–$8k (est.)",pot:"300 properties × $100 margin ≈ $30k a year (calc; the margin is my assumption)",
+  risk:"Most standards trigger at a new lease or when equipment fails, not on one date, so demand builds gradually. Agencies often have suppliers already.",
+  plan:["Days 1–30: ABN and insurance; agree subcontract rates with 1 certified insulation installer, 1 electrician and 1 gasfitter.","Days 31–60: pitch 20 property management offices a fixed-price ‘March 2027 ready’ check; win 2.","Days 61–90: run the first 30 properties, collect reviews, and sell the yearly smoke-check renewal."],
+  links:["compliance","exterior","handyman"],
+  src:[["CAV: minimum energy efficiency standards","https://www.consumer.vic.gov.au/mees"],["CAV: ceiling insulation standard","https://www.consumer.vic.gov.au/resources-and-tools/legislation/public-consultations-and-reviews/new-minimum-energy-efficiency-standards/minimum-energy-efficiency-standards-ceiling-insulation"],["VEU: insulation discounts","https://energy.vic.gov.au/victorian-energy-upgrades/products/insulation-discounts"],["Tenants Victoria: changes from March 2027","https://tenantsvic.org.au/news/whats-changing-from-march-2027/"]]},
+ {call:"Go",col:"#8f1d4a",when:"Next 1–5 years",n:"Retiring owners: buy cash flow",
+  trig:"48% of Baby Boomer small-business owners plan to leave within 1–5 years, and only 24% have an exit plan (MYOB).",
+  nums:["About 34% of boomer owners plan to use the sale as their main retirement money.","VistaPrint 2026: 78% of owners aged 50+ plan to retire within five years; 16% have a documented succession plan.","Online stores sold for an average 1.55× yearly profit on Flippa in early 2026."],
+  play:"Find boring businesses whose owner is 60+ with no successor: mowing and cleaning rounds, test-and-tag runs, small transport. Offer part of the price as vendor finance paid from profits, with a handover period.",
+  cost:"$20k–$100k deposit",pot:"My rule: only buy if profit repays the price in about 3 years or less",
+  risk:"Many small businesses are the owner. If customers leave with them, you've bought nothing. Insist on a handover, written customer contracts and 3 years of tax returns.",
+  plan:["Days 1–30: write a one-page buyer letter; send it to 50 local owners directly (off-market) and set alerts on Bsale and SEEK Business.","Days 31–60: meet 10 owners; get 3 years of tax returns and BAS for the best 2; have an accountant check them.","Days 61–90: offer with vendor finance and a 3-month handover. Walk away if the books don't match."],
+  links:["lawn","onlinebuy","franchise"],
+  src:[["IT Brief: MYOB boomer exit research","https://itbrief.com.au/story/succession-planning-crucial-as-baby-boomer-sme-owners-retire"],["Nest Egg: succession crisis and SME sales","https://www.nestegg.com.au/invest-money/advice/australia-s-small-business-succession-crisis-could-trigger-wave-of-sme-sales"],["CFOtech: VistaPrint succession survey","https://cfotech.com.au/story/australian-small-business-owners-face-succession-cliff"]]},
+ {call:"Go",col:"#1d6b4f",when:"While AUD ≈ US$0.66",n:"Earn in US dollars",
+  trig:"The Australian dollar is about US$0.66, so every US$1 you earn is about A$1.51.",
+  nums:["AI automation freelancers: US$60–$110 an hour typical.","AI training platforms: US$15–$45 an hour.","Upwork's fee: 0–15% a contract, about 10% typical.","Services to overseas clients are generally GST-free (ATO)."],
+  play:"Sell one skill US small businesses buy every month: automation, ads or appointment setting. Work async at night; book calls 6–9am Melbourne (US afternoon).",
+  cost:"$0–$2k",pot:"10 billable hrs a week at US$50 ≈ A$31k a year after a 10% fee (calc)",
+  risk:"You compete with the world, so the first 10 reviews are the hardest. Exchange-rate swings move your income.",
+  plan:["Days 1–30: pick one skill; build 3 sample projects; set up Upwork and LinkedIn; apply to 3 AI training platforms for immediate hourly work.","Days 31–60: send 10 tailored proposals a week; take 2 small fixed-price jobs for reviews.","Days 61–90: turn one client into a monthly retainer; raise your rate after 5 good reviews."],
+  links:["aiauto","closer","aitrain","usmkt"],
+  src:[["CommBank: AUD vs USD, December 2026","https://www.commbank.com.au/articles/newsroom/2026/12/commbank-view-currency-us-dollar-strength.html"],["ATO: exports and GST","https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/australians-doing-business-overseas/exports-and-gst"],["Upwork: freelancer service fee","https://support.upwork.com/hc/en-us/articles/211062538"]]},
+ {call:"Maybe",col:"#9e1b14",when:"Now",n:"Building boom: data centres and housing",
+  trig:"Victoria says its data centre plan could unlock up to $25 billion of projects. Housing starts ran at 57,551 a year against an 80,000 target.",
+  nums:["AirTrunk's second Melbourne campus: A$5B+ and 4,000+ construction jobs (company claim).","CDC's Brooklyn campus: more than $4B across two sites (state claim).","Completions rose by only 7 homes year on year to June 2026 (Property Council).","Union crane dogman $60.25/hr (2022); truck sweeper wet hire $181–$204 + GST an hour."],
+  play:"Sell your time first, then your trucks. Stack EWP and dogging on top of HC/MC and work crane and site crews. Once you know site managers, offer site services: sweeping, fencing, toilets, haulage.",
+  cost:"About $1,730 for tickets (subsidised)",pot:"Dogman at the 2022 union rate ≈ $110k a year (calc); a sweeper billing 20 hrs a week ≈ $182k revenue (calc)",
+  risk:"Union site work is hard to get into without contacts. Data centre timing depends on power and water. Big site-service firms already hold most contracts.",
+  plan:["Days 1–30: book EWP and dogging at subsidised rates if eligible.","Days 31–60: register with labour-hire firms supplying builders in Melbourne's west; take night and weekend shifts.","Days 61–90: note which site services each job keeps hiring; price a used sweeper or toilet trailer against those rates."],
+  links:["dogging","ewp","sweeper","tempfence","toilets","trafficctl"],
+  src:[["Invest Victoria: data centres","https://invest.vic.gov.au/explore-your-sector/digital-technology/data-centres"],["IT Brief: AirTrunk A$5B Melbourne campus","https://itbrief.com.au/story/airtrunk-to-invest-aud-5bn-in-new-melbourne-ai-campus"],["Invest Victoria: CDC opens first Melbourne campus","https://www.invest.vic.gov.au/news-and-events/news/2026/march/cdc-data-centres-officially-opens-its-first-melbourne-campus-expanding-its-ability-to-deliver-secure-and-sustainable-solutions"],["Property Council: Victoria's housing numbers","https://www.propertycouncil.com.au/media-releases/seven-more-homes-when-thousands-needed-victorias-housing-crisis-laid-bare"]]},
+ {call:"Maybe",col:"#0b6b7d",when:"Now",n:"Home batteries: 500,000 installs",
+  trig:"The federal Cheaper Home Batteries Program passed 500,000 installs with about a 30% discount. Rules changed on 1 May 2026 to scale the discount by battery size.",
+  nums:["Energy Safe Victoria says battery demand is slowing its inspections.","A regulator report found many installs fell short of standards (SBS: over 60% of popular installs).","SolarQuotes: long waits come from installer capacity, not battery stock."],
+  play:"You can't install without an electrical licence, but you can sell and coordinate. Partner with 1–2 small installers who have spare capacity: you find and qualify customers with your marketing and AI, handle quotes and paperwork; they install.",
+  cost:"$1k–$3k (ads and tools, est.)",pot:"Unknown: no published commission per job. Ask installers what a signed job is worth to them",
+  risk:"Installers are the bottleneck, so a lead is worth little unless your partner can install within weeks. Quality complaints are rising; check every installer.",
+  plan:["Days 1–30: interview 5 local installers about capacity and what they'd pay per signed job.","Days 31–60: run a small local ad test; book 20 home assessments.","Days 61–90: keep the installer whose customers leave 5-star reviews; drop the rest."],
+  links:["solar","ai"],
+  src:[["Energy Storage News: 500,000 installs","https://www.energy-storage.news/australias-cheaper-home-batteries-program-officially-passes-500000-installations/"],["Energy Safe Victoria: battery inspections","https://www.energysafe.vic.gov.au/media-centre/news/community-update-home-battery-inspections"],["SBS: substandard installations","https://sbs.com.au/news/article/over-60-per-cent-of-popular-cheaper-home-batteries-program-installations-substandard/mrmw0evty"],["SolarQuotes: why battery installs take so long","https://www.solarquotes.com.au/blog/the-real-reason-behind-the-long-wait-on-battery-installs/"]]},
+ {call:"Maybe",col:"#2b6e2f",when:"Since November 2025",n:"Aged care at home",
+  trig:"Support at Home funds older Australians to stay in their homes. Gardening and home maintenance are among the services providers bill for.",
+  nums:["Government summary, Nov–Dec 2025: national median gardening price $118 an hour (range $98–$143).","Provider price lists from 2026: gardening $86–$160 an hour.","Price caps apply from 1 July 2026 (check the current list)."],
+  play:"Don't become a registered provider (heavy compliance). Be the subcontractor providers call for gardening, odd jobs and gutter cleans. They bill the government; you bill them.",
+  cost:"$3k–$10k (tools, est.)",pot:"Subcontract rates aren't published. Providers charge $98–$143 an hour, so negotiate a share",
+  risk:"Mostly weekday daytime work. Providers set payment terms and can switch suppliers.",
+  plan:["Days 1–30: police check, insurance, ABN; list every Support at Home provider within 15 km.","Days 31–60: send each a one-page rate card with same-week availability.","Days 61–90: group regular clients into a weekly route; add a worker when it fills."],
+  links:["lawn","handyman","exterior"],
+  src:[["Health Dept: national summary of Support at Home prices","https://www.health.gov.au/sites/default/files/2026-05/national-summary-of-support-at-home-prices-november-to-december-2025.pdf"],["Health Dept: consumer protections and price caps","https://www.health.gov.au/sites/default/files/2025-10/consumer-protections-for-support-at-home-prices-fact-sheet-for-providers.pdf"],["Example provider pricing schedule","https://westarnhem.nt.gov.au/sites/default/files/2025-12/Support%20at%20Home%20Pricing%20Schedule.pdf"]]},
+ {call:"Maybe",col:"#1559a3",when:"Now: 1 in 4 new cars",n:"The EV shift",
+  trig:"Battery EVs were 24.8% of new vehicle sales in November 2026, up from 9.1% a year earlier. Australia had 612,000 EVs on the road by June 2026.",
+  nums:["Mobile tyre quotes average $111–$168 a job (AutoGuru samples).","Jim's Mobile Tyres guarantees new franchisees $1,700 a week while they start (franchisor claim).","A Sydney mobile tyre franchise listed at $108,000 plus fit-out."],
+  play:"EVs still need tyres, wipers, detailing and inspections, and owners like service at home or work. A mobile tyre and detailing van aimed at apartment blocks, offices and rideshare fleets.",
+  cost:"$30k–$110k",pot:"About $1,700 a week to start if Jim's guarantee holds (claim)",
+  risk:"Tyre margins are thin and online sellers compete on price. A franchise guarantee is a sales pitch until you read the contract.",
+  plan:["Days 1–30: ride along with a mobile tyre fitter; ask Jim's for its numbers in writing.","Days 31–60: price a used fitted van and wholesale tyres.","Days 61–90: sign 2 small fleets (rideshare or delivery) for scheduled tyre changes."],
+  links:["mobiletyre","detail","carflip","lmct"],
+  src:[["The EV Report: November 2026 VFACTS","https://theevreport.com/australia-ev-sales-november-2026-vfacts"],["pv magazine: State of EVs 2026","https://www.pv-magazine-australia.com/press-releases/state-of-evs-2026-an-ev-bought-every-100-seconds-as-car-choice-charging-and-innovation-accelerate/"],["SEEK Business: Jim's Mobile Tyres","https://www.seekbusiness.com.au/franchise/jims-mobile-tyres/22735"]]},
+ {call:"Maybe",col:"#5b3a8c",when:"Now",n:"Hire global, sell local",
+  trig:"A full-time Filipino virtual assistant costs about US$1,600 a month. Melbourne small businesses need admin help they can't hire locally at that price.",
+  nums:["Agency rates: US$6.50–$15 an hour for most roles; specialists US$18–$35.","Early-career VA pay in the Philippines: about ₱117–₱130 an hour (PayScale).","Australian AI phone answering services charge A$99–$399 a month: the same buyers."],
+  play:"Recruit, train and manage assistants for tradies, agents and clinics; charge a monthly fee above your cost. Sell an AI receptionist alongside for after-hours calls.",
+  cost:"$500–$3k",pot:"About A$18k a year per full-time assistant at A$20/hr (calc; the price is my assumption)",
+  risk:"You own every quality problem. If an assistant quits, the client may leave too. Check Philippine employment rules or work through an agency.",
+  plan:["Days 1–30: sign one pilot client (a tradie you know); hire and train one assistant.","Days 31–60: write the training playbook with AI; get a testimonial.","Days 61–90: sell 2 more clients through trade groups and referrals."],
+  links:["offshore","ai"],
+  src:[["VA Masters: cost of a Filipino VA","https://vamasters.com/hire-filipino-virtual-assistants-quality-lower-cost/"],["Stealth Agents: Philippines VA cost 2026","https://stealthagents.com/research/cost-of-hiring-a-virtual-assistant-in-the-philippines-2026"],["dev.to: AI phone answering cost Australia","https://dev.to/theautomate/ai-phone-answering-cost-australia-the-real-2026-number-6bo"]]}
+];
+function renderUsd(){
+ $("#usdTbl tbody").innerHTML=USD_TBL.map(([id,where,usd,aud,hrs,fit])=>{const b=B.find(x=>x.id===id);if(!b)return"";return `<tr data-id="${b.id}" tabindex="0"><td><b>${esc(b.n)}</b></td><td>${esc(where)}</td><td>${esc(usd)}</td><td>${esc(aud)}</td><td>${esc(hrs)}</td><td><span class="fit f${fit}">${FIT[fit]}</span></td></tr>`}).join("");
+ rowSet("#usdRows",USD_ROWS,"u");
+}
+function renderLic(){
+ $("#licTbl tbody").innerHTML=LIC_TBL.map(([id,time,cost,pays,fit])=>{const b=B.find(x=>x.id===id);if(!b)return"";return `<tr data-id="${b.id}" tabindex="0"><td><b>${esc(b.n)}</b></td><td>${esc(time)}</td><td>${esc(cost)}</td><td>${esc(pays)}</td><td><span class="fit f${fit}">${FIT[fit]}</span></td><td><span class="v ${b.v}">${b.v}</span></td></tr>`}).join("");
+ rowSet("#licRows",LIC_ROWS,"l");
+}
+function renderOpp(){
+ $("#opps").innerHTML=OPPS.map(o=>`<article class="plan opp" style="border-top-color:${o.col}">
+ <div class="pk" style="background:${o.col}">${esc(o.when)}</div> <span class="v ${o.call}">My call: ${o.call}</span><h3>${esc(o.n)}</h3>
+ <p>${esc(o.trig)}</p><h4>The numbers</h4><ul>${o.nums.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <p><b>The play:</b> ${esc(o.play)}</p>
+ <div class="opk"><div><span>Start</span><b>${esc(o.cost)}</b></div><div><span>Potential</span><b>${esc(o.pot)}</b></div></div>
+ <p class="catch"><b>The catch:</b> ${esc(o.risk)}</p>
+ <h4>90-day plan</h4><ol>${o.plan.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ <h4>Related cards</h4><div class="rel">${o.links.map(id=>{const b=B.find(x=>x.id===id);return b?`<button class="lnk" data-id="${b.id}">${esc(b.n)}</button>`:""}).join("")}</div>
+ <p class="src2">Sources: ${o.src.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</p></article>`).join("");
+}
+const TABS=["all","ess","gig","mix","usd","lic","opp"];
 function showTab(t,focus){
  TABS.forEach(x=>{const on=x===t;$("#t-"+x).setAttribute("aria-selected",on);$("#t-"+x).tabIndex=on?0:-1;$("#p-"+x).hidden=!on});
  if(focus)$("#t-"+t).focus();
@@ -1023,11 +1443,12 @@ function showTab(t,focus){
  history.replaceState(null,"",t==="all"?location.pathname:"#tab-"+t);
 }
 $(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)showTab(b.id.slice(2))});
-$(".tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(document.activeElement.id.slice(2));if(i<0)return;let j=null;if(e.key==="ArrowRight")j=(i+1)%4;if(e.key==="ArrowLeft")j=(i+3)%4;if(e.key==="Home")j=0;if(e.key==="End")j=3;if(j!==null){e.preventDefault();showTab(TABS[j],1)}});
+$(".tabs").addEventListener("keydown",e=>{const i=TABS.indexOf(document.activeElement.id.slice(2));if(i<0)return;let j=null;const L=TABS.length;if(e.key==="ArrowRight")j=(i+1)%L;if(e.key==="ArrowLeft")j=(i+L-1)%L;if(e.key==="Home")j=0;if(e.key==="End")j=L-1;if(j!==null){e.preventDefault();showTab(TABS[j],1)}});
 document.querySelectorAll(".jump a").forEach(a=>a.addEventListener("click",()=>{if($("#p-all").hidden)showTab("all")}));
 
-hero();renderRows();renderTable();renderMult();renderEss();renderGig();renderMix();
-{const m=location.hash.match(/^#tab-(ess|gig|mix)$/);if(m)showTab(m[1]);}
+hero();renderRows();renderTable();renderMult();renderEss();renderGig();renderMix();renderUsd();renderLic();renderOpp();
+{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp)$/);if(m)showTab(m[1]);}
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#tab-(ess|gig|mix|usd|lic|opp)$/);if(m)showTab(m[1]);});
 }
 </script>
 </body>

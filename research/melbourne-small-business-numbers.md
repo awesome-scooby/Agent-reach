@@ -295,6 +295,71 @@ Chance scores and verdicts are in the portal tabs. "Calc" = my arithmetic on the
 - **Tax:** side profit is taxed at your marginal rate, so set aside ~30–35%. GST registration is required from $75k turnover.
 - **Insurance:** get public liability before your first job.
 
+## 10. Remote work paid in USD, quick licences, upcoming opportunities, and more essentials (round 5, December 2026)
+
+USD converted at US$1 = A$1.51 (AUD ≈ US$0.66, early December 2026: CommBank, Wise). "Calc" = my arithmetic. Chance scores and verdicts are in the portal.
+
+### 10a. Remote work paid in US dollars
+
+| Work | Pay (source) | Year (calc) | Fit beside a 9–5 | Verdict |
+|---|---|---|---|---|
+| **AI training platforms** (Outlier, DataAnnotation, Mercor…) | US$15–$30/hr generalist, US$25–$45 coding (breakingeven); DataAnnotation from US$20, US$40 coding (its blog). Acceptance from Australia varies (Reddit). | 8–15 hrs/wk: A$11.6k–$27.2k | Best (async) | Go |
+| **Appointment setter / closer for US firms** | Setters ~US$24/hr (US$15.87–$29.81); closers average ~US$48k/yr (ZipRecruiter). A job ad offers 7.5–17.5% commission on US$10k–$100k deals. | Setter 10 hrs/wk ≈ A$17.4k; full-time closer ≈ A$72.5k | Good (calls 6–9am Melbourne = US afternoon) | Go |
+| **AI automation (n8n/Make/Zapier)** | US$60–$110/hr typical; a US$4,000/mo retainer example (dev.to); YunoJuno average ~$74/hr; Upwork's guide US$35–$60 for AI/prompt roles. Upwork fee 0–15%, ~10% typical. | 8 hrs/wk × US$50 ≈ A$25k; 25 hrs × US$75 ≈ A$117k (after fee) | Good | Maybe |
+| **Ads / CRM management for US SMBs** | Google Ads 10–20% of spend or US$500–$3,000/mo; GoHighLevel US$3–$8/hr offshore to US$15–$38 (Upwork), agencies US$25–$49 (Clutch). | 1–3 clients: A$9k–$54k | Good | Maybe |
+| **Cold email lead-gen agency** | Agency retainers US$3k–$10k/mo (3–6 month minimums) or US$100–$500 per booked meeting (Tomba, LeadHaste, Prospeo). | A$21.7k (pay-per-meeting) to ~A$94k (2 retainers, after est. tools) | OK | Maybe |
+| **US truck dispatching** | 5–10% per load (6–7% most common) or US$150–$400/wk per truck (otrucking, Truck Dispatch Experts); 5–8 trucks per dispatcher. LatAm postings US$7–$10/hr; a Manila employer pays 2–4%. | 2–6 trucks: A$29k–$109k | Poor: US business hours are overnight in Melbourne | Maybe |
+| **Offshore VA agency (hire global, sell local)** | Filipino VAs US$6.50–$15/hr via agencies; full-time US$10/hr ≈ US$1,600/mo. No Australian resale price found. | A$20/hr resale (my assumption) ≈ A$18k per VA per year | Good (Philippines 2–3 hrs behind) | Maybe |
+
+**Tax:** services to overseas clients with no Australian presence are generally GST-free, but GST registration is still required at $75k turnover, and residents pay tax on worldwide income (ATO).
+
+**Blunt read:** start AI training work now for cash, and push setting/closing because it uses your sales skill. Build AI automation on the side for the higher ceiling. Skip dispatching unless you can work nights.
+
+### 10b. Quick licences
+
+| Licence | Time / cost (source) | What it pays (source) | Verdict |
+|---|---|---|---|
+| **Dangerous goods driver (VIC)** | WorkSafe $99.65 + approved course + medical; 21+ for bulk; 5 years. Course price not found. | Fuel tanker avg A$34.51/hr, 10–90th pct $26.20–$47.50 (PayScale, modelled); ad from $7,600/month (Indeed). Calc 40 h × 48 wks: $66k–$91k. | Go |
+| **Marriage celebrant** | Cert IV in Celebrancy + AGD application $400; ~$240/yr charge (Lawpath). Course price not found. | Average $1,031 a wedding (Easy Weddings 2026); legal-only $400–$600; premium $1,500+. Calc 15–40 weddings: $12k–$41k. | Go (weekends) |
+| **Mortgage broker** | Cert IV FNS40821: Holmesglen $2,997, Monarch $1,560; MFAA needs the Diploma. | Upfront 0.65–0.70% + trail 0.15–0.25%/yr; $600k loan ≈ $3,900 + $1,200/yr. MFAA medians: $126,941 upfront, $77,894 trail (gross). Brokers: 81.6% of new loans. | Maybe (slow year one) |
+| **Boom EWP 11 m+** | Holmesglen 3 days: $1,195 full, $600 subsidised, $120 concession + $80 materials; Start Training $645 sale; Wodonga $750 funded. WorkSafe $77.70. | Enabler for high-reach exterior and site work; no income figure. | Go (add-on) |
+| **Dogging** | Holmesglen 5 days: $2,330 full, $895 subsidised, $179 concession; MBA $610–$720 after rebate. | CFMEU 2022 sheet: rigger/dogman $60.25/hr, casual $75.31. Calc ≈ $110k at 38 h × 48 wks (2022 union rate). | Maybe |
+| **Excavator ticket** | $650–$699 beginner (2 days), $449 experienced (Start Training, AVT). Ticket may not be legally mandatory; employers ask for it. | Melbourne avg $35.84/hr, ~$29–$41 (PayScale). Calc $53k–$75k. | Maybe |
+| **Forklift (LF)** | $420–$499, 2–3 days; WorkSafe $77.70. | $29–$35/hr. Weekend calc $11k–$13k. | Filler: your truck licence pays more |
+| **Real estate agent's rep** | REIV Cert IV $1,600–$2,000, ~8 months; CAV registration. | ~$50k base + commission (Reddit). | Maybe |
+| **LMCT (car dealer)** | $2,965.20 application + first year (2026–27); needed at 4+ cars in 12 months. | Depends on flips. | Maybe |
+| **Tow truck accreditation** | $91; 60-day trainee permit $29.80; Melbourne regular vehicle licence $1,211.10/yr; accident licences limited and bought from holders. | Not found. | Maybe |
+| **Asbestos removal Class B** | WorkSafe fee 64.5 fee units = $1,025.55 (indexed each July); supervisor required; notify every job. | Not found. | Maybe |
+| **Pool barrier inspector** | VBA-approved course + registration (pool safety class). Course price not found. | Councils charge ~$420 (Cardinia); non-compliance certificate $424.60–$437.10. | Maybe |
+
+**Blunt read:** do the DG licence first (cheapest pay rise on top of HC/MC). Celebrant is the cleanest weekend-only licence. Mortgage broking has the biggest ceiling for a salesperson but needs 12–24 months.
+
+### 10c. Upcoming opportunities ("shortcuts"), each with a 90-day plan in the portal
+
+| Opportunity | Trigger and numbers (source) | Play | My call |
+|---|---|---|---|
+| **Rental energy rules** | From 1 Mar 2027: R5.0 ceiling insulation, draught-proofing, efficient heating/cooling, 4-star shower heads before a renter moves in; non-compliance is an offence (CAV, Tenants Vic). ~60% of Victorian homes under-insulated; VEU insulation discount up to $1,500 metro from ~1 Jan 2027. Smoke checks yearly; gas/electrical every 2 years; bundle quoted $499 + GST. | Compliance coordinator for property managers; licensed trades do regulated work. 300 properties × $100 margin ≈ $30k (calc; margin assumed). | Go |
+| **Retiring owners** | 48% of boomer SME owners plan to exit in 1–5 years; 24% have a plan; ~34% rely on the sale for retirement (MYOB). VistaPrint 2026: 78% of owners 50+ plan to retire within 5 years. | Buy a boring business off-market with vendor finance and a handover. | Go |
+| **Earn in USD** | AUD ≈ US$0.66. | See 10a. | Go |
+| **Building boom** | Data centre pipeline up to $25B (state); AirTrunk MEL2 A$5B+, 4,000+ construction jobs (company); CDC $4B+ (state). Housing starts 57,551 vs 80,000 target; completions +7 year on year (Property Council). | EWP + dogging into crane/site crews, then site services (sweeping $181–$204 + GST/hr wet; temp fencing $7–$12/m/week). | Maybe |
+| **Home batteries** | 500,000+ installs, ~30% discount, rules changed 1 May 2026; ESV inspections slowed; SBS: >60% of popular installs substandard; installer capacity is the bottleneck (SolarQuotes). | Sell and coordinate for 1–2 installers on commission (rates not published). | Maybe |
+| **Support at Home** | National median gardening $118/hr (range $98–$143), Nov–Dec 2025; provider lists $86–$160/hr; caps from 1 Jul 2026. | Subcontract gardening/handyman to providers. | Maybe |
+| **EV shift** | BEVs 24.8% of new vehicle sales in Nov 2026 (FCAI), 612k EVs on the road. | Mobile tyre/detailing van for fleets; Jim's guarantees $1,700/wk at start (claim). | Maybe |
+| **Hire global, sell local** | VA costs US$6.50–$15/hr. | Managed offshore assistants for tradies, agents, clinics. | Maybe |
+
+### 10d. More essential and boring businesses
+
+| Business | Customers pay (source) | Start | Profit / yr | Verdict |
+|---|---|---|---|---|
+| Carpet steam cleaning | $26–$52/room (avg $37); 3-bed $160–$370; end of lease $210–$525 (What's The Damage, Jul 2026); Airtasker $120–$275/job | $3k–$10k est. | Calc $13k–$42k | Go |
+| Split-system cleaning | Airtasker SE Melbourne $117–$267, median $170; single units $50–$120. Refrigerant work needs an ARC licence. | $0.5k–$2k est. | Calc $13.5k–$40.8k | Go |
+| Oven and BBQ cleaning | National median $203 (single $184, double $254); Melbourne Airtasker $50–$150 | $2k–$6k est. | Calc $14k–$43k | Go |
+| Rental compliance coordinator | Smoke $74.95–$99 + GST; gas $299 + GST; electrical $219 + GST; bundle $499 + GST | $2k–$8k est. | Calc $20k–$60k (margin assumed) | Maybe |
+| Graffiti removal | $50–$100/m² private (Airtasker); City of Melbourne $2M+/yr for 112,000+ m² (≈ $18/m², my calc) | $3k–$10k est. | No data | Maybe |
+| Mobile tyre fitting | AutoGuru avg quotes $111–$168; Jim's $1,700/wk guarantee (claim); franchise listed $108k + fit-out | $30k–$110k est. | No data | Maybe |
+| Temporary fencing hire | $7–$12/m/week short hire; 50 m long hire $1,000–$1,200/yr; extras (waiver 10%, cleaning 5–10%, $70 lost panel) | $20k–$60k est. | No data | Maybe |
+| Street sweeper (wet hire) | $181–$204 + GST/hr wet; $148–$164 dry (iseekplant); council street cleaners $39–$45/hr | $100k–$250k est. | Calc ceiling: 20 billed hrs/wk ≈ $182k revenue | Later |
+
 ---
 
 ## Gaps and limits
@@ -303,6 +368,7 @@ Chance scores and verdicts are in the portal tabs. "Calc" = my arithmetic on the
 - Agent Reach: Reddit search (public backend) worked and found the threads cited. Opening full Reddit threads was blocked ("blocked by network security"), and YouTube subtitles hit a bot check, so no operator video transcripts were used.
 - Round 4 gaps: no Melbourne weekly portable-toilet rate, no 2026 security award rate, no Victorian septic price, no shredding-facility gate fees, and casual weekend penalty maths for truck drivers needs checking against the award.
 - Round 3 gaps: no private pilot-vehicle rates, no per-load pool-fill prices, no storage-yard lease costs, no compliance-consultant fees and no Australian used-pallet prices.
+- Round 5 gaps: Agent Reach's Reddit search was down this round (the channel reported "upstream broken" and paused), so new Reddit evidence is limited to earlier rounds and search extracts. Not found: course prices for DG, celebrancy and pool inspection; tow-truck and asbestos job pay; battery lead commissions; Support at Home subcontract rates; temporary-fence panel and sweeper truck prices; an Australian resale price for offshore assistants. PayScale figures are modelled estimates.
 - I found no published list of the 17 VIC accredited providers' revenues, and no public statement on whether DTP accepts new providers.
 
 ## Sources
@@ -389,3 +455,121 @@ Chance scores and verdicts are in the portal tabs. "Calc" = my arithmetic on the
 - Airtasker dog walking cost — https://www.airtasker.com/au/costs/dog-walking/dog-walking-cost
 - Mad Paws Melbourne dog walkers — https://www.madpaws.com.au/dogwalkers/melbourne-vic
 - Victoria Police private security fees 2026–27 — https://www.police.vic.gov.au/sites/default/files/2026-07/Victoria-Police-Fees-and-Charges-Private-Security-2026-2027.pdf
+
+### Round 5 sources
+- CommBank AUD vs USD, Dec 2026 — https://www.commbank.com.au/articles/newsroom/2026/12/commbank-view-currency-us-dollar-strength.html
+- Wise AUD/USD history — https://wise.com/au/currency-converter/aud-to-usd-rate/history
+- ATO exports and GST — https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/australians-doing-business-overseas/exports-and-gst
+- Upwork freelancer service fee — https://support.upwork.com/hc/en-us/articles/211062538
+- Elevatepay Upwork fee — https://www.elevatepay.co/blog/upwork-freelancer-service-fee
+- Upwork hourly rates 2026 — https://www.upwork.com/resources/upwork-hourly-rates
+- dev.to AI automation consultant rates — https://dev.to/jahanzaibai/ai-automation-consultant-hourly-rate-what-youll-actually-pay-in-2026-and-when-its-worth-it-55ln
+- YunoJuno AI automation specialist rates — https://www.yunojuno.com/freelancer-rates-job-role/ai-automation-specialist
+- breakingeven AI training pay — https://breakingeven.online/blog/how-much-do-ai-training-platforms-actually-pay
+- DataAnnotation alternatives — https://dataannotation.tech/blog/dataannotation-alternatives
+- Reddit r/DataAnnotationTech Australia — https://www.reddit.com/r/DataAnnotationTech/comments/1jlkd4x/anyone_got_accepted_from_australia/
+- ZipRecruiter remote high-ticket closing — https://www.ziprecruiter.com/Jobs/Remote-High-Ticket-Closing
+- ZipRecruiter remote appointment setter — https://www.ziprecruiter.com/Jobs/Remote-High-Ticket-Appointment-Setter
+- Workable closer job ad — https://apply.workable.com/6figurecreative/jobs/view/F508C7A41D.md
+- OuterBox PPC management — https://www.outerboxdesign.com/ppc-management
+- Upwork PPC specialist cost — https://www.upwork.com/hire/ppc-specialists/cost/
+- Upwork GoHighLevel job — https://www.upwork.com/freelance-jobs/apply/GoHighLevel-Specialist_~022079974027296578193/
+- Clutch GHL developer — https://clutch.co/profile/hire-ghl-developer
+- Tomba cold email pricing — https://tomba.io/blog/cold-email-agency-pricing
+- LeadHaste cold email pricing 2026 — https://leadhaste.com/blog/cold-email-agency-pricing-2026
+- Prospeo cold email pricing — https://prospeo.io/s/cold-email-agency-pricing
+- otrucking dispatcher fees — https://otrucking.com/resources/guides/how-much-do-dispatchers-charge/
+- Truck Dispatch Experts rates — https://truckdispatchexperts.com/resources/truck-dispatch-rates/
+- Bubba trucks per dispatcher — https://bubba.ai/resources/trucks-per-dispatcher
+- Get on Board LatAm dispatcher posting — https://www.getonbrd.com/jobs/operations-management/experienced-freight-dispatcher-remote-latam-roadrunner-solutions-remote
+- VA Masters Filipino VA cost — https://vamasters.com/hire-filipino-virtual-assistants-quality-lower-cost/
+- Stealth Agents Philippines VA cost 2026 — https://stealthagents.com/research/cost-of-hiring-a-virtual-assistant-in-the-philippines-2026
+- PayScale VA pay Philippines — https://www.payscale.com/research/PH/Job=Virtual_Assistant/Hourly_Rate/549f697b/Early-Career
+- WorkSafe DG driver licence — https://www.worksafe.vic.gov.au/dangerous-goods-driver-licence
+- WorkSafe licence types and fees — https://www.worksafe.vic.gov.au/licence-types-and-fees
+- PayScale fuel tanker driver — https://www.payscale.com/research/AU/Job=Fuel_Tanker_Driver/Hourly_Rate
+- Indeed MC tanker jobs — https://au.indeed.com/Mc-Tanker-Driver-jobs
+- WorkSafe high risk work licence — https://worksafe.vic.gov.au/high-risk-work-licence
+- Programmed forklift course — https://training.programmed.com.au/?p=3743
+- PayScale forklift Melbourne — https://www.payscale.com/research/AU/Job=Forklift_Driver/Hourly_Rate/1d3c3f17/Melbourne
+- Indeed forklift salaries Melbourne — https://au.indeed.com/salaries/forklift-operator-Salaries,-Melbourne-VIC
+- Holmesglen dogging — https://www.holmesglen.edu.au/explore-courses/building-and-construction/industrial-skills-training/vocational-education/licence-to-perform-dogging
+- CFMEU 2022 mobile crane wage sheet — https://vic.cfmeu.org/wage-sheets/2022-mobile-crane-under-100-tonne
+- Holmesglen boom EWP — https://holmesglen.edu.au/Courses/Building-and-Construction/Industry-Skills-Training/Licence-to-operate-a-boom-type-elevated-work-platform-boom-length-11-metres-or-more/
+- Start Training EWP — https://www.starttraining.com.au/ewp-training-melbourne
+- Wodonga TAFE boom EWP — https://www.wodongatafe.edu.au/courses/CONISS016/Licence-to-operate-a-boomtype-elevated-work-platform-(boom-length-11m-or-more)
+- PayScale excavator operator Melbourne — https://www.payscale.com/research/AU/Job=Excavator_Operator/Hourly_Rate/5b22954a/Melbourne
+- Start Training excavator — https://starttraining.com.au/excavator-training-melbourne
+- AVT excavator course — https://avtraining.edu.au/?p=13132
+- iseekplant excavator ticket — https://blog.iseekplant.com.au/blog/how-to-get-your-excavator-license
+- RateCity broker commission — https://www.ratecity.com.au/home-loans/articles/average-mortgage-broker-commission
+- Aussie broker income — https://www.aussie.com.au/careers/broker-resources/mortgage-broker-income-australia/
+- MPA: MFAA state of broking — https://www.mpamag.com/au/specialty/education/mfaas-state-of-mortgage-and-finance-broking-clawbacks-consolidation-and-commercial-growth/591179
+- ING broker commissions — https://newsroom.ing.com.au/ing-backs-brokers-with-simpler-fairer-commissions/
+- Holmesglen Cert IV mortgage broking — https://www.holmesglen.edu.au/explore-courses/business-and-finance/accounting-and-financial-services/vocational-education/certificate-iv-in-finance-and-mortgage-broking
+- Monarch Cert IV mortgage broking — https://www.monarch.edu.au/courses/finance-mortgage-broking/certificate-iv-in-finance-and-mortgage-broking
+- Reddit r/AskAnAussieBroker — https://www.reddit.com/r/AskAnAussieBroker/comments/1uwn09c/mortgage_broking_career/
+- REIV Cert IV real estate — https://reiv.com.au/learning/accredited-training/cpp41419-certificate-iv-in-real-estate-practice
+- CAV agent's representative registration — https://www.consumer.vic.gov.au/licensing-and-registration/estate-agents/agents-representatives/apply-for-registration-as-an-agents-representive
+- CAV motor car trader fees — https://www.consumer.vic.gov.au/licensing-and-registration/motor-car-traders/fees-and-forms
+- Easy Weddings celebrant cost — https://easyweddings.com.au/articles/marriage-celebrant-cost
+- Yellow Pages celebrant cost 2026 — https://www.yellowpages.com.au/articles/wedding-planning/marriage-celebrant-cost
+- AGD apply to be a celebrant — https://www.ag.gov.au/families-and-marriage/marriage/become-marriage-celebrant/apply-be-marriage-celebrant
+- AGD celebrant costs — https://www.ag.gov.au/families-and-marriage/marriage/resources-marriage-celebrants/costs-commonwealth-registered-marriage-celebrants
+- Lawpath become a celebrant — https://lawpath.com.au/blog/how-to-become-a-marriage-celebrant
+- Transport Victoria accident towing fees — https://transport.vic.gov.au/road-and-active-transport/business-and-industry/tow-truck-operators/accident-towing-application-and-licence-fees
+- ABLIS tow truck driver accreditation — https://ablis.business.gov.au/service/vic/accident-tow-truck-driver-accreditation/24392
+- WorkSafe asbestos removal licence — https://www.worksafe.vic.gov.au/asbestos-removal-licence
+- WorkSafe licences and fees (PDF) — https://www.worksafe.vic.gov.au/pdf/licence-types-and-fees
+- Asbestos Victoria licence — https://www.asbestos.vic.gov.au/licensed-removalists/apply-for-a-licence
+- VBA pool inspections — https://vba.vic.gov.au/consumers/swimming-pools/inspections-and-compliance
+- BPC pool safety inspector class — https://www.bpc.vic.gov.au/builders/builder-classes/building-inspector-pool-safety
+- Cardinia pool inspections — https://www.cardinia.vic.gov.au/news/article/1324/pool_and_spa_safety_inspections_services_now_offered_through_council
+- Boroondara pool safety — https://www.boroondara.vic.gov.au/community-support/health-and-safety/pool-spa-and-barrier-safety
+- Yarra pool registration — https://www.yarracity.vic.gov.au/services/building-in-yarra/around-the-home/pool-and-spa-registration
+- CAV minimum energy efficiency standards — https://www.consumer.vic.gov.au/mees
+- CAV ceiling insulation standard — https://www.consumer.vic.gov.au/resources-and-tools/legislation/public-consultations-and-reviews/new-minimum-energy-efficiency-standards/minimum-energy-efficiency-standards-ceiling-insulation
+- VEU insulation discounts — https://energy.vic.gov.au/victorian-energy-upgrades/products/insulation-discounts
+- Tenants Victoria March 2027 changes — https://tenantsvic.org.au/news/whats-changing-from-march-2027/
+- CAV smoke alarms — https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/keeping-the-property-safe/smoke-alarms-and-fire-safety
+- CAV gas and electrical safety — https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/gas-electrical-and-water-safety-standards/rental-providers-gas-and-electrical-safety
+- Woodards compliance guide — https://www.woodards.com.au/insights-inspiration/a-guide-for-victorian-property-investors/
+- OzBargain compliance check prices — https://www.ozbargain.com.au/node/669018
+- RACV property inspections — https://racv.com.au/home/property-inspections.html
+- IT Brief MYOB boomer exits — https://itbrief.com.au/story/succession-planning-crucial-as-baby-boomer-sme-owners-retire
+- Nest Egg succession crisis — https://www.nestegg.com.au/invest-money/advice/australia-s-small-business-succession-crisis-could-trigger-wave-of-sme-sales
+- CFOtech VistaPrint succession survey — https://cfotech.com.au/story/australian-small-business-owners-face-succession-cliff
+- Invest Victoria data centres — https://invest.vic.gov.au/explore-your-sector/digital-technology/data-centres
+- IT Brief AirTrunk Melbourne — https://itbrief.com.au/story/airtrunk-to-invest-aud-5bn-in-new-melbourne-ai-campus
+- Invest Victoria CDC campus — https://www.invest.vic.gov.au/news-and-events/news/2026/march/cdc-data-centres-officially-opens-its-first-melbourne-campus-expanding-its-ability-to-deliver-secure-and-sustainable-solutions
+- Property Council Victoria housing — https://www.propertycouncil.com.au/media-releases/seven-more-homes-when-thousands-needed-victorias-housing-crisis-laid-bare
+- Energy Storage News 500,000 batteries — https://www.energy-storage.news/australias-cheaper-home-batteries-program-officially-passes-500000-installations/
+- Energy Safe Victoria battery inspections — https://www.energysafe.vic.gov.au/media-centre/news/community-update-home-battery-inspections
+- SBS substandard battery installs — https://sbs.com.au/news/article/over-60-per-cent-of-popular-cheaper-home-batteries-program-installations-substandard/mrmw0evty
+- SolarQuotes battery install waits — https://www.solarquotes.com.au/blog/the-real-reason-behind-the-long-wait-on-battery-installs/
+- Health Dept Support at Home prices Nov–Dec 2025 — https://www.health.gov.au/sites/default/files/2026-05/national-summary-of-support-at-home-prices-november-to-december-2025.pdf
+- Health Dept Support at Home consumer protections — https://www.health.gov.au/sites/default/files/2025-10/consumer-protections-for-support-at-home-prices-fact-sheet-for-providers.pdf
+- Example Support at Home pricing schedule — https://westarnhem.nt.gov.au/sites/default/files/2025-12/Support%20at%20Home%20Pricing%20Schedule.pdf
+- The EV Report November 2026 — https://theevreport.com/australia-ev-sales-november-2026-vfacts
+- pv magazine State of EVs 2026 — https://www.pv-magazine-australia.com/press-releases/state-of-evs-2026-an-ev-bought-every-100-seconds-as-car-choice-charging-and-innovation-accelerate/
+- dev.to AI phone answering cost Australia — https://dev.to/theautomate/ai-phone-answering-cost-australia-the-real-2026-number-6bo
+- What's The Damage carpet cleaning Melbourne — https://whatsthedamage.com.au/carpet-cleaning-cost-melbourne/
+- Airtasker carpet cleaning guide — https://www.airtasker.com/carpet-cleaning/price/cost-of-carpet-cleaning-in-australia-price-guide
+- Calibre carpet steam cleaning price — https://www.calibrecleaning.com.au/blog/carpet-steam-cleaning-price/
+- Airtasker aircon cleaning SE Melbourne — https://www.airtasker.com/au/services/aircon-cleaning/south-east-melbourne
+- Airtasker oven cleaning cost — https://www.airtasker.com/au/costs/oven-cleaning/oven-cleaning-cost/
+- Airtasker oven cleaning Melbourne — https://www.airtasker.com/oven-cleaning/melbourne
+- Airtasker graffiti removal cost — https://airtasker.com/au/costs/graffiti-removal/graffiti-removal-cost
+- City of Melbourne graffiti — https://www.melbourne.vic.gov.au/residents/home-neighbourhood/graffiti/Pages/graffiti.aspx
+- City of Melbourne graffiti blitz — https://www.melbourne.vic.gov.au/news-and-media/pages/major-graffiti-blitz-to-make-melbourne-sparkle.aspx
+- SEEK Business Jim's Mobile Tyres — https://www.seekbusiness.com.au/franchise/jims-mobile-tyres/22735
+- Bsale mobile tyre shop Blacktown — https://bsale.com.au/listing/mobile-tyre-shop-blacktown-nsw-643571
+- AutoGuru mobile tyres Brisbane — https://www.autoguru.com.au/tyres/qld/brisbane/mobile
+- AutoGuru mobile tyres Adelaide — https://www.autoguru.com.au/tyres/sa/adelaide/mobile
+- GEA mobile tyre van setup — https://gea.co.uk/how-to-run-a-mobile-tyre-fitting-van-business/
+- iseekplant temporary fence hire Melbourne — https://www.iseekplant.com.au/temporary-fence-hire/vic/melbourne
+- SiteTech temporary fencing cost — https://sitetech-shopify.vercel.app/blog/how-much-does-it-cost-to-hire-temporary-fencing-in-melbourne
+- United Rentals temporary fencing — https://www.unitedrentals.com/en-au/project-uptime/equipment/temporary-fencing-hire-your-top-3-questions-answered
+- iseekplant street sweeper Melbourne 2026 — https://www.iseekplant.com.au/blog/street-sweeper-hire-melbourne-2026-rates-guide
+- iseekplant road sweeper rates — https://www.iseekplant.com.au/blog/street-sweeper-hire-rates-guide
+- Randstad street cleaner Sunshine — https://www.randstad.com/jobs/street-cleanerlabourer_sunshine_46679371
