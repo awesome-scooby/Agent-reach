@@ -158,7 +158,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 <header class="bar"><div class="bar-in pad">
   <div class="brand">Suburb hunter <span>Melbourne</span></div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#start">Start here</a><a href="#browse">Browse</a><a href="#map">Map</a><a href="#land">Land + build</a>
+    <a href="#start">Start here</a><a href="#browse">Browse</a><a href="#map">Map</a><a href="#land">Build cost</a>
     <a href="#check">Check a listing</a><a href="#plan">Game plan</a><a href="#how">How it works</a>
   </nav>
   <div class="stamp">VG medians to Mar 2026 · market to Dec 2026</div>
@@ -197,16 +197,43 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 </section>
 
 <section id="v-land" class="view pad sec" hidden>
-  <h1>Land + build in the growth corridors</h1>
-  <p class="lead">Vacant-land medians from the Valuer-General, plus a build and site allowance you control. With separate land and build contracts, stamp duty applies to the land only — and for a first home buyer land under $600,000 attracts none.</p>
-  <div class="form" style="margin-bottom:16px">
-    <label>Build price, 3-bed single storey <output id="oBuild"></output><input type="range" id="build" min="220000" max="420000" step="5000"></label>
-    <label>Site costs, driveway, landscaping <output id="oSite"></output><input type="range" id="site" min="15000" max="80000" step="2500"></label>
+  <h1>What building really costs</h1>
+  <p class="lead">A builder's advertised price usually leaves out 15–30% of the real build bill, before you've bought any land. This works out the whole bill, compares it with buying an established 3-bed in the same suburb, and gives you shortcuts to sanity-check any land or listing price in your head.</p>
+
+  <div class="two" style="margin-bottom:18px">
+    <div class="panel"><h3>1 · Your build</h3><div class="form" style="grid-template-columns:repeat(auto-fit,minmax(13em,1fr))">
+      <label>Suburb<select id="bSub"></select></label>
+      <label>House size <output id="oBm2"></output><input type="range" id="bM2" min="120" max="260" step="5"></label>
+      <label>Finish level<select id="bSpec"><option value="budget">Budget volume builder</option><option value="standard">Standard volume builder</option><option value="upgraded">Volume + upgrades</option><option value="custom">Custom builder</option></select></label>
+      <label>Block<select id="bSlope"><option value="flat">Flat, new estate</option><option value="mild">Some fall or rock</option><option value="steep">Sloping or reactive clay</option></select></label>
+      <label>Land price $<input id="bLand" type="number" inputmode="numeric" step="5000"></label>
+      <label>Land size m²<input id="bLot" type="number" inputmode="numeric" step="10"></label>
+      <label>Build time, months <output id="oBmo"></output><input type="range" id="bMo" min="6" max="18" step="1"></label>
+      <label>Stamp duty<select id="bPledge"><option value="0">Today's law</option><option value="1">If the $1M first-home pledge passes</option></select></label>
+    </div><p class="small" style="margin:10px 0 0">Land price starts at the suburb's Valuer-General vacant-land median, adjusted for the fall since March. Overwrite it with a real lot price. Duty assumes a first home buyer with separate land and build contracts, so duty is on the land only.</p></div>
+    <div class="panel"><h3>2 · The whole bill</h3><div id="bOut"></div></div>
   </div>
+
+  <h2 class="cond" style="font-size:30px;margin:6px 0 8px">Shortcuts you can do in your head</h2>
+  <div class="gloss" id="shortcuts"></div>
+
+  <h2 class="cond" style="font-size:30px;margin:26px 0 8px">Guess the land value of any listing</h2>
+  <div class="two">
+    <div class="panel"><div class="form" style="grid-template-columns:repeat(auto-fit,minmax(10em,1fr))">
+      <label>Asking price $<input id="gPrice" type="number" inputmode="numeric" value="620000"></label>
+      <label>House size m²<input id="gM2" type="number" inputmode="numeric" value="140"></label>
+      <label>House age, years<input id="gAge" type="number" inputmode="numeric" value="30"></label>
+      <label>Land size m²<input id="gLot" type="number" inputmode="numeric" value="550"></label>
+    </div><p class="small" style="margin:10px 0 0">House size and land size are in the listing or its floor plan. No floor plan? A 3-bed house is usually 130–170 m² including the garage.</p></div>
+    <div class="panel" id="gOut"></div>
+  </div>
+
+  <h2 class="cond" style="font-size:30px;margin:26px 0 8px">Land-only, by suburb</h2>
+  <p class="lead">Every suburb with enough vacant-land sales, at your build settings above.</p>
   <div class="scroll"><table id="landTable"></table></div>
   <h2 class="cond" style="font-size:28px;margin:26px 0 8px">Packages builders are advertising now</h2>
   <div class="scroll"><table id="pkgTable"></table></div>
-  <p class="note" style="margin-top:10px">Builder prices are advertised "from" figures, collected 11 Dec 2026, and often exclude site costs, upgrades and landscaping. Two sources were flagged stale by their own listing date and are marked. The build allowance above is an estimate, not a quote.</p>
+  <p class="note" style="margin-top:10px">Builder prices are advertised "from" figures, collected 11 Dec 2026, and often exclude site costs, upgrades and landscaping. Two sources were flagged stale by their own listing date and are marked.</p>
 </section>
 
 <section id="v-check" class="view pad sec" hidden>
@@ -269,7 +296,7 @@ const RCOL = {"North":"var(--rN)","West":"var(--rW)","South-East":"var(--rSE)","
 const VCOL = {now:"var(--go)",floor:"var(--warn)",quartile:"var(--serious)",out:"var(--crit)"};
 const VTXT = {now:"In budget now",floor:"Yours at the floor",quartile:"Entry stock only",out:"Out of reach"};
 const WLAB = {loan:"Small loan",growth:"Growth signal",jobs:"Jobs hub nearby",road:"Freeway access",commute:"Short commute"};
-const DEF = {budget:650000,maxKm:35,type:"either",scen:"base",w:{loan:30,growth:20,jobs:20,road:15,commute:15},fallSoFar:9,thPrem:15,thShare:80,entry:12,build:300000,site:35000,list:[],checks:[],ritual:{}};
+const DEF = {budget:650000,maxKm:35,type:"either",scen:"base",w:{loan:30,growth:20,jobs:20,road:15,commute:15},fallSoFar:9,thPrem:15,thShare:80,entry:12,build:300000,site:35000,bM2:155,bSpec:"budget",bSlope:"flat",bSub:"",bLand:0,bLot:350,bMo:10,pledge:0,list:[],checks:[],ritual:{}};
 let S = JSON.parse(JSON.stringify(DEF));
 try{const saved=JSON.parse(localStorage.getItem("hunter.v1")||"null"); if(saved) S=Object.assign(S,saved,{w:Object.assign({},DEF.w,saved.w||{})});}catch(e){}
 const save=()=>{try{localStorage.setItem("hunter.v1",JSON.stringify(S));}catch(e){}};
@@ -567,17 +594,85 @@ function renderMap(){
 /* ── Land + build ────────────────────────────────────────────────────── */
 const PKG=[["Wollert","Wollert Rise",470190,606298,"build.com.au, Dec 2026",0],["Manor Lakes","—",500600,null,"build.com.au, Dec 2026",0],["Manor Lakes","—",586938,null,"Metricon — listing marked expired",1],["Donnybrook","Acclaim",690376,null,"build.com.au, Dec 2026",0],["Donnybrook","Katalia, Heartford",830000,1130000,"Henley fixed-price index",0],["Tarneit","Unity Park",695000,null,"build.com.au, Dec 2026",0],["Clyde North","Northside",737580,null,"build.com.au, Dec 2026",0],["Kalkallo","—",623000,625000,"Carlisle — listing 584 days old",1]];
 function renderLand(){
-  $("#build").value=S.build; $("#oBuild").textContent=full(S.build); $("#site").value=S.site; $("#oSite").textContent=full(S.site);
-  const rows=D.filter(x=>x.s.l&&anchorV(x.s.l)&&x.s.lSales>=5).map(x=>{const lp=anchorV(x.s.l), ln=lp*(1-S.fallSoFar/100*x.b), tot=ln+S.build+S.site;return {x,lp,ln,tot};}).sort((a,b)=>a.tot-b.tot);
-  $("#landTable").innerHTML=`<thead><tr><th>Suburb</th><th>Region</th><th class="r">Land, VG Jan–Mar 26</th><th class="r">Land now (est.)</th><th class="r">Total build</th><th class="r">Land duty</th><th class="r">vs house now</th><th>Your ceiling</th></tr></thead><tbody>`+
+  renderBuild(); const BA=buildCalc().buildAll;
+  const rows=D.filter(x=>x.s.l&&anchorV(x.s.l)&&x.s.lSales>=5).map(x=>{const lp=anchorV(x.s.l), ln=lp*(1-S.fallSoFar/100*x.b), tot=ln+BA;return {x,lp,ln,tot};}).sort((a,b)=>a.tot-b.tot);
+  $("#landTable").innerHTML=`<thead><tr><th>Suburb</th><th>Region</th><th class="r">Land, VG Jan–Mar 26</th><th class="r">Land now (est.)</th><th class="r">Land + all-in build</th><th class="r">Land duty</th><th class="r">vs house now</th><th>Your ceiling</th></tr></thead><tbody>`+
    rows.map(r=>{const d=r.x.house?r.tot-r.x.house.now:null;const fits=r.tot<=S.budget;return `<tr><td><a href="#browse" data-open="${esc(r.x.s.key)}" style="color:var(--ink)">${esc(r.x.s.n)}</a></td><td>${esc(r.x.s.r)}</td><td class="r">${k(r.lp)}${r.x.s.l[4][1]?"<sup>^</sup>":""}</td><td class="r">${k(r.ln)}</td><td class="r"><b>${k(r.tot)}</b></td><td class="r">${r.ln<=600000?"nil (FHB)":k(fhbDuty(r.ln))}</td><td class="r">${d==null?"—":(d>0?"+":"−")+k(Math.abs(d)).slice(1)}</td><td><span class="chip ${fits?"v-now":"v-out"}">${fits?"Fits":"Over by "+k(r.tot-S.budget)}</span></td></tr>`;}).join("")+`</tbody>`;
   $("#pkgTable").innerHTML=`<thead><tr><th>Suburb</th><th>Estate</th><th class="r">From</th><th class="r">To</th><th>Source</th></tr></thead><tbody>`+PKG.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="r">${k(p[2])}</td><td class="r">${p[3]?k(p[3]):"—"}</td><td>${p[4]}${p[5]?' <span class="chip v-floor">stale</span>':""}</td></tr>`).join("")+`<tr><td colspan="5" class="small">Land alone is advertised from $356k (Heartford, Donnybrook), $378k (Alamora, Tarneit) and $419k (Smiths Lane, Clyde North), with developer incentives of $25k–$30k on some lots.</td></tr></tbody>`;
+}
+
+
+/* ── Build cost ──────────────────────────────────────────────────────────
+   Rates per m² (Dec 2026): Melbourne volume builders cluster at $1,800–2,500/m² (Infinity Built, Xircon,
+   Landmark Inspections); custom from ~$3,500. Site costs $10k flat estate to $60k+ sloping or reactive clay.
+   Greenfield land: median lot ~$405k, 353–384 m², ~$1,057–1,128/m² (Oliver Hume Q1 2026, UDIA 2026, RPM). */
+const BRATE={budget:1800,standard:2150,upgraded:2600,custom:3500};
+const BSITE={flat:12000,mild:30000,steep:60000};
+const BEXTRA=[["Driveway and paths",10000],["Fencing (your share)",6000],["Landscaping, front and back",15000],["Floor coverings and blinds if not included",10000],["Power, water, NBN connections",5000],["Permits, soil test, surveys, insurance",8000]];
+const LAND_M2=[1057,1128];
+function buildCalc(){
+  const x=byKey(S.bSub)||D.find(y=>y.s.l&&anchorV(y.s.l))||D[0];
+  const landEst = x.s.l&&anchorV(x.s.l) ? Math.round(anchorV(x.s.l)*(1-S.fallSoFar/100*x.b)/1000)*1000 : 400000;
+  const land = S.bLand>0 ? S.bLand : landEst;
+  const base=S.bM2*BRATE[S.bSpec], site=BSITE[S.bSlope], extras=BEXTRA.reduce((a,e)=>a+e[1],0), cont=Math.round((base+site)*0.07);
+  const buildAll=base+site+extras+cont;
+  const duty=fhbDuty(land);
+  const r=RATE/100, mo=S.bMo, rentW=x.s.rent3||500;
+  const rentWait=rentW*52/12*mo;
+  const intBuild=(land+duty-DEP>0?land+duty-DEP:0)*r*mo/12 + (base+site)*0.5*r*mo/12; /* land loan from day one, build drawn down ~half on average */
+  const estPrice=x.house?x.house.now:null, estDuty=estPrice?fhbDuty(estPrice):0;
+  const intEst=estPrice?Math.max(0,estPrice+estDuty-DEP)*r*mo/12:0;      /* what an established buyer pays in interest over the same months */
+  const holding=Math.max(0,rentWait+intBuild-intEst);
+  const total=land+duty+buildAll+holding;
+  return {x,land,landEst,base,site,extras,cont,buildAll,duty,rentWait,intBuild,intEst,holding,total,estPrice,estDuty,rentW};
+}
+function renderBuild(){
+  const opts=D.filter(y=>y.s.l&&anchorV(y.s.l)&&y.s.lSales>=3).sort((a,b)=>a.s.n.localeCompare(b.s.n));
+  if(!$("#bSub").options.length){$("#bSub").innerHTML=opts.map(y=>`<option value="${esc(y.s.key)}">${esc(y.s.n)}</option>`).join("");}
+  if(!S.bSub||!byKey(S.bSub)||!opts.find(y=>y.s.key===S.bSub)) S.bSub=(opts.find(y=>/TARNEIT/.test(y.s.key))||opts[0]).s.key;
+  $("#bSub").value=S.bSub; $("#bM2").value=S.bM2; $("#oBm2").textContent=S.bM2+" m² ("+(S.bM2/9.29).toFixed(0)+" squares)";
+  $("#bSpec").value=S.bSpec; $("#bSlope").value=S.bSlope; $("#bMo").value=S.bMo; $("#oBmo").textContent=S.bMo+" months"; $("#bPledge").value=String(S.pledge);
+  $("#bLot").value=S.bLot;
+  const c=buildCalc(); if(document.activeElement!==$("#bLand")) $("#bLand").value=c.land;
+  const rows=[["Land",c.land],["Stamp duty on land"+(S.pledge?" (pledge)":""),c.duty],[`Build: ${S.bM2} m² × ${full(BRATE[S.bSpec])}`,c.base],["Site costs",c.site],["Driveway, fencing, landscaping, floors, connections, permits",c.extras],["Contingency, 7% of build + site",c.cont],[`Waiting ${S.bMo} months: rent + loan interest, less what owning would cost`,c.holding]];
+  const mx=Math.max(...rows.map(r=>r[1]));
+  const diff=c.estPrice?c.total-(c.estPrice+c.estDuty):null;
+  $("#bOut").innerHTML=`<div class="why">${rows.map(r=>`<div class="wr" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 5.5em"><span>${r[0]}</span><div class="tr"><i style="width:${(r[1]/mx*100).toFixed(1)}%"></i></div><span class="num r">${r[1]===0?"nil":k(r[1])}</span></div>`).join("")}</div>
+    <div class="facts" style="padding:12px 0 0;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))">
+      <div class="fact"><b class="num">${k(c.total)}</b><span>Real cost to build and move in</span></div>
+      <div class="fact"><b class="num">${k(c.buildAll)}</b><span>Build only, all-in (advertised would say ~${k(c.base)})</span></div>
+      <div class="fact"><b class="num">${c.estPrice?k(c.estPrice+c.estDuty):"—"}</b><span>Established 3-bed house in ${esc(c.x.s.n)}, incl. duty</span></div></div>
+    <p style="margin:10px 0 0">${diff==null?"No established-house median for this suburb.":diff>15000?`Building costs about <b>${k(diff)} more</b> than buying an established house here today. In return you get a brand-new home with lower maintenance, usually on a smaller block.`:diff<-15000?`Building comes out about <b>${k(-diff)} cheaper</b> than buying established here, but only if the builder delivers on time and on budget, and on a smaller block than most established homes.`:"Building and buying established cost about the same here; choose on block size, location and how long you can wait."}${c.total>S.budget?` <span class="chip v-out">Over your ${full(S.budget)} ceiling by ${k(c.total-S.budget)}</span>`:` <span class="chip v-now">Inside your ceiling</span>`}</p>`;
+  const lotM2=c.land/Math.max(1,S.bLot);
+  const ratios=D.filter(y=>y.s.l&&anchorV(y.s.l)&&y.house&&y.s.lSales>=5).map(y=>anchorV(y.s.l)/y.house.peak).sort((a,b)=>a-b);
+  const med=ratios.length?ratios[Math.floor(ratios.length/2)]:0.65;
+  $("#shortcuts").innerHTML=[
+    ["Build: m² × $2,000, then add 25%",`A volume builder's 3-bed at 155 m² is about ${k(155*2000)} advertised ($1,800–2,150 a m² depending on the builder). Site costs, driveway, fencing, landscaping, floors, fees and a buffer add roughly a quarter, so ~${k(155*2000*1.25)} before land. Upgraded finishes: use $2,600 a m².`],
+    ["Squares: about $20k each",`Builders quote in "squares" (1 square = 9.3 m²). A 17-square home × $20k ≈ $340k advertised. Anything well under $17k a square at a volume builder usually means a lot is left out.`],
+    ["New-estate land: m² × ~$1,100",`Melbourne's greenfield median is about $${LAND_M2[0].toLocaleString()}–${LAND_M2[1].toLocaleString()} per m² (lot ~350–385 m², ~$405k). 350 m² ≈ $370–395k. Smaller lots cost more per m²; corner and park-facing lots more again.`],
+    ["Your lot right now",`${full(c.land)} ÷ ${S.bLot} m² = <strong>${full(lotM2)}/m²</strong>. ${lotM2>1250?"That's above the Melbourne greenfield median — fine for a premium spot, otherwise negotiate.":lotM2<900?"Well below the greenfield median — check why: shape, slope, easements or distance.":"Around the Melbourne greenfield median."}`],
+    [`Vacant land ≈ ${Math.round(med*100)}% of a house`,`In these suburbs the Valuer-General's vacant-land median is typically about ${Math.round(med*100)}% of the house median (range ${Math.round(ratios[0]*100)}–${Math.round(ratios[ratios.length-1]*100)}%). So in a suburb where houses sell for $600k, a bare lot is roughly ${k(600000*med)}.`],
+    ["Free official land value",`Every Victorian property has a <strong>site value</strong> set each year by the Valuer-General for council rates. It's on the rates notice inside the Section 32 (vendor statement) — ask the agent for it. It lags the market but is a solid floor. VicPlan's free property report gives the exact lot size.`],
+  ].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
+  renderGuess();
+}
+function renderGuess(){
+  const price=+$("#gPrice").value||0, m2=+$("#gM2").value||0, age=+$("#gAge").value||0, lot=+$("#gLot").value||0;
+  const dep=Math.max(0.2,1-age/50);              /* a house loses roughly 2% of its rebuild value a year, floor 20% */
+  const bldg=m2*2000*dep, land=Math.max(0,price-bldg), per=lot?land/lot:0;
+  $("#gOut").innerHTML=`<h3>Roughly ${k(land)} of that is land</h3><dl class="kv">
+    <dt>Rebuild cost today</dt><dd>${m2} m² × $2,000 = ${k(m2*2000)}</dd>
+    <dt>Wear for ${age} years</dt><dd>worth ${Math.round(dep*100)}% of new = <b>${k(bldg)}</b> for the house</dd>
+    <dt>Land</dt><dd>${k(price)} − ${k(bldg)} = <b>${k(land)}</b></dd>
+    <dt>Per m²</dt><dd>${lot?full(per)+" a m²":"—"}</dd></dl>
+    <p class="small" style="margin:8px 0 0">Compare the per-m² figure with nearby vacant land. If a listing's land works out far above the suburb's vacant-land rate, you're paying for the house, the street or the agent's optimism. The 2%-a-year wear rule is a rough valuer's shortcut, not a valuation.</p>`;
 }
 
 /* ── Stamp duty (Victoria; verify with the State Revenue Office) ─────── */
 function dutyGen(p){if(p<=25000)return p*0.014;if(p<=130000)return 350+(p-25000)*0.024;if(p<=960000)return 2870+(p-130000)*0.06;if(p<=2000000)return p*0.055;return 110000+(p-2000000)*0.065;}
 function dutyOO(p){if(p>130000&&p<=440000)return 2870+(p-130000)*0.05;if(p>440000&&p<=550000)return 18370+(p-440000)*0.06;return dutyGen(p);}
-function fhbDuty(p){if(p<=600000)return 0;if(p<=750000)return dutyOO(p)*(p-600000)/150000;return dutyOO(p);}
+function fhbDutyNow(p){if(p<=600000)return 0;if(p<=750000)return dutyOO(p)*(p-600000)/150000;return dutyOO(p);}
+function fhbDuty(p){if(S.pledge&&p<=1000000)return 0;if(p<=600000)return 0;if(p<=750000)return dutyOO(p)*(p-600000)/150000;return dutyOO(p);}
 
 /* ── Check a listing ─────────────────────────────────────────────────── */
 function runCheck(ev){
@@ -595,7 +690,8 @@ function runCheck(ev){
   if(ask<=floorAdj*1.02) flags.push("Already at or below the predicted floor. This is the buy zone: don't lose it over a few thousand.");
   if(dom>60) flags.push(`${dom} days on the market. Ask why it hasn't sold and what offers were turned down.`);
   if(drops>=2) flags.push("Two or more price cuts: the vendor is moving. Open low and be patient.");
-  if(fhb&&target>600000) flags.push(`At ${full(target)} you pay ${full(duty)} in duty. At $600,000 or less it would be nil.`);
+  if(S.pledge&&fhb) flags.push("Duty here assumes the $1M first-home pledge has passed (set on the Build cost tab). It isn't law yet.");
+  if(fhb&&target>600000&&duty>0) flags.push(`At ${full(target)} you pay ${full(duty)} in duty. At $600,000 or less it would be nil.`);
   if(type==="townhouse") flags.push("Ask for owners corporation fees, the sinking fund balance and the last two years of meeting minutes.");
   if(type==="house"&&land&&land<300) flags.push("A block under 300 m² is often strata-titled. Check the title before you fall for it.");
   if(!x.inKm) flags.push(`About ${Math.round(x.road)} km from the CBD, past your ${S.maxKm} km limit.`);
@@ -666,6 +762,7 @@ function renderStart(){
     ${P("4 · Money",`<ul class="flags">
       <li>Get pre-approval now. Banks test you at about 3 points above your rate (around 9.7%), so your real ceiling may be below ${full(S.budget)}.</li>
       <li>If you're a first home buyer, $600,000 is a sweet spot: no stamp duty up to there in Victoria (about $${duty600}k saved), and the Home Guarantee Scheme can mean a 5% deposit with no lenders' mortgage insurance. Confirm both with your lender and the State Revenue Office.</li>
+      <li>The new Coalition government has promised no stamp duty for first home buyers up to $1 million. It isn't law yet and has no start date. Below $600,000 it changes nothing for you; between $600k and $750k it would save up to about $${Math.round(fhbDutyNow(750000)/1000)}k, so check the status before you sign anything in that range.</li>
       <li>Don't spend to your ceiling. Keep about three months of repayments aside after settlement: Victoria's unemployment, ${MKT.vicU}%, is the highest of the states.</li>
       <li>Off-the-plan townhouses: the duty concession ends 21 April 2027. Only worth it if you'd buy the place anyway.</li></ul>`)}
     ${P("5 · When to pull the trigger",`<p style="margin:0 0 8px">Buy when <b>two</b> of these are true:</p><ul class="flags">
@@ -674,6 +771,12 @@ function renderStart(){
       <li>The RBA holds or cuts (next meeting 3 February 2027).</li>
       <li>Finance is approved and a building and pest inspection is booked.</li></ul>
       <p class="small" style="margin:8px 0 0">The Game plan tab breaks this into dated steps and a 20-minute Sunday routine.</p>`)}
+    ${P("State debt and the new government: does it move prices?",`<p style="margin:0 0 8px"><b>Short answer: a little, and mostly through taxes, not the debt itself.</b> Victoria's debt is forecast at about $173 billion in 2027, rising to about $196 billion by 2030. That doesn't set your mortgage rate (the RBA does) and it doesn't directly lower house prices.</p><ul class="flags">
+      <li><b>Taxes are the real channel.</b> To service the debt, Victoria leaned hard on property: land tax on investors rose sharply from 2024. Investors sold, which added homes for sale and helped Melbourne lag the other capitals. That's part of why prices here are softer, and why rents rose.</li>
+      <li><b>The new government flips some of that.</b> The Coalition, sworn in 30 November 2026, has promised land tax relief for investors and no stamp duty for first home buyers up to $1 million. If investors come back, there's more competition at auctions but also more rentals.</li>
+      <li><b>First-home duty cuts tend to get priced in.</b> When duty disappears for a price band, buyers in that band can bid more, and some of the saving ends up in the price. Expect the $600k–$1M segment to firm a little once a start date is set.</li>
+      <li><b>Spending cuts are a slow risk.</b> If promised road, rail or hospital projects in growth areas are delayed, suburbs banking on them lose some appeal. Check that a project is funded and under construction before you pay for it.</li>
+      <li><b>What still matters more:</b> interest rates, Victorian jobs (unemployment ${MKT.vicU}%) and population growth.</li></ul>`)}
     ${P("What would change my mind",`<ul class="flags">
       <li><b>Prices rise two months running:</b> stop waiting. Buy the best home you've already inspected.</li>
       <li><b>The RBA raises again:</b> the floor is likely deeper and later. Keep renting and lower your ceiling.</li>
@@ -717,7 +820,7 @@ function renderHow(){
   $("#assume").innerHTML=A.map(a=>`<label>${a[1]}<input type="number" min="${a[2]}" max="${a[3]}" step="1" value="${a[4]}" data-as="${a[0]}"></label>`).join("");
   const P=(h,b)=>`<div class="panel"><h3>${h}</h3>${b}</div>`;
   $("#howBody").innerHTML=[
-   P("Where the numbers come from",`<ul class="flags"><li>Valuer-General Victoria, Victorian Property Sales Report: house, unit and vacant-land medians by suburb, Jan–Mar 2026 quarter, released 9 Sep 2026; annual house medians 2015–2025.</li><li>Cotality: Melbourne −0.9% in November 2026, −8.6% over the year, 8.9% below the March 2022 peak; sales volume −31%.</li><li>CommBank, Sep 2026: Melbourne 6.5% below its early-2026 peak by August, −12% peak to trough expected.</li><li>Domain: Melbourne houses −4% to −8% in the year to June 2027.</li><li>RBA cash rate 4.85%, held 8 Dec 2026. ABS: Victorian unemployment 5.4% in October. SQM: Melbourne vacancy 1.7% in July.</li><li>ABS Data API: Census 2021 medians by suburb (income, rent, mortgage); estimated resident population by statistical area to ${SUBS[0].popY}; building approvals by statistical area to October 2026; suburb areas from the ABS 2021 boundaries and Census 2021 residents.</li><li>Homes Victoria Rental Report: moving annual median rent for a 3-bed house by rental area, year to June 2026.</li></ul>`),
+   P("Where the numbers come from",`<ul class="flags"><li>Valuer-General Victoria, Victorian Property Sales Report: house, unit and vacant-land medians by suburb, Jan–Mar 2026 quarter, released 9 Sep 2026; annual house medians 2015–2025.</li><li>Cotality: Melbourne −0.9% in November 2026, −8.6% over the year, 8.9% below the March 2022 peak; sales volume −31%.</li><li>CommBank, Sep 2026: Melbourne 6.5% below its early-2026 peak by August, −12% peak to trough expected.</li><li>Domain: Melbourne houses −4% to −8% in the year to June 2027.</li><li>RBA cash rate 4.85%, held 8 Dec 2026. ABS: Victorian unemployment 5.4% in October. SQM: Melbourne vacancy 1.7% in July.</li><li>ABS Data API: Census 2021 medians by suburb (income, rent, mortgage); estimated resident population by statistical area to ${SUBS[0].popY}; building approvals by statistical area to October 2026; suburb areas from the ABS 2021 boundaries and Census 2021 residents.</li><li>Homes Victoria Rental Report: moving annual median rent for a 3-bed house by rental area, year to June 2026.</li><li>Build costs: Melbourne volume-builder rates of $1,800–2,500 a m² and site costs of $10k–60k+ (builder and inspector guides, 2026). Greenfield land: median lot ~$405k at 353–384 m², ~$1,057–1,128 a m² (Oliver Hume Q1 2026, UDIA State of the Land 2026, RPM). Victorian debt: pre-election budget update, Nov 2026.</li></ul>`),
    P("Today's price and the floor",`<p style="margin:0 0 8px">VG's Jan–Mar 2026 median is treated as each suburb's peak, because Melbourne topped out in early 2026. Today's price = peak × (1 − fall so far × suburb beta). The floor = peak × (1 − path fall × beta).</p><p style="margin:0 0 8px">Fall so far defaults to ${S.fallSoFar}%: CommBank's −6.5% to August plus roughly 0.9–1% a month since. The base path's ${SC.base.fall}% adds Domain's further −4% to −8% on top.</p><p style="margin:0">Beta (how hard a suburb falls against Melbourne as a whole) = 1 + 0.15 × how stretched its prices are against local household income, in standard deviations, held between 0.75 and 1.3. The first version used each suburb's past volatility instead; the backtest below showed that did worse than assuming every suburb falls the same, so it is gone.</p>`),
    P("The match score",`<p style="margin:0 0 8px">Five components, each 0–100, weighted by your sliders: small loan (price against your ceiling), growth signal (3-bed house rent against today's price, ranked across the ${SUBS.length} suburbs and squeezed into a 20–80 range because the evidence is weak), jobs hub (distance to the nearest of 17 industrial and logistics precincts), freeway access (on-ramp in the suburb, nearby, or arterial only) and commute (approximate road km).</p><p style="margin:0">A thin sales sample (under 10 sales last quarter) costs 8 points; being past your distance multiplies the score by 0.6, so far suburbs still show but sink.</p>`),
    P("Backtest: what actually predicted the last dip and the recovery",`<p style="margin:0 0 8px">Tested on Valuer-General annual medians for ${EV.samples.vic} Victorian suburbs, ${EV.samples.metro} metro, and the ${EV.samples.metroAfford} metro suburbs under $900k in 2021 that matter at this budget. Factors were measured before the period they were asked to predict. r is the correlation: 0 is no link, ±1 is perfect.</p>
@@ -731,7 +834,7 @@ function renderHow(){
      <tr><td>Population growth</td><td class="r">2021–25 growth</td><td class="r">+${EV.growth.popR}</td><td>Context only</td></tr>
      <tr><td>New-home approvals</td><td class="r">2021–25 growth</td><td class="r">${EV.growth.baR}</td><td>Context only</td></tr></tbody></table></div>
      <p class="small" style="margin:8px 0 0">The honest read: which suburb falls hardest is mostly unpredictable. The Melbourne-wide fall dominates, so the timing and depth of the floor matter far more than the suburb's tilt. Rent against price is only a weak clue to which suburbs grow faster: it has helped in some periods and not others, so it gets a small weight. Choose on what you can verify yourself: the house, the street, the commute.</p>`),
-   P("What this can't do",`<ul class="flags"><li>It can't show live listings. realestate.com.au and Domain block automated access, so the app tells you where and at what price to search, and Check a listing values what you find.</li><li>Distances, freeways, train lines and jobs hubs are compiled by hand and approximate.</li><li>Rents come from Homes Victoria's rental areas, each covering several suburbs. A suburb marked “shared rent area” uses its wider area's figure, so its yield is rougher. Census incomes are from August 2021.</li><li>A 3-bed townhouse is priced at the higher of the unit median plus a premium or a share of the house median. Both are assumptions; change them above.</li><li>Stamp duty uses Victoria's published scales and the first home buyer exemption to $600,000 with a concession to $750,000. Confirm with the State Revenue Office before you sign.</li><li>A probability tool, not financial advice.</li></ul>`)
+   P("What this can't do",`<ul class="flags"><li>It can't show live listings. realestate.com.au and Domain block automated access, so the app tells you where and at what price to search, and Check a listing values what you find.</li><li>Distances, freeways, train lines and jobs hubs are compiled by hand and approximate.</li><li>Rents come from Homes Victoria's rental areas, each covering several suburbs. A suburb marked “shared rent area” uses its wider area's figure, so its yield is rougher. Census incomes are from August 2021.</li><li>A 3-bed townhouse is priced at the higher of the unit median plus a premium or a share of the house median. Both are assumptions; change them above.</li><li>Stamp duty uses Victoria's published scales and the first home buyer exemption to $600,000 with a concession to $750,000. A switch on the Build cost tab shows the new government's promised $1M first-home exemption, which isn't law yet. Confirm with the State Revenue Office before you sign.</li><li>A probability tool, not financial advice.</li></ul>`)
   ].join("");
 }
 
@@ -744,8 +847,11 @@ $("#maxKm").addEventListener("input",e=>{S.maxKm=+e.target.value;$("#oKm").textC
 $("#wts").addEventListener("input",e=>{const key=e.target.dataset.w;if(!key)return;S.w[key]=+e.target.value;e.target.previousElementSibling.textContent=S.w[key];soon();});
 $("#segType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.type=b.dataset.v;renderTune();soon();});
 $("#segScen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.scen=b.dataset.v;renderTune();soon();});
-$("#build").addEventListener("input",e=>{S.build=+e.target.value;soon();});
-$("#site").addEventListener("input",e=>{S.site=+e.target.value;soon();});
+$("#v-land").addEventListener("input",e=>{const t=e.target,id=t.id;
+  if(["gPrice","gM2","gAge","gLot"].includes(id)){renderGuess();return;}
+  const map={bM2:"bM2",bMo:"bMo",bLot:"bLot",bLand:"bLand"}; if(map[id]){S[map[id]]=+t.value||0;soon();}});
+$("#v-land").addEventListener("change",e=>{const t=e.target,id=t.id;
+  if(id==="bSub"){S.bSub=t.value;S.bLand=0;soon();} else if(id==="bSpec"){S.bSpec=t.value;soon();} else if(id==="bSlope"){S.bSlope=t.value;soon();} else if(id==="bPledge"){S.pledge=+t.value;soon();}});
 $("#assume").addEventListener("change",e=>{const a=e.target.dataset.as;if(!a)return;const v=+e.target.value;if(isNaN(v))return;if(a.startsWith("sc_"))SC[a.slice(3)].fall=v;else S[a]=v;soon();});
 $("#checkForm").addEventListener("submit",runCheck);
 $("#ritual").addEventListener("change",e=>{const i=+e.target.dataset.rit;const wk=weekId();const cur=new Set(S.ritual[wk]||[]);e.target.checked?cur.add(i):cur.delete(i);S.ritual={[wk]:[...cur]};save();renderPlan();});

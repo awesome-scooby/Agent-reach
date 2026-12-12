@@ -92,3 +92,12 @@ Rent-yield windows (`backtest/rent_backtest.py`): start year 2015 r +0.59, 2016 
 
 Thin samples: under 10 sales last quarter costs 8 match points, and the headline pick and Start-here
 shortlists only use suburbs with 10+ sales.
+
+## Build cost tab (Dec 2026)
+
+Constants in the HTML (`BRATE`, `BSITE`, `BEXTRA`, `LAND_M2`): volume-builder $/m² (budget 1,800,
+standard 2,150, upgraded 2,600, custom 3,500), site costs by block type, a fixed extras list,
+7% contingency, and the greenfield land rate. Holding cost = rent + interest on land and on half
+the build over the build period, minus the interest an established buyer would pay over the same
+months. Refresh these from builder guides and the UDIA / Oliver Hume land reports each year.
+The `pledge` switch models the Coalition's promised first-home duty exemption to $1M (not law).
