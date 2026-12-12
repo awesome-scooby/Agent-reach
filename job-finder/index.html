@@ -172,7 +172,7 @@ ol.steps li{margin-bottom:4px}
     <div class="note"><b>How jobs arrive.</b> Once a day, and whenever you press Search now, a Claude search reads your job-alert emails and scans the company career sites you list below, then scores each new ad against your CV.
       <div class="links" id="alerts"></div>
       <ol class="steps">
-        <li>Connect Gmail in claude.ai Settings, Connectors.</li>
+        <li>Connect Gmail in claude.ai Settings, Connectors, then open the “Job Finder daily search” task in Claude Code and add Gmail to it. Without this the search can’t read your job alerts.</li>
         <li>Create job alerts sent to that Gmail on SEEK, LinkedIn and Indeed. After you save your roles, the buttons above open each site’s search, ready for you to tap “Save search” or “Create alert”.</li>
         <li>Fill in this form and save.</li>
       </ol></div>
@@ -359,9 +359,10 @@ function renderSetup(){
   const src=run?.sources||{};
   const gmail=src.gmail==='ok';
   const ran=run?.state==='done';
-  const items=[[prof,'Add your CV and roles in the Profile tab'],[gmail,gmail?'Gmail connected':'Connect Gmail in claude.ai Settings, Connectors'+(src.gmail?'':' (checked on the next search)')],[ran,'Run a first search: press Search now']];
+  const tid=/^trig_[A-Za-z0-9]+$/.test(runner?.triggerId||'')?runner.triggerId:'';
+  const items=[[prof,esc('Add your CV and roles in the Profile tab')],[gmail,gmail?'Gmail connected':esc('Connect Gmail in claude.ai Settings, Connectors, then add Gmail to the search task')+(tid?` (<a href="https://claude.ai/code/routines/${tid}" target="_blank" rel="noopener">open the task</a>)`:'')],[ran,esc('Run a first search: press Search now')]];
   if(items.every(i=>i[0])){box.hidden=true;return}
-  box.hidden=false;box.innerHTML='<h2>Finish setting up</h2><ul>'+items.map(([d,t])=>`<li class="${d?'done':''}">${esc(t)}</li>`).join('')+'</ul>';
+  box.hidden=false;box.innerHTML='<h2>Finish setting up</h2><ul>'+items.map(([d,t])=>`<li class="${d?'done':''}">${t}</li>`).join('')+'</ul>';
 }
 function renderAlerts(){
   const box=$('#alerts');const roles=(profile?.roles||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
