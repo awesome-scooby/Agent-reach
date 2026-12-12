@@ -115,6 +115,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kv dt{color:var(--ink2)}
 .kv dd{margin:0}
 .flags{display:grid;gap:6px;margin:0;padding-left:18px}
+.buygrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "quiz" "out"}
+@media(min-width:900px){.buygrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"form quiz" "out quiz";align-items:start}}
+.q{border:0;padding:0;margin:0 0 12px}.q legend{font-weight:600;margin-bottom:4px;padding:0}.q label{display:flex;gap:8px;align-items:center;padding:3px 0;color:var(--ink2);cursor:pointer}.q input{accent-color:var(--go);width:18px;height:18px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px}
 .gloss div{background:var(--s2);border-radius:10px;padding:12px 14px}
 .gloss b{display:block;font-size:16px;margin-bottom:3px}
@@ -159,7 +162,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
   <div class="brand">Suburb hunter <span>Melbourne</span></div>
   <nav class="tabs" aria-label="Sections">
     <a href="#start">Start here</a><a href="#browse">Browse</a><a href="#map">Map</a><a href="#land">Build cost</a>
-    <a href="#check">Check a listing</a><a href="#plan">Game plan</a><a href="#how">How it works</a>
+    <a href="#check">Check a listing</a><a href="#buy">Should I buy?</a><a href="#plan">Game plan</a><a href="#how">How it works</a>
   </nav>
   <div class="stamp">VG medians to Mar 2026 · market to Dec 2026</div>
 </div></header>
@@ -264,6 +267,29 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
   <div id="startBody"></div>
 </section>
 
+<section id="v-buy" class="view pad sec" hidden>
+  <h1>Should I buy it?</h1>
+  <p class="lead">Put in the property and your money, answer ten quick questions, and get a straight verdict with the reasons. Nothing you type leaves this browser.</p>
+  <div class="buygrid">
+    <div class="panel" style="grid-area:form"><h3>1 · The property and your money</h3><div class="form" id="buyForm" style="grid-template-columns:repeat(auto-fit,minmax(11em,1fr))">
+      <label>Suburb<select id="yb_sub"></select></label>
+      <label>Type<select id="yb_type"><option value="villa">Villa unit (2–6 group)</option><option value="town">Townhouse</option><option value="apt">Apartment in a block</option><option value="house">House</option></select></label>
+      <label>Bedrooms<select id="yb_beds"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Price $<input id="yb_price" type="number" inputmode="numeric" step="5000"></label>
+      <label>Owners corp fees $/yr<input id="yb_oc" type="number" inputmode="numeric" step="100"></label>
+      <label>Deposit $<input id="yb_dep" type="number" inputmode="numeric" step="5000"></label>
+      <label>Household income before tax $/yr<input id="yb_inc" type="number" inputmode="numeric" step="5000" placeholder="e.g. 120000"></label>
+      <label>Other debt repayments $/month<input id="yb_debt" type="number" inputmode="numeric" step="50" placeholder="car, HECS, cards"></label>
+      <label>Mortgage rate %<input id="yb_rate" type="number" step="0.05"></label>
+      <label>First home buyer?<select id="yb_fhb"><option value="1">Yes</option><option value="0">No</option></select></label>
+      <label>Home Guarantee Scheme?<select id="yb_hgs"><option value="0">No / not sure</option><option value="1">Yes, approved</option></select></label>
+      <label>Years you'll live there<select id="yb_yrs"><option value="2">Under 3</option><option value="5">3–7</option><option value="10" selected>7+</option></select></label>
+    </div></div>
+    <div class="panel" style="grid-area:quiz"><h3>2 · Ten quick questions</h3><div id="buyQuiz"></div></div>
+    <div id="buyOut" style="grid-area:out;min-width:0"></div>
+  </div>
+</section>
+
 <section id="v-plan" class="view pad sec" hidden>
   <h1>Your game plan</h1>
   <p class="lead" id="planLead"></p>
@@ -296,7 +322,7 @@ const RCOL = {"North":"var(--rN)","West":"var(--rW)","South-East":"var(--rSE)","
 const VCOL = {now:"var(--go)",floor:"var(--warn)",quartile:"var(--serious)",out:"var(--crit)"};
 const VTXT = {now:"In budget now",floor:"Yours at the floor",quartile:"Entry stock only",out:"Out of reach"};
 const WLAB = {loan:"Small loan",growth:"Growth signal",jobs:"Jobs hub nearby",road:"Freeway access",commute:"Short commute"};
-const DEF = {budget:650000,maxKm:35,type:"either",scen:"base",w:{loan:30,growth:20,jobs:20,road:15,commute:15},fallSoFar:9,thPrem:15,thShare:80,entry:12,build:300000,site:35000,bM2:155,bSpec:"budget",bSlope:"flat",bSub:"",bLand:0,bLot:350,bMo:10,pledge:0,list:[],checks:[],ritual:{}};
+const DEF = {budget:650000,maxKm:35,type:"either",scen:"base",w:{loan:30,growth:20,jobs:20,road:15,commute:15},fallSoFar:9,thPrem:15,thShare:80,entry:12,build:300000,site:35000,bM2:155,bSpec:"budget",bSlope:"flat",bSub:"",bLand:0,bLot:350,bMo:10,pledge:0,yb:{sub:"MELTON SOUTH",type:"villa",beds:3,price:450000,oc:600,dep:90000,inc:0,debt:0,rate:6.7,fhb:1,hgs:0,yrs:10},yq:{},list:[],checks:[],ritual:{}};
 let S = JSON.parse(JSON.stringify(DEF));
 try{const saved=JSON.parse(localStorage.getItem("hunter.v1")||"null"); if(saved) S=Object.assign(S,saved,{w:Object.assign({},DEF.w,saved.w||{})});}catch(e){}
 const save=()=>{try{localStorage.setItem("hunter.v1",JSON.stringify(S));}catch(e){}};
@@ -668,6 +694,107 @@ function renderGuess(){
     <p class="small" style="margin:8px 0 0">Compare the per-m² figure with nearby vacant land. If a listing's land works out far above the suburb's vacant-land rate, you're paying for the house, the street or the agent's optimism. The 2%-a-year wear rule is a rough valuer's shortcut, not a valuation.</p>`;
 }
 
+
+/* ── Should I buy? ───────────────────────────────────────────────────── */
+const QUIZ=[
+ ["lots","How many homes share the site?",[["1–3 homes",8,""],["4–10 homes",2,""],["11+ homes or a block",-6,"Many owners share the land, so each owns very little of it. Land is what grows in value."]]],
+ ["yard","How much private outdoor space is yours?",[["Over 100 m² yard",6,""],["40–100 m² courtyard",2,""],["Small courtyard or balcony only",-5,"Very little land of your own: expect slower growth than a house or villa with a yard."]]],
+ ["street","Where is it in the street and suburb?",[["Quiet residential street",6,""],["On or near a busy road",-5,"Busy-road homes sell at a discount and are slower to resell. Part of why it's cheap?"],["Backs onto rail, freeway or industry",-10,"Noise, trucks or rail behind it: a lasting discount that won't go away when the market recovers."],["Not sure yet",-3,"Check the street at 8am and 6pm on a weekday before you go further."]]],
+ ["cond","Age and condition?",[["Built after 2005",4,""],["1970–2005, solid brick, tidy",4,""],["Needs work you've priced",-2,"Add the cost of the work to the price before you compare it."],["Unknown",-4,"Get a building and pest inspection before you treat it as cheap."]]],
+ ["insp","Building and pest inspection?",[["Done, clean or minor",8,""],["Done, major issues",-25,"Major defects found: walk away unless the price drops by well over the repair cost."],["Not yet",-4,"Book one (about $500–700). It's the cheapest insurance you'll buy."]]],
+ ["why","Why is it cheaper than similar homes nearby?",[["A clear reason I accept",4,""],["Motivated seller, priced to sell",4,""],["I don't know",-8,"If you can't say why it's cheap, assume there's a reason you haven't found yet."],["It's an advertised range or 'offers over'",-6,"Victorian price guides often run low. Check the Statement of Information's three comparable sales; the real sale price may be higher."]]],
+ ["s32","Has a conveyancer checked the Section 32?",[["Yes, nothing unusual",6,""],["Not yet",-3,"Have a conveyancer check overlays (flood, heritage), easements, owners corporation minutes and any special levies before you sign."],["Found an overlay or special levy",-10,"A flood overlay, special levy or dispute in the owners corporation minutes can cost thousands. Price it in or walk."]]],
+ ["buffer","Cash left after settlement?",[["Over $30k",8,""],["$10k–30k",2,""],["Under $10k",-12,"Almost no buffer: one car repair, job gap or rate rise and you're in trouble. Wait and save, or buy cheaper."]]],
+ ["job","How secure is your household income?",[["Two incomes or very secure job",6,""],["One secure income",2,""],["Contract, casual or uncertain",-8,"Uncertain income plus a mortgage is the main way buyers get forced to sell at the bottom. Victoria's unemployment is the highest of the states."]]],
+ ["fall","Prices fall another 10% after you buy. How do you feel?",[["Fine, I'm living here for years",6,""],["Uneasy but I'd hold",0,""],["I'd want to sell",-12,"If a 10% paper loss would make you sell, you'd lock in the loss. Buy only if you can ignore prices for 7+ years."]]],
+];
+function buyFair(x,type,beds){
+  if(!x) return null;
+  const hNow=x.house?x.house.now:null, uNow=anchorV(x.s.u)?anchorV(x.s.u)*(1-S.fallSoFar/100*x.b):null;
+  if(type==="house") return hNow?hNow*(beds>=4?1.12:beds<=2?0.88:1):null;
+  if(type==="apt") return uNow?uNow*(beds>=3?1.1:beds<=1?0.75:0.95):null;
+  const t3=x.th?x.th.now:(hNow?hNow*S.thShare/100:uNow);
+  return t3?t3*(beds>=4?1.1:beds===2?0.86:beds<=1?0.7:1):null;
+}
+function renderBuy(){
+  const Y=S.yb, opts=SUBS.slice().sort((a,b)=>a.n.localeCompare(b.n));
+  if(!$("#yb_sub").options.length) $("#yb_sub").innerHTML=opts.map(s=>`<option value="${esc(s.key)}">${esc(s.n)}</option>`).join("");
+  const set=(id,v)=>{const el=$("#"+id); if(document.activeElement!==el) el.value=v;};
+  set("yb_sub",Y.sub); set("yb_type",Y.type); set("yb_beds",Y.beds); set("yb_price",Y.price); set("yb_oc",Y.oc); set("yb_dep",Y.dep);
+  set("yb_inc",Y.inc||""); set("yb_debt",Y.debt||""); set("yb_rate",Y.rate); set("yb_fhb",Y.fhb); set("yb_hgs",Y.hgs); set("yb_yrs",Y.yrs);
+  if(!$("#buyQuiz").children.length) $("#buyQuiz").innerHTML=QUIZ.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[1]}</legend>${q[2].map((o,j)=>`<label><input type="radio" name="q_${q[0]}" value="${j}"> ${o[0]}</label>`).join("")}</fieldset>`).join("");
+  QUIZ.forEach(q=>{const v=S.yq[q[0]]; $$(`input[name="q_${q[0]}"]`).forEach(r=>r.checked=(v!=null&&+r.value===v));});
+  const x=byKey(Y.sub), fair=buyFair(x,Y.type,+Y.beds), price=+Y.price||0;
+  const out=[], good=[], bad=[]; let score=50, stop=false;
+  /* price */
+  const diff=fair?price/fair-1:null;
+  if(diff!=null){
+    if(diff<=-0.12){score+=2;bad.push(`It's ${Math.round(-diff*100)}% under what a typical ${Y.beds}-bed ${Y.type==="villa"?"villa unit":Y.type==="town"?"townhouse":Y.type==="apt"?"apartment":"house"} in ${esc(x.s.n)} costs (about ${k(fair)}). That's either a real bargain or there's a catch. Find the catch first.`);}
+    else if(diff<=-0.05){score+=12;good.push(`About ${Math.round(-diff*100)}% below the typical ${k(fair)} for this type in ${esc(x.s.n)}: genuinely good value if the questions check out.`);}
+    else if(diff<=0.05){score+=6;good.push(`Priced about right: typical for this type in ${esc(x.s.n)} is ${k(fair)}. Fair, not a steal.`);}
+    else if(diff<=0.12){score-=8;bad.push(`About ${Math.round(diff*100)}% above the typical ${k(fair)} here. Offer lower.`);}
+    else {score-=18;bad.push(`${Math.round(diff*100)}% above the typical ${k(fair)} for this type here. Overpriced unless it's exceptional.`);}
+  }
+  const floor=fair&&x.pick?price*(1-(SC[S.scen].fall-S.fallSoFar)/100*x.b):null;
+  /* money */
+  const fhb=+Y.fhb===1, duty=fhb?fhbDuty(price):dutyOO(price), legal=3500;
+  const lvr=(price-(+Y.dep||0))/price, loan0=Math.max(0,price-(+Y.dep||0));
+  const lmi=(+Y.hgs===1||lvr<=0.8)?0:Math.round(loan0*(lvr>0.9?0.03:lvr>0.85?0.02:0.012));
+  const loan=loan0+lmi, rate=+Y.rate||6.7, r=rate/1200, pay=loan*r/(1-Math.pow(1+r,-360));
+  const rb=(rate+3)/1200, payTest=loan*rb/(1-Math.pow(1+rb,-360));
+  const ocM=(+Y.oc||0)/12, other=Y.type==="apt"?150:280; /* rates, water, insurance a month (apartment insurance sits in OC fees) */
+  const own=pay+ocM+other, inc=+Y.inc||0, gm=inc/12, debt=+Y.debt||0;
+  const rentM=x&&x.s.rent3?x.s.rent3*52/12*(Y.type==="house"?1:0.9):null;
+  const upfront=(+Y.dep||0)+duty+legal;
+  let payPct=null, dti=null;
+  if(inc>0){
+    payPct=(pay+debt)/gm; dti=(loan+debt*12*5)/inc;
+    if(payPct<0.25){score+=12;good.push(`Repayments plus other debts take about ${Math.round(payPct*100)}% of your pre-tax income. Comfortable.`);}
+    else if(payPct<0.30){score+=6;good.push(`Repayments plus other debts take about ${Math.round(payPct*100)}% of pre-tax income. Manageable.`);}
+    else if(payPct<0.35){score-=4;bad.push(`Repayments plus other debts take ${Math.round(payPct*100)}% of pre-tax income. Tight; keep a buffer.`);}
+    else if(payPct<0.40){score-=12;bad.push(`${Math.round(payPct*100)}% of pre-tax income on repayments and debts is stretched. One rate rise hurts.`);}
+    else {score-=25;stop=true;bad.push(`${Math.round(payPct*100)}% of pre-tax income on repayments and debts. Too much: the bank may refuse, and if it doesn't, you'd be very exposed.`);}
+    if((payTest+debt)/gm>0.45) bad.push(`Banks test you at about ${(rate+3).toFixed(1)}%: ${full(payTest)} a month. That's ${Math.round((payTest+debt)/gm*100)}% of your pre-tax income, so approval may be hard. Get pre-approval before you fall for it.`);
+    if(dti>6) bad.push(`Debt is about ${dti.toFixed(1)}× your income. Many lenders limit lending above 6×.`);
+  } else out.push("Add your household income to get the affordability check.");
+  if(lmi) bad.push(`With a ${Math.round((1-lvr)*100)}% deposit and no Home Guarantee Scheme, lenders' mortgage insurance adds roughly ${k(lmi)} to the loan. Ask about the scheme: 5% deposit, no LMI for eligible first home buyers.`);
+  if(fhb&&price<=600000) good.push(`No stamp duty as a first home buyer under $600,000 (you'd save ${k(dutyOO(price))}). You only get this once, so make sure this is a home you'll keep${+Y.yrs<5?" — selling in under 5 years and paying full duty on the next place costs far more than you save":""}.`);
+  if(+Y.yrs<5){score-=8;bad.push(`Planning to sell within a few years: selling costs (~2.5% plus moving) and duty on the next home usually wipe out any gain. Buy the home you want to stay in.`);}
+  else {score+=4;good.push("Staying 7+ years gives prices time to recover from the current fall.");}
+  if(+Y.beds<3){score-=8;bad.push("Fewer than 3 bedrooms, which you said you need. You'd likely be selling within a few years.");}
+  if(Y.type==="apt"){score-=8;bad.push("Apartments own very little land; Melbourne apartments have grown far more slowly than houses and villa units. Check the building's cladding and defect history.");}
+  if(Y.type==="villa"&&+Y.beds>=3) good.push("A 3-bed villa in a small group is one of the best-value ways into land at this budget: you own a real share of the block, and fees are low.");
+  if((+Y.oc||0)>4000){score-=8;bad.push(`Owners corporation fees of ${full(+Y.oc)} a year are high, about ${full((+Y.oc)/12)} a month on top of the mortgage.`);}
+  if(x){ const road=x.s.km*1.15; if(road>S.maxKm){score-=5;bad.push(`${esc(x.s.n)} is about ${Math.round(road)} km by road from the CBD, past your ${S.maxKm} km limit. Do the commute at peak hour before deciding.`);}
+    if(x.s.beta>=1.15) bad.push(`Prices in ${esc(x.s.n)} are stretched against local incomes, so it may fall a little harder than Melbourne overall.`); }
+  /* quiz */
+  let answered=0;
+  QUIZ.forEach(q=>{const v=S.yq[q[0]]; if(v==null) return; answered++; const o=q[2][v]; score+=o[1]>0?o[1]*0.5:o[1]; if(o[2]) bad.push(o[2]); if(q[0]==="insp"&&v===1) stop=true; if(q[0]==="buffer"&&v===2&&(S.yq.job===2)) stop=true;});
+  score=Math.max(0,Math.min(100,score)); if(stop) score=Math.min(score,39);
+  const V=score>=70?["Worth buying, if the checks pass","go"]:score>=55?["Worth pursuing: fix the flags first","floor"]:score>=40?["Proceed with caution","quartile"]:["Walk away, or not yet","out"];
+  const vMap={go:"now",floor:"floor",quartile:"quartile",out:"out"};
+  $("#buyOut").innerHTML=`<div class="panel" style="border-left:6px solid ${VCOL[vMap[V[1]]]}"><div class="kicker">Verdict${answered<QUIZ.length?` · ${answered} of ${QUIZ.length} questions answered`:""}</div>
+    <h2 class="cond" style="font-size:36px;margin:2px 0 8px">${V[0]}</h2>
+    <div class="facts" style="padding:0 0 10px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))">
+      <div class="fact"><b class="num">${Math.round(score)}/100</b><span>Score</span></div>
+      <div class="fact"><b class="num">${fair?k(fair):"—"}</b><span>Typical for this type here now</span></div>
+      <div class="fact"><b class="num">${floor?k(floor):"—"}</b><span>Same home at the predicted floor, ${SC[S.scen].when}</span></div>
+      <div class="fact"><b class="num">${k(upfront)}</b><span>Cash needed: deposit + duty + legals</span></div>
+      <div class="fact"><b class="num">${full(own)}</b><span>Monthly cost to own (repayments, fees, rates, insurance)</span></div>
+      <div class="fact"><b class="num">${rentM?full(rentM):"—"}</b><span>Monthly rent for something similar</span></div></div>
+    <div style="display:grid;gap:14px"><div><h3>Red flags</h3>${bad.length?`<ul class="flags">${bad.map(t=>`<li>${t}</li>`).join("")}</ul>`:'<p class="muted" style="margin:0">None from what you entered.</p>'}</div>
+      <div><h3>In its favour</h3>${good.length?`<ul class="flags">${good.map(t=>`<li>${t}</li>`).join("")}</ul>`:'<p class="muted" style="margin:0">Nothing stands out yet.</p>'}</div></div>
+    ${rentM?`<p style="margin:12px 0 0"><b>Own vs rent:</b> owning costs about ${full(own-rentM)} a month ${own>rentM?"more":"less"} than renting something similar. But about ${full(pay-loan*r)} a month of your repayments pays down the loan (that's your savings, not a cost), so the real extra cost of owning is closer to ${full(Math.max(0,own-rentM-(pay-loan*r)))} a month.</p>`:""}
+    ${out.length?`<p class="small" style="margin:10px 0 0">${out.join(" ")}</p>`:""}
+    <p class="small" style="margin:10px 0 0">Loan ${full(loan)}${lmi?" incl. LMI":""} at ${rate}% over 30 years: ${full(pay)} a month. Duty ${duty?full(duty):"nil"}. The typical price comes from Valuer-General medians and the townhouse rule in How it works; a rough guide, not a valuation. Not financial advice.</p></div>
+  <div class="panel" style="margin-top:14px"><h3>Is ${k(price)} a steal? Check your thinking</h3><ul class="flags">
+    <li><b>Cheap isn't the same as good value.</b> A steal is a home priced below similar homes in the same street. Across the west, a 3-bed townhouse or villa typically costs about ${k(buyFair(byKey("MELTON"),"villa",3))} in Melton, ${k(buyFair(byKey("WERRIBEE"),"villa",3))} in Werribee and ${k(buyFair(byKey("TARNEIT"),"villa",3))} in Tarneit. At ${k(price)}, a Melton-area villa is about normal market price; in Werribee, Tarneit or Hoppers Crossing it would be cheap enough to ask why.</li>
+    <li><b>Read the Statement of Information.</b> Every Victorian listing must publish one with the agent's price estimate and three comparable sales. If the comparables sold for more than the advertised price, the guide is low and ${k(price)} may become ${k(price*1.08)} on the day.</li>
+    <li><b>The market is still falling.</b> Buying at ${k(price)} today and seeing it valued at about ${k(price*(1-(SC[S.scen].fall-S.fallSoFar)/100))} next year is likely on the base path. That only matters if you sell. At 7+ years, it doesn't, but don't stretch to buy now: the same home should be cheaper by mid-2027.</li>
+    <li><b>Your instinct is right on the type.</b> A 3-bed villa or townhouse in a group of 2–3 has real land share and low fees, and a small loan means lower risk. That beats a cheap apartment by a mile.</li>
+    <li><b>Small loan, big win, if you keep the buffer.</b> Borrowing ~$400k instead of ~$600k saves about ${full((600000-400000)*rate/1200/(1-Math.pow(1+rate/1200,-360)))} a month. Use that gap to build savings, not to stretch somewhere else.</li></ul></div>`;
+}
+
 /* ── Stamp duty (Victoria; verify with the State Revenue Office) ─────── */
 function dutyGen(p){if(p<=25000)return p*0.014;if(p<=130000)return 350+(p-25000)*0.024;if(p<=960000)return 2870+(p-130000)*0.06;if(p<=2000000)return p*0.055;return 110000+(p-2000000)*0.065;}
 function dutyOO(p){if(p>130000&&p<=440000)return 2870+(p-130000)*0.05;if(p>440000&&p<=550000)return 18370+(p-440000)*0.06;return dutyGen(p);}
@@ -839,7 +966,7 @@ function renderHow(){
 }
 
 /* ── Wiring ──────────────────────────────────────────────────────────── */
-function renderAll(){recompute();renderHero();renderStart();renderPulse();renderRows();renderMap();renderLand();renderPlan();renderHow();renderRecent();
+function renderAll(){recompute();renderHero();renderStart();renderBuy();renderPulse();renderRows();renderMap();renderLand();renderPlan();renderHow();renderRecent();
   if(!$("#cSub").options.length){$("#cSub").innerHTML=SUBS.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${esc(s.key)}">${esc(s.n)}</option>`).join(""); $("#cSub").value=heroX?heroX.s.key:SUBS[0].key;}}
 let tmr=null; const soon=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{save();renderAll();},60);};
 $("#budget").addEventListener("input",e=>{S.budget=+e.target.value;$("#oBudget").textContent=full(S.budget);soon();});
@@ -854,6 +981,9 @@ $("#v-land").addEventListener("change",e=>{const t=e.target,id=t.id;
   if(id==="bSub"){S.bSub=t.value;S.bLand=0;soon();} else if(id==="bSpec"){S.bSpec=t.value;soon();} else if(id==="bSlope"){S.bSlope=t.value;soon();} else if(id==="bPledge"){S.pledge=+t.value;soon();}});
 $("#assume").addEventListener("change",e=>{const a=e.target.dataset.as;if(!a)return;const v=+e.target.value;if(isNaN(v))return;if(a.startsWith("sc_"))SC[a.slice(3)].fall=v;else S[a]=v;soon();});
 $("#checkForm").addEventListener("submit",runCheck);
+$("#buyForm").addEventListener("input",e=>{const id=e.target.id; if(!id||!id.startsWith("yb_")) return; const k2=id.slice(3); const v=e.target.value; S.yb[k2]=["sub","type"].includes(k2)?v:(+v||0); save(); renderBuy();});
+$("#buyForm").addEventListener("change",e=>{const id=e.target.id; if(!id||!id.startsWith("yb_")) return; const k2=id.slice(3); const v=e.target.value; S.yb[k2]=["sub","type"].includes(k2)?v:(+v||0); save(); renderBuy();});
+$("#buyQuiz").addEventListener("change",e=>{const n=e.target.name; if(!n||!n.startsWith("q_")) return; S.yq[n.slice(2)]=+e.target.value; save(); renderBuy();});
 $("#ritual").addEventListener("change",e=>{const i=+e.target.dataset.rit;const wk=weekId();const cur=new Set(S.ritual[wk]||[]);e.target.checked?cur.add(i):cur.delete(i);S.ritual={[wk]:[...cur]};save();renderPlan();});
 document.addEventListener("click",e=>{
   const nav=e.target.closest("[data-dir]"); if(nav){const rail=nav.closest(".row").querySelector(".rail");rail.scrollBy({left:+nav.dataset.dir*rail.clientWidth*0.85,behavior:"smooth"});return;}
@@ -867,7 +997,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!$("#modal").hidden){closeDossier();return;}
   const rail=e.target.closest&&e.target.closest(".rail"); if(rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();rail.scrollBy({left:(e.key==="ArrowRight"?1:-1)*rail.clientWidth*0.85,behavior:"smooth"});}
 });
-const VIEWS=["start","browse","map","land","check","plan","how"];
+const VIEWS=["start","browse","map","land","check","buy","plan","how"];
 function route(){const h=(location.hash||(S.seenStart?"#browse":"#start")).slice(1);const v=VIEWS.includes(h)?h:"browse";if(v==="start"&&!S.seenStart){S.seenStart=true;save();}VIEWS.forEach(n=>{$("#v-"+n).hidden=n!==v;});$$(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});if(v==="map")renderMap();if(v==="browse"&&heroX)horizon($("#heroFig svg"),heroX);window.scrollTo(0,0);}
 window.addEventListener("hashchange",route);
 const roHero=new ResizeObserver(()=>{if(heroX)horizon($("#heroFig svg"),heroX);}); roHero.observe($("#heroFig"));
