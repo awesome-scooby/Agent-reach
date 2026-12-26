@@ -17,7 +17,7 @@ const ScheduleDlg: React.FC<{from: number; to: number; dd: string; press: number
   return (
     <Dialog title="Schedule" x={610} y={300} w={700} h={330} from={from} to={to}>
       <div style={{padding: '30px 34px'}}><Field l="Projects to schedule" v="1" w={170} /><Field l="Current Data Date" v={<b>{dd}</b>} w={250} hi={hiDD} />
-        <div style={{display: 'flex', gap: 16, marginTop: 50}}><Btn on={f >= press && f < press + 12} style={{background: f >= press && f < press + 12 ? undefined : '#DCE8EC'}}>Schedule</Btn><Btn>Options...</Btn><Btn>Cancel</Btn></div></div>
+        <div style={{display: 'flex', gap: 16, marginTop: 50}}><Btn on={f >= press && f < press + 12} style={f >= press && f < press + 12 ? undefined : {background: '#DCE8EC'}}>Schedule</Btn><Btn>Options...</Btn><Btn>Cancel</Btn></div></div>
     </Dialog>
   );
 };
