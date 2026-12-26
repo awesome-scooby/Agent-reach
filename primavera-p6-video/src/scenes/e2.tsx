@@ -56,7 +56,7 @@ export const Res: React.FC = () => {
         <P6Window tab="Resources" menu="Edit"><span /></P6Window><Dim />
         <Dialog title="User Preferences: Time Units" x={400} y={170} w={1120} h={600} from={at('2r4') + 2}>
           <div style={{padding: '40px 50px', fontSize: 30}}><div style={{color: C.ink2, marginBottom: 22}}>Units/Time Format</div>
-            {[['Show as units/duration', '64h/d'], ['Show as a percentage', '800%']].map(([a, b], i) => <div key={a} style={{display: 'flex', alignItems: 'center', padding: '20px 24px', marginBottom: 18, background: `rgba(255,233,154,${p(at('2r4', i ? 'eight hundred' : 'might')) * (i ? 1 : 0.35)})`}}><span style={{width: 30, height: 30, borderRadius: 20, border: `3px solid ${C.ink}`, marginRight: 22}} />{a}<b style={{marginLeft: 'auto', fontFamily: HEAD, fontSize: 74, lineHeight: 0.9}}>{b}</b></div>)}
+            {[['Show as units/duration', '64h/d'], ['Show as a percentage', '800%']].map(([a, b], i) => <div key={a} style={{display: 'flex', alignItems: 'center', padding: '20px 24px', marginBottom: 18, background: `rgba(255,233,154,${p(at('2r4', i ? 'eight hundred' : 'might')) * (i ? 1 : 0.35)})`}}><span style={{width: 30, height: 30, borderRadius: 20, border: `3px solid ${C.ink}`, marginRight: 22, boxSizing: 'border-box', background: (f > at('2r4', 'eight hundred')) === (i === 1) ? C.ink : 'transparent', boxShadow: 'inset 0 0 0 5px #fff'}} />{a}<b style={{marginLeft: 'auto', fontFamily: HEAD, fontSize: 74, lineHeight: 0.9}}>{b}</b></div>)}
             <div style={{opacity: p(at('2r4', "It's the same")), marginTop: 26}}><b>Same 8 people, two ways to write it</b></div></div>
         </Dialog>
       </Show>
