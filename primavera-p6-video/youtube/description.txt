@@ -1,0 +1,27 @@
+TITLE
+Primavera P6 in 15 Minutes: Electrical and Construction, Start to Finish
+
+DESCRIPTION
+Learn Primavera P6 by building one real job from start to finish: the electrical works for a two-storey office building. You'll set up the project, link the work, find the critical path, load the crews, save a baseline, update progress, and prove a delay.
+
+Practice exercise with answer key: [add your link]
+
+CHAPTERS
+0:00 The job
+0:50 What P6 actually does
+1:38 Set up the project
+2:55 Add activities
+4:06 Link the logic
+5:34 Find the critical path
+7:28 Load the crews
+9:04 Check it, then baseline it
+9:54 Update progress
+12:08 Prove a delay
+13:58 Share it and practice
+
+The screens are simplified teaching recreations, not Oracle software. The example job, crew sizes and hours are made up for teaching. Contract terms vary, so get advice before you make a real delay claim.
+
+Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
+
+TAGS
+primavera p6, primavera p6 tutorial, p6 for beginners, construction scheduling, electrical project planning, critical path method, total float, baseline, earned value, time impact analysis, delay analysis, project controls, planner, scheduler

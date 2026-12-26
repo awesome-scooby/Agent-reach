@@ -1,0 +1,25 @@
+{
+  "name": "primavera-p6-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Main out/p6-electrical.mp4"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/media": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

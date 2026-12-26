@@ -1,0 +1,9 @@
+{
+  "eps": ["s2", "Enterprise menu"], "new": ["s3", "File, New"], "wbs": ["s6", "Open Project"],
+  "type": ["a5", "Task Dependent"], "predtab": ["l7", "Predecessors tab"], "assign": ["l7", "Assign"], "pick": ["l7", "come first"],
+  "f9a": ["c1", "F9"], "sched": ["c1", "click Schedule"], "opt": ["c10", "longest path"],
+  "res": ["r2", "Enterprise, Resources"], "restab": ["r3", "Resources tab"], "level": ["r10", "Level Resources"],
+  "check": ["q1", "Check Schedule"], "bladd": ["q4", "click Add"], "blsave": ["q4", "save a copy"], "blassign": ["q5", "Choose it"],
+  "started": ["u3", "tick Started"], "rd": ["u5", "So that's"], "f9b": ["u7", "F9"],
+  "copy": ["d3", "copy"], "f9c": ["d6", "F9"], "export": ["w1", "Export"]
+}

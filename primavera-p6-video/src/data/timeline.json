@@ -1,0 +1,850 @@
+{
+ "fps": 30,
+ "frames": 27170,
+ "scenes": [
+  {
+   "id": "hook",
+   "title": "The job",
+   "lines": [
+    {
+     "id": "h1",
+     "pause": 0.76,
+     "text": "This office building hands over on July 23rd. Miss that date, and it costs real money.",
+     "at": 60,
+     "dur": 175
+    },
+    {
+     "id": "h2",
+     "pause": 0.9099999999999999,
+     "text": "The biggest risk isn't the concrete. It's one steel box: the main switchboard, which takes nineteen weeks to get from drawings to delivery.",
+     "at": 258,
+     "dur": 255
+    },
+    {
+     "id": "h3",
+     "pause": 0.9099999999999999,
+     "text": "Primavera P6 is how you see that risk before it reaches the site.",
+     "at": 541,
+     "dur": 129
+    },
+    {
+     "id": "h4",
+     "pause": 0.9099999999999999,
+     "text": "In the next fifteen minutes, we'll build this job's electrical schedule from an empty database: structure, logic, critical path, crews, baseline, progress, and finally, a delay claim.",
+     "at": 697,
+     "dur": 345
+    },
+    {
+     "id": "h5",
+     "pause": 0.81,
+     "text": "Every screen here is a teaching recreation of P6 Professional, and every date is properly calculated.",
+     "at": 1069,
+     "dur": 191
+    },
+    {
+     "id": "h6",
+     "pause": 1.1099999999999999,
+     "text": "You won't be an expert at the end. But you'll be able to build a schedule, and you'll know why each step matters.",
+     "at": 1285,
+     "dur": 173
+    }
+   ],
+   "from": 0,
+   "frames": 1509
+  },
+  {
+   "id": "idea",
+   "title": "What P6 actually does",
+   "lines": [
+    {
+     "id": "i1",
+     "pause": 0.81,
+     "text": "First, the one idea that makes P6 click.",
+     "at": 60,
+     "dur": 82
+    },
+    {
+     "id": "i2",
+     "pause": 1.01,
+     "text": "P6 is a calculator. You give it activities, durations, and logic. It gives you dates.",
+     "at": 166,
+     "dur": 177
+    },
+    {
+     "id": "i3",
+     "pause": 0.9099999999999999,
+     "text": "So you almost never type in a start date. If you type the dates yourself, you've drawn a picture, not a schedule.",
+     "at": 374,
+     "dur": 193
+    },
+    {
+     "id": "i4",
+     "pause": 1.21,
+     "text": "Change one duration, and every date after it should move by itself. That's the test of a good schedule.",
+     "at": 594,
+     "dur": 191
+    },
+    {
+     "id": "i5",
+     "pause": 0.9099999999999999,
+     "text": "Here's the main screen, the Activities window. On the left, the activity table. On the right, the Gantt chart.",
+     "at": 822,
+     "dur": 193
+    },
+    {
+     "id": "i6",
+     "pause": 0.9099999999999999,
+     "text": "Below them is Activity Details, where you'll do most of your work: general information, status, resources, and relationships.",
+     "at": 1042,
+     "dur": 232
+    },
+    {
+     "id": "i7",
+     "pause": 1.1099999999999999,
+     "text": "And one key to remember. F9 calculates the schedule.",
+     "at": 1302,
+     "dur": 107
+    }
+   ],
+   "from": 1509,
+   "frames": 1460
+  },
+  {
+   "id": "setup",
+   "title": "Set up the project",
+   "lines": [
+    {
+     "id": "s1",
+     "pause": 0.81,
+     "text": "Let's set up the project, in four steps.",
+     "at": 60,
+     "dur": 68
+    },
+    {
+     "id": "s2",
+     "pause": 0.9099999999999999,
+     "text": "Step one, the EPS, or Enterprise Project Structure. Think of it as the folder tree that holds every project in the company. It's under the Enterprise menu.",
+     "at": 153,
+     "dur": 309
+    },
+    {
+     "id": "s3",
+     "pause": 0.9099999999999999,
+     "text": "Step two, the project itself. Choose File, New, and a wizard asks where it sits in the EPS, then for an ID, a name, and a planned start. Ours is Harbour Street Office, starting February 1st.",
+     "at": 489,
+     "dur": 405
+    },
+    {
+     "id": "s4",
+     "pause": 0.9099999999999999,
+     "text": "Step three, the calendar. Ours is five days a week, eight hours a day, with the Easter break marked as nonwork.",
+     "at": 921,
+     "dur": 206
+    },
+    {
+     "id": "s5",
+     "pause": 1.01,
+     "text": "Don't rush this one. Start a ten day task on a Monday, using a seven day calendar by mistake, and P6 finishes it on a Wednesday. Your crew finishes on the Friday.",
+     "at": 1154,
+     "dur": 316
+    },
+    {
+     "id": "s6",
+     "pause": 0.9099999999999999,
+     "text": "Step four, the WBS, or work breakdown structure. Open Project, then WBS, and break the job into the parts you'll actually report on.",
+     "at": 1500,
+     "dur": 298
+    },
+    {
+     "id": "s7",
+     "pause": 0.9099999999999999,
+     "text": "For this job, that's procurement, builder's works, rough-in, the main switchroom, fit-off, and testing.",
+     "at": 1826,
+     "dur": 167
+    },
+    {
+     "id": "s8",
+     "pause": 1.1099999999999999,
+     "text": "On electrical work, always give procurement its own branch. Long lead equipment is where these jobs are won and lost.",
+     "at": 2020,
+     "dur": 218
+    }
+   ],
+   "from": 2969,
+   "frames": 2290
+  },
+  {
+   "id": "acts",
+   "title": "Add activities",
+   "lines": [
+    {
+     "id": "a1",
+     "pause": 0.81,
+     "text": "Now the activities. Each one gets an ID, a name, and an original duration, in working days.",
+     "at": 60,
+     "dur": 192
+    },
+    {
+     "id": "a2",
+     "pause": 0.9099999999999999,
+     "text": "Number the IDs in tens, so there's room to insert work later.",
+     "at": 276,
+     "dur": 112
+    },
+    {
+     "id": "a3",
+     "pause": 1.01,
+     "text": "Name the work and the place. Cable Tray, Level 1, beats Electrical Works. If a foreman can't tell when it's finished, it's too vague.",
+     "at": 415,
+     "dur": 247
+    },
+    {
+     "id": "a4",
+     "pause": 1.01,
+     "text": "As a rule of thumb, keep site activities under twenty working days. Any longer, and you can't measure progress from one month to the next. Procurement is the usual exception.",
+     "at": 692,
+     "dur": 314
+    },
+    {
+     "id": "a5",
+     "pause": 0.9099999999999999,
+     "text": "Then pick the activity type. Most work is Task Dependent, which means it follows the activity's own calendar.",
+     "at": 1036,
+     "dur": 202
+    },
+    {
+     "id": "a6",
+     "pause": 0.9099999999999999,
+     "text": "Milestones have zero duration. Contract Award is a start milestone. Practical Completion is a finish milestone.",
+     "at": 1266,
+     "dur": 236
+    },
+    {
+     "id": "a7",
+     "pause": 1.1099999999999999,
+     "text": "And Level of Effort is for support work that stretches between other activities, like site supervision.",
+     "at": 1529,
+     "dur": 170
+    },
+    {
+     "id": "a8",
+     "pause": 1.21,
+     "text": "Before you move on, set up two activity codes: one for trade, and one for level. Codes let you group the same schedule in different ways. By trade for your own crew, or by level for the builder.",
+     "at": 1733,
+     "dur": 359
+    }
+   ],
+   "from": 5259,
+   "frames": 2146
+  },
+  {
+   "id": "logic",
+   "title": "Link the logic",
+   "lines": [
+    {
+     "id": "l1",
+     "pause": 0.9099999999999999,
+     "text": "Right now, everything starts on the same day. That's because there's no logic yet.",
+     "at": 60,
+     "dur": 141
+    },
+    {
+     "id": "l2",
+     "pause": 0.81,
+     "text": "Relationships fix that, and there are four types.",
+     "at": 228,
+     "dur": 84
+    },
+    {
+     "id": "l3",
+     "pause": 1.01,
+     "text": "Finish to start. Install the switchboard, then terminate the cables. This should be most of your schedule.",
+     "at": 336,
+     "dur": 180
+    },
+    {
+     "id": "l4",
+     "pause": 1.01,
+     "text": "Start to start. Rough-in can begin five days after cable tray starts, because one crew follows the other along the floor. That five day wait is called lag.",
+     "at": 546,
+     "dur": 303
+    },
+    {
+     "id": "l5",
+     "pause": 0.9099999999999999,
+     "text": "Finish to finish. Two jobs that have to end together, like testing, and the test records.",
+     "at": 879,
+     "dur": 163
+    },
+    {
+     "id": "l6",
+     "pause": 1.01,
+     "text": "And start to finish, which is rare. If you think you need it, check your logic again.",
+     "at": 1070,
+     "dur": 140
+    },
+    {
+     "id": "l7",
+     "pause": 1.01,
+     "text": "To add a link, select the activity, open the Predecessors tab, click Assign, and choose what has to come first. You can also drag from bar to bar on the Gantt chart.",
+     "at": 1240,
+     "dur": 313
+    },
+    {
+     "id": "l8",
+     "pause": 0.9099999999999999,
+     "text": "Two rules. Every activity needs a predecessor and a successor, except the first and the last.",
+     "at": 1583,
+     "dur": 177
+    },
+    {
+     "id": "l9",
+     "pause": 0.9099999999999999,
+     "text": "And avoid negative lag. It hides an overlap that should be its own activity.",
+     "at": 1788,
+     "dur": 136
+    },
+    {
+     "id": "l10",
+     "pause": 1.21,
+     "text": "For electrical, the link people miss is the one to the builder. The switchboard can't go in until the switchroom is built, painted, and locked.",
+     "at": 1952,
+     "dur": 248
+    },
+    {
+     "id": "l11",
+     "pause": 3.0100000000000002,
+     "text": "Quick check. The builder can't close the walls until rough-in is finished. What type of link is that?",
+     "at": 2237,
+     "dur": 161
+    },
+    {
+     "id": "l12",
+     "pause": 1.21,
+     "text": "Finish to start. Most site logic really is that simple.",
+     "at": 2488,
+     "dur": 100
+    }
+   ],
+   "from": 7405,
+   "frames": 2642
+  },
+  {
+   "id": "cpm",
+   "title": "Find the critical path",
+   "lines": [
+    {
+     "id": "c1",
+     "pause": 2.0100000000000002,
+     "text": "Now press F9, check that the data date is day one, and click Schedule. P6 works out every date.",
+     "at": 60,
+     "dur": 197
+    },
+    {
+     "id": "c2",
+     "pause": 0.9099999999999999,
+     "text": "Here's what it just did, with our job boiled down to six blocks.",
+     "at": 317,
+     "dur": 110
+    },
+    {
+     "id": "c3",
+     "pause": 1.21,
+     "text": "The forward pass runs left to right, adding durations, to find the earliest that each block can happen. Where two paths meet, the later one wins.",
+     "at": 454,
+     "dur": 271
+    },
+    {
+     "id": "c4",
+     "pause": 1.21,
+     "text": "The backward pass runs right to left, to find the latest that each block can happen without moving the finish.",
+     "at": 762,
+     "dur": 180
+    },
+    {
+     "id": "c5",
+     "pause": 1.01,
+     "text": "The gap between the two is called total float.",
+     "at": 978,
+     "dur": 75
+    },
+    {
+     "id": "c6",
+     "pause": 1.01,
+     "text": "Fit-off has twelve days of float. The switchboard has zero.",
+     "at": 1083,
+     "dur": 104
+    },
+    {
+     "id": "c7",
+     "pause": 1.1099999999999999,
+     "text": "Zero float means critical. One day late on the switchboard is one day late on handover.",
+     "at": 1217,
+     "dur": 172
+    },
+    {
+     "id": "c8",
+     "pause": 1.1099999999999999,
+     "text": "String those together, and you get the critical path, in red. Drawings, fabrication, delivery, install, terminate, test, energize, commission.",
+     "at": 1422,
+     "dur": 271
+    },
+    {
+     "id": "c9",
+     "pause": 1.1099999999999999,
+     "text": "Notice what isn't there. Rough-in, the work with the most labor in it, isn't critical at all.",
+     "at": 1726,
+     "dur": 162
+    },
+    {
+     "id": "c10",
+     "pause": 1.01,
+     "text": "P6 can define critical in two ways: by total float, or by longest path. If you use several calendars, or date constraints, longest path is usually the safer choice.",
+     "at": 1921,
+     "dur": 337
+    },
+    {
+     "id": "c11",
+     "pause": 1.21,
+     "text": "And go easy on constraints. We use just one: Practical Completion must finish on or before July 23rd, because that's the contract.",
+     "at": 2289,
+     "dur": 264
+    },
+    {
+     "id": "c12",
+     "pause": 1.1099999999999999,
+     "text": "From the View menu, add the Total Float column, then filter for critical activities. That's the first view to check after every update.",
+     "at": 2590,
+     "dur": 246
+    },
+    {
+     "id": "c13",
+     "pause": 3.41,
+     "text": "Quick check. The supplier calls: your cable and lights will be ten days late. Does handover move?",
+     "at": 2870,
+     "dur": 168
+    },
+    {
+     "id": "c14",
+     "pause": 1.31,
+     "text": "No. That path has twelve days of float, so you'd still have two. But now you know exactly how hard to push them.",
+     "at": 3140,
+     "dur": 198
+    }
+   ],
+   "from": 10047,
+   "frames": 3396
+  },
+  {
+   "id": "res",
+   "title": "Load the crews",
+   "lines": [
+    {
+     "id": "r1",
+     "pause": 0.81,
+     "text": "A schedule that ignores people is a wish. So next, resources.",
+     "at": 60,
+     "dur": 116
+    },
+    {
+     "id": "r2",
+     "pause": 0.9099999999999999,
+     "text": "Under Enterprise, Resources, add your electricians as a labor resource. We can get eight of them on site.",
+     "at": 201,
+     "dur": 199
+    },
+    {
+     "id": "r3",
+     "pause": 1.01,
+     "text": "Then open each activity's Resources tab and assign the crew: three for cable tray, four for rough-in, five for fit-off.",
+     "at": 427,
+     "dur": 232
+    },
+    {
+     "id": "r4",
+     "pause": 0.9099999999999999,
+     "text": "Here's where people get caught: duration type. It decides what P6 changes, when you change something else.",
+     "at": 689,
+     "dur": 205
+    },
+    {
+     "id": "r5",
+     "pause": 0.9099999999999999,
+     "text": "Rough-in is four electricians for twelve days. That's 384 hours. Now double the crew to eight.",
+     "at": 921,
+     "dur": 204
+    },
+    {
+     "id": "r6",
+     "pause": 1.01,
+     "text": "With Fixed Units, the hours stay the same, so the duration drops to six days.",
+     "at": 1152,
+     "dur": 141
+    },
+    {
+     "id": "r7",
+     "pause": 1.21,
+     "text": "With Fixed Duration and Units per Time, it stays at twelve days, and the hours double to 768. Same change, very different answer.",
+     "at": 1324,
+     "dur": 291
+    },
+    {
+     "id": "r8",
+     "pause": 0.9099999999999999,
+     "text": "Now look at the resource profile. We have eight electricians, but in late May, we need nine.",
+     "at": 1651,
+     "dur": 162
+    },
+    {
+     "id": "r9",
+     "pause": 0.9099999999999999,
+     "text": "Lights and distribution boards are being fitted off at the same time.",
+     "at": 1840,
+     "dur": 112
+    },
+    {
+     "id": "r10",
+     "pause": 1.1099999999999999,
+     "text": "Tools, Level Resources, pushes the distribution boards back until the lights are done. The peak drops to eight, and handover doesn't move, because that work had float to spend.",
+     "at": 1979,
+     "dur": 317
+    },
+    {
+     "id": "r11",
+     "pause": 1.01,
+     "text": "One trap. Press F9 again without leveling, and those leveled dates are gone. So if it's the same crew, make it permanent, with a finish to start link.",
+     "at": 2330,
+     "dur": 285
+    },
+    {
+     "id": "r12",
+     "pause": 1.21,
+     "text": "And float isn't free. That link just took the whole rough-in and fit-off path from twelve days of float down to four.",
+     "at": 2646,
+     "dur": 204
+    }
+   ],
+   "from": 13443,
+   "frames": 2904
+  },
+  {
+   "id": "base",
+   "title": "Check it, then baseline it",
+   "lines": [
+    {
+     "id": "q1",
+     "pause": 0.81,
+     "text": "Before anyone else sees this schedule, check it. Tools, Check Schedule Report.",
+     "at": 60,
+     "dur": 137
+    },
+    {
+     "id": "q2",
+     "pause": 1.01,
+     "text": "It flags missing logic, negative lags, hard constraints, and long durations. Fix them now, not in front of the client.",
+     "at": 221,
+     "dur": 236
+    },
+    {
+     "id": "q3",
+     "pause": 0.9099999999999999,
+     "text": "Then save a baseline. That's a frozen copy of the approved plan, and everything from here is measured against it.",
+     "at": 487,
+     "dur": 203
+    },
+    {
+     "id": "q4",
+     "pause": 0.9099999999999999,
+     "text": "Go to Project, Maintain Baselines, click Add, and save a copy of the current project.",
+     "at": 717,
+     "dur": 164
+    },
+    {
+     "id": "q5",
+     "pause": 1.01,
+     "text": "Then the step everyone forgets: Project, Assign Baselines. Choose it as the project baseline. If you don't, P6 compares your project with itself, and the variances mean nothing.",
+     "at": 908,
+     "dur": 340
+    },
+    {
+     "id": "q6",
+     "pause": 1.21,
+     "text": "Switch on the baseline bars, and the plan sits in yellow, right under the live schedule.",
+     "at": 1279,
+     "dur": 156
+    }
+   ],
+   "from": 16347,
+   "frames": 1489
+  },
+  {
+   "id": "update",
+   "title": "Update progress",
+   "lines": [
+    {
+     "id": "u1",
+     "pause": 0.9099999999999999,
+     "text": "Fast forward eleven weeks. It's Monday, April 19th, and work is under way.",
+     "at": 60,
+     "dur": 154
+    },
+    {
+     "id": "u2",
+     "pause": 1.01,
+     "text": "The data date is the line between what happened, and what's forecast. Actuals go to the left. Remaining work goes to the right.",
+     "at": 241,
+     "dur": 221
+    },
+    {
+     "id": "u3",
+     "pause": 0.9099999999999999,
+     "text": "On the Status tab, tick Started, and enter the real date. If it's done, tick Finished as well.",
+     "at": 493,
+     "dur": 171
+    },
+    {
+     "id": "u4",
+     "pause": 0.9099999999999999,
+     "text": "If it's still going, don't guess a percentage. Ask one question: how many working days are left?",
+     "at": 691,
+     "dur": 172
+    },
+    {
+     "id": "u5",
+     "pause": 1.01,
+     "text": "The switchboard factory says twelve. So that's the remaining duration.",
+     "at": 890,
+     "dur": 120
+    },
+    {
+     "id": "u5a",
+     "pause": 1.1099999999999999,
+     "text": "P6 has three types of percent complete. Duration comes from the remaining days. Units comes from labor hours. And Physical is what you measure yourself, like the length of tray installed. For installation work, Physical is usually the most honest.",
+     "at": 1041,
+     "dur": 476
+    },
+    {
+     "id": "u6",
+     "pause": 0.9099999999999999,
+     "text": "On site, the slabs finished three days late, so cable tray and rough-in started three days late behind them.",
+     "at": 1550,
+     "dur": 182
+    },
+    {
+     "id": "u7",
+     "pause": 1.6099999999999999,
+     "text": "Move the data date to April 19th, and press F9.",
+     "at": 1759,
+     "dur": 102
+    },
+    {
+     "id": "u8",
+     "pause": 1.01,
+     "text": "Handover is still July 23rd. Those three days came out of float, and that path is now down to a single day.",
+     "at": 1910,
+     "dur": 211
+    },
+    {
+     "id": "u9",
+     "pause": 1.1099999999999999,
+     "text": "That's your early warning. The finish date looks fine, but your safety margin is almost gone.",
+     "at": 2152,
+     "dur": 165
+    },
+    {
+     "id": "u9a",
+     "pause": 1.21,
+     "text": "Then write down why it moved. Use the Notebook tab, with the date and the cause. If this ever turns into a dispute, that record is your evidence.",
+     "at": 2350,
+     "dur": 266
+    },
+    {
+     "id": "u10",
+     "pause": 1.21,
+     "text": "One setting matters here: retained logic. If a crew starts out of sequence, P6 holds the rest of their work until the predecessor finishes. It's the default, and it's what most reviewers expect.",
+     "at": 2653,
+     "dur": 369
+    },
+    {
+     "id": "u11",
+     "pause": 1.01,
+     "text": "You can also read progress as earned value. By now, we planned 808 labor hours. We've earned 640, and spent 700.",
+     "at": 3058,
+     "dur": 276
+    },
+    {
+     "id": "u12",
+     "pause": 1.01,
+     "text": "So the schedule performance index is 0.79, and the cost index is 0.91. Below one means behind schedule, or over cost.",
+     "at": 3364,
+     "dur": 273
+    },
+    {
+     "id": "u13",
+     "pause": 1.21,
+     "text": "But look. That index says we're well behind, while the critical path says we're on time. Earned value counts hours. It doesn't know which hours matter. So read both.",
+     "at": 3668,
+     "dur": 307
+    }
+   ],
+   "from": 17836,
+   "frames": 4029
+  },
+  {
+   "id": "delay",
+   "title": "Prove a delay",
+   "lines": [
+    {
+     "id": "d1",
+     "pause": 0.9099999999999999,
+     "text": "Now the advanced part. The client issues variation three: add an electric vehicle charging section to the main switchboard.",
+     "at": 60,
+     "dur": 236
+    },
+    {
+     "id": "d2",
+     "pause": 1.01,
+     "text": "How much time is that worth? Don't argue it. Model it. This is called a time impact analysis.",
+     "at": 323,
+     "dur": 179
+    },
+    {
+     "id": "d3",
+     "pause": 0.9099999999999999,
+     "text": "First, copy the updated schedule, so the original stays untouched.",
+     "at": 532,
+     "dur": 127
+    },
+    {
+     "id": "d4",
+     "pause": 1.01,
+     "text": "Next, build a fragnet, which is a small network of just the new work. Five days to revise the drawings, then ten to fabricate the new cubicle.",
+     "at": 687,
+     "dur": 269
+    },
+    {
+     "id": "d5",
+     "pause": 1.01,
+     "text": "Link it in: after the current fabrication, and before assembly.",
+     "at": 986,
+     "dur": 116
+    },
+    {
+     "id": "d6",
+     "pause": 1.21,
+     "text": "Press F9. Handover moves from July 23rd to August 6th. That's ten working days, and total float reads minus ten.",
+     "at": 1133,
+     "dur": 254
+    },
+    {
+     "id": "d7",
+     "pause": 1.1099999999999999,
+     "text": "Notice it's ten, not fifteen. The drawings happen while the factory is still busy. Claim fifteen, and you lose your credibility.",
+     "at": 1423,
+     "dur": 234
+    },
+    {
+     "id": "d8",
+     "pause": 1.01,
+     "text": "And negative float just means you're forecast to miss a constraint, by that many days.",
+     "at": 1690,
+     "dur": 140
+    },
+    {
+     "id": "d9",
+     "pause": 0.9099999999999999,
+     "text": "Can we win some back? Say we put extra people on fit-off, and cut it from fifteen days to eight.",
+     "at": 1860,
+     "dur": 161
+    },
+    {
+     "id": "d10",
+     "pause": 1.1099999999999999,
+     "text": "Handover doesn't move at all. We just paid to speed up work that wasn't critical.",
+     "at": 2048,
+     "dur": 134
+    },
+    {
+     "id": "d11",
+     "pause": 1.01,
+     "text": "So shorten the red bars instead. A second crew on terminations saves three days. Commissioning both floors in parallel saves three more.",
+     "at": 2215,
+     "dur": 264
+    },
+    {
+     "id": "d12",
+     "pause": 1.01,
+     "text": "Now we finish on July 29th. Four days late, instead of ten.",
+     "at": 2509,
+     "dur": 127
+    },
+    {
+     "id": "d13",
+     "pause": 1.31,
+     "text": "Whether you're owed those days, or the money, depends on your contract. So read the extension of time clause, and give notice before the deadline.",
+     "at": 2666,
+     "dur": 262
+    },
+    {
+     "id": "d14",
+     "pause": 1.31,
+     "text": "And check your own work too. If one of your own delays is critical at the same time, that's called concurrent delay, and it can shrink what you recover.",
+     "at": 2967,
+     "dur": 260
+    }
+   ],
+   "from": 21865,
+   "frames": 3285
+  },
+  {
+   "id": "wrap",
+   "title": "Share it and practice",
+   "lines": [
+    {
+     "id": "w1",
+     "pause": 1.01,
+     "text": "To share your schedule, File, Export gives you an XER file, the format other planners will ask for. For everyone else, print a filtered layout: a four week lookahead for the foreman, and the critical path for management.",
+     "at": 60,
+     "dur": 407
+    },
+    {
+     "id": "w1a",
+     "pause": 1.21,
+     "text": "Five mistakes to avoid. Typing in dates, instead of linking logic. Leaving activities with no successor. Forgetting the builder's work. Never assigning the baseline. And updating with guesses, instead of remaining days.",
+     "at": 497,
+     "dur": 422
+    },
+    {
+     "id": "w2",
+     "pause": 1.1099999999999999,
+     "text": "So here's the whole process. Structure. Activities. Logic. Calculate. Crews. Baseline. Update. Analyze.",
+     "at": 955,
+     "dur": 227
+    },
+    {
+     "id": "w3",
+     "pause": 1.01,
+     "text": "Watching this won't make you a planner. Building it will.",
+     "at": 1216,
+     "dur": 88
+    },
+    {
+     "id": "w4",
+     "pause": 1.01,
+     "text": "The practice exercise gives you a smaller job, with an answer key. Build it in P6, press F9, and see whether your critical path matches.",
+     "at": 1334,
+     "dur": 269
+    },
+    {
+     "id": "w5",
+     "pause": 3.91,
+     "text": "Then change one duration, and predict what moves before you press F9. When you get it right every time, you understand P6.",
+     "at": 1634,
+     "dur": 251
+    }
+   ],
+   "from": 25150,
+   "frames": 2020
+  }
+ ]
+}

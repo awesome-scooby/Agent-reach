@@ -1,0 +1,120 @@
+# scene | chapter title     then   id | pause after (s) | text   ([shown|spoken] = different spelling for the voice)
+@hook | The job
+h1 | .35 | This office building hands over on July 23rd. Miss that date, and it costs real money.
+h2 | .5 | The biggest risk isn't the concrete. It's one steel box: the main switchboard, which takes nineteen weeks to get from drawings to delivery.
+h3 | .5 | Primavera [P6|P 6] is how you see that risk before it reaches the site.
+h4 | .5 | In the next fifteen minutes, we'll build this job's electrical schedule from an empty database: structure, logic, critical path, crews, baseline, progress, and finally, a delay claim.
+h5 | .4 | Every screen here is a teaching recreation of [P6|P 6] Professional, and every date is properly calculated.
+h6 | .7 | You won't be an expert at the end. But you'll be able to build a schedule, and you'll know why each step matters.
+@idea | What P6 actually does
+i1 | .4 | First, the one idea that makes [P6|P 6] click.
+i2 | .6 | [P6|P 6] is a calculator. You give it activities, durations, and logic. It gives you dates.
+i3 | .5 | So you almost never type in a start date. If you type the dates yourself, you've drawn a picture, not a schedule.
+i4 | .8 | Change one duration, and every date after it should move by itself. That's the test of a good schedule.
+i5 | .5 | Here's the main screen, the Activities window. On the left, the activity table. On the right, the Gantt chart.
+i6 | .5 | Below them is Activity Details, where you'll do most of your work: general information, status, resources, and relationships.
+i7 | .7 | And one key to remember. [F9|F 9] calculates the schedule.
+@setup | Set up the project
+s1 | .4 | Let's set up the project, in four steps.
+s2 | .5 | Step one, the [EPS|E P S], or Enterprise Project Structure. Think of it as the folder tree that holds every project in the company. It's under the Enterprise menu.
+s3 | .5 | Step two, the project itself. Choose File, New, and a wizard asks where it sits in the [EPS|E P S], then for an ID, a name, and a planned start. Ours is Harbour Street Office, starting February 1st.
+s4 | .5 | Step three, the calendar. Ours is five days a week, eight hours a day, with the Easter break marked as nonwork.
+s5 | .6 | Don't rush this one. Start a ten day task on a Monday, using a seven day calendar by mistake, and [P6|P 6] finishes it on a Wednesday. Your crew finishes on the Friday.
+s6 | .5 | Step four, the [WBS|W B S], or work breakdown structure. Open Project, then [WBS|W B S], and break the job into the parts you'll actually report on.
+s7 | .5 | For this job, that's procurement, builder's works, rough-in, the main switchroom, fit-off, and testing.
+s8 | .7 | On electrical work, always give procurement its own branch. Long lead equipment is where these jobs are won and lost.
+@acts | Add activities
+a1 | .4 | Now the activities. Each one gets an ID, a name, and an original duration, in working days.
+a2 | .5 | Number the IDs in tens, so there's room to insert work later.
+a3 | .6 | Name the work and the place. Cable Tray, Level 1, beats Electrical Works. If a foreman can't tell when it's finished, it's too vague.
+a4 | .6 | As a rule of thumb, keep site activities under twenty working days. Any longer, and you can't measure progress from one month to the next. Procurement is the usual exception.
+a5 | .5 | Then pick the activity type. Most work is Task Dependent, which means it follows the activity's own calendar.
+a6 | .5 | Milestones have zero duration. Contract Award is a start milestone. Practical Completion is a finish milestone.
+a7 | .7 | And Level of Effort is for support work that stretches between other activities, like site supervision.
+a8 | .8 | Before you move on, set up two activity codes: one for trade, and one for level. Codes let you group the same schedule in different ways. By trade for your own crew, or by level for the builder.
+@logic | Link the logic
+l1 | .5 | Right now, everything starts on the same day. That's because there's no logic yet.
+l2 | .4 | Relationships fix that, and there are four types.
+l3 | .6 | Finish to start. Install the switchboard, then terminate the cables. This should be most of your schedule.
+l4 | .6 | Start to start. Rough-in can begin five days after cable tray starts, because one crew follows the other along the floor. That five day wait is called lag.
+l5 | .5 | Finish to finish. Two jobs that have to end together, like testing, and the test records.
+l6 | .6 | And start to finish, which is rare. If you think you need it, check your logic again.
+l7 | .6 | To add a link, select the activity, open the Predecessors tab, click Assign, and choose what has to come first. You can also drag from bar to bar on the Gantt chart.
+l8 | .5 | Two rules. Every activity needs a predecessor and a successor, except the first and the last.
+l9 | .5 | And avoid negative lag. It hides an overlap that should be its own activity.
+l10 | .8 | For electrical, the link people miss is the one to the builder. The switchboard can't go in until the switchroom is built, painted, and locked.
+l11 | 2.6 | Quick check. The builder can't close the walls until rough-in is finished. What type of link is that?
+l12 | .8 | Finish to start. Most site logic really is that simple.
+@cpm | Find the critical path
+c1 | 1.6 | Now press [F9|F 9], check that the data date is day one, and click Schedule. [P6|P 6] works out every date.
+c2 | .5 | Here's what it just did, with our job boiled down to six blocks.
+c3 | .8 | The forward pass runs left to right, adding durations, to find the earliest that each block can happen. Where two paths meet, the later one wins.
+c4 | .8 | The backward pass runs right to left, to find the latest that each block can happen without moving the finish.
+c5 | .6 | The gap between the two is called total float.
+c6 | .6 | Fit-off has twelve days of float. The switchboard has zero.
+c7 | .7 | Zero float means critical. One day late on the switchboard is one day late on handover.
+c8 | .7 | String those together, and you get the critical path, in red. Drawings, fabrication, delivery, install, terminate, test, energize, commission.
+c9 | .7 | Notice what isn't there. Rough-in, the work with the most labor in it, isn't critical at all.
+c10 | .6 | [P6|P 6] can define critical in two ways: by total float, or by longest path. If you use several calendars, or date constraints, longest path is usually the safer choice.
+c11 | .8 | And go easy on constraints. We use just one: Practical Completion must finish on or before July 23rd, because that's the contract.
+c12 | .7 | From the View menu, add the Total Float column, then filter for critical activities. That's the first view to check after every update.
+c13 | 3.0 | Quick check. The supplier calls: your cable and lights will be ten days late. Does handover move?
+c14 | .9 | No. That path has twelve days of float, so you'd still have two. But now you know exactly how hard to push them.
+@res | Load the crews
+r1 | .4 | A schedule that ignores people is a wish. So next, resources.
+r2 | .5 | Under Enterprise, Resources, add your electricians as a labor resource. We can get eight of them on site.
+r3 | .6 | Then open each activity's Resources tab and assign the crew: three for cable tray, four for rough-in, five for fit-off.
+r4 | .5 | Here's where people get caught: duration type. It decides what [P6|P 6] changes, when you change something else.
+r5 | .5 | Rough-in is four electricians for twelve days. That's 384 hours. Now double the crew to eight.
+r6 | .6 | With Fixed Units, the hours stay the same, so the duration drops to six days.
+r7 | .8 | With Fixed Duration and Units per Time, it stays at twelve days, and the hours double to 768. Same change, very different answer.
+r8 | .5 | Now look at the resource profile. We have eight electricians, but in late May, we need nine.
+r9 | .5 | Lights and distribution boards are being fitted off at the same time.
+r10 | .7 | Tools, Level Resources, pushes the distribution boards back until the lights are done. The peak drops to eight, and handover doesn't move, because that work had float to spend.
+r11 | .6 | One trap. Press [F9|F 9] again without leveling, and those leveled dates are gone. So if it's the same crew, make it permanent, with a finish to start link.
+r12 | .8 | And float isn't free. That link just took the whole rough-in and fit-off path from twelve days of float down to four.
+@base | Check it, then baseline it
+q1 | .4 | Before anyone else sees this schedule, check it. Tools, Check Schedule Report.
+q2 | .6 | It flags missing logic, negative lags, hard constraints, and long durations. Fix them now, not in front of the client.
+q3 | .5 | Then save a baseline. That's a frozen copy of the approved plan, and everything from here is measured against it.
+q4 | .5 | Go to Project, Maintain Baselines, click Add, and save a copy of the current project.
+q5 | .6 | Then the step everyone forgets: Project, Assign Baselines. Choose it as the project baseline. If you don't, [P6|P 6] compares your project with itself, and the variances mean nothing.
+q6 | .8 | Switch on the baseline bars, and the plan sits in yellow, right under the live schedule.
+@update | Update progress
+u1 | .5 | Fast forward eleven weeks. It's Monday, April 19th, and work is under way.
+u2 | .6 | The data date is the line between what happened, and what's forecast. Actuals go to the left. Remaining work goes to the right.
+u3 | .5 | On the Status tab, tick Started, and enter the real date. If it's done, tick Finished as well.
+u4 | .5 | If it's still going, don't guess a percentage. Ask one question: how many working days are left?
+u5 | .6 | The switchboard factory says twelve. So that's the remaining duration.
+u5a | .7 | [P6|P 6] has three types of percent complete. Duration comes from the remaining days. Units comes from labor hours. And Physical is what you measure yourself, like the length of tray installed. For installation work, Physical is usually the most honest.
+u6 | .5 | On site, the slabs finished three days late, so cable tray and rough-in started three days late behind them.
+u7 | 1.2 | Move the data date to April 19th, and press [F9|F 9].
+u8 | .6 | Handover is still July 23rd. Those three days came out of float, and that path is now down to a single day.
+u9 | .7 | That's your early warning. The finish date looks fine, but your safety margin is almost gone.
+u9a | .8 | Then write down why it moved. Use the Notebook tab, with the date and the cause. If this ever turns into a dispute, that record is your evidence.
+u10 | .8 | One setting matters here: retained logic. If a crew starts out of sequence, [P6|P 6] holds the rest of their work until the predecessor finishes. It's the default, and it's what most reviewers expect.
+u11 | .6 | You can also read progress as earned value. By now, we planned 808 labor hours. We've earned 640, and spent 700.
+u12 | .6 | So the schedule performance index is [0.79|point seven nine], and the cost index is [0.91|point nine one]. Below one means behind schedule, or over cost.
+u13 | .8 | But look. That index says we're well behind, while the critical path says we're on time. Earned value counts hours. It doesn't know which hours matter. So read both.
+@delay | Prove a delay
+d1 | .5 | Now the advanced part. The client issues variation three: add an electric vehicle charging section to the main switchboard.
+d2 | .6 | How much time is that worth? Don't argue it. Model it. This is called a time impact analysis.
+d3 | .5 | First, copy the updated schedule, so the original stays untouched.
+d4 | .6 | Next, build a fragnet, which is a small network of just the new work. Five days to revise the drawings, then ten to fabricate the new cubicle.
+d5 | .6 | Link it in: after the current fabrication, and before assembly.
+d6 | .8 | Press [F9|F 9]. Handover moves from July 23rd to August 6th. That's ten working days, and total float reads minus ten.
+d7 | .7 | Notice it's ten, not fifteen. The drawings happen while the factory is still busy. Claim fifteen, and you lose your credibility.
+d8 | .6 | And negative float just means you're forecast to miss a constraint, by that many days.
+d9 | .5 | Can we win some back? Say we put extra people on fit-off, and cut it from fifteen days to eight.
+d10 | .7 | Handover doesn't move at all. We just paid to speed up work that wasn't critical.
+d11 | .6 | So shorten the red bars instead. A second crew on terminations saves three days. Commissioning both floors in parallel saves three more.
+d12 | .6 | Now we finish on July 29th. Four days late, instead of ten.
+d13 | .9 | Whether you're owed those days, or the money, depends on your contract. So read the extension of time clause, and give notice before the deadline.
+d14 | .9 | And check your own work too. If one of your own delays is critical at the same time, that's called concurrent delay, and it can shrink what you recover.
+@wrap | Share it and practice
+w1 | .6 | To share your schedule, File, Export gives you an [XER|X E R] file, the format other planners will ask for. For everyone else, print a filtered layout: a four week lookahead for the foreman, and the critical path for management.
+w1a | .8 | Five mistakes to avoid. Typing in dates, instead of linking logic. Leaving activities with no successor. Forgetting the builder's work. Never assigning the baseline. And updating with guesses, instead of remaining days.
+w2 | .7 | So here's the whole process. Structure. Activities. Logic. Calculate. Crews. Baseline. Update. Analyze.
+w3 | .6 | Watching this won't make you a planner. Building it will.
+w4 | .6 | The practice exercise gives you a smaller job, with an answer key. Build it in [P6|P 6], press [F9|F 9], and see whether your critical path matches.
+w5 | 3.5 | Then change one duration, and predict what moves before you press [F9|F 9]. When you get it right every time, you understand [P6|P 6].

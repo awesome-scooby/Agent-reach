@@ -1,0 +1,1092 @@
+1
+00:00:02,000 --> 00:00:05,084
+This office building
+hands over on July 23rd.
+
+2
+00:00:05,084 --> 00:00:07,833
+Miss that date, and it costs real money.
+
+3
+00:00:08,600 --> 00:00:10,846
+The biggest risk isn't the concrete.
+
+4
+00:00:10,846 --> 00:00:15,461
+It's one steel box: the main switchboard,
+which takes nineteen weeks to get
+
+5
+00:00:15,461 --> 00:00:17,100
+from drawings to delivery.
+
+6
+00:00:18,033 --> 00:00:22,333
+Primavera P6 is how you see that
+risk before it reaches the site.
+
+7
+00:00:23,233 --> 00:00:28,046
+In the next fifteen minutes, we'll build
+this job's electrical schedule from
+
+8
+00:00:28,046 --> 00:00:31,733
+an empty database: structure,
+logic, critical path, crews,
+
+9
+00:00:31,733 --> 00:00:34,733
+baseline, progress, and
+finally, a delay claim.
+
+10
+00:00:35,633 --> 00:00:39,566
+Every screen here is a teaching
+recreation of P6 Professional,
+
+11
+00:00:39,566 --> 00:00:42,000
+and every date is properly calculated.
+
+12
+00:00:42,833 --> 00:00:44,604
+You won't be an expert at the end.
+
+13
+00:00:44,604 --> 00:00:48,600
+But you'll be able to build a schedule,
+and you'll know why each step matters.
+
+14
+00:00:52,300 --> 00:00:55,033
+First, the one idea that makes P6 click.
+
+15
+00:00:55,833 --> 00:00:59,607
+P6 is a calculator. You give
+it activities, durations,
+
+16
+00:00:59,607 --> 00:01:01,733
+and logic. It gives you dates.
+
+17
+00:01:02,767 --> 00:01:05,137
+So you almost never type in a start date.
+
+18
+00:01:05,137 --> 00:01:08,297
+If you type the dates yourself,
+you've drawn a picture,
+
+19
+00:01:08,297 --> 00:01:09,200
+not a schedule.
+
+20
+00:01:10,100 --> 00:01:14,263
+Change one duration, and every date
+after it should move by itself.
+
+21
+00:01:14,263 --> 00:01:16,467
+That's the test of a good schedule.
+
+22
+00:01:17,700 --> 00:01:20,424
+Here's the main screen,
+the Activities window.
+
+23
+00:01:20,424 --> 00:01:22,337
+On the left, the activity table.
+
+24
+00:01:22,337 --> 00:01:24,133
+On the right, the Gantt chart.
+
+25
+00:01:25,033 --> 00:01:29,637
+Below them is Activity Details, where
+you'll do most of your work: general
+
+26
+00:01:29,637 --> 00:01:32,767
+information, status,
+resources, and relationships.
+
+27
+00:01:33,700 --> 00:01:37,267
+And one key to remember. F9
+calculates the schedule.
+
+28
+00:01:40,967 --> 00:01:43,233
+Let's set up the project, in four steps.
+
+29
+00:01:44,067 --> 00:01:47,500
+Step one, the EPS, or
+Enterprise Project Structure.
+
+30
+00:01:47,500 --> 00:01:52,254
+Think of it as the folder tree that
+holds every project in the company.
+
+31
+00:01:52,254 --> 00:01:54,367
+It's under the Enterprise menu.
+
+32
+00:01:55,267 --> 00:01:57,387
+Step two, the project itself.
+
+33
+00:01:57,387 --> 00:02:01,769
+Choose File, New, and a wizard
+asks where it sits in the EPS,
+
+34
+00:02:01,769 --> 00:02:04,950
+then for an ID, a name,
+and a planned start.
+
+35
+00:02:04,950 --> 00:02:08,767
+Ours is Harbour Street Office,
+starting February 1st.
+
+36
+00:02:09,667 --> 00:02:14,020
+Step three, the calendar. Ours is
+five days a week, eight hours a day,
+
+37
+00:02:14,020 --> 00:02:16,533
+with the Easter break marked as nonwork.
+
+38
+00:02:17,433 --> 00:02:20,988
+Don't rush this one. Start
+a ten day task on a Monday,
+
+39
+00:02:20,988 --> 00:02:25,770
+using a seven day calendar by mistake,
+and P6 finishes it on a Wednesday.
+
+40
+00:02:25,770 --> 00:02:27,967
+Your crew finishes on the Friday.
+
+41
+00:02:28,967 --> 00:02:32,626
+Step four, the WBS, or
+work breakdown structure.
+
+42
+00:02:32,626 --> 00:02:38,078
+Open Project, then WBS, and break the
+job into the parts you'll actually
+
+43
+00:02:38,078 --> 00:02:38,900
+report on.
+
+44
+00:02:39,833 --> 00:02:43,098
+For this job, that's procurement,
+builder's works, rough-in,
+
+45
+00:02:43,098 --> 00:02:45,400
+the main switchroom, fit-off, and testing.
+
+46
+00:02:46,300 --> 00:02:49,995
+On electrical work, always give
+procurement its own branch.
+
+47
+00:02:49,995 --> 00:02:53,567
+Long lead equipment is where
+these jobs are won and lost.
+
+48
+00:02:57,300 --> 00:03:02,517
+Now the activities. Each one gets an
+ID, a name, and an original duration,
+
+49
+00:03:02,517 --> 00:03:03,700
+in working days.
+
+50
+00:03:04,500 --> 00:03:08,233
+Number the IDs in tens, so there's
+room to insert work later.
+
+51
+00:03:09,133 --> 00:03:13,680
+Name the work and the place. Cable
+Tray, Level 1, beats Electrical Works.
+
+52
+00:03:13,680 --> 00:03:17,367
+If a foreman can't tell when
+it's finished, it's too vague.
+
+53
+00:03:18,367 --> 00:03:22,434
+As a rule of thumb, keep site
+activities under twenty working days.
+
+54
+00:03:22,434 --> 00:03:26,680
+Any longer, and you can't measure
+progress from one month to the next.
+
+55
+00:03:26,680 --> 00:03:28,833
+Procurement is the usual exception.
+
+56
+00:03:29,833 --> 00:03:33,384
+Then pick the activity type.
+Most work is Task Dependent,
+
+57
+00:03:33,384 --> 00:03:36,567
+which means it follows the
+activity's own calendar.
+
+58
+00:03:37,500 --> 00:03:39,677
+Milestones have zero duration.
+
+59
+00:03:39,677 --> 00:03:42,276
+Contract Award is a start milestone.
+
+60
+00:03:42,276 --> 00:03:45,367
+Practical Completion
+is a finish milestone.
+
+61
+00:03:46,267 --> 00:03:50,026
+And Level of Effort is for support
+work that stretches between other
+
+62
+00:03:50,026 --> 00:03:51,933
+activities, like site supervision.
+
+63
+00:03:53,067 --> 00:03:56,871
+Before you move on, set up two
+activity codes: one for trade,
+
+64
+00:03:56,871 --> 00:04:01,535
+and one for level. Codes let you group
+the same schedule in different ways.
+
+65
+00:04:01,535 --> 00:04:05,033
+By trade for your own crew,
+or by level for the builder.
+
+66
+00:04:08,833 --> 00:04:11,438
+Right now, everything
+starts on the same day.
+
+67
+00:04:11,438 --> 00:04:13,533
+That's because there's no logic yet.
+
+68
+00:04:14,433 --> 00:04:17,233
+Relationships fix that,
+and there are four types.
+
+69
+00:04:18,033 --> 00:04:21,902
+Finish to start. Install the
+switchboard, then terminate the cables.
+
+70
+00:04:21,902 --> 00:04:24,033
+This should be most of your schedule.
+
+71
+00:04:25,033 --> 00:04:29,565
+Start to start. Rough-in can begin
+five days after cable tray starts,
+
+72
+00:04:29,565 --> 00:04:32,932
+because one crew follows
+the other along the floor.
+
+73
+00:04:32,932 --> 00:04:35,133
+That five day wait is called lag.
+
+74
+00:04:36,133 --> 00:04:39,393
+Finish to finish. Two jobs
+that have to end together,
+
+75
+00:04:39,393 --> 00:04:41,567
+like testing, and the test records.
+
+76
+00:04:42,500 --> 00:04:44,453
+And start to finish, which is rare.
+
+77
+00:04:44,453 --> 00:04:47,167
+If you think you need it,
+check your logic again.
+
+78
+00:04:48,167 --> 00:04:52,126
+To add a link, select the activity,
+open the Predecessors tab,
+
+79
+00:04:52,126 --> 00:04:55,206
+click Assign, and choose
+what has to come first.
+
+80
+00:04:55,206 --> 00:04:58,600
+You can also drag from bar
+to bar on the Gantt chart.
+
+81
+00:04:59,600 --> 00:05:03,554
+Two rules. Every activity needs
+a predecessor and a successor,
+
+82
+00:05:03,554 --> 00:05:05,500
+except the first and the last.
+
+83
+00:05:06,433 --> 00:05:10,967
+And avoid negative lag. It hides an
+overlap that should be its own activity.
+
+84
+00:05:11,900 --> 00:05:15,574
+For electrical, the link people
+miss is the one to the builder.
+
+85
+00:05:15,574 --> 00:05:18,961
+The switchboard can't go in
+until the switchroom is built,
+
+86
+00:05:18,961 --> 00:05:20,167
+painted, and locked.
+
+87
+00:05:21,400 --> 00:05:25,346
+Quick check. The builder can't close
+the walls until rough-in is finished.
+
+88
+00:05:25,346 --> 00:05:26,767
+What type of link is that?
+
+89
+00:05:29,767 --> 00:05:33,100
+Finish to start. Most site
+logic really is that simple.
+
+90
+00:05:36,900 --> 00:05:41,757
+Now press F9, check that the data
+date is day one, and click Schedule.
+
+91
+00:05:41,757 --> 00:05:43,467
+P6 works out every date.
+
+92
+00:05:45,467 --> 00:05:49,133
+Here's what it just did, with our
+job boiled down to six blocks.
+
+93
+00:05:50,033 --> 00:05:53,436
+The forward pass runs left
+to right, adding durations,
+
+94
+00:05:53,436 --> 00:05:56,468
+to find the earliest that
+each block can happen.
+
+95
+00:05:56,468 --> 00:05:59,067
+Where two paths meet, the later one wins.
+
+96
+00:06:00,300 --> 00:06:04,462
+The backward pass runs right to left,
+to find the latest that each block can
+
+97
+00:06:04,462 --> 00:06:06,300
+happen without moving the finish.
+
+98
+00:06:07,500 --> 00:06:10,000
+The gap between the two
+is called total float.
+
+99
+00:06:11,000 --> 00:06:12,964
+Fit-off has twelve days of float.
+
+100
+00:06:12,964 --> 00:06:14,467
+The switchboard has zero.
+
+101
+00:06:15,467 --> 00:06:20,548
+Zero float means critical. One day late
+on the switchboard is one day late on
+
+102
+00:06:20,548 --> 00:06:21,200
+handover.
+
+103
+00:06:22,300 --> 00:06:25,711
+String those together, and
+you get the critical path,
+
+104
+00:06:25,711 --> 00:06:29,565
+in red. Drawings, fabrication,
+delivery, install, terminate,
+
+105
+00:06:29,565 --> 00:06:31,333
+test, energize, commission.
+
+106
+00:06:32,433 --> 00:06:36,512
+Notice what isn't there. Rough-in,
+the work with the most labor in it,
+
+107
+00:06:36,512 --> 00:06:37,833
+isn't critical at all.
+
+108
+00:06:38,933 --> 00:06:43,835
+P6 can define critical in two ways:
+by total float, or by longest path.
+
+109
+00:06:43,835 --> 00:06:49,214
+If you use several calendars, or date
+constraints, longest path is usually the
+
+110
+00:06:49,214 --> 00:06:50,167
+safer choice.
+
+111
+00:06:51,200 --> 00:06:56,440
+And go easy on constraints. We use just
+one: Practical Completion must finish
+
+112
+00:06:56,440 --> 00:07:00,000
+on or before July 23rd,
+because that's the contract.
+
+113
+00:07:01,233 --> 00:07:05,635
+From the View menu, add the Total
+Float column, then filter for critical
+
+114
+00:07:05,635 --> 00:07:09,433
+activities. That's the first view
+to check after every update.
+
+115
+00:07:10,567 --> 00:07:15,024
+Quick check. The supplier calls: your
+cable and lights will be ten days late.
+
+116
+00:07:15,024 --> 00:07:16,167
+Does handover move?
+
+117
+00:07:19,567 --> 00:07:23,363
+No. That path has twelve days of
+float, so you'd still have two.
+
+118
+00:07:23,363 --> 00:07:26,167
+But now you know exactly
+how hard to push them.
+
+119
+00:07:30,100 --> 00:07:32,719
+A schedule that ignores people is a wish.
+
+120
+00:07:32,719 --> 00:07:33,967
+So next, resources.
+
+121
+00:07:34,800 --> 00:07:39,306
+Under Enterprise, Resources, add your
+electricians as a labor resource.
+
+122
+00:07:39,306 --> 00:07:41,433
+We can get eight of them on site.
+
+123
+00:07:42,333 --> 00:07:47,296
+Then open each activity's Resources tab
+and assign the crew: three for cable
+
+124
+00:07:47,296 --> 00:07:50,067
+tray, four for rough-in, five for fit-off.
+
+125
+00:07:51,067 --> 00:07:54,068
+Here's where people get
+caught: duration type.
+
+126
+00:07:54,068 --> 00:07:57,900
+It decides what P6 changes,
+when you change something else.
+
+127
+00:07:58,800 --> 00:08:02,164
+Rough-in is four electricians
+for twelve days.
+
+128
+00:08:02,164 --> 00:08:05,600
+That's 384 hours. Now
+double the crew to eight.
+
+129
+00:08:06,500 --> 00:08:11,200
+With Fixed Units, the hours stay the
+same, so the duration drops to six days.
+
+130
+00:08:12,233 --> 00:08:17,083
+With Fixed Duration and Units per
+Time, it stays at twelve days,
+
+131
+00:08:17,083 --> 00:08:21,933
+and the hours double to 768. Same
+change, very different answer.
+
+132
+00:08:23,133 --> 00:08:25,108
+Now look at the resource profile.
+
+133
+00:08:25,108 --> 00:08:28,533
+We have eight electricians,
+but in late May, we need nine.
+
+134
+00:08:29,433 --> 00:08:33,167
+Lights and distribution boards are
+being fitted off at the same time.
+
+135
+00:08:34,067 --> 00:08:38,663
+Tools, Level Resources, pushes the
+distribution boards back until the lights
+
+136
+00:08:38,663 --> 00:08:42,365
+are done. The peak drops to
+eight, and handover doesn't move,
+
+137
+00:08:42,365 --> 00:08:44,633
+because that work had float to spend.
+
+138
+00:08:45,767 --> 00:08:50,611
+One trap. Press F9 again without leveling,
+and those leveled dates are gone.
+
+139
+00:08:50,611 --> 00:08:55,267
+So if it's the same crew, make it
+permanent, with a finish to start link.
+
+140
+00:08:56,300 --> 00:09:00,795
+And float isn't free. That link just
+took the whole rough-in and fit-off path
+
+141
+00:09:00,795 --> 00:09:03,100
+from twelve days of float down to four.
+
+142
+00:09:06,900 --> 00:09:09,732
+Before anyone else sees
+this schedule, check it.
+
+143
+00:09:09,732 --> 00:09:11,467
+Tools, Check Schedule Report.
+
+144
+00:09:12,267 --> 00:09:16,035
+It flags missing logic, negative
+lags, hard constraints,
+
+145
+00:09:16,035 --> 00:09:20,133
+and long durations. Fix them
+now, not in front of the client.
+
+146
+00:09:21,133 --> 00:09:24,992
+Then save a baseline. That's a
+frozen copy of the approved plan,
+
+147
+00:09:24,992 --> 00:09:27,900
+and everything from here
+is measured against it.
+
+148
+00:09:28,800 --> 00:09:33,695
+Go to Project, Maintain Baselines, click
+Add, and save a copy of the current
+
+149
+00:09:33,695 --> 00:09:34,267
+project.
+
+150
+00:09:35,167 --> 00:09:38,923
+Then the step everyone forgets:
+Project, Assign Baselines.
+
+151
+00:09:38,923 --> 00:09:41,152
+Choose it as the project baseline.
+
+152
+00:09:41,152 --> 00:09:45,927
+If you don't, P6 compares your project
+with itself, and the variances mean
+
+153
+00:09:45,927 --> 00:09:46,500
+nothing.
+
+154
+00:09:47,533 --> 00:09:50,922
+Switch on the baseline bars,
+and the plan sits in yellow,
+
+155
+00:09:50,922 --> 00:09:52,733
+right under the live schedule.
+
+156
+00:09:56,533 --> 00:10:01,667
+Fast forward eleven weeks. It's Monday,
+April 19th, and work is under way.
+
+157
+00:10:02,567 --> 00:10:06,595
+The data date is the line between
+what happened, and what's forecast.
+
+158
+00:10:06,595 --> 00:10:09,933
+Actuals go to the left. Remaining
+work goes to the right.
+
+159
+00:10:10,967 --> 00:10:14,447
+On the Status tab, tick Started,
+and enter the real date.
+
+160
+00:10:14,447 --> 00:10:16,667
+If it's done, tick Finished as well.
+
+161
+00:10:17,567 --> 00:10:20,345
+If it's still going,
+don't guess a percentage.
+
+162
+00:10:20,345 --> 00:10:23,300
+Ask one question: how many
+working days are left?
+
+163
+00:10:24,200 --> 00:10:26,285
+The switchboard factory says twelve.
+
+164
+00:10:26,285 --> 00:10:28,200
+So that's the remaining duration.
+
+165
+00:10:29,233 --> 00:10:31,792
+P6 has three types of percent complete.
+
+166
+00:10:31,792 --> 00:10:34,352
+Duration comes from the remaining days.
+
+167
+00:10:34,352 --> 00:10:36,271
+Units comes from labor hours.
+
+168
+00:10:36,271 --> 00:10:41,261
+And Physical is what you measure yourself,
+like the length of tray installed.
+
+169
+00:10:41,261 --> 00:10:45,100
+For installation work, Physical
+is usually the most honest.
+
+170
+00:10:46,200 --> 00:10:50,207
+On site, the slabs finished three
+days late, so cable tray and rough-in
+
+171
+00:10:50,207 --> 00:10:52,267
+started three days late behind them.
+
+172
+00:10:53,167 --> 00:10:56,567
+Move the data date to
+April 19th, and press F9.
+
+173
+00:10:58,200 --> 00:11:02,433
+Handover is still July 23rd. Those
+three days came out of float,
+
+174
+00:11:02,433 --> 00:11:05,233
+and that path is now down to a single day.
+
+175
+00:11:06,267 --> 00:11:09,485
+That's your early warning.
+The finish date looks fine,
+
+176
+00:11:09,485 --> 00:11:11,767
+but your safety margin is almost gone.
+
+177
+00:11:12,867 --> 00:11:14,689
+Then write down why it moved.
+
+178
+00:11:14,689 --> 00:11:17,786
+Use the Notebook tab, with
+the date and the cause.
+
+179
+00:11:17,786 --> 00:11:21,733
+If this ever turns into a dispute,
+that record is your evidence.
+
+180
+00:11:22,967 --> 00:11:25,616
+One setting matters here: retained logic.
+
+181
+00:11:25,616 --> 00:11:30,410
+If a crew starts out of sequence, P6
+holds the rest of their work until the
+
+182
+00:11:30,410 --> 00:11:35,267
+predecessor finishes. It's the default,
+and it's what most reviewers expect.
+
+183
+00:11:36,467 --> 00:11:40,049
+You can also read
+progress as earned value.
+
+184
+00:11:40,049 --> 00:11:42,980
+By now, we planned 808 labor hours.
+
+185
+00:11:42,980 --> 00:11:45,667
+We've earned 640, and spent 700.
+
+186
+00:11:46,667 --> 00:11:52,142
+So the schedule performance index is
+0.79, and the cost index is 0.91.
+
+187
+00:11:52,142 --> 00:11:55,767
+Below one means behind
+schedule, or over cost.
+
+188
+00:11:56,800 --> 00:12:01,362
+But look. That index says we're well
+behind, while the critical path says
+
+189
+00:12:01,362 --> 00:12:03,951
+we're on time. Earned value counts hours.
+
+190
+00:12:03,951 --> 00:12:07,033
+It doesn't know which hours
+matter. So read both.
+
+191
+00:12:10,833 --> 00:12:15,528
+Now the advanced part. The client
+issues variation three: add an electric
+
+192
+00:12:15,528 --> 00:12:18,700
+vehicle charging section
+to the main switchboard.
+
+193
+00:12:19,600 --> 00:12:22,456
+How much time is that
+worth? Don't argue it.
+
+194
+00:12:22,456 --> 00:12:25,567
+Model it. This is called
+a time impact analysis.
+
+195
+00:12:26,567 --> 00:12:30,800
+First, copy the updated schedule,
+so the original stays untouched.
+
+196
+00:12:31,733 --> 00:12:36,123
+Next, build a fragnet, which is a
+small network of just the new work.
+
+197
+00:12:36,123 --> 00:12:40,700
+Five days to revise the drawings, then
+ten to fabricate the new cubicle.
+
+198
+00:12:41,700 --> 00:12:45,567
+Link it in: after the current
+fabrication, and before assembly.
+
+199
+00:12:46,600 --> 00:12:50,721
+Press F9. Handover moves from
+July 23rd to August 6th.
+
+200
+00:12:50,721 --> 00:12:55,067
+That's ten working days, and
+total float reads minus ten.
+
+201
+00:12:56,267 --> 00:12:58,081
+Notice it's ten, not fifteen.
+
+202
+00:12:58,081 --> 00:13:01,285
+The drawings happen while
+the factory is still busy.
+
+203
+00:13:01,285 --> 00:13:04,067
+Claim fifteen, and you
+lose your credibility.
+
+204
+00:13:05,167 --> 00:13:08,814
+And negative float just means you're
+forecast to miss a constraint,
+
+205
+00:13:08,814 --> 00:13:09,833
+by that many days.
+
+206
+00:13:10,833 --> 00:13:14,042
+Can we win some back? Say we
+put extra people on fit-off,
+
+207
+00:13:14,042 --> 00:13:16,200
+and cut it from fifteen days to eight.
+
+208
+00:13:17,100 --> 00:13:18,734
+Handover doesn't move at all.
+
+209
+00:13:18,734 --> 00:13:21,567
+We just paid to speed up
+work that wasn't critical.
+
+210
+00:13:22,667 --> 00:13:24,786
+So shorten the red bars instead.
+
+211
+00:13:24,786 --> 00:13:27,870
+A second crew on terminations
+saves three days.
+
+212
+00:13:27,870 --> 00:13:31,467
+Commissioning both floors in
+parallel saves three more.
+
+213
+00:13:32,467 --> 00:13:36,700
+Now we finish on July 29th.
+Four days late, instead of ten.
+
+214
+00:13:37,700 --> 00:13:41,978
+Whether you're owed those days, or
+the money, depends on your contract.
+
+215
+00:13:41,978 --> 00:13:46,433
+So read the extension of time clause,
+and give notice before the deadline.
+
+216
+00:13:47,733 --> 00:13:52,208
+And check your own work too. If one of
+your own delays is critical at the same
+
+217
+00:13:52,208 --> 00:13:56,400
+time, that's called concurrent delay,
+and it can shrink what you recover.
+
+218
+00:14:00,333 --> 00:14:04,017
+To share your schedule, File,
+Export gives you an XER file,
+
+219
+00:14:04,017 --> 00:14:06,472
+the format other planners will ask for.
+
+220
+00:14:06,472 --> 00:14:11,015
+For everyone else, print a filtered
+layout: a four week lookahead for the
+
+221
+00:14:11,015 --> 00:14:13,900
+foreman, and the critical
+path for management.
+
+222
+00:14:14,900 --> 00:14:19,184
+Five mistakes to avoid. Typing in
+dates, instead of linking logic.
+
+223
+00:14:19,184 --> 00:14:21,614
+Leaving activities with no successor.
+
+224
+00:14:21,614 --> 00:14:23,596
+Forgetting the builder's work.
+
+225
+00:14:23,596 --> 00:14:25,514
+Never assigning the baseline.
+
+226
+00:14:25,514 --> 00:14:28,967
+And updating with guesses,
+instead of remaining days.
+
+227
+00:14:30,167 --> 00:14:33,077
+So here's the whole process. Structure.
+
+228
+00:14:33,077 --> 00:14:35,260
+Activities. Logic. Calculate.
+
+229
+00:14:35,260 --> 00:14:37,733
+Crews. Baseline. Update. Analyze.
+
+230
+00:14:38,867 --> 00:14:40,890
+Watching this won't make you a planner.
+
+231
+00:14:40,890 --> 00:14:41,800
+Building it will.
+
+232
+00:14:42,800 --> 00:14:47,185
+The practice exercise gives you a
+smaller job, with an answer key.
+
+233
+00:14:47,185 --> 00:14:51,767
+Build it in P6, press F9, and see
+whether your critical path matches.
+
+234
+00:14:52,800 --> 00:14:57,562
+Then change one duration, and predict
+what moves before you press F9.
+
+235
+00:14:57,562 --> 00:15:01,167
+When you get it right every
+time, you understand P6.

@@ -1,0 +1,1874 @@
+{
+ "base": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "rd": 0,
+    "driver": null,
+    "rs": 0,
+    "ef": 0,
+    "es": 0,
+    "started": false,
+    "lf": 0,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 5,
+    "es": 0,
+    "started": false,
+    "lf": 5,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 20,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 20,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 25,
+    "es": 5,
+    "started": false,
+    "lf": 25,
+    "lrs": 5,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-03-05"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 15,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 20,
+    "es": 5,
+    "started": false,
+    "lf": 22,
+    "lrs": 7,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 4,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 4,
+    "es": 0,
+    "started": false,
+    "lf": 6,
+    "lrs": 2,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-01",
+    "finish": "2027-02-04"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1040",
+    "rs": 4,
+    "ef": 10,
+    "es": 4,
+    "started": false,
+    "lf": 12,
+    "lrs": 6,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-05",
+    "finish": "2027-02-12"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 8,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 8,
+    "driver": "S1050",
+    "rs": 7,
+    "ef": 15,
+    "es": 7,
+    "started": false,
+    "lf": 17,
+    "lrs": 9,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-10",
+    "finish": "2027-02-19"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 15,
+    "ef": 20,
+    "es": 15,
+    "started": false,
+    "lf": 22,
+    "lrs": 17,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-22",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1070",
+    "rs": 20,
+    "ef": 26,
+    "es": 20,
+    "started": false,
+    "lf": 28,
+    "lrs": 22,
+    "tf": 2,
+    "ff": 2,
+    "crit": false,
+    "start": "2027-03-01",
+    "finish": "2027-03-08"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1020",
+    "rs": 25,
+    "ef": 28,
+    "es": 25,
+    "started": false,
+    "lf": 28,
+    "lrs": 25,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-08",
+    "finish": "2027-03-10"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1090",
+    "rs": 28,
+    "ef": 31,
+    "es": 28,
+    "started": false,
+    "lf": 31,
+    "lrs": 28,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-11",
+    "finish": "2027-03-15"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 31,
+    "ef": 31,
+    "es": 31,
+    "started": false,
+    "lf": 31,
+    "lrs": 31,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-15",
+    "finish": "2027-03-15"
+   }
+  ],
+  "end": 31,
+  "pc": "2027-03-15",
+  "dd": 0,
+  "ddDate": "2027-02-01"
+ },
+ "board17": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "rd": 0,
+    "driver": null,
+    "rs": 0,
+    "ef": 0,
+    "es": 0,
+    "started": false,
+    "lf": 0,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 5,
+    "es": 0,
+    "started": false,
+    "lf": 5,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 17,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 17,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 22,
+    "es": 5,
+    "started": false,
+    "lf": 23,
+    "lrs": 6,
+    "tf": 1,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-03-02"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 15,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 20,
+    "es": 5,
+    "started": false,
+    "lf": 20,
+    "lrs": 5,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 4,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 4,
+    "es": 0,
+    "started": false,
+    "lf": 4,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-04"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1040",
+    "rs": 4,
+    "ef": 10,
+    "es": 4,
+    "started": false,
+    "lf": 10,
+    "lrs": 4,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-05",
+    "finish": "2027-02-12"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 8,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 8,
+    "driver": "S1050",
+    "rs": 7,
+    "ef": 15,
+    "es": 7,
+    "started": false,
+    "lf": 15,
+    "lrs": 7,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-10",
+    "finish": "2027-02-19"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 15,
+    "ef": 20,
+    "es": 15,
+    "started": false,
+    "lf": 20,
+    "lrs": 15,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-22",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1070",
+    "rs": 20,
+    "ef": 26,
+    "es": 20,
+    "started": false,
+    "lf": 26,
+    "lrs": 20,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-01",
+    "finish": "2027-03-08"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1020",
+    "rs": 22,
+    "ef": 25,
+    "es": 22,
+    "started": false,
+    "lf": 26,
+    "lrs": 23,
+    "tf": 1,
+    "ff": 1,
+    "crit": false,
+    "start": "2027-03-03",
+    "finish": "2027-03-05"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1080",
+    "rs": 26,
+    "ef": 29,
+    "es": 26,
+    "started": false,
+    "lf": 29,
+    "lrs": 26,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-09",
+    "finish": "2027-03-11"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 29,
+    "ef": 29,
+    "es": 29,
+    "started": false,
+    "lf": 29,
+    "lrs": 29,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-11",
+    "finish": "2027-03-11"
+   }
+  ],
+  "end": 29,
+  "pc": "2027-03-11",
+  "dd": 0,
+  "ddDate": "2027-02-01"
+ },
+ "rough11": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "rd": 0,
+    "driver": null,
+    "rs": 0,
+    "ef": 0,
+    "es": 0,
+    "started": false,
+    "lf": -1,
+    "lrs": -1,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 5,
+    "es": 0,
+    "started": false,
+    "lf": 5,
+    "lrs": 0,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 20,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 20,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 25,
+    "es": 5,
+    "started": false,
+    "lf": 25,
+    "lrs": 5,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-03-05"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 15,
+    "driver": "S1010",
+    "rs": 5,
+    "ef": 20,
+    "es": 5,
+    "started": false,
+    "lf": 22,
+    "lrs": 7,
+    "tf": 2,
+    "ff": 3,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 4,
+    "driver": "S1000",
+    "rs": 0,
+    "ef": 4,
+    "es": 0,
+    "started": false,
+    "lf": 3,
+    "lrs": -1,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-01",
+    "finish": "2027-02-04"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1040",
+    "rs": 4,
+    "ef": 10,
+    "es": 4,
+    "started": false,
+    "lf": 9,
+    "lrs": 3,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-05",
+    "finish": "2027-02-12"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 11,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 11,
+    "driver": "S1050",
+    "rs": 7,
+    "ef": 18,
+    "es": 7,
+    "started": false,
+    "lf": 17,
+    "lrs": 6,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-10",
+    "finish": "2027-02-24"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 18,
+    "ef": 23,
+    "es": 18,
+    "started": false,
+    "lf": 22,
+    "lrs": 17,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-25",
+    "finish": "2027-03-03"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1070",
+    "rs": 23,
+    "ef": 29,
+    "es": 23,
+    "started": false,
+    "lf": 28,
+    "lrs": 22,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-04",
+    "finish": "2027-03-11"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1020",
+    "rs": 25,
+    "ef": 28,
+    "es": 25,
+    "started": false,
+    "lf": 28,
+    "lrs": 25,
+    "tf": 0,
+    "ff": 1,
+    "crit": true,
+    "start": "2027-03-08",
+    "finish": "2027-03-10"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1080",
+    "rs": 29,
+    "ef": 32,
+    "es": 29,
+    "started": false,
+    "lf": 31,
+    "lrs": 28,
+    "tf": -1,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-12",
+    "finish": "2027-03-16"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 32,
+    "ef": 32,
+    "es": 32,
+    "started": false,
+    "lf": 31,
+    "lrs": 31,
+    "tf": -1,
+    "ff": -1,
+    "crit": true,
+    "start": "2027-03-16",
+    "finish": "2027-03-16"
+   }
+  ],
+  "end": 32,
+  "pc": "2027-03-16",
+  "dd": 0,
+  "ddDate": "2027-02-01"
+ },
+ "update": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "es": 0,
+    "ef": 0,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 20,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 12,
+    "driver": null,
+    "rs": 15,
+    "ef": 27,
+    "es": 5,
+    "started": true,
+    "lf": 25,
+    "lrs": 13,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-03-09"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": null,
+    "rs": 15,
+    "ef": 20,
+    "es": 5,
+    "started": true,
+    "lf": 22,
+    "lrs": 17,
+    "tf": 2,
+    "ff": 2,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 5,
+    "ef": 11,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-08",
+    "finish": "2027-02-15"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 8,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 2,
+    "driver": null,
+    "rs": 15,
+    "ef": 17,
+    "es": 8,
+    "started": true,
+    "lf": 17,
+    "lrs": 15,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-11",
+    "finish": "2027-02-23"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 17,
+    "ef": 22,
+    "es": 17,
+    "started": false,
+    "lf": 22,
+    "lrs": 17,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-24",
+    "finish": "2027-03-02"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1070",
+    "rs": 22,
+    "ef": 28,
+    "es": 22,
+    "started": false,
+    "lf": 28,
+    "lrs": 22,
+    "tf": 0,
+    "ff": 2,
+    "crit": true,
+    "start": "2027-03-03",
+    "finish": "2027-03-10"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1020",
+    "rs": 27,
+    "ef": 30,
+    "es": 27,
+    "started": false,
+    "lf": 28,
+    "lrs": 25,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-10",
+    "finish": "2027-03-12"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1090",
+    "rs": 30,
+    "ef": 33,
+    "es": 30,
+    "started": false,
+    "lf": 31,
+    "lrs": 28,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-15",
+    "finish": "2027-03-17"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 33,
+    "ef": 33,
+    "es": 33,
+    "started": false,
+    "lf": 31,
+    "lrs": 31,
+    "tf": -2,
+    "ff": -2,
+    "crit": true,
+    "start": "2027-03-17",
+    "finish": "2027-03-17"
+   }
+  ],
+  "end": 33,
+  "pc": "2027-03-17",
+  "dd": 15,
+  "ddDate": "2027-02-22"
+ },
+ "fitoff4": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "es": 0,
+    "ef": 0,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 20,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 12,
+    "driver": null,
+    "rs": 15,
+    "ef": 27,
+    "es": 5,
+    "started": true,
+    "lf": 25,
+    "lrs": 13,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-03-09"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": null,
+    "rs": 15,
+    "ef": 20,
+    "es": 5,
+    "started": true,
+    "lf": 24,
+    "lrs": 19,
+    "tf": 4,
+    "ff": 2,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 5,
+    "ef": 11,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-08",
+    "finish": "2027-02-15"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 8,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 2,
+    "driver": null,
+    "rs": 15,
+    "ef": 17,
+    "es": 8,
+    "started": true,
+    "lf": 19,
+    "lrs": 17,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-11",
+    "finish": "2027-02-23"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 17,
+    "ef": 22,
+    "es": 17,
+    "started": false,
+    "lf": 24,
+    "lrs": 19,
+    "tf": 2,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-24",
+    "finish": "2027-03-02"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 4,
+    "driver": "S1070",
+    "rs": 22,
+    "ef": 26,
+    "es": 22,
+    "started": false,
+    "lf": 28,
+    "lrs": 24,
+    "tf": 2,
+    "ff": 4,
+    "crit": false,
+    "start": "2027-03-03",
+    "finish": "2027-03-08"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1020",
+    "rs": 27,
+    "ef": 30,
+    "es": 27,
+    "started": false,
+    "lf": 28,
+    "lrs": 25,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-10",
+    "finish": "2027-03-12"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 3,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 3,
+    "driver": "S1090",
+    "rs": 30,
+    "ef": 33,
+    "es": 30,
+    "started": false,
+    "lf": 31,
+    "lrs": 28,
+    "tf": -2,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-15",
+    "finish": "2027-03-17"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 33,
+    "ef": 33,
+    "es": 33,
+    "started": false,
+    "lf": 31,
+    "lrs": 31,
+    "tf": -2,
+    "ff": -2,
+    "crit": true,
+    "start": "2027-03-17",
+    "finish": "2027-03-17"
+   }
+  ],
+  "end": 33,
+  "pc": "2027-03-17",
+  "dd": 15,
+  "ddDate": "2027-02-22"
+ },
+ "recover": {
+  "rows": [
+   {
+    "id": "S1000",
+    "name": "Site Handover to Contractor",
+    "dur": 0,
+    "preds": [],
+    "ms": "start",
+    "es": 0,
+    "ef": 0,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-01"
+   },
+   {
+    "id": "S1010",
+    "name": "Shop Drawings & Approval",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1020",
+    "name": "Distribution Board: Order & Deliver",
+    "dur": 20,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 12,
+    "driver": null,
+    "rs": 15,
+    "ef": 27,
+    "es": 5,
+    "started": true,
+    "lf": 27,
+    "lrs": 15,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-02-08",
+    "finish": "2027-03-09"
+   },
+   {
+    "id": "S1030",
+    "name": "Light Fittings: Order & Deliver",
+    "dur": 15,
+    "preds": [
+     {
+      "id": "S1010",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": null,
+    "rs": 15,
+    "ef": 20,
+    "es": 5,
+    "started": true,
+    "lf": 23,
+    "lrs": 18,
+    "tf": 3,
+    "ff": 2,
+    "crit": false,
+    "start": "2027-02-08",
+    "finish": "2027-02-26"
+   },
+   {
+    "id": "S1040",
+    "name": "Strip-Out & Make Safe",
+    "dur": 4,
+    "preds": [
+     {
+      "id": "S1000",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 0,
+    "ef": 5,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-01",
+    "finish": "2027-02-05"
+   },
+   {
+    "id": "S1050",
+    "name": "Builder: Stud Walls",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1040",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "es": 5,
+    "ef": 11,
+    "done": true,
+    "rd": 0,
+    "tf": null,
+    "start": "2027-02-08",
+    "finish": "2027-02-15"
+   },
+   {
+    "id": "S1060",
+    "name": "Electrical Rough-In",
+    "dur": 8,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "SS",
+      "lag": 3
+     }
+    ],
+    "rd": 2,
+    "driver": null,
+    "rs": 15,
+    "ef": 17,
+    "es": 8,
+    "started": true,
+    "lf": 18,
+    "lrs": 16,
+    "tf": 1,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-11",
+    "finish": "2027-02-23"
+   },
+   {
+    "id": "S1070",
+    "name": "Builder: Close Walls & Ceilings",
+    "dur": 5,
+    "preds": [
+     {
+      "id": "S1050",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1060",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 5,
+    "driver": "S1060",
+    "rs": 17,
+    "ef": 22,
+    "es": 17,
+    "started": false,
+    "lf": 23,
+    "lrs": 18,
+    "tf": 1,
+    "ff": 0,
+    "crit": false,
+    "start": "2027-02-24",
+    "finish": "2027-03-02"
+   },
+   {
+    "id": "S1080",
+    "name": "Fit-Off: Lights & Outlets",
+    "dur": 6,
+    "preds": [
+     {
+      "id": "S1030",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 6,
+    "driver": "S1070",
+    "rs": 22,
+    "ef": 28,
+    "es": 22,
+    "started": false,
+    "lf": 29,
+    "lrs": 23,
+    "tf": 1,
+    "ff": 1,
+    "crit": false,
+    "start": "2027-03-03",
+    "finish": "2027-03-10"
+   },
+   {
+    "id": "S1090",
+    "name": "Install Distribution Board",
+    "dur": 2,
+    "preds": [
+     {
+      "id": "S1020",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1070",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 2,
+    "driver": "S1020",
+    "rs": 27,
+    "ef": 29,
+    "es": 27,
+    "started": false,
+    "lf": 29,
+    "lrs": 27,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-10",
+    "finish": "2027-03-11"
+   },
+   {
+    "id": "S1100",
+    "name": "Test, Inspect & Energize",
+    "dur": 2,
+    "preds": [
+     {
+      "id": "S1080",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "id": "S1090",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "rd": 2,
+    "driver": "S1090",
+    "rs": 29,
+    "ef": 31,
+    "es": 29,
+    "started": false,
+    "lf": 31,
+    "lrs": 29,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-12",
+    "finish": "2027-03-15"
+   },
+   {
+    "id": "S9000",
+    "name": "Handover",
+    "dur": 0,
+    "preds": [
+     {
+      "id": "S1100",
+      "type": "FS",
+      "lag": 0
+     }
+    ],
+    "ms": "finish",
+    "rd": 0,
+    "driver": "S1100",
+    "rs": 31,
+    "ef": 31,
+    "es": 31,
+    "started": false,
+    "lf": 31,
+    "lrs": 31,
+    "tf": 0,
+    "ff": 0,
+    "crit": true,
+    "start": "2027-03-15",
+    "finish": "2027-03-15"
+   }
+  ],
+  "end": 31,
+  "pc": "2027-03-15",
+  "dd": 15,
+  "ddDate": "2027-02-22"
+ }
+}
