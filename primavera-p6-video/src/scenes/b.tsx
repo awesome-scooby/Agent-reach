@@ -153,7 +153,7 @@ export const Res: React.FC = () => {
   const pathIds = ['A2010', 'A3000', 'A3020', 'A3030', 'A2030', 'A5000', 'A5010', 'A6000'];
   return (
     <>
-      <Show from={at('r1') - 6} to={at('r2') - 4}><Big size={130} style={{position: 'absolute', left: 140, top: 330, width: 1500}}>Dates without people are a wish</Big></Show>
+      <Show from={at('r1') - 6} to={at('r2') - 4}><Big size={130} style={{position: 'absolute', left: 140, top: 330, width: 1500}}>Dates without people<br />are a wish</Big></Show>
       <Show from={at('r2') - 2} to={at('r3') - 4} still>
         <Camera keys={[{t: 0, x: 960, y: 480, z: 1}, {t: at('r2') + 20, x: 700, y: 360, z: 1.45}]}>
           <P6Window tab="Resources" menu="Enterprise">
@@ -186,7 +186,7 @@ export const Res: React.FC = () => {
       <Show from={at('r8') - 2} to={at('r11') - 4}>
         <Big size={80} style={{position: 'absolute', left: 130, top: 40}}>{lvl > 0.5 ? 'Peak: 8. Handover: still 23 July.' : 'Electricians needed each day'}</Big>
         <Histo q={lvl} hi={p(at('r8', 'late May')) * (1 - lvl)} />
-        <Panel x={150} y={200} w={760} o={f >= at('r9') && f < at('r10') - 6 ? p(at('r9')) : 0} dark>Lights &amp; power: 5 people<br />Distribution boards: 4 people</Panel>
+        <Panel x={1180} y={306} w={600} o={f >= at('r9') && f < at('r10') - 6 ? p(at('r9')) : 0} dark>Lights &amp; power: 5 people<br />Distribution boards: 4 people</Panel>
       </Show>
       <Show from={at('r11') - 2} still>
         <Camera keys={[{t: 0, x: 960, y: 480, z: 1}, {t: at('r11') + 20, x: 850, y: 430, z: 1.15}, {t: at('r12') - 10, x: 880, y: 430, z: 1.1}]}>
