@@ -1,7 +1,6 @@
 import React, {createContext, useContext, useState} from 'react';
 import {AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import timeline from './data/timeline.json';
-import cues from './data/cues.json';
 import raw from './data/schedule.json';
 
 // Bar colours carry P6's meaning; nothing else in the film may use them decoratively.
@@ -17,6 +16,7 @@ export const S = raw as any;
 export type Row = any;
 export const TL = timeline;
 export type Scene = (typeof timeline.scenes)[number];
+export type Film = {tl: typeof timeline; cues: Record<string, string[]>};
 
 let fontsReady: Promise<unknown> | null = null;
 export const useFonts = () => {
@@ -33,9 +33,8 @@ export const useFonts = () => {
   });
 };
 
-const Ctx = createContext<Scene>(timeline.scenes[0]);
+const Ctx = createContext<Film & {sc: Scene}>({tl: timeline, cues: {}, sc: timeline.scenes[0]});
 export const SceneProvider = Ctx.Provider;
-export const useScene = () => useContext(Ctx);
 
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -44,7 +43,7 @@ const io = Easing.bezier(0.65, 0, 0.35, 1);
 
 export const useT = () => {
   const f = useCurrentFrame();
-  const sc = useScene();
+  const {sc, tl, cues} = useContext(Ctx);
   const L = (id: string) => {
     const l = sc.lines.find((x) => x.id === id);
     if (!l) throw new Error(`no line ${id} in ${sc.id}`);
@@ -59,10 +58,10 @@ export const useT = () => {
     return Math.round(l.at + (l.dur * i) / l.text.length) - 4;
   };
   const end = (id: string) => L(id).at + L(id).dur;
-  const cue = (n: keyof typeof cues) => at(cues[n][0], cues[n][1]);
+  const cue = (n: string) => at(cues[n][0], cues[n][1]);
   const p = (t: number, d = 20) => out(clamp((f - t) / d));
   const m = (t: number, d = 30) => io(clamp((f - t) / d));
-  return {f, sc, at, end, cue, p, m, last: sc.frames};
+  return {f, sc, tl, at, end, cue, p, m, last: sc.frames};
 };
 
 /** Mounted only between two frames, with a quick settle in and a faster fade out. */
@@ -113,8 +112,8 @@ export const Cursor: React.FC<{moves: {t: number; x: number; y: number; click?: 
 /** Bottom strip: chapter on the left, the current menu path or takeaway on the right. */
 export type Note = {t: number; path?: string[]; keys?: string; text?: string};
 export const Strip: React.FC<{notes: Note[]}> = ({notes}) => {
-  const {f, sc} = useT();
-  const n = TL.scenes.findIndex((s) => s.id === sc.id);
+  const {f, sc, tl} = useT();
+  const n = tl.scenes.findIndex((s) => s.id === sc.id);
   const cur = notes.filter((k) => f >= k.t).pop();
   const nx = notes.find((k) => k.t > f);
   const o = cur ? Math.min(clamp((f - cur.t) / 10), nx ? clamp((nx.t - f) / 6) : 1) : 0;
@@ -138,7 +137,7 @@ export const Strip: React.FC<{notes: Note[]}> = ({notes}) => {
         </div>
       )}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 8, display: 'flex', gap: 3}}>
-        {TL.scenes.map((s) => (
+        {tl.scenes.map((s) => (
           <div key={s.id} style={{flex: s.frames, background: C.panel}}>
             <div style={{height: '100%', width: `${clamp((g - s.from) / s.frames) * 100}%`, background: C.dim}} />
           </div>

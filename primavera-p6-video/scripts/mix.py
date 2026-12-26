@@ -2,8 +2,9 @@
 import json, re, subprocess, os
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
+EP = os.environ.get("EP", ""); SUF = "-" + EP if EP else ""
 SR = 48000
-T = json.load(open("src/data/timeline.json")); fps = T["fps"]; cues = json.load(open("src/data/cues.json"))
+T = json.load(open(f"src/data/timeline{SUF}.json")); fps = T["fps"]; cues = json.load(open(f"src/data/cues{SUF}.json"))
 N = int(T["frames"] / fps * SR); voice = np.zeros(N); fx = np.zeros((N, 2)); rng = np.random.default_rng(6)
 line = {l["id"]: (s["from"], l) for s in T["scenes"] for l in s["lines"]}
 def put(buf, x, t, g=1.0):
@@ -33,10 +34,10 @@ end = T["scenes"][-1]; put(fx, pad(CH[0], 9, 2.5, 5), N / SR - 9, .10)
 for name, (l_id, phrase) in cues.items():
     f0, l = line[l_id]; k = l["text"].lower().index(phrase.lower())
     put(fx, click(name.startswith("f9")), (f0 + round(l["at"] + l["dur"] * k / len(l["text"])) - 4) / fps, .16 if name.startswith("f9") else .10)
-os.makedirs("out", exist_ok=True); sf.write("out/voice48.wav", voice, SR); sf.write("out/fx.wav", fx, SR)
+os.makedirs("out", exist_ok=True); sf.write(f"out/voice48{SUF}.wav", voice, SR); sf.write(f"out/fx{SUF}.wav", fx, SR)
 chain = "[0:a]highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,pan=stereo|c0=c0|c1=c0[v];[v][1:a]amix=inputs=2:normalize=0,volume=4dB,alimiter=limit=0.8:attack=3:release=60:level=0"
-def run(af, *o): return subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", "out/voice48.wav", "-i", "out/fx.wav", "-filter_complex", af, *o], capture_output=True, text=True, check=True).stderr
+def run(af, *o): return subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", f"out/voice48{SUF}.wav", "-i", f"out/fx{SUF}.wav", "-filter_complex", af, *o], capture_output=True, text=True, check=True).stderr
 tgt = "loudnorm=I=-14:TP=-1.5:LRA=11"
 m = json.loads(re.search(r"\{[^{}]+\}\s*$", run(chain + "," + tgt + ":print_format=json", "-f", "null", "-"))[0])
-r = run(chain + f",{tgt}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true:print_format=json", "-ar", "48000", "-c:a", "pcm_s24le", "out/mix.wav")
+r = run(chain + f",{tgt}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true:print_format=json", "-ar", "48000", "-c:a", "pcm_s24le", f"out/mix{SUF}.wav")
 o = json.loads(re.search(r"\{[^{}]+\}\s*$", r)[0]); print("in", m["input_i"], "LUFS -> out", o["output_i"], "LUFS, peak", o["output_tp"], "dBTP,", o["normalization_type"])

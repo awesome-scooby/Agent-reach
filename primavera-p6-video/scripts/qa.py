@@ -1,7 +1,7 @@
 """Checks the finished file: format, length, loudness, black or frozen picture, and voice timing against the timeline."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-F = "out/primavera-p6-lesson.mp4"; T = json.load(open("src/data/timeline.json")); fps = T["fps"]; bad = []
+EP = os.environ.get("EP", ""); F = f"out/p6-{EP}.mp4" if EP else "out/primavera-p6-lesson.mp4"; T = json.load(open(f"src/data/timeline{'-' + EP if EP else ''}.json")); fps = T["fps"]; bad = []
 def sh(*a): r = subprocess.run(a, capture_output=True, text=True); return r.stdout + r.stderr
 def need(ok, msg): print("ok  " if ok else "FAIL", msg); ok or bad.append(msg)
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-show_chapters", "-of", "json", F], capture_output=True, text=True).stdout)

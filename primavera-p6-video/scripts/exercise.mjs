@@ -23,5 +23,7 @@ const run = (ch = {}, o = {}) => { const c = acts(); for (const [i, d] of Object
 const status = {S1000: {as: 0, af: 0}, S1010: {as: 0, af: 5}, S1020: {as: 5, rd: 12}, S1030: {as: 5, rd: 5}, S1040: {as: 0, af: 5}, S1050: {as: 5, af: 11}, S1060: {as: 8, rd: 2}};
 const up = {status, dd: 15};
 export const cases = {base: run(), board17: run({S1020: 17}), rough11: run({S1060: 11}), update: run({}, up), fitoff4: run({S1080: 4}, up), recover: run({S1090: 2, S1100: 2}, up)};
+if (process.argv[1].endsWith('exercise.mjs')) {
 mkdirSync('exercise', {recursive: true}); writeFileSync('exercise/cases.json', JSON.stringify(cases, null, 1));
 for (const [k, c] of Object.entries(cases)) { console.log(`\n${k}: end ${c.end} ${c.pc} dd ${c.ddDate}`); for (const x of c.rows) console.log(x.id, x.name.padEnd(36), x.dur, x.rd ?? '', x.start, x.finish, 'TF', x.tf, 'FF', x.ff, x.crit ? 'CRIT' : ''); }
+}

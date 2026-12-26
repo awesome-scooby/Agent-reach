@@ -1,0 +1,58 @@
+# Deep dive 3: progress updates.
+@3hook | One wrong number
+3h1 | .6 | The foreman says rough-in is on track. The schedule says July 23rd. Both are wrong, by four working days, because of one number.
+3h2 | .5 | In this video we'll do two full monthly updates on our office job. We'll find that number, and the setting that can hide a week.
+3h3 | .7 | Updating isn't data entry. It's the moment you find out whether the plan is still true.
+@3before | Before you touch anything
+3b1 | .5 | First, keep last month's schedule. Go to Project, Maintain Baselines, click Add, and save a copy of the current project. Name it with the date.
+3b2 | .6 | Next, get the facts from site. Don't ask for a percentage. For each activity, ask four things: when did it start, did it finish, how many working days are left, and why did it move?
+3b3 | .6 | To see which activities to ask about, choose View, Progress Spotlight. It highlights the work that should have happened since the last update.
+3b4 | .8 | Then one rule for the dates. Every actual date goes before the data date. All remaining work goes after it. If you break that rule, nothing else can be trusted.
+@3remain | Get remaining duration right
+3r1 | .5 | It's April 19th. Rough-in on Level 1 is a twelve day job, and the crew has worked five days.
+3r2 | .6 | So the foreman says: five down, seven to go. Type in seven, and [P6|P 6] shows forty-two percent. Handover, July 23rd. Everyone's happy.
+3r3 | .7 | Now walk the floor, and count. Thirty percent of the conduit and boxes are in.
+3r4 | .7 | Five days bought thirty percent. At that speed, the whole job takes about seventeen days. So there are twelve days left, not seven.
+3r5 | .6 | Type in twelve, and press [F9|F 9]. Handover moves to July 29th. Four days late, and you know it in April, while you can still fix it.
+3r6 | .6 | That's what remaining duration is for. It's a fresh forecast, not a subtraction.
+3r7 | .7 | One detail. If the percent complete type is Physical, changing the percentage does not change the remaining duration. You have to enter both.
+3r8 | .8 | So what do you do with twelve days? Add people, or work a Saturday, and then change the number. Never the other way round. For the rest of this video, we'll say the crew doubled up, and it really is seven.
+@3steps | Measure it with steps
+3m1 | .5 | You may be wondering where that thirty percent came from. Here's how to measure it, instead of guessing.
+3m2 | .6 | Open the Steps tab, and break the activity into parts you can count. Conduit, boxes, cable, and checks. Give each one a weight. Ours are forty, twenty, thirty, and ten.
+3m3 | .6 | On April 19th, three quarters of the conduit is in, and nothing else. Three quarters of forty is thirty. So the activity is thirty percent complete.
+3m4 | .6 | For this to work, set the percent complete type to Physical. Then, in the project details, on the Calculations tab, tick the option to base percent complete on activity steps.
+3m5 | .8 | Only do this for the big activities. Ten good measurements beat a hundred guesses. And two different people will now give you the same answer.
+@3order | Work out of order
+3o1 | .5 | Next, a messy one. Level 2 rough-in was supposed to wait for Level 1. But the crew started it early, on April 14th. There are eight days left on it.
+3o2 | .6 | This is called out of sequence progress, and [P6|P 6] has to decide what to do with the rest of the work.
+3o3 | .6 | With retained logic, those eight days wait until Level 1 is finished. Level 2 finishes on May 7th, and the path has five days of float.
+3o4 | .6 | With progress override, [P6|P 6] ignores the link, because the work has already started. It finishes on April 28th, with twelve days of float.
+3o5 | .7 | The site is the same, and the facts are the same. One setting just created seven days of float.
+3o6 | .7 | So which one is right? Ask the foreman. If it's the same four people, they can't be on two floors at once, so retained logic is right.
+3o7 | .8 | If it's really a second crew, then the link is wrong. Fix the link. Don't flip the setting, because that changes the whole project. Retained logic is the default. Leave it there.
+@3log | Read the log
+3l1 | .5 | After every [F9|F 9], read the schedule log. In the Schedule window, tick Log to File. Then click View Log.
+3l2 | .5 | Look for four things. Activities with no predecessor or successor. Activities out of sequence.
+3l3 | .5 | Actual dates that are later than the data date. And constraints that you didn't know about.
+3l4 | .8 | And if work stops completely, don't stretch the duration. On the Status tab, enter a suspend date, and a resume date. [P6|P 6] treats the gap as time off, and anyone reading it later can see that the work stopped.
+@3second | The second update
+3s1 | .5 | A month later, it's Monday, May 17th. The factory finished fabrication two days late, and has twenty-four days of assembly left.
+3s2 | .5 | Level 1 rough-in is done, and Level 2 has two days to go. Move the data date, and press [F9|F 9].
+3s3 | .6 | Handover is now July 27th. Two working days late.
+3s4 | .6 | Now use the copy you saved. In Project, Assign Baselines, keep the contract plan as the project baseline, and set last month's copy as the primary baseline.
+3s5 | .7 | The contract plan tells you how late you are. Last month's copy tells you what changed. You need both, because the first question in every meeting is: what happened this month?
+3s6 | .7 | And look at the float. The switchboard path is at minus two. But so is rough-in and fit-off. Both paths are now late.
+3s7 | .8 | So if you only speed up the switchboard, handover doesn't move. You have to fix both.
+@3report | Say it in four sentences
+3p1 | .5 | Nobody wants forty pages of bar chart. They want four sentences.
+3p2 | .5 | Where are we? Handover is forecast for July 27th, two working days late.
+3p3 | .5 | What changed? Fabrication finished two days late, and rough-in has used up its float.
+3p4 | .5 | What are we doing about it? A second crew will take three days off terminations, and an extra person takes two days off fit-off.
+3p5 | .8 | And what do you need? The inspector's date, confirmed by Friday. If you can fill in those four lines, your update is finished.
+@3try | Your turn
+3t1 | 3.0 | Quick check. An activity has been ninety percent complete for three weeks. What do you ask?
+3t2 | .9 | How many working days are left, and what's stopping you? Ninety percent isn't a forecast.
+3t3 | 3.4 | Now try it in [P6|P 6]. In the shop fitout, the builder closes the walls early, before rough-in is finished. The drill sheet has the dates. When do the walls finish?
+3t4 | .7 | March 1st with retained logic. February 25th with progress override. If you got February, check your schedule options.
+3t5 | 3.4 | Do the whole update, then write your four sentences. Last in this set: delay analysis, where all of these records finally pay off.

@@ -6,13 +6,13 @@ import {Building} from '../building';
 
 const BH = W.h - 132;
 const R = (c: any, id: string) => c.rows.find((r: any) => r.id === id);
-const Txt: React.FC<{x: number; y: number; s?: number; c?: string; o?: number; w?: number; b?: boolean; children: React.ReactNode}> = ({x, y, s = 38, c = C.text, o = 1, w, b, children}) => (
+export const Txt: React.FC<{x: number; y: number; s?: number; c?: string; o?: number; w?: number; b?: boolean; children: React.ReactNode}> = ({x, y, s = 38, c = C.text, o = 1, w, b, children}) => (
   <div style={{position: 'absolute', left: x, top: y, fontFamily: UI, fontSize: s, color: c, opacity: o, width: w, fontWeight: b ? 600 : 400, lineHeight: 1.35}}>{children}</div>
 );
-const Panel: React.FC<{x: number; y: number; w: number; h?: number; o?: number; children: React.ReactNode; dark?: boolean}> = ({x, y, w, h, o = 1, children, dark}) => (
+export const Panel: React.FC<{x: number; y: number; w: number; h?: number; o?: number; children: React.ReactNode; dark?: boolean}> = ({x, y, w, h, o = 1, children, dark}) => (
   <div style={{position: 'absolute', left: x, top: y + (1 - o) * 20, width: w, height: h, opacity: o, background: dark ? C.ink : C.paper, color: dark ? C.text : C.ink, borderRadius: 10, padding: '24px 30px', boxSizing: 'border-box', fontFamily: UI, fontSize: 32, lineHeight: 1.35, boxShadow: '0 20px 50px #0006', zIndex: 20}}>{children}</div>
 );
-const ScheduleDlg: React.FC<{from: number; to: number; dd: string; press: number; hiDD?: number}> = ({from, to, dd, press, hiDD = 0}) => {
+export const ScheduleDlg: React.FC<{from: number; to: number; dd: string; press: number; hiDD?: number}> = ({from, to, dd, press, hiDD = 0}) => {
   const {f} = useT();
   return (
     <Dialog title="Schedule" x={610} y={300} w={700} h={330} from={from} to={to}>
@@ -117,7 +117,7 @@ export const Cpm: React.FC = () => {
     </>
   );
 };
-const Radio: React.FC<{on: boolean; children: React.ReactNode}> = ({on, children}) => (
+export const Radio: React.FC<{on: boolean; children: React.ReactNode}> = ({on, children}) => (
   <span style={{display: 'inline-flex', alignItems: 'center', gap: 14, fontWeight: on ? 600 : 400}}><span style={{width: 26, height: 26, borderRadius: 20, border: `3px solid ${C.ink}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#fff'}}>{on && <span style={{width: 12, height: 12, borderRadius: 9, background: C.ink}} />}</span>{children}</span>
 );
 

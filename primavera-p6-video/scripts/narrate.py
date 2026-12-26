@@ -2,11 +2,12 @@
 import json, re, sys, hashlib, os
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, soundfile as sf
+EP = os.environ.get('EP', ''); SUF = '-' + EP if EP else ''  # EP=ep1..ep4 builds a deep dive; unset builds the first lesson
 SPEED = float(os.environ.get("SPEED", "0.97")); VOICE = "af_heart"; FPS = 30
 LEAD, TAIL = 2.0, 0.6   # silence at the head and tail of each scene
 os.makedirs("public/voice", exist_ok=True)
 scenes = []
-for ln in open("script/narration.txt"):
+for ln in open(f"script/{EP or 'narration'}.txt"):
     ln = ln.strip()
     if not ln or ln[0] == "#": continue
     if ln[0] == "@":
@@ -39,6 +40,6 @@ if __name__ == "__main__":
         for l in s["lines"]:
             l["at"] = round(t * FPS); l["dur"] = round(dur[l["id"]] * FPS); t = l["at"] / FPS + dur[l["id"]] + l["pause"]; del l["say"]
         s["frames"] = round((t + TAIL) * FPS); f0 += s["frames"]
-    json.dump(dict(fps=FPS, frames=f0, scenes=scenes), open("src/data/timeline.json", "w"), indent=1)
+    json.dump(dict(fps=FPS, frames=f0, scenes=scenes), open(f"src/data/timeline{SUF}.json", "w"), indent=1)
     for s in scenes: print(f"{s['from']/FPS/60:5.2f}m {s['frames']/FPS:6.1f}s {s['title']}")
     print("total %d:%05.2f" % divmod(f0 / FPS, 60))

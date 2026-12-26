@@ -1,0 +1,406 @@
+{
+ "fps": 30,
+ "frames": 14075,
+ "scenes": [
+  {
+   "id": "2hook",
+   "title": "One dropdown",
+   "lines": [
+    {
+     "id": "2h1",
+     "pause": 1.01,
+     "text": "The accountant asks a simple question. How much will this job cost us in May? P6 says $196,000. The right answer is $44,000.",
+     "at": 60,
+     "dur": 333
+    },
+    {
+     "id": "2h2",
+     "pause": 0.9099999999999999,
+     "text": "It's the same schedule, with the same total. One dropdown was set wrong, and it moved $152,000 into the wrong month.",
+     "at": 423,
+     "dur": 260
+    },
+    {
+     "id": "2h3",
+     "pause": 0.9099999999999999,
+     "text": "In this video we'll load crews and costs properly, so that the hours, the money, and the months are all right.",
+     "at": 710,
+     "dur": 187
+    },
+    {
+     "id": "2h4",
+     "pause": 1.1099999999999999,
+     "text": "It's the same office job. The rates and prices are invented for teaching, so use your own.",
+     "at": 924,
+     "dur": 168
+    }
+   ],
+   "from": 0,
+   "frames": 1143
+  },
+  {
+   "id": "2res",
+   "title": "Build the resource",
+   "lines": [
+    {
+     "id": "2r1",
+     "pause": 0.81,
+     "text": "Go to Enterprise, Resources, and add one labor resource called Electrician.",
+     "at": 60,
+     "dur": 140
+    },
+    {
+     "id": "2r2",
+     "pause": 1.01,
+     "text": "One resource, not eight named people. Names change every week. You only need names if you track each person.",
+     "at": 224,
+     "dur": 200
+    },
+    {
+     "id": "2r3",
+     "pause": 1.01,
+     "text": "Open the Units and Prices tab. The maximum is how many you can get. Eight electricians, at eight hours each, is sixty-four hours a day.",
+     "at": 455,
+     "dur": 268
+    },
+    {
+     "id": "2r4",
+     "pause": 1.01,
+     "text": "You might see that as eight hundred percent. It's the same thing. You choose the format in Edit, User Preferences, under Time Units.",
+     "at": 753,
+     "dur": 232
+    },
+    {
+     "id": "2r5",
+     "pause": 1.1099999999999999,
+     "text": "Then the price per unit. We're using $85 an hour. That has to be your full cost, with leave, insurance, and overheads, and not the hourly wage.",
+     "at": 1016,
+     "dur": 295
+    }
+   ],
+   "from": 1143,
+   "frames": 1362
+  },
+  {
+   "id": "2load",
+   "title": "Put crews on the work",
+   "lines": [
+    {
+     "id": "2l1",
+     "pause": 0.9099999999999999,
+     "text": "Now assign it. Select Rough-In, Level 1, open the Resources tab, and click Add Resource.",
+     "at": 60,
+     "dur": 177
+    },
+    {
+     "id": "2l2",
+     "pause": 1.01,
+     "text": "Four electricians means thirty-two hours a day. Over twelve days, that's three hundred and eighty-four hours, and $32,640.",
+     "at": 265,
+     "dur": 307
+    },
+    {
+     "id": "2l3",
+     "pause": 1.1099999999999999,
+     "text": "This is the most common mistake. People type four, meaning four people. P6 reads it as four hours a day. Now you have forty-eight hours, and one electrician working half a day.",
+     "at": 602,
+     "dur": 336
+    },
+    {
+     "id": "2l4",
+     "pause": 1.01,
+     "text": "So always check the total. Add the columns for budgeted labor units and budgeted labor cost. Newer versions may say planned, instead of budgeted.",
+     "at": 971,
+     "dur": 276
+    },
+    {
+     "id": "2l5",
+     "pause": 1.1099999999999999,
+     "text": "Our job comes to 3,112 hours. Put that beside your estimate. If they don't match, find out why before you save the baseline.",
+     "at": 1277,
+     "dur": 272
+    }
+   ],
+   "from": 2505,
+   "frames": 1600
+  },
+  {
+   "id": "2type",
+   "title": "Which number gives way?",
+   "lines": [
+    {
+     "id": "2y1",
+     "pause": 0.9099999999999999,
+     "text": "P6 always keeps one sum true. Duration, times hours per day, equals total hours. So when you change one, another has to give.",
+     "at": 60,
+     "dur": 265
+    },
+    {
+     "id": "2y2",
+     "pause": 1.01,
+     "text": "The duration type decides which one. Say we find another 96 hours of rough-in. That's 480 hours in total.",
+     "at": 352,
+     "dur": 243
+    },
+    {
+     "id": "2y3",
+     "pause": 1.01,
+     "text": "With Fixed Units per Time, the crew stays at four, so the work goes from twelve days to fifteen.",
+     "at": 625,
+     "dur": 172
+    },
+    {
+     "id": "2y4",
+     "pause": 1.01,
+     "text": "With Fixed Duration and Units per Time, it stays at twelve days, so you need five people.",
+     "at": 827,
+     "dur": 164
+    },
+    {
+     "id": "2y5",
+     "pause": 1.1099999999999999,
+     "text": "And with Fixed Units, the hours are what you hold. Change the crew, and the duration follows. That's how most site work behaves, so it's a good choice for installation.",
+     "at": 1021,
+     "dur": 294
+    },
+    {
+     "id": "2y6",
+     "pause": 1.21,
+     "text": "Set the default in the project details, on the Defaults tab, before you add activities. Changing it later, one activity at a time, is slow.",
+     "at": 1349,
+     "dur": 262
+    }
+   ],
+   "from": 4105,
+   "frames": 1665
+  },
+  {
+   "id": "2exp",
+   "title": "Add materials and subcontracts",
+   "lines": [
+    {
+     "id": "2e1",
+     "pause": 0.9099999999999999,
+     "text": "Electricians cost money by the hour. A switchboard doesn't. That goes in as an expense.",
+     "at": 60,
+     "dur": 160
+    },
+    {
+     "id": "2e2",
+     "pause": 0.9099999999999999,
+     "text": "Select the activity, open the Expenses tab, and add it. The main switchboard is $240,000.",
+     "at": 247,
+     "dur": 225
+    },
+    {
+     "id": "2e3",
+     "pause": 0.9099999999999999,
+     "text": "We have two more. $160,000 for cable and lights, and $20,000 for the design subcontract.",
+     "at": 500,
+     "dur": 207
+    },
+    {
+     "id": "2e4",
+     "pause": 1.01,
+     "text": "Now the dropdown that caused all the trouble: accrual type. It decides when the money lands.",
+     "at": 735,
+     "dur": 161
+    },
+    {
+     "id": "2e5",
+     "pause": 1.01,
+     "text": "Uniform Over Activity spreads the cost across every day of the activity. For the switchboard, that's $8,000 a day for thirty days, starting in May.",
+     "at": 926,
+     "dur": 298
+    },
+    {
+     "id": "2e6",
+     "pause": 1.01,
+     "text": "But the factory invoices on delivery, June 15th. So choose End of Activity, and the whole amount lands on that day.",
+     "at": 1254,
+     "dur": 219
+    },
+    {
+     "id": "2e7",
+     "pause": 1.1099999999999999,
+     "text": "May drops from $196,000 to $44,000. June goes up to $322,000. Same job, same total, right month.",
+     "at": 1503,
+     "dur": 271
+    },
+    {
+     "id": "2e8",
+     "pause": 1.21,
+     "text": "Uniform is right for work that really is spread out, like the design subcontract. So choose it one expense at a time.",
+     "at": 1808,
+     "dur": 213
+    }
+   ],
+   "from": 5770,
+   "frames": 2075
+  },
+  {
+   "id": "2curve",
+   "title": "Read the cost curve",
+   "lines": [
+    {
+     "id": "2c1",
+     "pause": 0.9099999999999999,
+     "text": "Now let's see it. Choose View, Show on Bottom, Activity Usage Profile. Then open the options, and switch the display to cost.",
+     "at": 60,
+     "dur": 244
+    },
+    {
+     "id": "2c2",
+     "pause": 0.9099999999999999,
+     "text": "The bars are the cost in each month. Tick cumulative, and you get the running total. It climbs to $685,000.",
+     "at": 332,
+     "dur": 256
+    },
+    {
+     "id": "2c3",
+     "pause": 1.1099999999999999,
+     "text": "It isn't a smooth curve. It has two big steps: cable and lights in April, and the switchboard in June. That's normal for electrical work, and it's exactly what your accountant needs to see.",
+     "at": 615,
+     "dur": 343
+    },
+    {
+     "id": "2c4",
+     "pause": 1.01,
+     "text": "Then turn on Remaining Late as well. The top line assumes everything starts as early as it can. The lower line, as late as it can. Real spending should land between them.",
+     "at": 991,
+     "dur": 324
+    },
+    {
+     "id": "2c5",
+     "pause": 1.01,
+     "text": "One warning. This shows when the cost happens, not when you pay. If your supplier gives you thirty days, the cash leaves a month later.",
+     "at": 1346,
+     "dur": 232
+    },
+    {
+     "id": "2c6",
+     "pause": 1.1099999999999999,
+     "text": "And if the rate changes, say from $85 to $95, old assignments can keep the old price. Run Tools, Recalculate Assignment Costs. Labor goes up by $31,000.",
+     "at": 1608,
+     "dur": 367
+    }
+   ],
+   "from": 7845,
+   "frames": 2026
+  },
+  {
+   "id": "2short",
+   "title": "One electrician short",
+   "lines": [
+    {
+     "id": "2s1",
+     "pause": 0.9099999999999999,
+     "text": "Now a real problem. You had eight electricians. One leaves, so you have seven.",
+     "at": 60,
+     "dur": 147
+    },
+    {
+     "id": "2s2",
+     "pause": 1.01,
+     "text": "Open the resource profile. For five days in June, you need eight. Four are installing the main switchboard, and four are fitting off distribution boards.",
+     "at": 234,
+     "dur": 285
+    },
+    {
+     "id": "2s3",
+     "pause": 1.01,
+     "text": "Try Tools, Level Resources, and put total float first in the priorities, so that critical work gets the crew.",
+     "at": 550,
+     "dur": 197
+    },
+    {
+     "id": "2s4",
+     "pause": 1.1099999999999999,
+     "text": "P6 pushes the distribution boards back, until the switchboard is in. That fixes the crew, but handover moves to July 27th. Two days late.",
+     "at": 777,
+     "dur": 291
+    },
+    {
+     "id": "2s5",
+     "pause": 0.9099999999999999,
+     "text": "You can tell it to level only within total float. Then handover holds, but there isn't enough float, so the overload can stay.",
+     "at": 1101,
+     "dur": 225
+    },
+    {
+     "id": "2s6",
+     "pause": 1.01,
+     "text": "Leveling can only do one thing. It delays work. So think like a foreman instead.",
+     "at": 1353,
+     "dur": 145
+    },
+    {
+     "id": "2s7",
+     "pause": 1.01,
+     "text": "Put three people on the boards, instead of four. It's the same 256 hours. With the duration type on Fixed Units, eight days becomes just under eleven.",
+     "at": 1529,
+     "dur": 319
+    },
+    {
+     "id": "2s8",
+     "pause": 1.21,
+     "text": "Now the peak is seven. The boards finish on June 29th, with one day to spare, and handover stays on July 23rd. P6 will never suggest that. You have to.",
+     "at": 1878,
+     "dur": 337
+    }
+   ],
+   "from": 9871,
+   "frames": 2270
+  },
+  {
+   "id": "2try",
+   "title": "Your turn",
+   "lines": [
+    {
+     "id": "2t1",
+     "pause": 1.01,
+     "text": "Before you baseline, check three things. Hours match the estimate. The peak is a crew you can really get. And every big invoice lands in the right month.",
+     "at": 60,
+     "dur": 283
+    },
+    {
+     "id": "2t2",
+     "pause": 3.6100000000000003,
+     "text": "Quick check. Rough-in is 384 hours, with Fixed Units. You stretch it from twelve days to sixteen. What changes?",
+     "at": 373,
+     "dur": 237
+    },
+    {
+     "id": "2t3",
+     "pause": 1.21,
+     "text": "The crew. It drops from four people to three, because the hours are fixed.",
+     "at": 718,
+     "dur": 134
+    },
+    {
+     "id": "2t4",
+     "pause": 3.6100000000000003,
+     "text": "Now try it in P6. Load the crews from the drill sheet onto the shop fitout, at $85 an hour. What are the total hours, and what's the peak?",
+     "at": 888,
+     "dur": 291
+    },
+    {
+     "id": "2t5",
+     "pause": 1.1099999999999999,
+     "text": "You should get 496 hours, $42,160, and a peak of five people, for one day, March 8th.",
+     "at": 1287,
+     "dur": 266
+    },
+    {
+     "id": "2t6",
+     "pause": 3.6100000000000003,
+     "text": "If your peak is wrong, check the units per day first. Next in this set: progress updates, and the number that foremen get wrong.",
+     "at": 1587,
+     "dur": 221
+    }
+   ],
+   "from": 12141,
+   "frames": 1934
+  }
+ ]
+}

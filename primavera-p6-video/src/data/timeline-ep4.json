@@ -1,0 +1,400 @@
+{
+ "fps": 30,
+ "frames": 14148,
+ "scenes": [
+  {
+   "id": "4hook",
+   "title": "Ten days or six?",
+   "lines": [
+    {
+     "id": "4h1",
+     "pause": 1.01,
+     "text": "This job finished on August 6th, ten working days late. The client added a change that cost ten days. So the client owes you ten days. Right?",
+     "at": 60,
+     "dur": 279
+    },
+    {
+     "id": "4h2",
+     "pause": 1.01,
+     "text": "Maybe. One accepted method says ten. Another one, using exactly the same facts, says six. You want to know why before the other side does.",
+     "at": 369,
+     "dur": 273
+    },
+    {
+     "id": "4h3",
+     "pause": 1.01,
+     "text": "In this video we'll take the finished job apart, month by month, and show who caused each day.",
+     "at": 672,
+     "dur": 160
+    },
+    {
+     "id": "4h4",
+     "pause": 1.1099999999999999,
+     "text": "This is general education, not legal advice. Your contract decides what counts. So read it first.",
+     "at": 862,
+     "dur": 193
+    }
+   ],
+   "from": 0,
+   "frames": 1107
+  },
+  {
+   "id": "4need",
+   "title": "What you need first",
+   "lines": [
+    {
+     "id": "4n1",
+     "pause": 0.9099999999999999,
+     "text": "Before any analysis, collect four things.",
+     "at": 60,
+     "dur": 71
+    },
+    {
+     "id": "4n2",
+     "pause": 0.9099999999999999,
+     "text": "The agreed baseline. Every monthly update, saved as its own copy. The site records: diaries, photos, and deliveries. And the letters, including your notice.",
+     "at": 158,
+     "dur": 309
+    },
+    {
+     "id": "4n3",
+     "pause": 1.01,
+     "text": "Check the notice first. Many contracts give you a fixed number of days to tell the other side. If you miss it, a perfect analysis may be worth nothing.",
+     "at": 494,
+     "dur": 268
+    },
+    {
+     "id": "4n4",
+     "pause": 1.21,
+     "text": "And if you don't have monthly updates, some of the best methods are closed to you. That's the real reason to do them.",
+     "at": 792,
+     "dur": 188
+    }
+   ],
+   "from": 1107,
+   "frames": 1034
+  },
+  {
+   "id": "4method",
+   "title": "Six methods, three viewpoints",
+   "lines": [
+    {
+     "id": "4m1",
+     "pause": 0.9099999999999999,
+     "text": "The Society of Construction Law, in the UK, publishes a delay protocol. It describes six common methods, and they differ mostly in where you stand.",
+     "at": 60,
+     "dur": 282
+    },
+    {
+     "id": "4m2",
+     "pause": 1.01,
+     "text": "You can stand before the delay, and look forward. Add the event to the schedule, press F9, and see what it should do. That's impacted as-planned, and time impact analysis, the one from the first video.",
+     "at": 369,
+     "dur": 371
+    },
+    {
+     "id": "4m3",
+     "pause": 1.01,
+     "text": "You can go through the job in slices, and measure what happened in each one. Those are the two windows methods.",
+     "at": 770,
+     "dur": 190
+    },
+    {
+     "id": "4m4",
+     "pause": 1.01,
+     "text": "Or you can stand at the end, and look back. That's the longest path method, and collapsed as-built, which removes the event and asks what would have happened without it.",
+     "at": 990,
+     "dur": 280
+    },
+    {
+     "id": "4m5",
+     "pause": 1.1099999999999999,
+     "text": "There's no single right one. It depends on your contract, your records, and how much money is at stake. We'll do windows first.",
+     "at": 1301,
+     "dur": 216
+    }
+   ],
+   "from": 2141,
+   "frames": 1568
+  },
+  {
+   "id": "4win",
+   "title": "Slice the job into windows",
+   "lines": [
+    {
+     "id": "4w1",
+     "pause": 0.9099999999999999,
+     "text": "We have four updates, so we have four windows. For each one, we ask two questions. How far did handover move? And what moved it?",
+     "at": 60,
+     "dur": 228
+    },
+    {
+     "id": "4w2",
+     "pause": 1.1099999999999999,
+     "text": "Window one, up to April 19th. The slabs were three days late. But handover didn't move. So, zero days. The delay came out of float.",
+     "at": 316,
+     "dur": 270
+    },
+    {
+     "id": "4w3",
+     "pause": 1.1099999999999999,
+     "text": "Window two, up to May 17th. The client's change went into the switchboard. Handover moved from July 23rd to August 6th. Plus ten days, and the client caused it.",
+     "at": 619,
+     "dur": 338
+    },
+    {
+     "id": "4w4",
+     "pause": 1.1099999999999999,
+     "text": "Window three, up to June 21st. The factory was three days slow on assembly. Handover moved to August 11th. That's your supplier, so those three days are yours.",
+     "at": 990,
+     "dur": 332
+    },
+    {
+     "id": "4w5",
+     "pause": 1.1099999999999999,
+     "text": "Window four, to the finish. You put a second crew on terminations, and won back three days. Handover, August 6th.",
+     "at": 1355,
+     "dur": 211
+    },
+    {
+     "id": "4w6",
+     "pause": 1.01,
+     "text": "Add them up. Zero, plus ten, plus three, minus three. That's ten days late, and every day has a name on it.",
+     "at": 1599,
+     "dur": 196
+    },
+    {
+     "id": "4w7",
+     "pause": 1.21,
+     "text": "Now compare that with simply putting planned beside actual. That also says ten. But it hides the factory's three days, and it hides your recovery. The other side will find the first one. You'll have to prove the second.",
+     "at": 1825,
+     "dur": 385
+    }
+   ],
+   "from": 3709,
+   "frames": 2264
+  },
+  {
+   "id": "4conc",
+   "title": "Were you late too?",
+   "lines": [
+    {
+     "id": "4c1",
+     "pause": 0.9099999999999999,
+     "text": "Now the hard question. Go back to window two, and look at the second worst path.",
+     "at": 60,
+     "dur": 140
+    },
+    {
+     "id": "4c2",
+     "pause": 1.01,
+     "text": "The switchboard is at minus ten. But rough-in and fit-off are at minus four. Your own crew was slow on Level 2.",
+     "at": 227,
+     "dur": 202
+    },
+    {
+     "id": "4c3",
+     "pause": 1.1099999999999999,
+     "text": "So test it. Copy that update, delete the client's change, and press F9. Handover comes out at July 29th. You'd have been four days late anyway.",
+     "at": 459,
+     "dur": 299
+    },
+    {
+     "id": "4c4",
+     "pause": 1.1099999999999999,
+     "text": "That's how an argument about concurrent delay starts: two causes, one from each side, and both of them late enough to hold up the job.",
+     "at": 791,
+     "dur": 237
+    },
+    {
+     "id": "4c5",
+     "pause": 1.1099999999999999,
+     "text": "A common position, and the one in that protocol, is that true concurrency still gets you the time. But you only get money for costs you can separate from your own delay. Other contracts, and other countries, treat it differently.",
+     "at": 1061,
+     "dur": 396
+    },
+    {
+     "id": "4c6",
+     "pause": 1.21,
+     "text": "One more thing. If you slowed rough-in on purpose, because the switchboard was late anyway, that's called pacing. Say so in writing, at the time. A year later, it sounds like an excuse.",
+     "at": 1490,
+     "dur": 343
+    }
+   ],
+   "from": 5973,
+   "frames": 1887
+  },
+  {
+   "id": "4but",
+   "title": "Why the other method says six",
+   "lines": [
+    {
+     "id": "4b1",
+     "pause": 0.9099999999999999,
+     "text": "Now stand at the end of the job, and look back. Take the finished schedule, with the durations that really happened.",
+     "at": 60,
+     "dur": 197
+    },
+    {
+     "id": "4b2",
+     "pause": 1.01,
+     "text": "First, check that it reproduces the real finish. It does. August 6th. If it doesn't, stop, because your logic is wrong.",
+     "at": 284,
+     "dur": 231
+    },
+    {
+     "id": "4b3",
+     "pause": 1.01,
+     "text": "Then remove the client's change. Handover drops back to July 29th.",
+     "at": 545,
+     "dur": 134
+    },
+    {
+     "id": "4b4",
+     "pause": 1.1099999999999999,
+     "text": "So without the change, you'd have finished six days sooner. Not ten. The missing four are your own slow rough-in. It was hidden behind the switchboard the whole time.",
+     "at": 710,
+     "dur": 291
+    },
+    {
+     "id": "4b5",
+     "pause": 1.21,
+     "text": "Neither answer is a mistake. Ten measures what the change did to the forecast. Six measures what it cost in the end. A claim for time often starts from the ten. An argument about money often ends nearer the six.",
+     "at": 1034,
+     "dur": 417
+    }
+   ],
+   "from": 7860,
+   "frames": 1506
+  },
+  {
+   "id": "4write",
+   "title": "Write it so it holds",
+   "lines": [
+    {
+     "id": "4p1",
+     "pause": 0.9099999999999999,
+     "text": "P6 can help you check your updates. Open Tools, Visualizer, and run a schedule comparison between two copies. It lists what changed: dates, durations, and links.",
+     "at": 60,
+     "dur": 328
+    },
+    {
+     "id": "4p2",
+     "pause": 1.01,
+     "text": "Do this before the other side does. If a duration or a link changed between updates, you need a reason for it, in writing.",
+     "at": 415,
+     "dur": 221
+    },
+    {
+     "id": "4p3",
+     "pause": 1.1099999999999999,
+     "text": "Then write each delay in four parts. The cause: a change, instructed on April 19th. The effect: handover moved ten days. The clause that gives you the time. And the evidence: the update, the letter, the delivery ticket.",
+     "at": 666,
+     "dur": 446
+    },
+    {
+     "id": "4p4",
+     "pause": 1.21,
+     "text": "And include your own delays. An honest three days against you makes the ten much easier to believe.",
+     "at": 1145,
+     "dur": 175
+    }
+   ],
+   "from": 9366,
+   "frames": 1375
+  },
+  {
+   "id": "4sink",
+   "title": "Four ways to sink a claim",
+   "lines": [
+    {
+     "id": "4s1",
+     "pause": 0.9099999999999999,
+     "text": "Good claims fail for simple reasons. Here are four.",
+     "at": 60,
+     "dur": 93
+    },
+    {
+     "id": "4s2",
+     "pause": 1.01,
+     "text": "One. Claiming the length of the event, instead of its effect. The change took fifteen days of work, but it only moved handover by ten. Ask for fifteen, and they'll doubt the rest.",
+     "at": 180,
+     "dur": 328
+    },
+    {
+     "id": "4s3",
+     "pause": 1.01,
+     "text": "Two. Changing the baseline after the event. Keep the agreed one untouched. If it's wrong, explain why, and work from a copy.",
+     "at": 538,
+     "dur": 240
+    },
+    {
+     "id": "4s4",
+     "pause": 1.1099999999999999,
+     "text": "Three. One big lump. \"The client delayed us, and we lost money.\" Without a cause tied to each effect, there's nothing to assess.",
+     "at": 808,
+     "dur": 222
+    },
+    {
+     "id": "4s5",
+     "pause": 1.21,
+     "text": "And four. Waiting until the end. That protocol says it directly: don't wait and see. Model the change when it happens, while people still remember, and the client can still choose something cheaper.",
+     "at": 1063,
+     "dur": 353
+    }
+   ],
+   "from": 10741,
+   "frames": 1470
+  },
+  {
+   "id": "4try",
+   "title": "Your turn",
+   "lines": [
+    {
+     "id": "4t1",
+     "pause": 3.6100000000000003,
+     "text": "Quick check. The client's change adds eight days to work with ten days of float. How many extra days do you ask for?",
+     "at": 60,
+     "dur": 200
+    },
+    {
+     "id": "4t2",
+     "pause": 1.31,
+     "text": "None. Handover didn't move. You may still be owed the cost of the work itself.",
+     "at": 369,
+     "dur": 131
+    },
+    {
+     "id": "4t3",
+     "pause": 3.81,
+     "text": "Now try it in P6. In the updated shop fitout, the client adds a sign circuit. The drill sheet has the fragnet. Run it with an eight day delivery, and then with twelve.",
+     "at": 539,
+     "dur": 335
+    },
+    {
+     "id": "4t4",
+     "pause": 1.1099999999999999,
+     "text": "With eight days, handover doesn't move. With twelve, it moves by just one day. Four extra days on the delivery cost one day on the job.",
+     "at": 989,
+     "dur": 267
+    },
+    {
+     "id": "4t5",
+     "pause": 1.21,
+     "text": "That finishes the set. Logic, crews, updates, and delay. They're one skill, really: knowing what moves the finish date, and being able to prove it.",
+     "at": 1289,
+     "dur": 271
+    },
+    {
+     "id": "4t6",
+     "pause": 3.81,
+     "text": "So take a real job, even a small one, and update it every month. That's what turns this into something you can do.",
+     "at": 1596,
+     "dur": 209
+    }
+   ],
+   "from": 12211,
+   "frames": 1937
+  }
+ ]
+}

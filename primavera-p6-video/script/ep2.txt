@@ -1,0 +1,57 @@
+# Deep dive 2: crews and cost loading.
+@2hook | One dropdown
+2h1 | .6 | The accountant asks a simple question. How much will this job cost us in May? [P6|P 6] says [$196,000|a hundred and ninety-six thousand dollars]. The right answer is [$44,000|forty-four thousand].
+2h2 | .5 | It's the same schedule, with the same total. One dropdown was set wrong, and it moved [$152,000|a hundred and fifty-two thousand dollars] into the wrong month.
+2h3 | .5 | In this video we'll load crews and costs properly, so that the hours, the money, and the months are all right.
+2h4 | .7 | It's the same office job. The rates and prices are invented for teaching, so use your own.
+@2res | Build the resource
+2r1 | .4 | Go to Enterprise, Resources, and add one labor resource called Electrician.
+2r2 | .6 | One resource, not eight named people. Names change every week. You only need names if you track each person.
+2r3 | .6 | Open the Units and Prices tab. The maximum is how many you can get. Eight electricians, at eight hours each, is sixty-four hours a day.
+2r4 | .6 | You might see that as eight hundred percent. It's the same thing. You choose the format in Edit, User Preferences, under Time Units.
+2r5 | .7 | Then the price per unit. We're using [$85|eighty-five dollars] an hour. That has to be your full cost, with leave, insurance, and overheads, and not the hourly wage.
+@2load | Put crews on the work
+2l1 | .5 | Now assign it. Select Rough-In, Level 1, open the Resources tab, and click Add Resource.
+2l2 | .6 | Four electricians means thirty-two hours a day. Over twelve days, that's three hundred and eighty-four hours, and [$32,640|thirty-two thousand, six hundred and forty dollars].
+2l3 | .7 | This is the most common mistake. People type four, meaning four people. [P6|P 6] reads it as four hours a day. Now you have forty-eight hours, and one electrician working half a day.
+2l4 | .6 | So always check the total. Add the columns for budgeted labor units and budgeted labor cost. Newer versions may say planned, instead of budgeted.
+2l5 | .7 | Our job comes to 3,112 hours. Put that beside your estimate. If they don't match, find out why before you save the baseline.
+@2type | Which number gives way?
+2y1 | .5 | [P6|P 6] always keeps one sum true. Duration, times hours per day, equals total hours. So when you change one, another has to give.
+2y2 | .6 | The duration type decides which one. Say we find another 96 hours of rough-in. That's 480 hours in total.
+2y3 | .6 | With Fixed Units per Time, the crew stays at four, so the work goes from twelve days to fifteen.
+2y4 | .6 | With Fixed Duration and Units per Time, it stays at twelve days, so you need five people.
+2y5 | .7 | And with Fixed Units, the hours are what you hold. Change the crew, and the duration follows. That's how most site work behaves, so it's a good choice for installation.
+2y6 | .8 | Set the default in the project details, on the Defaults tab, before you add activities. Changing it later, one activity at a time, is slow.
+@2exp | Add materials and subcontracts
+2e1 | .5 | Electricians cost money by the hour. A switchboard doesn't. That goes in as an expense.
+2e2 | .5 | Select the activity, open the Expenses tab, and add it. The main switchboard is [$240,000|two hundred and forty thousand dollars].
+2e3 | .5 | We have two more. [$160,000|A hundred and sixty thousand] for cable and lights, and [$20,000|twenty thousand] for the design subcontract.
+2e4 | .6 | Now the dropdown that caused all the trouble: accrual type. It decides when the money lands.
+2e5 | .6 | Uniform Over Activity spreads the cost across every day of the activity. For the switchboard, that's [$8,000|eight thousand dollars] a day for thirty days, starting in May.
+2e6 | .6 | But the factory invoices on delivery, June 15th. So choose End of Activity, and the whole amount lands on that day.
+2e7 | .7 | May drops from [$196,000|a hundred and ninety-six thousand] to [$44,000|forty-four]. June goes up to [$322,000|three hundred and twenty-two]. Same job, same total, right month.
+2e8 | .8 | Uniform is right for work that really is spread out, like the design subcontract. So choose it one expense at a time.
+@2curve | Read the cost curve
+2c1 | .5 | Now let's see it. Choose View, Show on Bottom, Activity Usage Profile. Then open the options, and switch the display to cost.
+2c2 | .5 | The bars are the cost in each month. Tick cumulative, and you get the running total. It climbs to [$685,000|six hundred and eighty-five thousand dollars].
+2c3 | .7 | It isn't a smooth curve. It has two big steps: cable and lights in April, and the switchboard in June. That's normal for electrical work, and it's exactly what your accountant needs to see.
+2c4 | .6 | Then turn on Remaining Late as well. The top line assumes everything starts as early as it can. The lower line, as late as it can. Real spending should land between them.
+2c5 | .6 | One warning. This shows when the cost happens, not when you pay. If your supplier gives you thirty days, the cash leaves a month later.
+2c6 | .7 | And if the rate changes, say from [$85|eighty-five dollars] to [$95|ninety-five], old assignments can keep the old price. Run Tools, Recalculate Assignment Costs. Labor goes up by [$31,000|thirty-one thousand].
+@2short | One electrician short
+2s1 | .5 | Now a real problem. You had eight electricians. One leaves, so you have seven.
+2s2 | .6 | Open the resource profile. For five days in June, you need eight. Four are installing the main switchboard, and four are fitting off distribution boards.
+2s3 | .6 | Try Tools, Level Resources, and put total float first in the priorities, so that critical work gets the crew.
+2s4 | .7 | [P6|P 6] pushes the distribution boards back, until the switchboard is in. That fixes the crew, but handover moves to July 27th. Two days late.
+2s5 | .5 | You can tell it to level only within total float. Then handover holds, but there isn't enough float, so the overload can stay.
+2s6 | .6 | Leveling can only do one thing. It delays work. So think like a foreman instead.
+2s7 | .6 | Put three people on the boards, instead of four. It's the same 256 hours. With the duration type on Fixed Units, eight days becomes just under eleven.
+2s8 | .8 | Now the peak is seven. The boards finish on June 29th, with one day to spare, and handover stays on July 23rd. [P6|P 6] will never suggest that. You have to.
+@2try | Your turn
+2t1 | .6 | Before you baseline, check three things. Hours match the estimate. The peak is a crew you can really get. And every big invoice lands in the right month.
+2t2 | 3.2 | Quick check. Rough-in is 384 hours, with Fixed Units. You stretch it from twelve days to sixteen. What changes?
+2t3 | .8 | The crew. It drops from four people to three, because the hours are fixed.
+2t4 | 3.2 | Now try it in [P6|P 6]. Load the crews from the drill sheet onto the shop fitout, at [$85|eighty-five dollars] an hour. What are the total hours, and what's the peak?
+2t5 | .7 | You should get 496 hours, [$42,160|forty-two thousand, one hundred and sixty dollars], and a peak of five people, for one day, March 8th.
+2t6 | 3.2 | If your peak is wrong, check the units per day first. Next in this set: progress updates, and the number that foremen get wrong.

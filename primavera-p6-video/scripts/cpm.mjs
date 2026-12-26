@@ -60,9 +60,10 @@ export const activities = () => [
 /**
  * status: {id: {as, af?, rd?}} actual start / actual finish / remaining duration
  * dd: data date (working-day index); finishBy: Finish On or Before on A9000
- * Progressed work is scheduled with retained logic.
+ * Progressed work is scheduled with retained logic, or progress override when override is set.
+ * mand: {id: finish} Mandatory Finish, which P6 honours even when the logic says otherwise.
  */
-export function schedule(acts, {status = {}, dd = 0, finishBy = null} = {}) {
+export function schedule(acts, {status = {}, dd = 0, finishBy = null, override = false, mand = {}} = {}) {
   const m = new Map(acts.map((x) => [x.id, {...x}]));
   const succ = new Map(acts.map((x) => [x.id, []]));
   for (const x of acts) for (const q of x.preds) succ.get(q.id).push({id: x.id, type: q.type, lag: q.lag});
@@ -86,10 +87,11 @@ export function schedule(acts, {status = {}, dd = 0, finishBy = null} = {}) {
     x.driver = null;
     for (const q of x.preds) {
       const b = m.get(q.id);
-      if (st?.as != null && q.type === 'SS') continue;
-      const c = q.type === 'FS' ? b.ef + q.lag : Math.max(b.es + q.lag, dd);
+      if (st?.as != null && (q.type === 'SS' || override)) continue;
+      const c = q.type === 'FS' ? b.ef + q.lag : q.type === 'FF' ? b.ef + q.lag - x.rd : Math.max(b.es + q.lag, dd);
       if (c >= s) { s = c; x.driver = q.id; }
     }
+    if (mand[id] != null) s = mand[id] - x.rd;
     x.rs = s;
     x.ef = s + x.rd;
     x.es = st?.as ?? s;
@@ -104,11 +106,14 @@ export function schedule(acts, {status = {}, dd = 0, finishBy = null} = {}) {
       lf = Infinity;
       for (const s of succ.get(id)) {
         const y = m.get(s.id);
+        if (override && y.started) continue;
         if (s.type === 'FS') lf = Math.min(lf, y.lrs - s.lag);
+        else if (s.type === 'FF') lf = Math.min(lf, y.lf - s.lag);
         else if (!y.started && !y.done) lf = Math.min(lf, y.lrs - s.lag + x.rd);
       }
       if (lf === Infinity) lf = end;
     }
+    if (mand[id] != null) lf = mand[id];
     x.lf = lf;
     x.lrs = lf - x.rd;
     x.tf = lf - x.ef;
@@ -116,7 +121,7 @@ export function schedule(acts, {status = {}, dd = 0, finishBy = null} = {}) {
     x.ff = succ.get(id).length
       ? Math.min(...succ.get(id).map((s) => {
           const y = m.get(s.id);
-          return s.type === 'FS' ? y.rs - s.lag - x.ef : y.started || y.done ? Infinity : y.rs - s.lag - x.rs;
+          return s.type === 'FS' ? y.rs - s.lag - x.ef : s.type === 'FF' ? y.ef - s.lag - x.ef : y.started || y.done ? Infinity : y.rs - s.lag - x.rs;
         }))
       : x.tf;
     x.crit = x.tf <= 0;

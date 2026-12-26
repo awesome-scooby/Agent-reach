@@ -1,0 +1,61 @@
+# Deep dive 1: logic and float.   Line ids are unique across all episodes.
+@1hook | The missing link
+1h1 | .6 | This schedule says the fit-off crew has twelve days of float. They really have four. Nobody typed a wrong number. One link is missing.
+1h2 | .5 | In this video we'll find it, and you'll learn to read logic and float well enough to catch it in any schedule.
+1h3 | .5 | It's the same job as the first video: the electrical works for a two storey office, handing over July 23rd. The screens are teaching recreations, and every date is calculated.
+1h4 | .7 | If you built the practice job in [P6|P 6], keep it open. You'll need it at the end.
+@1drive | What's driving this date?
+1d1 | .5 | Start with one question. Why does this activity start when it does?
+1d2 | .5 | Install Main Switchboard starts on June 16th. It has two predecessors: the switchboard delivery, and the switchroom.
+1d3 | .6 | The switchroom is ready on April 20th. The delivery lands on June 15th. So the delivery sets the date. That's called the driving link.
+1d4 | .6 | Painting the switchroom faster won't bring that date forward by a single hour. Only the driving link can.
+1d5 | .5 | To see it in [P6|P 6], select the activity, open the Predecessors tab, then right-click the table and customize the columns to add Driving.
+1d6 | .6 | Or choose View, Show on Bottom, Trace Logic. A solid line is driving. A dashed line isn't.
+1d7 | .8 | Now start at handover, and walk backwards along the solid lines. That walk is the critical path, and you've just found it by hand.
+@1ladder | Overlap work safely
+1l1 | .5 | Next, overlapping work. Rough-in follows cable tray along the floor, five days behind. In the first video, we used start to start, plus five days.
+1l2 | .5 | Now the tray runs into trouble, and takes twenty days instead of ten. Press [F9|F 9].
+1l3 | .7 | Look at the finish dates. [P6|P 6] has rough-in finishing on April 22nd, and the tray it depends on finishing on April 27th. That can't happen on site.
+1l4 | .6 | The reason is simple. Start to start controls the start. Nothing here controls the finish.
+1l5 | .6 | So add a second link between the same two activities: finish to finish, plus two days. Rough-in can't finish until two days after the tray does.
+1l6 | .7 | Now it finishes on April 29th. Planners call this pair a ladder. If you use a start to start, always ask what controls the finish.
+1l7 | .7 | One side effect. The start moved as well, from April 7th to April 14th. [P6|P 6] keeps an activity in one unbroken block, so when the finish is pushed, the start gets pushed too.
+1l8 | .8 | And watch your lags. Concrete cures on weekends, but a lag usually counts working days on the predecessor's calendar. So make curing its own activity, on a seven day calendar.
+@1float | Total float and free float
+1f1 | .4 | Now float. There are two kinds, and they answer different questions.
+1f2 | .5 | Total float is how late this can be before handover moves. Free float is how late it can be before the next activity moves.
+1f3 | .6 | The switchroom has thirty-seven days of total float, but only five days of free float.
+1f4 | .6 | The painter calls. The switchroom will be ten days late. Is that a problem?
+1f5 | .7 | Not for the client. Handover doesn't move. But your cable crew was due in there on April 28th. Now they can't start until May 5th. That's five working days with nowhere to go.
+1f6 | .6 | So use total float when you talk to the client, and free float when you talk to the foreman. Add both columns, side by side.
+1f7 | .6 | And float belongs to a path, not to an activity. Slabs, tray, rough-in, walls, and fit-off all show four days. That isn't four days each. It's the same four days, shared.
+1f8 | .7 | If the slabs finish three days late, everyone behind them drops to one.
+1f9 | .8 | Who owns that float? Check your contract. If it doesn't say, don't assume that it's yours.
+@1false | Float that lies
+1x1 | .5 | Back to that missing link. Fitting off the distribution boards has no successor. Nothing in the schedule is waiting for it.
+1x2 | .6 | So [P6|P 6] lets it slide all the way to the end of the project, and calls that float. Twenty-one days for the boards, and twelve for the lights before them.
+1x3 | .6 | But you can't test boards that aren't fitted. Open the Successors tab, link it to Dead Testing, and press [F9|F 9]. Now the whole path shows four.
+1x4 | .7 | To find these, open Tools, Schedule, and look at the log. It lists every activity with no predecessor, or no successor. Only the first and the last should be there.
+1x5 | .6 | The second liar is worse: a mandatory finish. The factory says fabrication will take ten days longer. Handover should move to August 6th.
+1x6 | .6 | But someone has set a mandatory finish on the delivery, June 15th. Press [F9|F 9], and handover still says July 23rd. Great news. And completely false.
+1x7 | .7 | Look closer. Assembly starts on May 5th, but fabrication doesn't finish until May 18th. [P6|P 6] obeyed the date, and ignored the logic. The only warning is the minus ten.
+1x8 | .8 | So use Finish On or Before instead. It still shows you negative float, but it never overrides the logic.
+@1rank | Rank every path
+1r1 | .5 | One last tool. The critical path is only the worst path. You also want the second worst.
+1r2 | .6 | Go to Tools, Schedule, Options, then the Advanced tab. Tick Calculate Multiple Float Paths, and end them at Practical Completion.
+1r3 | .6 | Press [F9|F 9], then group the activities by Float Path. Path one is the switchboard, with zero. Path two is rough-in, walls, and fit-off, with four.
+1r4 | .8 | If you update once a month, four days can vanish between two reports. So report both paths, every time.
+@1check | A five minute logic check
+1c1 | .5 | Here's a check to run on any schedule, before you trust a single date in it.
+1c2 | .6 | One. Read the log for open ends. Two. Find every start to start, and ask what controls the finish. Three. List the constraints. Keep the contract dates, and question the rest.
+1c3 | .6 | A constraint can be fair. If the site won't be open until March, Start On or After is the honest way to say so. Just write the reason in the Notebook tab.
+1c4 | .6 | Four is the one that most people skip: a stress test. Take a critical activity, and add ten days. Our switchboard goes from fifty days to sixty.
+1c5 | .7 | Press [F9|F 9]. Handover should move by exactly ten working days, to August 6th. It does. So the logic holds, all the way through.
+1c6 | .8 | If it moves by less, or doesn't move at all, something is blocking it. A missing link, a hard constraint, or a different critical path. Find it, then take the ten days back out.
+@1try | Your turn
+1t1 | 3.0 | Quick check. An activity has ten days of total float, and zero free float. It runs three days late. What moves?
+1t2 | .8 | The next activity moves, by three days. Handover doesn't.
+1t3 | 3.2 | Now try it in [P6|P 6]. Open the shop fitout, and delete the link from Fit-Off to Test. Press [F9|F 9]. What happens to the float on Fit-Off?
+1t4 | .7 | It jumps from two days to five. Nothing on site changed. You only lost a link.
+1t5 | .7 | Put it back, then work through the rest of the drill sheet. Every answer has been calculated and checked.
+1t6 | 3.2 | Next in this set: crews and money. How to load both, and how to stop [P6|P 6] from telling you the wrong month.

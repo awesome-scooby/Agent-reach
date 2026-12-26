@@ -1,0 +1,434 @@
+{
+ "fps": 30,
+ "frames": 14589,
+ "scenes": [
+  {
+   "id": "1hook",
+   "title": "The missing link",
+   "lines": [
+    {
+     "id": "1h1",
+     "pause": 1.01,
+     "text": "This schedule says the fit-off crew has twelve days of float. They really have four. Nobody typed a wrong number. One link is missing.",
+     "at": 60,
+     "dur": 234
+    },
+    {
+     "id": "1h2",
+     "pause": 0.9099999999999999,
+     "text": "In this video we'll find it, and you'll learn to read logic and float well enough to catch it in any schedule.",
+     "at": 325,
+     "dur": 171
+    },
+    {
+     "id": "1h3",
+     "pause": 0.9099999999999999,
+     "text": "It's the same job as the first video: the electrical works for a two storey office, handing over July 23rd. The screens are teaching recreations, and every date is calculated.",
+     "at": 523,
+     "dur": 356
+    },
+    {
+     "id": "1h4",
+     "pause": 1.1099999999999999,
+     "text": "If you built the practice job in P6, keep it open. You'll need it at the end.",
+     "at": 907,
+     "dur": 136
+    }
+   ],
+   "from": 0,
+   "frames": 1094
+  },
+  {
+   "id": "1drive",
+   "title": "What's driving this date?",
+   "lines": [
+    {
+     "id": "1d1",
+     "pause": 0.9099999999999999,
+     "text": "Start with one question. Why does this activity start when it does?",
+     "at": 60,
+     "dur": 115
+    },
+    {
+     "id": "1d2",
+     "pause": 0.9099999999999999,
+     "text": "Install Main Switchboard starts on June 16th. It has two predecessors: the switchboard delivery, and the switchroom.",
+     "at": 202,
+     "dur": 221
+    },
+    {
+     "id": "1d3",
+     "pause": 1.01,
+     "text": "The switchroom is ready on April 20th. The delivery lands on June 15th. So the delivery sets the date. That's called the driving link.",
+     "at": 451,
+     "dur": 265
+    },
+    {
+     "id": "1d4",
+     "pause": 1.01,
+     "text": "Painting the switchroom faster won't bring that date forward by a single hour. Only the driving link can.",
+     "at": 746,
+     "dur": 186
+    },
+    {
+     "id": "1d5",
+     "pause": 0.9099999999999999,
+     "text": "To see it in P6, select the activity, open the Predecessors tab, then right-click the table and customize the columns to add Driving.",
+     "at": 963,
+     "dur": 264
+    },
+    {
+     "id": "1d6",
+     "pause": 1.01,
+     "text": "Or choose View, Show on Bottom, Trace Logic. A solid line is driving. A dashed line isn't.",
+     "at": 1254,
+     "dur": 186
+    },
+    {
+     "id": "1d7",
+     "pause": 1.21,
+     "text": "Now start at handover, and walk backwards along the solid lines. That walk is the critical path, and you've just found it by hand.",
+     "at": 1470,
+     "dur": 232
+    }
+   ],
+   "from": 1094,
+   "frames": 1757
+  },
+  {
+   "id": "1ladder",
+   "title": "Overlap work safely",
+   "lines": [
+    {
+     "id": "1l1",
+     "pause": 0.9099999999999999,
+     "text": "Next, overlapping work. Rough-in follows cable tray along the floor, five days behind. In the first video, we used start to start, plus five days.",
+     "at": 60,
+     "dur": 300
+    },
+    {
+     "id": "1l2",
+     "pause": 0.9099999999999999,
+     "text": "Now the tray runs into trouble, and takes twenty days instead of ten. Press F9.",
+     "at": 387,
+     "dur": 152
+    },
+    {
+     "id": "1l3",
+     "pause": 1.1099999999999999,
+     "text": "Look at the finish dates. P6 has rough-in finishing on April 22nd, and the tray it depends on finishing on April 27th. That can't happen on site.",
+     "at": 567,
+     "dur": 308
+    },
+    {
+     "id": "1l4",
+     "pause": 1.01,
+     "text": "The reason is simple. Start to start controls the start. Nothing here controls the finish.",
+     "at": 909,
+     "dur": 161
+    },
+    {
+     "id": "1l5",
+     "pause": 1.01,
+     "text": "So add a second link between the same two activities: finish to finish, plus two days. Rough-in can't finish until two days after the tray does.",
+     "at": 1100,
+     "dur": 265
+    },
+    {
+     "id": "1l6",
+     "pause": 1.1099999999999999,
+     "text": "Now it finishes on April 29th. Planners call this pair a ladder. If you use a start to start, always ask what controls the finish.",
+     "at": 1395,
+     "dur": 256
+    },
+    {
+     "id": "1l7",
+     "pause": 1.1099999999999999,
+     "text": "One side effect. The start moved as well, from April 7th to April 14th. P6 keeps an activity in one unbroken block, so when the finish is pushed, the start gets pushed too.",
+     "at": 1684,
+     "dur": 356
+    },
+    {
+     "id": "1l8",
+     "pause": 1.21,
+     "text": "And watch your lags. Concrete cures on weekends, but a lag usually counts working days on the predecessor's calendar. So make curing its own activity, on a seven day calendar.",
+     "at": 2074,
+     "dur": 332
+    }
+   ],
+   "from": 2851,
+   "frames": 2460
+  },
+  {
+   "id": "1float",
+   "title": "Total float and free float",
+   "lines": [
+    {
+     "id": "1f1",
+     "pause": 0.81,
+     "text": "Now float. There are two kinds, and they answer different questions.",
+     "at": 60,
+     "dur": 109
+    },
+    {
+     "id": "1f2",
+     "pause": 0.9099999999999999,
+     "text": "Total float is how late this can be before handover moves. Free float is how late it can be before the next activity moves.",
+     "at": 193,
+     "dur": 222
+    },
+    {
+     "id": "1f3",
+     "pause": 1.01,
+     "text": "The switchroom has thirty-seven days of total float, but only five days of free float.",
+     "at": 442,
+     "dur": 148
+    },
+    {
+     "id": "1f4",
+     "pause": 1.01,
+     "text": "The painter calls. The switchroom will be ten days late. Is that a problem?",
+     "at": 620,
+     "dur": 123
+    },
+    {
+     "id": "1f5",
+     "pause": 1.1099999999999999,
+     "text": "Not for the client. Handover doesn't move. But your cable crew was due in there on April 28th. Now they can't start until May 5th. That's five working days with nowhere to go.",
+     "at": 773,
+     "dur": 353
+    },
+    {
+     "id": "1f6",
+     "pause": 1.01,
+     "text": "So use total float when you talk to the client, and free float when you talk to the foreman. Add both columns, side by side.",
+     "at": 1159,
+     "dur": 224
+    },
+    {
+     "id": "1f7",
+     "pause": 1.01,
+     "text": "And float belongs to a path, not to an activity. Slabs, tray, rough-in, walls, and fit-off all show four days. That isn't four days each. It's the same four days, shared.",
+     "at": 1413,
+     "dur": 334
+    },
+    {
+     "id": "1f8",
+     "pause": 1.1099999999999999,
+     "text": "If the slabs finish three days late, everyone behind them drops to one.",
+     "at": 1777,
+     "dur": 122
+    },
+    {
+     "id": "1f9",
+     "pause": 1.21,
+     "text": "Who owns that float? Check your contract. If it doesn't say, don't assume that it's yours.",
+     "at": 1932,
+     "dur": 152
+    }
+   ],
+   "from": 5311,
+   "frames": 2138
+  },
+  {
+   "id": "1false",
+   "title": "Float that lies",
+   "lines": [
+    {
+     "id": "1x1",
+     "pause": 0.9099999999999999,
+     "text": "Back to that missing link. Fitting off the distribution boards has no successor. Nothing in the schedule is waiting for it.",
+     "at": 60,
+     "dur": 212
+    },
+    {
+     "id": "1x2",
+     "pause": 1.01,
+     "text": "So P6 lets it slide all the way to the end of the project, and calls that float. Twenty-one days for the boards, and twelve for the lights before them.",
+     "at": 299,
+     "dur": 276
+    },
+    {
+     "id": "1x3",
+     "pause": 1.01,
+     "text": "But you can't test boards that aren't fitted. Open the Successors tab, link it to Dead Testing, and press F9. Now the whole path shows four.",
+     "at": 605,
+     "dur": 268
+    },
+    {
+     "id": "1x4",
+     "pause": 1.1099999999999999,
+     "text": "To find these, open Tools, Schedule, and look at the log. It lists every activity with no predecessor, or no successor. Only the first and the last should be there.",
+     "at": 903,
+     "dur": 317
+    },
+    {
+     "id": "1x5",
+     "pause": 1.01,
+     "text": "The second liar is worse: a mandatory finish. The factory says fabrication will take ten days longer. Handover should move to August 6th.",
+     "at": 1254,
+     "dur": 269
+    },
+    {
+     "id": "1x6",
+     "pause": 1.01,
+     "text": "But someone has set a mandatory finish on the delivery, June 15th. Press F9, and handover still says July 23rd. Great news. And completely false.",
+     "at": 1554,
+     "dur": 324
+    },
+    {
+     "id": "1x7",
+     "pause": 1.1099999999999999,
+     "text": "Look closer. Assembly starts on May 5th, but fabrication doesn't finish until May 18th. P6 obeyed the date, and ignored the logic. The only warning is the minus ten.",
+     "at": 1908,
+     "dur": 354
+    },
+    {
+     "id": "1x8",
+     "pause": 1.21,
+     "text": "So use Finish On or Before instead. It still shows you negative float, but it never overrides the logic.",
+     "at": 2295,
+     "dur": 200
+    }
+   ],
+   "from": 7449,
+   "frames": 2550
+  },
+  {
+   "id": "1rank",
+   "title": "Rank every path",
+   "lines": [
+    {
+     "id": "1r1",
+     "pause": 0.9099999999999999,
+     "text": "One last tool. The critical path is only the worst path. You also want the second worst.",
+     "at": 60,
+     "dur": 166
+    },
+    {
+     "id": "1r2",
+     "pause": 1.01,
+     "text": "Go to Tools, Schedule, Options, then the Advanced tab. Tick Calculate Multiple Float Paths, and end them at Practical Completion.",
+     "at": 253,
+     "dur": 255
+    },
+    {
+     "id": "1r3",
+     "pause": 1.01,
+     "text": "Press F9, then group the activities by Float Path. Path one is the switchboard, with zero. Path two is rough-in, walls, and fit-off, with four.",
+     "at": 538,
+     "dur": 288
+    },
+    {
+     "id": "1r4",
+     "pause": 1.21,
+     "text": "If you update once a month, four days can vanish between two reports. So report both paths, every time.",
+     "at": 856,
+     "dur": 196
+    }
+   ],
+   "from": 9999,
+   "frames": 1107
+  },
+  {
+   "id": "1check",
+   "title": "A five minute logic check",
+   "lines": [
+    {
+     "id": "1c1",
+     "pause": 0.9099999999999999,
+     "text": "Here's a check to run on any schedule, before you trust a single date in it.",
+     "at": 60,
+     "dur": 120
+    },
+    {
+     "id": "1c2",
+     "pause": 1.01,
+     "text": "One. Read the log for open ends. Two. Find every start to start, and ask what controls the finish. Three. List the constraints. Keep the contract dates, and question the rest.",
+     "at": 207,
+     "dur": 351
+    },
+    {
+     "id": "1c3",
+     "pause": 1.01,
+     "text": "A constraint can be fair. If the site won't be open until March, Start On or After is the honest way to say so. Just write the reason in the Notebook tab.",
+     "at": 589,
+     "dur": 292
+    },
+    {
+     "id": "1c4",
+     "pause": 1.01,
+     "text": "Four is the one that most people skip: a stress test. Take a critical activity, and add ten days. Our switchboard goes from fifty days to sixty.",
+     "at": 912,
+     "dur": 274
+    },
+    {
+     "id": "1c5",
+     "pause": 1.1099999999999999,
+     "text": "Press F9. Handover should move by exactly ten working days, to August 6th. It does. So the logic holds, all the way through.",
+     "at": 1216,
+     "dur": 257
+    },
+    {
+     "id": "1c6",
+     "pause": 1.21,
+     "text": "If it moves by less, or doesn't move at all, something is blocking it. A missing link, a hard constraint, or a different critical path. Find it, then take the ten days back out.",
+     "at": 1507,
+     "dur": 319
+    }
+   ],
+   "from": 11106,
+   "frames": 1880
+  },
+  {
+   "id": "1try",
+   "title": "Your turn",
+   "lines": [
+    {
+     "id": "1t1",
+     "pause": 3.41,
+     "text": "Quick check. An activity has ten days of total float, and zero free float. It runs three days late. What moves?",
+     "at": 60,
+     "dur": 216
+    },
+    {
+     "id": "1t2",
+     "pause": 1.21,
+     "text": "The next activity moves, by three days. Handover doesn't.",
+     "at": 378,
+     "dur": 104
+    },
+    {
+     "id": "1t3",
+     "pause": 3.6100000000000003,
+     "text": "Now try it in P6. Open the shop fitout, and delete the link from Fit-Off to Test. Press F9. What happens to the float on Fit-Off?",
+     "at": 518,
+     "dur": 280
+    },
+    {
+     "id": "1t4",
+     "pause": 1.1099999999999999,
+     "text": "It jumps from two days to five. Nothing on site changed. You only lost a link.",
+     "at": 906,
+     "dur": 145
+    },
+    {
+     "id": "1t5",
+     "pause": 1.1099999999999999,
+     "text": "Put it back, then work through the rest of the drill sheet. Every answer has been calculated and checked.",
+     "at": 1084,
+     "dur": 168
+    },
+    {
+     "id": "1t6",
+     "pause": 3.6100000000000003,
+     "text": "Next in this set: crews and money. How to load both, and how to stop P6 from telling you the wrong month.",
+     "at": 1286,
+     "dur": 191
+    }
+   ],
+   "from": 12986,
+   "frames": 1603
+  }
+ ]
+}

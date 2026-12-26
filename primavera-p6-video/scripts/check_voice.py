@@ -1,7 +1,7 @@
 """Transcribes every narration line and lists words the voice did not say clearly."""
-import json, re, sys, difflib
+import json, re, sys, os, difflib
 from concurrent.futures import ProcessPoolExecutor
-L=[l for s in json.load(open("src/data/timeline.json"))["scenes"] for l in s["lines"]]
+L=[l for s in json.load(open(f"src/data/timeline{'-' + os.environ['EP'] if os.environ.get('EP') else ''}.json"))["scenes"] for l in s["lines"]]
 def norm(t): return re.sub(r"[^a-z0-9 ]","",t.lower().replace("-"," ")).split()
 def wav(i):
     import soundfile as sf

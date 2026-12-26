@@ -37,21 +37,22 @@ export const P6Window: React.FC<{children: React.ReactNode; tab?: string; layout
   </div>
 );
 
-export type Col = 'id' | 'name' | 'dur' | 'rd' | 'start' | 'finish' | 'tf' | 'bl';
+export type Col = 'id' | 'name' | 'dur' | 'rd' | 'start' | 'finish' | 'tf' | 'bl' | 'ff' | 'hrs' | 'cost' | 'bl2';
 const COL: Record<Col, {t: string; w: number; r?: boolean}> = {
   id: {t: 'Activity ID', w: 104}, name: {t: 'Activity Name', w: 350}, dur: {t: 'Original Duration', w: 92, r: true}, rd: {t: 'Remaining Duration', w: 98, r: true},
-  start: {t: 'Start', w: 128}, finish: {t: 'Finish', w: 128}, tf: {t: 'Total Float', w: 76, r: true}, bl: {t: 'BL Project Finish', w: 116},
+  start: {t: 'Start', w: 136}, finish: {t: 'Finish', w: 136}, tf: {t: 'Total Float', w: 76, r: true}, bl: {t: 'BL Project Finish', w: 126},
+  ff: {t: 'Free Float', w: 76, r: true}, hrs: {t: 'Budgeted Labor Units', w: 112, r: true}, cost: {t: 'Budgeted Labor Cost', w: 122, r: true}, bl2: {t: 'BL1 Finish', w: 126},
 };
 
 type GridProps = {
   a: any; b?: any; p?: number; ids?: string[]; groups?: boolean; cols?: Col[]; reveal?: number; crit?: number; links?: number;
-  bl?: any; blp?: number; dd?: number | null; range?: [number, number]; hi?: string[]; hip?: number; h?: number; rowMax?: number;
-  stagger?: number; unlinked?: boolean; mark?: Partial<Record<Col, boolean>>; blank?: boolean; groupBy?: {name: string; ids: string[]}[]; focus?: string[]; focusP?: number;
+  bl?: any; bl2?: any; blp?: number; dd?: number | null; range?: [number, number]; hi?: string[]; hip?: number; h?: number; rowMax?: number;
+  stagger?: number; unlinked?: boolean; mark?: Partial<Record<Col, boolean>>; blank?: boolean; groupBy?: {name: string; ids: string[]}[]; focus?: string[]; focusP?: number; byIds?: boolean;
 };
-export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, cols = ['id', 'name', 'dur', 'start', 'finish', 'tf'], reveal = 1e3, crit = 1, links = 1, bl, blp = 1, dd = null,
-  range = [-2, 137], hi = [], hip = 1, h = W.h - 132, rowMax = 33, stagger = 0.5, unlinked, mark = {}, blank, groupBy, focus, focusP = 1}) => {
+export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, cols = ['id', 'name', 'dur', 'start', 'finish', 'tf'], reveal = 1e3, crit = 1, links = 1, bl, bl2, blp = 1, dd = null,
+  range = [-2, 137], hi = [], hip = 1, h = W.h - 132, rowMax = 33, stagger = 0.5, unlinked, mark = {}, blank, groupBy, focus, focusP = 1, byIds}) => {
   const A = new Map<string, Row>(a.rows.map((r: Row) => [r.id, r]));
-  const all: Row[] = b.rows.filter((r: Row) => !ids || ids.includes(r.id));
+  const all: Row[] = byIds && ids ? ids.map((i) => b.rows.find((r: Row) => r.id === i)).filter(Boolean) : b.rows.filter((r: Row) => !ids || ids.includes(r.id));
   const list: ({band: string; lvl: number; kids: Row[]} | Row)[] = [];
   if (groups) {
     list.push({band: 'HSO  Harbour Street Office', lvl: 0, kids: all});
@@ -101,10 +102,12 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
         const g = geo.get(r.id); const v = g.now;
         const isC = crit > 0.5 && v.crit;
         const val: Record<Col, React.ReactNode> = {
-          id: r.id, name: r.name, dur: r.dur, rd: v.rd,
+          id: r.id, name: r.name, dur: v.dur, rd: v.rd,
           start: blank && g.q < 0.5 ? '' : unlinked && g.q < 0.5 ? '01-Feb-27' : r.ms === 'finish' ? '' : fmt(v.start) + (v.started || v.done ? ' A' : ''),
           finish: blank && g.q < 0.5 ? '' : r.ms === 'start' ? '' : unlinked && g.q < 0.5 ? fmt(S.workdays[Math.max(0, r.dur - 1)]) : fmt(v.finish) + (v.done ? ' A' : r.id === 'A9000' && !unlinked ? '*' : ''),
           tf: v.tf == null || ((blank || unlinked) && g.q < 0.5) ? '' : v.tf,
+          ff: v.ff == null || !Number.isFinite(v.ff) ? '' : v.ff, hrs: r.hrs == null ? '' : `${r.hrs}h`, cost: r.cost == null ? '' : `$${r.cost.toLocaleString('en-US')}`,
+          bl2: bl2 ? fmt(bl2.rows.find((z: Row) => z.id === r.id)?.finish ?? v.finish) : '',
           bl: bl ? fmt(bl.rows.find((z: Row) => z.id === r.id)?.finish ?? v.finish) : '',
         };
         return (
@@ -154,7 +157,7 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
               {r.ms ? <path d={dia(r.ms === 'start' ? g.s : g.e, g.y + rh / 2, rh * 0.36)} fill={v.crit && crit > 0.5 && v.tf < 0 ? C.crit : C.ink} />
                 : v.done ? <rect x={g.es} y={y} width={g.e - g.es} height={bh} fill={C.act} />
                 : <>
-                  {v.started && <rect x={g.es} y={y} width={Math.max(0, g.s - g.es)} height={bh} fill={C.act} />}
+                  {v.started && <rect x={g.es} y={y} width={Math.max(0, Math.min(g.s, dd == null ? 1e9 : X(calS(dd))) - g.es)} height={bh} fill={C.act} />}
                   <rect x={g.s} y={y} width={Math.max(0, g.e - g.s)} height={bh} fill={col} stroke={r.frag ? C.ink : undefined} strokeWidth={r.frag ? 2 : 0} />
                 </>}
             </g>
@@ -171,7 +174,7 @@ export const TABS = ['General', 'Status', 'Resources', 'Predecessors', 'Successo
 export const Details: React.FC<{tab: string; act: string; h?: number; children: React.ReactNode}> = ({tab, act, h = 300, children}) => (
   <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: h, background: '#F1F4F4', borderTop: '5px solid #AEBFC6', fontFamily: UI, color: C.ink}}>
     <div style={{display: 'flex', height: 42, alignItems: 'flex-end', padding: '0 14px', gap: 4, fontSize: 19}}>
-      {TABS.map((t) => <span key={t} style={{padding: '7px 17px', background: t === tab ? '#fff' : '#DDE5E8', fontWeight: t === tab ? 700 : 400, borderRadius: '5px 5px 0 0', border: '1px solid #C1CDD1', borderBottom: 0}}>{t}</span>)}
+      {(TABS.includes(tab) ? TABS : [...TABS.slice(0, 3), tab, ...TABS.slice(3)]).map((t) => <span key={t} style={{padding: '7px 17px', background: t === tab ? '#fff' : '#DDE5E8', fontWeight: t === tab ? 700 : 400, borderRadius: '5px 5px 0 0', border: '1px solid #C1CDD1', borderBottom: 0}}>{t}</span>)}
       <span style={{marginLeft: 'auto', paddingBottom: 8, fontWeight: 600}}>{act}</span>
     </div>
     <div style={{position: 'absolute', top: 42, left: 0, right: 0, bottom: 0, background: '#fff', borderTop: '1px solid #C1CDD1', padding: '20px 26px', fontSize: 23}}>{children}</div>

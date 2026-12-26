@@ -1,0 +1,56 @@
+# Deep dive 4: delay analysis.
+@4hook | Ten days or six?
+4h1 | .6 | This job finished on August 6th, ten working days late. The client added a change that cost ten days. So the client owes you ten days. Right?
+4h2 | .6 | Maybe. One accepted method says ten. Another one, using exactly the same facts, says six. You want to know why before the other side does.
+4h3 | .6 | In this video we'll take the finished job apart, month by month, and show who caused each day.
+4h4 | .7 | This is general education, not legal advice. Your contract decides what counts. So read it first.
+@4need | What you need first
+4n1 | .5 | Before any analysis, collect four things.
+4n2 | .5 | The agreed baseline. Every monthly update, saved as its own copy. The site records: diaries, photos, and deliveries. And the letters, including your notice.
+4n3 | .6 | Check the notice first. Many contracts give you a fixed number of days to tell the other side. If you miss it, a perfect analysis may be worth nothing.
+4n4 | .8 | And if you don't have monthly updates, some of the best methods are closed to you. That's the real reason to do them.
+@4method | Six methods, three viewpoints
+4m1 | .5 | The Society of Construction Law, in the [UK|U K], publishes a delay protocol. It describes six common methods, and they differ mostly in where you stand.
+4m2 | .6 | You can stand before the delay, and look forward. Add the event to the schedule, press [F9|F 9], and see what it should do. That's impacted as-planned, and time impact analysis, the one from the first video.
+4m3 | .6 | You can go through the job in slices, and measure what happened in each one. Those are the two windows methods.
+4m4 | .6 | Or you can stand at the end, and look back. That's the longest path method, and collapsed as-built, which removes the event and asks what would have happened without it.
+4m5 | .7 | There's no single right one. It depends on your contract, your records, and how much money is at stake. We'll do windows first.
+@4win | Slice the job into windows
+4w1 | .5 | We have four updates, so we have four windows. For each one, we ask two questions. How far did handover move? And what moved it?
+4w2 | .7 | Window one, up to April 19th. The slabs were three days late. But handover didn't move. So, zero days. The delay came out of float.
+4w3 | .7 | Window two, up to May 17th. The client's change went into the switchboard. Handover moved from July 23rd to August 6th. Plus ten days, and the client caused it.
+4w4 | .7 | Window three, up to June 21st. The factory was three days slow on assembly. Handover moved to August 11th. That's your supplier, so those three days are yours.
+4w5 | .7 | Window four, to the finish. You put a second crew on terminations, and won back three days. Handover, August 6th.
+4w6 | .6 | Add them up. Zero, plus ten, plus three, minus three. That's ten days late, and every day has a name on it.
+4w7 | .8 | Now compare that with simply putting planned beside actual. That also says ten. But it hides the factory's three days, and it hides your recovery. The other side will find the first one. You'll have to prove the second.
+@4conc | Were you late too?
+4c1 | .5 | Now the hard question. Go back to window two, and look at the second worst path.
+4c2 | .6 | The switchboard is at minus ten. But rough-in and fit-off are at minus four. Your own crew was slow on Level 2.
+4c3 | .7 | So test it. Copy that update, delete the client's change, and press [F9|F 9]. Handover comes out at July 29th. You'd have been four days late anyway.
+4c4 | .7 | That's how an argument about concurrent delay starts: two causes, one from each side, and both of them late enough to hold up the job.
+4c5 | .7 | A common position, and the one in that protocol, is that true concurrency still gets you the time. But you only get money for costs you can separate from your own delay. Other contracts, and other countries, treat it differently.
+4c6 | .8 | One more thing. If you slowed rough-in on purpose, because the switchboard was late anyway, that's called pacing. Say so in writing, at the time. A year later, it sounds like an excuse.
+@4but | Why the other method says six
+4b1 | .5 | Now stand at the end of the job, and look back. Take the finished schedule, with the durations that really happened.
+4b2 | .6 | First, check that it reproduces the real finish. It does. August 6th. If it doesn't, stop, because your logic is wrong.
+4b3 | .6 | Then remove the client's change. Handover drops back to July 29th.
+4b4 | .7 | So without the change, you'd have finished six days sooner. Not ten. The missing four are your own slow rough-in. It was hidden behind the switchboard the whole time.
+4b5 | .8 | Neither answer is a mistake. Ten measures what the change did to the forecast. Six measures what it cost in the end. A claim for time often starts from the ten. An argument about money often ends nearer the six.
+@4write | Write it so it holds
+4p1 | .5 | [P6|P 6] can help you check your updates. Open Tools, Visualizer, and run a schedule comparison between two copies. It lists what changed: dates, durations, and links.
+4p2 | .6 | Do this before the other side does. If a duration or a link changed between updates, you need a reason for it, in writing.
+4p3 | .7 | Then write each delay in four parts. The cause: a change, instructed on April 19th. The effect: handover moved ten days. The clause that gives you the time. And the evidence: the update, the letter, the delivery ticket.
+4p4 | .8 | And include your own delays. An honest three days against you makes the ten much easier to believe.
+@4sink | Four ways to sink a claim
+4s1 | .5 | Good claims fail for simple reasons. Here are four.
+4s2 | .6 | One. Claiming the length of the event, instead of its effect. The change took fifteen days of work, but it only moved handover by ten. Ask for fifteen, and they'll doubt the rest.
+4s3 | .6 | Two. Changing the baseline after the event. Keep the agreed one untouched. If it's wrong, explain why, and work from a copy.
+4s4 | .7 | Three. One big lump. "The client delayed us, and we lost money." Without a cause tied to each effect, there's nothing to assess.
+4s5 | .8 | And four. Waiting until the end. That protocol says it directly: don't wait and see. Model the change when it happens, while people still remember, and the client can still choose something cheaper.
+@4try | Your turn
+4t1 | 3.2 | Quick check. The client's change adds eight days to work with ten days of float. How many extra days do you ask for?
+4t2 | .9 | None. Handover didn't move. You may still be owed the cost of the work itself.
+4t3 | 3.4 | Now try it in [P6|P 6]. In the updated shop fitout, the client adds a sign circuit. The drill sheet has the fragnet. Run it with an eight day delivery, and then with twelve.
+4t4 | .7 | With eight days, handover doesn't move. With twelve, it moves by just one day. Four extra days on the delivery cost one day on the job.
+4t5 | .8 | That finishes the set. Logic, crews, updates, and delay. They're one skill, really: knowing what moves the finish date, and being able to prove it.
+4t6 | 3.4 | So take a real job, even a small one, and update it every month. That's what turns this into something you can do.
