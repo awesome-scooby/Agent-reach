@@ -8,7 +8,29 @@ A 15-minute lesson that builds one electrical job in Primavera P6, from setup to
 | YouTube title, description, chapters | `youtube/description.txt` |
 | Captions and thumbnail | `youtube/captions.srt`, `youtube/thumbnail.png` |
 
-The finished video is not in git because of its size. To rebuild it:
+## The four deep dives
+
+Four 8-minute follow-ups on the same job: logic and float (`ep1`), crews and cost loading (`ep2`), progress updates (`ep3`), delay analysis (`ep4`).
+
+| For | Open |
+|---|---|
+| Drills for all four, with answer key | `exercise/drill-sheet.pdf` |
+| Title, description, chapters, captions, thumbnail | `youtube/ep1/` to `youtube/ep4/` |
+
+To rebuild one, set `EP` for each script. The words are in `script/ep1.txt` to `ep4.txt`:
+
+```bash
+node scripts/deep.mjs && .venv/bin/python scripts/verify_cpm.py
+export EP=ep1
+.venv/bin/python scripts/narrate.py && bash scripts/render.sh
+.venv/bin/python scripts/mix.py && bash scripts/finish.sh    # out/p6-ep1.mp4
+.venv/bin/python scripts/qa.py && .venv/bin/python scripts/youtube.py
+node scripts/thumb.mjs && node scripts/drills_pdf.mjs        # all episodes
+```
+
+## Rebuild the first video
+
+The finished videos are not in git because of their size. To rebuild the first one:
 
 ```bash
 bash tools/install.sh                      # skills, Python and npm packages

@@ -1,0 +1,581 @@
+1
+00:00:02,000 --> 00:00:05,582
+This schedule says the fit-off
+crew has twelve days of float.
+
+2
+00:00:05,582 --> 00:00:08,587
+They really have four.
+Nobody typed a wrong number.
+
+3
+00:00:08,587 --> 00:00:09,800
+One link is missing.
+
+4
+00:00:10,833 --> 00:00:14,685
+In this video we'll find it, and you'll
+learn to read logic and float well
+
+5
+00:00:14,685 --> 00:00:16,533
+enough to catch it in any schedule.
+
+6
+00:00:17,433 --> 00:00:22,558
+It's the same job as the first video:
+the electrical works for a two storey
+
+7
+00:00:22,558 --> 00:00:24,715
+office, handing over July 23rd.
+
+8
+00:00:24,715 --> 00:00:29,300
+The screens are teaching recreations,
+and every date is calculated.
+
+9
+00:00:30,233 --> 00:00:33,197
+If you built the practice
+job in P6, keep it open.
+
+10
+00:00:33,197 --> 00:00:34,767
+You'll need it at the end.
+
+11
+00:00:38,467 --> 00:00:42,300
+Start with one question. Why does
+this activity start when it does?
+
+12
+00:00:43,200 --> 00:00:46,096
+Install Main Switchboard
+starts on June 16th.
+
+13
+00:00:46,096 --> 00:00:50,567
+It has two predecessors: the switchboard
+delivery, and the switchroom.
+
+14
+00:00:51,500 --> 00:00:54,052
+The switchroom is ready on April 20th.
+
+15
+00:00:54,052 --> 00:00:56,211
+The delivery lands on June 15th.
+
+16
+00:00:56,211 --> 00:00:58,240
+So the delivery sets the date.
+
+17
+00:00:58,240 --> 00:01:00,333
+That's called the driving link.
+
+18
+00:01:01,333 --> 00:01:05,954
+Painting the switchroom faster won't
+bring that date forward by a single hour.
+
+19
+00:01:05,954 --> 00:01:07,533
+Only the driving link can.
+
+20
+00:01:08,567 --> 00:01:12,835
+To see it in P6, select the
+activity, open the Predecessors tab,
+
+21
+00:01:12,835 --> 00:01:17,367
+then right-click the table and
+customize the columns to add Driving.
+
+22
+00:01:18,267 --> 00:01:21,333
+Or choose View, Show on
+Bottom, Trace Logic.
+
+23
+00:01:21,333 --> 00:01:24,467
+A solid line is driving.
+A dashed line isn't.
+
+24
+00:01:25,467 --> 00:01:29,304
+Now start at handover, and walk
+backwards along the solid lines.
+
+25
+00:01:29,304 --> 00:01:33,200
+That walk is the critical path,
+and you've just found it by hand.
+
+26
+00:01:37,033 --> 00:01:41,727
+Next, overlapping work. Rough-in
+follows cable tray along the floor,
+
+27
+00:01:41,727 --> 00:01:45,945
+five days behind. In the first
+video, we used start to start,
+
+28
+00:01:45,945 --> 00:01:47,033
+plus five days.
+
+29
+00:01:47,933 --> 00:01:52,747
+Now the tray runs into trouble, and
+takes twenty days instead of ten. Press
+
+30
+00:01:52,747 --> 00:01:53,000
+F9.
+
+31
+00:01:53,933 --> 00:01:58,645
+Look at the finish dates. P6 has
+rough-in finishing on April 22nd,
+
+32
+00:01:58,645 --> 00:02:02,301
+and the tray it depends on
+finishing on April 27th.
+
+33
+00:02:02,301 --> 00:02:04,200
+That can't happen on site.
+
+34
+00:02:05,333 --> 00:02:08,695
+The reason is simple. Start
+to start controls the start.
+
+35
+00:02:08,695 --> 00:02:10,700
+Nothing here controls the finish.
+
+36
+00:02:11,700 --> 00:02:16,086
+So add a second link between the same
+two activities: finish to finish,
+
+37
+00:02:16,086 --> 00:02:20,533
+plus two days. Rough-in can't finish
+until two days after the tray does.
+
+38
+00:02:21,533 --> 00:02:23,553
+Now it finishes on April 29th.
+
+39
+00:02:23,553 --> 00:02:25,767
+Planners call this pair a ladder.
+
+40
+00:02:25,767 --> 00:02:30,067
+If you use a start to start, always
+ask what controls the finish.
+
+41
+00:02:31,167 --> 00:02:36,105
+One side effect. The start moved as
+well, from April 7th to April 14th.
+
+42
+00:02:36,105 --> 00:02:41,181
+P6 keeps an activity in one unbroken
+block, so when the finish is pushed,
+
+43
+00:02:41,181 --> 00:02:43,033
+the start gets pushed too.
+
+44
+00:02:44,167 --> 00:02:48,820
+And watch your lags. Concrete cures
+on weekends, but a lag usually counts
+
+45
+00:02:48,820 --> 00:02:51,586
+working days on the
+predecessor's calendar.
+
+46
+00:02:51,586 --> 00:02:55,233
+So make curing its own activity,
+on a seven day calendar.
+
+47
+00:02:59,033 --> 00:03:02,667
+Now float. There are two kinds, and
+they answer different questions.
+
+48
+00:03:03,467 --> 00:03:06,988
+Total float is how late this
+can be before handover moves.
+
+49
+00:03:06,988 --> 00:03:10,867
+Free float is how late it can be
+before the next activity moves.
+
+50
+00:03:11,767 --> 00:03:16,020
+The switchroom has thirty-seven days
+of total float, but only five days of
+
+51
+00:03:16,020 --> 00:03:16,700
+free float.
+
+52
+00:03:17,700 --> 00:03:20,775
+The painter calls. The switchroom
+will be ten days late.
+
+53
+00:03:20,775 --> 00:03:21,800
+Is that a problem?
+
+54
+00:03:22,800 --> 00:03:25,675
+Not for the client. Handover doesn't move.
+
+55
+00:03:25,675 --> 00:03:29,151
+But your cable crew was due
+in there on April 28th.
+
+56
+00:03:29,151 --> 00:03:31,558
+Now they can't start until May 5th.
+
+57
+00:03:31,558 --> 00:03:34,567
+That's five working days
+with nowhere to go.
+
+58
+00:03:35,667 --> 00:03:40,266
+So use total float when you talk to the
+client, and free float when you talk
+
+59
+00:03:40,266 --> 00:03:43,133
+to the foreman. Add both
+columns, side by side.
+
+60
+00:03:44,133 --> 00:03:47,324
+And float belongs to a
+path, not to an activity.
+
+61
+00:03:47,324 --> 00:03:51,360
+Slabs, tray, rough-in, walls,
+and fit-off all show four days.
+
+62
+00:03:51,360 --> 00:03:55,267
+That isn't four days each. It's
+the same four days, shared.
+
+63
+00:03:56,267 --> 00:04:00,333
+If the slabs finish three days late,
+everyone behind them drops to one.
+
+64
+00:04:01,433 --> 00:04:03,772
+Who owns that float? Check your contract.
+
+65
+00:04:03,772 --> 00:04:06,500
+If it doesn't say, don't
+assume that it's yours.
+
+66
+00:04:10,300 --> 00:04:14,289
+Back to that missing link. Fitting
+off the distribution boards has no
+
+67
+00:04:14,289 --> 00:04:17,367
+successor. Nothing in the
+schedule is waiting for it.
+
+68
+00:04:18,267 --> 00:04:21,838
+So P6 lets it slide all the
+way to the end of the project,
+
+69
+00:04:21,838 --> 00:04:25,106
+and calls that float.
+Twenty-one days for the boards,
+
+70
+00:04:25,106 --> 00:04:27,467
+and twelve for the lights before them.
+
+71
+00:04:28,467 --> 00:04:31,381
+But you can't test boards
+that aren't fitted.
+
+72
+00:04:31,381 --> 00:04:35,436
+Open the Successors tab, link it
+to Dead Testing, and press F9.
+
+73
+00:04:35,436 --> 00:04:37,400
+Now the whole path shows four.
+
+74
+00:04:38,400 --> 00:04:42,114
+To find these, open Tools,
+Schedule, and look at the log.
+
+75
+00:04:42,114 --> 00:04:46,085
+It lists every activity with no
+predecessor, or no successor.
+
+76
+00:04:46,085 --> 00:04:48,967
+Only the first and the
+last should be there.
+
+77
+00:04:50,100 --> 00:04:53,089
+The second liar is worse:
+a mandatory finish.
+
+78
+00:04:53,089 --> 00:04:56,728
+The factory says fabrication
+will take ten days longer.
+
+79
+00:04:56,728 --> 00:04:59,067
+Handover should move to August 6th.
+
+80
+00:05:00,100 --> 00:05:04,242
+But someone has set a mandatory
+finish on the delivery,
+
+81
+00:05:04,242 --> 00:05:08,385
+June 15th. Press F9, and
+handover still says July 23rd.
+
+82
+00:05:08,385 --> 00:05:10,900
+Great news. And completely false.
+
+83
+00:05:11,900 --> 00:05:17,445
+Look closer. Assembly starts on May 5th,
+but fabrication doesn't finish until
+
+84
+00:05:17,445 --> 00:05:21,212
+May 18th. P6 obeyed the
+date, and ignored the logic.
+
+85
+00:05:21,212 --> 00:05:23,700
+The only warning is the minus ten.
+
+86
+00:05:24,800 --> 00:05:27,086
+So use Finish On or Before instead.
+
+87
+00:05:27,086 --> 00:05:31,467
+It still shows you negative float,
+but it never overrides the logic.
+
+88
+00:05:35,300 --> 00:05:38,844
+One last tool. The critical
+path is only the worst path.
+
+89
+00:05:38,844 --> 00:05:40,833
+You also want the second worst.
+
+90
+00:05:41,733 --> 00:05:45,329
+Go to Tools, Schedule, Options,
+then the Advanced tab.
+
+91
+00:05:45,329 --> 00:05:50,233
+Tick Calculate Multiple Float Paths,
+and end them at Practical Completion.
+
+92
+00:05:51,233 --> 00:05:54,633
+Press F9, then group the
+activities by Float Path.
+
+93
+00:05:54,633 --> 00:05:57,300
+Path one is the switchboard, with zero.
+
+94
+00:05:57,300 --> 00:06:00,833
+Path two is rough-in, walls,
+and fit-off, with four.
+
+95
+00:06:01,833 --> 00:06:06,231
+If you update once a month, four
+days can vanish between two reports.
+
+96
+00:06:06,231 --> 00:06:08,367
+So report both paths, every time.
+
+97
+00:06:12,200 --> 00:06:16,200
+Here's a check to run on any schedule,
+before you trust a single date in it.
+
+98
+00:06:17,100 --> 00:06:19,294
+One. Read the log for open ends.
+
+99
+00:06:19,294 --> 00:06:23,681
+Two. Find every start to start,
+and ask what controls the finish.
+
+100
+00:06:23,681 --> 00:06:27,271
+Three. List the constraints.
+Keep the contract dates,
+
+101
+00:06:27,271 --> 00:06:28,800
+and question the rest.
+
+102
+00:06:29,833 --> 00:06:33,915
+A constraint can be fair. If the
+site won't be open until March,
+
+103
+00:06:33,915 --> 00:06:36,866
+Start On or After is the
+honest way to say so.
+
+104
+00:06:36,866 --> 00:06:39,567
+Just write the reason in the Notebook tab.
+
+105
+00:06:40,600 --> 00:06:44,001
+Four is the one that most
+people skip: a stress test.
+
+106
+00:06:44,001 --> 00:06:46,773
+Take a critical activity,
+and add ten days.
+
+107
+00:06:46,773 --> 00:06:49,733
+Our switchboard goes from
+fifty days to sixty.
+
+108
+00:06:50,733 --> 00:06:54,845
+Press F9. Handover should move
+by exactly ten working days,
+
+109
+00:06:54,845 --> 00:06:59,300
+to August 6th. It does. So the
+logic holds, all the way through.
+
+110
+00:07:00,433 --> 00:07:04,675
+If it moves by less, or doesn't move
+at all, something is blocking it.
+
+111
+00:07:04,675 --> 00:07:08,558
+A missing link, a hard constraint,
+or a different critical path.
+
+112
+00:07:08,558 --> 00:07:11,067
+Find it, then take the ten days back out.
+
+113
+00:07:14,867 --> 00:07:18,338
+Quick check. An activity has
+ten days of total float,
+
+114
+00:07:18,338 --> 00:07:22,067
+and zero free float. It runs
+three days late. What moves?
+
+115
+00:07:25,467 --> 00:07:27,857
+The next activity moves, by three days.
+
+116
+00:07:27,857 --> 00:07:28,933
+Handover doesn't.
+
+117
+00:07:30,133 --> 00:07:35,590
+Now try it in P6. Open the shop fitout,
+and delete the link from Fit-Off to
+
+118
+00:07:35,590 --> 00:07:39,467
+Test. Press F9. What happens
+to the float on Fit-Off?
+
+119
+00:07:43,067 --> 00:07:45,024
+It jumps from two days to five.
+
+120
+00:07:45,024 --> 00:07:47,900
+Nothing on site changed.
+You only lost a link.
+
+121
+00:07:49,000 --> 00:07:52,170
+Put it back, then work through
+the rest of the drill sheet.
+
+122
+00:07:52,170 --> 00:07:54,600
+Every answer has been
+calculated and checked.
+
+123
+00:07:55,733 --> 00:07:57,836
+Next in this set: crews and money.
+
+124
+00:07:57,836 --> 00:08:02,100
+How to load both, and how to stop P6
+from telling you the wrong month.

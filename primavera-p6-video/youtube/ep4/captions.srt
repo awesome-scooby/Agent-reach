@@ -1,0 +1,584 @@
+1
+00:00:02,000 --> 00:00:05,668
+This job finished on August
+6th, ten working days late.
+
+2
+00:00:05,668 --> 00:00:08,680
+The client added a change
+that cost ten days.
+
+3
+00:00:08,680 --> 00:00:11,300
+So the client owes you ten days. Right?
+
+4
+00:00:12,300 --> 00:00:14,722
+Maybe. One accepted method says ten.
+
+5
+00:00:14,722 --> 00:00:18,192
+Another one, using exactly
+the same facts, says six.
+
+6
+00:00:18,192 --> 00:00:21,400
+You want to know why before
+the other side does.
+
+7
+00:00:22,400 --> 00:00:26,049
+In this video we'll take the
+finished job apart, month by month,
+
+8
+00:00:26,049 --> 00:00:27,733
+and show who caused each day.
+
+9
+00:00:28,733 --> 00:00:31,687
+This is general education,
+not legal advice.
+
+10
+00:00:31,687 --> 00:00:33,985
+Your contract decides what counts.
+
+11
+00:00:33,985 --> 00:00:35,167
+So read it first.
+
+12
+00:00:38,900 --> 00:00:41,267
+Before any analysis, collect four things.
+
+13
+00:00:42,167 --> 00:00:46,497
+The agreed baseline. Every monthly
+update, saved as its own copy.
+
+14
+00:00:46,497 --> 00:00:49,842
+The site records: diaries,
+photos, and deliveries.
+
+15
+00:00:49,842 --> 00:00:52,467
+And the letters, including your notice.
+
+16
+00:00:53,367 --> 00:00:58,010
+Check the notice first. Many contracts
+give you a fixed number of days to tell
+
+17
+00:00:58,010 --> 00:01:02,300
+the other side. If you miss it, a
+perfect analysis may be worth nothing.
+
+18
+00:01:03,300 --> 00:01:07,442
+And if you don't have monthly updates,
+some of the best methods are closed to
+
+19
+00:01:07,442 --> 00:01:09,567
+you. That's the real reason to do them.
+
+20
+00:01:13,367 --> 00:01:17,940
+The Society of Construction Law, in
+the UK, publishes a delay protocol.
+
+21
+00:01:17,940 --> 00:01:22,767
+It describes six common methods, and
+they differ mostly in where you stand.
+
+22
+00:01:23,667 --> 00:01:26,728
+You can stand before the
+delay, and look forward.
+
+23
+00:01:26,728 --> 00:01:30,891
+Add the event to the schedule, press
+F9, and see what it should do.
+
+24
+00:01:30,891 --> 00:01:34,197
+That's impacted as-planned,
+and time impact analysis,
+
+25
+00:01:34,197 --> 00:01:36,033
+the one from the first video.
+
+26
+00:01:37,033 --> 00:01:41,388
+You can go through the job in slices,
+and measure what happened in each one.
+
+27
+00:01:41,388 --> 00:01:43,367
+Those are the two windows methods.
+
+28
+00:01:44,367 --> 00:01:46,782
+Or you can stand at the
+end, and look back.
+
+29
+00:01:46,782 --> 00:01:49,857
+That's the longest path method,
+and collapsed as-built,
+
+30
+00:01:49,857 --> 00:01:53,700
+which removes the event and asks
+what would have happened without it.
+
+31
+00:01:54,733 --> 00:01:57,996
+There's no single right one.
+It depends on your contract,
+
+32
+00:01:57,996 --> 00:02:00,583
+your records, and how
+much money is at stake.
+
+33
+00:02:00,583 --> 00:02:01,933
+We'll do windows first.
+
+34
+00:02:05,633 --> 00:02:08,402
+We have four updates, so
+we have four windows.
+
+35
+00:02:08,402 --> 00:02:10,523
+For each one, we ask two questions.
+
+36
+00:02:10,523 --> 00:02:13,233
+How far did handover
+move? And what moved it?
+
+37
+00:02:14,167 --> 00:02:16,212
+Window one, up to April 19th.
+
+38
+00:02:16,212 --> 00:02:18,394
+The slabs were three days late.
+
+39
+00:02:18,394 --> 00:02:21,189
+But handover didn't move. So, zero days.
+
+40
+00:02:21,189 --> 00:02:23,167
+The delay came out of float.
+
+41
+00:02:24,267 --> 00:02:29,515
+Window two, up to May 17th. The client's
+change went into the switchboard.
+
+42
+00:02:29,515 --> 00:02:32,664
+Handover moved from July
+23rd to August 6th.
+
+43
+00:02:32,664 --> 00:02:35,533
+Plus ten days, and the client caused it.
+
+44
+00:02:36,633 --> 00:02:38,778
+Window three, up to June 21st.
+
+45
+00:02:38,778 --> 00:02:41,890
+The factory was three
+days slow on assembly.
+
+46
+00:02:41,890 --> 00:02:44,034
+Handover moved to August 11th.
+
+47
+00:02:44,034 --> 00:02:47,700
+That's your supplier, so
+those three days are yours.
+
+48
+00:02:48,800 --> 00:02:52,934
+Window four, to the finish. You
+put a second crew on terminations,
+
+49
+00:02:52,934 --> 00:02:55,833
+and won back three days.
+Handover, August 6th.
+
+50
+00:02:56,933 --> 00:03:00,200
+Add them up. Zero, plus ten,
+plus three, minus three.
+
+51
+00:03:00,200 --> 00:03:03,467
+That's ten days late, and
+every day has a name on it.
+
+52
+00:03:04,467 --> 00:03:07,967
+Now compare that with simply
+putting planned beside actual.
+
+53
+00:03:07,967 --> 00:03:11,408
+That also says ten. But it
+hides the factory's three days,
+
+54
+00:03:11,408 --> 00:03:15,375
+and it hides your recovery. The
+other side will find the first one.
+
+55
+00:03:15,375 --> 00:03:17,300
+You'll have to prove the second.
+
+56
+00:03:21,100 --> 00:03:25,421
+Now the hard question. Go back to window
+two, and look at the second worst
+
+57
+00:03:25,421 --> 00:03:25,767
+path.
+
+58
+00:03:26,667 --> 00:03:28,651
+The switchboard is at minus ten.
+
+59
+00:03:28,651 --> 00:03:31,296
+But rough-in and fit-off
+are at minus four.
+
+60
+00:03:31,296 --> 00:03:33,400
+Your own crew was slow on Level 2.
+
+61
+00:03:34,400 --> 00:03:38,414
+So test it. Copy that update,
+delete the client's change,
+
+62
+00:03:38,414 --> 00:03:41,667
+and press F9. Handover
+comes out at July 29th.
+
+63
+00:03:41,667 --> 00:03:44,367
+You'd have been four days late anyway.
+
+64
+00:03:45,467 --> 00:03:49,329
+That's how an argument about
+concurrent delay starts: two causes,
+
+65
+00:03:49,329 --> 00:03:53,367
+one from each side, and both of them
+late enough to hold up the job.
+
+66
+00:03:54,467 --> 00:03:58,714
+A common position, and the one in that
+protocol, is that true concurrency
+
+67
+00:03:58,714 --> 00:04:03,018
+still gets you the time. But you only
+get money for costs you can separate
+
+68
+00:04:03,018 --> 00:04:06,404
+from your own delay. Other
+contracts, and other countries,
+
+69
+00:04:06,404 --> 00:04:07,667
+treat it differently.
+
+70
+00:04:08,767 --> 00:04:13,623
+One more thing. If you slowed rough-in
+on purpose, because the switchboard was
+
+71
+00:04:13,623 --> 00:04:15,774
+late anyway, that's called pacing.
+
+72
+00:04:15,774 --> 00:04:17,741
+Say so in writing, at the time.
+
+73
+00:04:17,741 --> 00:04:20,200
+A year later, it sounds like an excuse.
+
+74
+00:04:24,000 --> 00:04:26,694
+Now stand at the end of
+the job, and look back.
+
+75
+00:04:26,694 --> 00:04:30,567
+Take the finished schedule, with
+the durations that really happened.
+
+76
+00:04:31,467 --> 00:04:34,611
+First, check that it
+reproduces the real finish.
+
+77
+00:04:34,611 --> 00:04:39,167
+It does. August 6th. If it doesn't,
+stop, because your logic is wrong.
+
+78
+00:04:40,167 --> 00:04:42,367
+Then remove the client's change.
+
+79
+00:04:42,367 --> 00:04:44,633
+Handover drops back to July 29th.
+
+80
+00:04:45,667 --> 00:04:49,152
+So without the change, you'd
+have finished six days sooner.
+
+81
+00:04:49,152 --> 00:04:52,288
+Not ten. The missing four
+are your own slow rough-in.
+
+82
+00:04:52,288 --> 00:04:55,367
+It was hidden behind the
+switchboard the whole time.
+
+83
+00:04:56,467 --> 00:05:01,646
+Neither answer is a mistake. Ten measures
+what the change did to the forecast.
+
+84
+00:05:01,646 --> 00:05:04,138
+Six measures what it cost in the end.
+
+85
+00:05:04,138 --> 00:05:07,023
+A claim for time often
+starts from the ten.
+
+86
+00:05:07,023 --> 00:05:10,367
+An argument about money
+often ends nearer the six.
+
+87
+00:05:14,200 --> 00:05:16,630
+P6 can help you check your updates.
+
+88
+00:05:16,630 --> 00:05:21,624
+Open Tools, Visualizer, and run a
+schedule comparison between two copies.
+
+89
+00:05:21,624 --> 00:05:25,133
+It lists what changed:
+dates, durations, and links.
+
+90
+00:05:26,033 --> 00:05:28,189
+Do this before the other side does.
+
+91
+00:05:28,189 --> 00:05:32,861
+If a duration or a link changed between
+updates, you need a reason for it, in
+
+92
+00:05:32,861 --> 00:05:33,400
+writing.
+
+93
+00:05:34,400 --> 00:05:36,900
+Then write each delay in four parts.
+
+94
+00:05:36,900 --> 00:05:40,076
+The cause: a change,
+instructed on April 19th.
+
+95
+00:05:40,076 --> 00:05:42,577
+The effect: handover moved ten days.
+
+96
+00:05:42,577 --> 00:05:45,009
+The clause that gives you the time.
+
+97
+00:05:45,009 --> 00:05:49,267
+And the evidence: the update,
+the letter, the delivery ticket.
+
+98
+00:05:50,367 --> 00:05:54,800
+And include your own delays. An honest
+three days against you makes the ten
+
+99
+00:05:54,800 --> 00:05:56,200
+much easier to believe.
+
+100
+00:06:00,033 --> 00:06:03,133
+Good claims fail for simple
+reasons. Here are four.
+
+101
+00:06:04,033 --> 00:06:07,799
+One. Claiming the length of the
+event, instead of its effect.
+
+102
+00:06:07,799 --> 00:06:12,233
+The change took fifteen days of work,
+but it only moved handover by ten.
+
+103
+00:06:12,233 --> 00:06:14,967
+Ask for fifteen, and
+they'll doubt the rest.
+
+104
+00:06:15,967 --> 00:06:18,783
+Two. Changing the
+baseline after the event.
+
+105
+00:06:18,783 --> 00:06:20,767
+Keep the agreed one untouched.
+
+106
+00:06:20,767 --> 00:06:23,967
+If it's wrong, explain
+why, and work from a copy.
+
+107
+00:06:24,967 --> 00:06:29,269
+Three. One big lump. "The client delayed
+us, and we lost money." Without a
+
+108
+00:06:29,269 --> 00:06:32,367
+cause tied to each effect,
+there's nothing to assess.
+
+109
+00:06:33,467 --> 00:06:35,418
+And four. Waiting until the end.
+
+110
+00:06:35,418 --> 00:06:38,493
+That protocol says it
+directly: don't wait and see.
+
+111
+00:06:38,493 --> 00:06:42,218
+Model the change when it happens,
+while people still remember,
+
+112
+00:06:42,218 --> 00:06:45,233
+and the client can still
+choose something cheaper.
+
+113
+00:06:49,033 --> 00:06:53,250
+Quick check. The client's change adds
+eight days to work with ten days of
+
+114
+00:06:53,250 --> 00:06:55,700
+float. How many extra days do you ask for?
+
+115
+00:06:59,333 --> 00:07:03,700
+None. Handover didn't move. You may still
+be owed the cost of the work itself.
+
+116
+00:07:05,000 --> 00:07:10,185
+Now try it in P6. In the updated shop
+fitout, the client adds a sign circuit.
+
+117
+00:07:10,185 --> 00:07:12,378
+The drill sheet has the fragnet.
+
+118
+00:07:12,378 --> 00:07:16,167
+Run it with an eight day
+delivery, and then with twelve.
+
+119
+00:07:20,000 --> 00:07:22,618
+With eight days, handover doesn't move.
+
+120
+00:07:22,618 --> 00:07:25,170
+With twelve, it moves by just one day.
+
+121
+00:07:25,170 --> 00:07:28,900
+Four extra days on the delivery
+cost one day on the job.
+
+122
+00:07:30,000 --> 00:07:33,479
+That finishes the set. Logic,
+crews, updates, and delay.
+
+123
+00:07:33,479 --> 00:07:37,324
+They're one skill, really: knowing
+what moves the finish date,
+
+124
+00:07:37,324 --> 00:07:39,033
+and being able to prove it.
+
+125
+00:07:40,233 --> 00:07:44,171
+So take a real job, even a small
+one, and update it every month.
+
+126
+00:07:44,171 --> 00:07:47,200
+That's what turns this
+into something you can do.

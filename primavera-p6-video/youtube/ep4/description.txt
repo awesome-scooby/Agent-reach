@@ -1,0 +1,25 @@
+TITLE
+Delay Analysis in Primavera P6: 10 Days or 6?
+
+DESCRIPTION
+The same finished job gives two honest answers: 10 days or 6. Build a windows analysis and a collapsed as-built, test for concurrent delay, and write a claim that holds together. General education, not legal advice. Deep dive 4 of 4.
+
+Drill sheet with answer key: [add your link]
+
+CHAPTERS
+0:00 Ten days or six?
+0:36 What you need first
+1:11 Six methods, three viewpoints
+2:03 Slice the job into windows
+3:19 Were you late too?
+4:22 Why the other method says six
+5:12 Write it so it holds
+5:58 Four ways to sink a claim
+6:47 Your turn
+
+The screens are simplified teaching recreations, not Oracle software. The example job, crew sizes and hours are made up for teaching. Contract terms vary, so get advice before you make a real delay claim.
+
+Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
+
+TAGS
+primavera p6, primavera p6 tutorial, construction scheduling, electrical project planning, project controls, delay analysis, windows analysis, time impact analysis, collapsed as-built, concurrent delay, extension of time, fragnet, pacing, SCL protocol

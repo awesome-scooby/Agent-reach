@@ -24,4 +24,4 @@ The screens are simplified teaching recreations, not Oracle software. The exampl
 Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
 
 TAGS
-primavera p6, primavera p6 tutorial, p6 for beginners, construction scheduling, electrical project planning, critical path method, total float, baseline, earned value, time impact analysis, delay analysis, project controls, planner, scheduler
+primavera p6, primavera p6 tutorial, construction scheduling, electrical project planning, project controls, p6 for beginners, critical path method, total float, baseline, earned value, time impact analysis, delay analysis, planner, scheduler

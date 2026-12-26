@@ -1,0 +1,527 @@
+1
+00:00:02,000 --> 00:00:05,463
+The accountant asks a simple question.
+
+2
+00:00:05,463 --> 00:00:08,926
+How much will this job cost us in May?
+
+3
+00:00:08,926 --> 00:00:13,100
+P6 says $196,000. The
+right answer is $44,000.
+
+4
+00:00:14,100 --> 00:00:17,433
+It's the same schedule,
+with the same total.
+
+5
+00:00:17,433 --> 00:00:22,767
+One dropdown was set wrong, and it
+moved $152,000 into the wrong month.
+
+6
+00:00:23,667 --> 00:00:27,598
+In this video we'll load crews and
+costs properly, so that the hours,
+
+7
+00:00:27,598 --> 00:00:29,900
+the money, and the months are all right.
+
+8
+00:00:30,800 --> 00:00:35,354
+It's the same office job. The rates
+and prices are invented for teaching,
+
+9
+00:00:35,354 --> 00:00:36,400
+so use your own.
+
+10
+00:00:40,100 --> 00:00:44,767
+Go to Enterprise, Resources, and add
+one labor resource called Electrician.
+
+11
+00:00:45,567 --> 00:00:47,891
+One resource, not eight named people.
+
+12
+00:00:47,891 --> 00:00:52,233
+Names change every week. You only
+need names if you track each person.
+
+13
+00:00:53,267 --> 00:00:55,303
+Open the Units and Prices tab.
+
+14
+00:00:55,303 --> 00:00:57,733
+The maximum is how many you can get.
+
+15
+00:00:57,733 --> 00:01:02,200
+Eight electricians, at eight hours
+each, is sixty-four hours a day.
+
+16
+00:01:03,200 --> 00:01:05,817
+You might see that as
+eight hundred percent.
+
+17
+00:01:05,817 --> 00:01:09,887
+It's the same thing. You choose the
+format in Edit, User Preferences,
+
+18
+00:01:09,887 --> 00:01:10,933
+under Time Units.
+
+19
+00:01:11,967 --> 00:01:15,381
+Then the price per unit.
+We're using $85 an hour.
+
+20
+00:01:15,381 --> 00:01:19,069
+That has to be your full
+cost, with leave, insurance,
+
+21
+00:01:19,069 --> 00:01:21,800
+and overheads, and not the hourly wage.
+
+22
+00:01:25,500 --> 00:01:29,809
+Now assign it. Select Rough-In,
+Level 1, open the Resources tab,
+
+23
+00:01:29,809 --> 00:01:31,400
+and click Add Resource.
+
+24
+00:01:32,333 --> 00:01:36,327
+Four electricians means
+thirty-two hours a day.
+
+25
+00:01:36,327 --> 00:01:42,567
+Over twelve days, that's three hundred
+and eighty-four hours, and $32,640.
+
+26
+00:01:43,567 --> 00:01:45,655
+This is the most common mistake.
+
+27
+00:01:45,655 --> 00:01:48,123
+People type four, meaning four people.
+
+28
+00:01:48,123 --> 00:01:50,211
+P6 reads it as four hours a day.
+
+29
+00:01:50,211 --> 00:01:54,767
+Now you have forty-eight hours, and
+one electrician working half a day.
+
+30
+00:01:55,867 --> 00:02:00,404
+So always check the total. Add the
+columns for budgeted labor units and
+
+31
+00:02:00,404 --> 00:02:05,067
+budgeted labor cost. Newer versions
+may say planned, instead of budgeted.
+
+32
+00:02:06,067 --> 00:02:08,243
+Our job comes to 3,112 hours.
+
+33
+00:02:08,243 --> 00:02:10,491
+Put that beside your estimate.
+
+34
+00:02:10,491 --> 00:02:15,133
+If they don't match, find out why
+before you save the baseline.
+
+35
+00:02:18,833 --> 00:02:20,937
+P6 always keeps one sum true.
+
+36
+00:02:20,937 --> 00:02:24,512
+Duration, times hours per
+day, equals total hours.
+
+37
+00:02:24,512 --> 00:02:27,667
+So when you change one,
+another has to give.
+
+38
+00:02:28,567 --> 00:02:31,394
+The duration type decides which one.
+
+39
+00:02:31,394 --> 00:02:34,603
+Say we find another 96 hours of rough-in.
+
+40
+00:02:34,603 --> 00:02:36,667
+That's 480 hours in total.
+
+41
+00:02:37,667 --> 00:02:41,981
+With Fixed Units per Time, the crew
+stays at four, so the work goes from
+
+42
+00:02:41,981 --> 00:02:43,400
+twelve days to fifteen.
+
+43
+00:02:44,400 --> 00:02:48,348
+With Fixed Duration and Units per
+Time, it stays at twelve days,
+
+44
+00:02:48,348 --> 00:02:49,867
+so you need five people.
+
+45
+00:02:50,867 --> 00:02:53,824
+And with Fixed Units, the
+hours are what you hold.
+
+46
+00:02:53,824 --> 00:02:56,318
+Change the crew, and the duration follows.
+
+47
+00:02:56,318 --> 00:03:00,667
+That's how most site work behaves, so
+it's a good choice for installation.
+
+48
+00:03:01,800 --> 00:03:05,605
+Set the default in the project
+details, on the Defaults tab,
+
+49
+00:03:05,605 --> 00:03:10,533
+before you add activities. Changing it
+later, one activity at a time, is slow.
+
+50
+00:03:14,333 --> 00:03:16,576
+Electricians cost money by the hour.
+
+51
+00:03:16,576 --> 00:03:19,667
+A switchboard doesn't. That
+goes in as an expense.
+
+52
+00:03:20,567 --> 00:03:25,233
+Select the activity, open the
+Expenses tab, and add it.
+
+53
+00:03:25,233 --> 00:03:28,067
+The main switchboard is $240,000.
+
+54
+00:03:29,000 --> 00:03:34,892
+We have two more. $160,000 for cable
+and lights, and $20,000 for the design
+
+55
+00:03:34,892 --> 00:03:35,900
+subcontract.
+
+56
+00:03:36,833 --> 00:03:40,296
+Now the dropdown that caused
+all the trouble: accrual type.
+
+57
+00:03:40,296 --> 00:03:42,200
+It decides when the money lands.
+
+58
+00:03:43,200 --> 00:03:48,100
+Uniform Over Activity spreads the cost
+across every day of the activity.
+
+59
+00:03:48,100 --> 00:03:51,992
+For the switchboard, that's
+$8,000 a day for thirty days,
+
+60
+00:03:51,992 --> 00:03:53,133
+starting in May.
+
+61
+00:03:54,133 --> 00:03:57,217
+But the factory invoices
+on delivery, June 15th.
+
+62
+00:03:57,217 --> 00:04:01,433
+So choose End of Activity, and the
+whole amount lands on that day.
+
+63
+00:04:02,433 --> 00:04:05,786
+May drops from $196,000 to $44,000.
+
+64
+00:04:05,786 --> 00:04:11,467
+June goes up to $322,000. Same
+job, same total, right month.
+
+65
+00:04:12,600 --> 00:04:16,752
+Uniform is right for work that really
+is spread out, like the design
+
+66
+00:04:16,752 --> 00:04:19,700
+subcontract. So choose it
+one expense at a time.
+
+67
+00:04:23,500 --> 00:04:28,083
+Now let's see it. Choose View, Show
+on Bottom, Activity Usage Profile.
+
+68
+00:04:28,083 --> 00:04:31,633
+Then open the options, and
+switch the display to cost.
+
+69
+00:04:32,567 --> 00:04:35,490
+The bars are the cost in each month.
+
+70
+00:04:35,490 --> 00:04:39,283
+Tick cumulative, and you
+get the running total.
+
+71
+00:04:39,283 --> 00:04:41,100
+It climbs to $685,000.
+
+72
+00:04:42,000 --> 00:04:46,453
+It isn't a smooth curve. It has two
+big steps: cable and lights in April,
+
+73
+00:04:46,453 --> 00:04:50,304
+and the switchboard in June.
+That's normal for electrical work,
+
+74
+00:04:50,304 --> 00:04:53,433
+and it's exactly what your
+accountant needs to see.
+
+75
+00:04:54,533 --> 00:04:56,870
+Then turn on Remaining Late as well.
+
+76
+00:04:56,870 --> 00:05:00,596
+The top line assumes everything
+starts as early as it can.
+
+77
+00:05:00,596 --> 00:05:02,807
+The lower line, as late as it can.
+
+78
+00:05:02,807 --> 00:05:05,333
+Real spending should land between them.
+
+79
+00:05:06,367 --> 00:05:10,063
+One warning. This shows when the
+cost happens, not when you pay.
+
+80
+00:05:10,063 --> 00:05:14,100
+If your supplier gives you thirty
+days, the cash leaves a month later.
+
+81
+00:05:15,100 --> 00:05:21,417
+And if the rate changes, say from $85 to
+$95, old assignments can keep the old
+
+82
+00:05:21,417 --> 00:05:25,254
+price. Run Tools, Recalculate
+Assignment Costs.
+
+83
+00:05:25,254 --> 00:05:27,333
+Labor goes up by $31,000.
+
+84
+00:05:31,033 --> 00:05:34,011
+Now a real problem. You
+had eight electricians.
+
+85
+00:05:34,011 --> 00:05:35,933
+One leaves, so you have seven.
+
+86
+00:05:36,833 --> 00:05:40,905
+Open the resource profile. For
+five days in June, you need eight.
+
+87
+00:05:40,905 --> 00:05:45,038
+Four are installing the main
+switchboard, and four are fitting off
+
+88
+00:05:45,038 --> 00:05:46,333
+distribution boards.
+
+89
+00:05:47,367 --> 00:05:51,725
+Try Tools, Level Resources, and put
+total float first in the priorities,
+
+90
+00:05:51,725 --> 00:05:53,933
+so that critical work gets the crew.
+
+91
+00:05:54,933 --> 00:05:59,783
+P6 pushes the distribution boards
+back, until the switchboard is in.
+
+92
+00:05:59,783 --> 00:06:04,633
+That fixes the crew, but handover
+moves to July 27th. Two days late.
+
+93
+00:06:05,733 --> 00:06:08,686
+You can tell it to level
+only within total float.
+
+94
+00:06:08,686 --> 00:06:13,233
+Then handover holds, but there isn't
+enough float, so the overload can stay.
+
+95
+00:06:14,133 --> 00:06:16,043
+Leveling can only do one thing.
+
+96
+00:06:16,043 --> 00:06:18,967
+It delays work. So think
+like a foreman instead.
+
+97
+00:06:20,000 --> 00:06:23,451
+Put three people on the
+boards, instead of four.
+
+98
+00:06:23,451 --> 00:06:27,957
+It's the same 256 hours. With the
+duration type on Fixed Units,
+
+99
+00:06:27,957 --> 00:06:30,633
+eight days becomes just under eleven.
+
+100
+00:06:31,633 --> 00:06:35,698
+Now the peak is seven. The
+boards finish on June 29th,
+
+101
+00:06:35,698 --> 00:06:39,837
+with one day to spare, and
+handover stays on July 23rd.
+
+102
+00:06:39,837 --> 00:06:42,867
+P6 will never suggest that. You have to.
+
+103
+00:06:46,700 --> 00:06:49,211
+Before you baseline, check three things.
+
+104
+00:06:49,211 --> 00:06:53,193
+Hours match the estimate. The peak
+is a crew you can really get.
+
+105
+00:06:53,193 --> 00:06:56,133
+And every big invoice
+lands in the right month.
+
+106
+00:06:57,133 --> 00:07:00,942
+Quick check. Rough-in is 384
+hours, with Fixed Units.
+
+107
+00:07:00,942 --> 00:07:05,033
+You stretch it from twelve
+days to sixteen. What changes?
+
+108
+00:07:08,633 --> 00:07:13,100
+The crew. It drops from four people to
+three, because the hours are fixed.
+
+109
+00:07:14,300 --> 00:07:19,604
+Now try it in P6. Load the crews from
+the drill sheet onto the shop fitout,
+
+110
+00:07:19,604 --> 00:07:24,000
+at $85 an hour. What are the
+total hours, and what's the peak?
+
+111
+00:07:27,600 --> 00:07:33,992
+You should get 496 hours, $42,160,
+and a peak of five people,
+
+112
+00:07:33,992 --> 00:07:36,467
+for one day, March 8th.
+
+113
+00:07:37,600 --> 00:07:40,684
+If your peak is wrong, check
+the units per day first.
+
+114
+00:07:40,684 --> 00:07:44,967
+Next in this set: progress updates,
+and the number that foremen get wrong.

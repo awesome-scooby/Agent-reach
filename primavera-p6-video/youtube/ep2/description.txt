@@ -1,0 +1,24 @@
+TITLE
+Primavera P6 Resource and Cost Loading: Crews and Cash
+
+DESCRIPTION
+One dropdown can put $152,000 in the wrong month. Load crews by the hour, choose a duration type, add materials as expenses, read the cost curve, and fix a crew that's one electrician short without moving handover. Deep dive 2 of 4.
+
+Drill sheet with answer key: [add your link]
+
+CHAPTERS
+0:00 One dropdown
+0:38 Build the resource
+1:23 Put crews on the work
+2:16 Which number gives way?
+3:12 Add materials and subcontracts
+4:21 Read the cost curve
+5:29 One electrician short
+6:44 Your turn
+
+The screens are simplified teaching recreations, not Oracle software. The example job, crew sizes and hours are made up for teaching. Contract terms vary, so get advice before you make a real delay claim.
+
+Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
+
+TAGS
+primavera p6, primavera p6 tutorial, construction scheduling, electrical project planning, project controls, resource loading, cost loading, duration type, fixed units, expenses, accrual type, s-curve, resource leveling, cash flow, histogram

@@ -1,0 +1,24 @@
+TITLE
+Primavera P6 Logic and Float: Find the Missing Link
+
+DESCRIPTION
+One missing link makes a crew look 12 days safe when they really have 4. Learn to find what drives a date, overlap work safely, read total float and free float, rank every path, and check a schedule's logic in five minutes. Deep dive 1 of 4.
+
+Drill sheet with answer key: [add your link]
+
+CHAPTERS
+0:00 The missing link
+0:36 What's driving this date?
+1:35 Overlap work safely
+2:57 Total float and free float
+4:08 Float that lies
+5:33 Rank every path
+6:10 A five minute logic check
+7:12 Your turn
+
+The screens are simplified teaching recreations, not Oracle software. The example job, crew sizes and hours are made up for teaching. Contract terms vary, so get advice before you make a real delay claim.
+
+Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
+
+TAGS
+primavera p6, primavera p6 tutorial, construction scheduling, electrical project planning, project controls, driving relationship, trace logic, total float, free float, float paths, lag, start to start, finish to finish, constraints, longest path
