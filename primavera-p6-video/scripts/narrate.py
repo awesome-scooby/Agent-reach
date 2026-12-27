@@ -2,7 +2,7 @@
 import json, re, sys, hashlib, os
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, soundfile as sf
-EP = os.environ.get('EP', ''); SUF = '-' + EP if EP else ''  # EP=ep1..ep4 builds a deep dive; unset builds the first lesson
+EP = os.environ.get('EP', ''); SUF = '-' + EP if EP else ''  # EP=ep1..ep5 builds a later episode; unset builds the first lesson
 SPEED = float(os.environ.get("SPEED", "0.97")); VOICE = "af_heart"; FPS = 30
 LEAD, TAIL = 2.0, 0.6   # silence at the head and tail of each scene
 os.makedirs("public/voice", exist_ok=True)

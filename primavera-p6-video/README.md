@@ -28,6 +28,17 @@ export EP=ep1
 node scripts/thumb.mjs && node scripts/drills_pdf.mjs        # all episodes
 ```
 
+## Data centers
+
+A 10-minute overview for electrical contractors (`ep5`), on its own two-hall job: commissioning, long lead equipment, and halls that hand over one at a time.
+
+| For | Open |
+|---|---|
+| The job to build, seven tasks, and the answer key | `exercise/data-center-sheet.pdf` |
+| Title, description, chapters, captions, thumbnail | `youtube/ep5/` |
+
+The dates come from `scripts/dc.mjs`, and `verify_cpm.py` checks them. Rebuild it like the others with `EP=ep5`, then run `node scripts/dc_pdf.mjs` for the sheet.
+
 ## Rebuild the first video
 
 The finished videos are not in git because of their size. To rebuild the first one:

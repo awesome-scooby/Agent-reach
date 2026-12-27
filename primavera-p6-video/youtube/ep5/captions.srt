@@ -1,0 +1,705 @@
+1
+00:00:02,000 --> 00:00:05,223
+This plan hands over a
+data hall on June 2nd.
+
+2
+00:00:05,223 --> 00:00:10,267
+The cables are in, the power is on,
+and testing gets one bar. Ten days.
+
+3
+00:00:11,300 --> 00:00:15,700
+The real date is July 7th. Five weeks
+were missing from that one bar.
+
+4
+00:00:16,733 --> 00:00:18,569
+In this video, we'll find them.
+
+5
+00:00:18,569 --> 00:00:22,641
+You'll see the three things that make
+a data center different to plan:
+
+6
+00:00:22,641 --> 00:00:27,000
+commissioning, long lead equipment, and
+halls that hand over one at a time.
+
+7
+00:00:28,033 --> 00:00:30,135
+You're the electrical contractor.
+
+8
+00:00:30,135 --> 00:00:33,968
+The job is made up, and the
+screens are teaching recreations.
+
+9
+00:00:33,968 --> 00:00:38,667
+It has 27 activities, so you can build
+it yourself from the practice sheet.
+
+10
+00:00:42,367 --> 00:00:46,201
+Start with the power. The utility
+feeds the main switchgear.
+
+11
+00:00:46,201 --> 00:00:49,218
+If the utility fails, the
+generators take over.
+
+12
+00:00:49,218 --> 00:00:53,367
+And until they're running, the UPS
+carries the load on batteries.
+
+13
+00:00:54,267 --> 00:00:57,824
+All of that is shared. It feeds
+Hall A, where the servers go,
+
+14
+00:00:57,824 --> 00:00:58,800
+and then Hall B.
+
+15
+00:00:59,700 --> 00:01:02,196
+So you're not finished
+when the lights come on.
+
+16
+00:01:02,196 --> 00:01:05,107
+You're finished when someone
+cuts the power on purpose,
+
+17
+00:01:05,107 --> 00:01:06,667
+and the servers never notice.
+
+18
+00:01:07,700 --> 00:01:12,243
+That test needs everybody. The utility,
+the builder, the cooling contractor,
+
+19
+00:01:12,243 --> 00:01:15,548
+and the client. So their dates
+go in your schedule too,
+
+20
+00:01:15,548 --> 00:01:17,200
+each with a name beside it.
+
+21
+00:01:18,433 --> 00:01:20,840
+Those are activities you don't control.
+
+22
+00:01:20,840 --> 00:01:25,233
+So make an activity code called
+Responsible, and give every activity one
+
+23
+00:01:25,233 --> 00:01:29,927
+company. Then filter by it. Before each
+update, that's your call list: who to
+
+24
+00:01:29,927 --> 00:01:32,033
+ring, and which date to ask about.
+
+25
+00:01:33,033 --> 00:01:35,179
+Plan the activity IDs as well.
+
+26
+00:01:35,179 --> 00:01:40,372
+Here, everything in Hall A starts with
+D4, and everything in Hall B starts
+
+27
+00:01:40,372 --> 00:01:44,733
+with D5. In a few minutes, that
+will save you a lot of typing.
+
+28
+00:01:48,533 --> 00:01:51,539
+Most teams split commissioning
+into five levels.
+
+29
+00:01:51,539 --> 00:01:54,300
+The names vary, so check
+your specification.
+
+30
+00:01:55,233 --> 00:01:58,753
+Level one is the factory
+test, before anything ships.
+
+31
+00:01:58,753 --> 00:02:00,903
+Level two is the checks on site.
+
+32
+00:02:00,903 --> 00:02:03,967
+Level three is start-up,
+one system at a time.
+
+33
+00:02:04,867 --> 00:02:06,942
+Level four is the load bank test.
+
+34
+00:02:06,942 --> 00:02:10,482
+Load banks are big heaters
+that stand in for the servers,
+
+35
+00:02:10,482 --> 00:02:13,900
+so you can push the power and
+the cooling to full load.
+
+36
+00:02:14,900 --> 00:02:17,584
+Level five is the integrated systems test.
+
+37
+00:02:17,584 --> 00:02:21,767
+You pull the utility power, and
+watch everything respond together.
+
+38
+00:02:22,767 --> 00:02:26,974
+Now build it backwards. Start at
+Hall A handover, and keep asking one
+
+39
+00:02:26,974 --> 00:02:30,100
+question. What has to be
+finished just before this?
+
+40
+00:02:31,100 --> 00:02:35,556
+Stop at the load bank test. It has
+three predecessors: the power system
+
+41
+00:02:35,556 --> 00:02:38,773
+started up, the hall cabled,
+and the cooling ready.
+
+42
+00:02:38,773 --> 00:02:43,415
+Cooling isn't your work. But leave it
+out, and P6 will happily test a hall
+
+43
+00:02:43,415 --> 00:02:44,467
+with no cooling.
+
+44
+00:02:45,467 --> 00:02:47,686
+Then tag the testing with its level.
+
+45
+00:02:47,686 --> 00:02:52,303
+Open Enterprise, Activity Codes, and
+make a code called Commissioning Level.
+
+46
+00:02:52,303 --> 00:02:56,681
+Assign it, and group by it. Now everyone
+can see when each level starts,
+
+47
+00:02:56,681 --> 00:02:58,300
+and what it's waiting for.
+
+48
+00:02:59,300 --> 00:03:03,525
+Add up the time. Three weeks of
+start-up, two of load bank testing,
+
+49
+00:03:03,525 --> 00:03:05,451
+and two of integrated testing.
+
+50
+00:03:05,451 --> 00:03:08,433
+That's seven weeks. The
+first plan allowed two.
+
+51
+00:03:09,633 --> 00:03:14,070
+And first tests often fail. A
+breaker trips, a sensor reads wrong,
+
+52
+00:03:14,070 --> 00:03:17,645
+or a pump won't restart. If
+every bar assumes a pass,
+
+53
+00:03:17,645 --> 00:03:19,367
+the plan is already late.
+
+54
+00:03:20,367 --> 00:03:25,112
+So test it. Give each load bank test
+one more week, to fix things and run it
+
+55
+00:03:25,112 --> 00:03:27,824
+again. Hall A moves one
+week, to July 14th.
+
+56
+00:03:27,824 --> 00:03:32,507
+Hall B moves two, because it waits for
+Hall A, and then needs its own week.
+
+57
+00:03:32,507 --> 00:03:36,267
+Show the client that now, while
+there's time to agree on it.
+
+58
+00:03:40,067 --> 00:03:41,941
+Now look at the front of the job.
+
+59
+00:03:41,941 --> 00:03:44,809
+The critical path isn't
+cable, and it isn't people.
+
+60
+00:03:44,809 --> 00:03:45,967
+It's the switchgear.
+
+61
+00:03:46,867 --> 00:03:52,974
+Published lead times for medium voltage
+switchgear in 2026 run from about 52
+
+62
+00:03:52,974 --> 00:03:57,733
+to 80 weeks. Ours takes 52. Get
+your own quote, in writing.
+
+63
+00:03:58,767 --> 00:04:02,301
+And don't give it one bar.
+Give it four: approval, build,
+
+64
+00:04:02,301 --> 00:04:06,567
+factory test, and delivery. Each one
+has a different person to chase.
+
+65
+00:04:07,567 --> 00:04:10,684
+Say approval takes nine
+weeks instead of six.
+
+66
+00:04:10,684 --> 00:04:13,327
+Press F9. Both halls move three weeks.
+
+67
+00:04:13,327 --> 00:04:17,800
+Nobody has touched a cable yet,
+and those weeks are already gone.
+
+68
+00:04:18,900 --> 00:04:21,194
+The factory test works the same way.
+
+69
+00:04:21,194 --> 00:04:24,666
+Book your place early, and
+send someone who can say no.
+
+70
+00:04:24,666 --> 00:04:28,882
+A fault found in the factory gets
+fixed by the people who built it.
+
+71
+00:04:28,882 --> 00:04:31,300
+The same fault on site stops everyone.
+
+72
+00:04:32,400 --> 00:04:36,610
+Now the UPS. It has float, so when
+do you really have to order it?
+
+73
+00:04:36,610 --> 00:04:40,631
+Add the Late Start column. That's
+your order-by date: July 5th.
+
+74
+00:04:40,631 --> 00:04:43,333
+Order later than that, and handover moves.
+
+75
+00:04:44,467 --> 00:04:48,844
+Order it on the first possible day, and
+it arrives ten weeks before its room
+
+76
+00:04:48,844 --> 00:04:50,833
+is ready. Someone has to store it.
+
+77
+00:04:51,867 --> 00:04:54,925
+Then the generators. The
+client is buying those.
+
+78
+00:04:54,925 --> 00:04:59,169
+It's common, and it's called owner
+furnished, contractor installed.
+
+79
+00:04:59,169 --> 00:05:03,288
+So add a client activity, and agree
+its delivery date in writing.
+
+80
+00:05:03,288 --> 00:05:06,533
+If it slips, the schedule
+shows whose delay it was.
+
+81
+00:05:10,367 --> 00:05:13,554
+Hall B looks like Hall A,
+so don't type it twice.
+
+82
+00:05:13,554 --> 00:05:15,466
+Select the Hall A activities.
+
+83
+00:05:15,466 --> 00:05:17,633
+Then Edit, Copy, and Edit, Paste.
+
+84
+00:05:18,533 --> 00:05:23,435
+P6 asks what to bring. Tick Relationships,
+and tick Only between copied
+
+85
+00:05:23,435 --> 00:05:28,133
+activities. Otherwise, Hall B brings
+Hall A's outside links with it.
+
+86
+00:05:29,133 --> 00:05:31,420
+Next, P6 asks about the new IDs.
+
+87
+00:05:31,420 --> 00:05:33,983
+Choose Replace Beginning Characters.
+
+88
+00:05:33,983 --> 00:05:37,724
+The number of characters is
+two, and replace with D5.
+
+89
+00:05:37,724 --> 00:05:41,049
+That's why we numbered
+both halls the same way.
+
+90
+00:05:41,049 --> 00:05:44,167
+Then change the names
+from Hall A to Hall B.
+
+91
+00:05:45,267 --> 00:05:48,549
+Then add the links that
+a copy can't know about.
+
+92
+00:05:48,549 --> 00:05:51,027
+One crew cables Hall A, then Hall B.
+
+93
+00:05:51,027 --> 00:05:54,310
+One set of load banks
+tests Hall A, then Hall B.
+
+94
+00:05:54,310 --> 00:05:57,927
+And one commissioning team
+runs the integrated tests,
+
+95
+00:05:57,927 --> 00:05:59,267
+one hall at a time.
+
+96
+00:06:00,267 --> 00:06:03,527
+Without those links, Hall
+B finishes on July 14th.
+
+97
+00:06:03,527 --> 00:06:08,450
+That's a week too early, with one set
+of load banks in two halls at the same
+
+98
+00:06:08,450 --> 00:06:08,833
+time.
+
+99
+00:06:09,967 --> 00:06:14,296
+So could you rent a second set of
+load banks, and finish Hall B sooner?
+
+100
+00:06:14,296 --> 00:06:18,926
+Try it on a copy. Delete the link between
+the two load bank tests, and press
+
+101
+00:06:18,926 --> 00:06:19,167
+F9.
+
+102
+00:06:20,300 --> 00:06:25,269
+Nothing. Hall B still finishes on July
+21st, because its integrated test is
+
+103
+00:06:25,269 --> 00:06:30,108
+waiting for Hall A's. That's a whole
+set of load banks you didn't need to
+
+104
+00:06:30,108 --> 00:06:30,500
+rent.
+
+105
+00:06:31,600 --> 00:06:36,022
+Each hall has its own contract date,
+so give each one its own handover
+
+106
+00:06:36,022 --> 00:06:39,136
+milestone, with a Finish
+On or Before constraint.
+
+107
+00:06:39,136 --> 00:06:44,057
+If you only do it for the last one, Hall
+A's handover shows ten days of float.
+
+108
+00:06:44,057 --> 00:06:44,867
+It has none.
+
+109
+00:06:45,967 --> 00:06:48,205
+Here's one that P6 won't tell you.
+
+110
+00:06:48,205 --> 00:06:51,658
+Hall B's integrated test
+starts after Hall A is live.
+
+111
+00:06:51,658 --> 00:06:55,494
+You'd be cutting power to a
+system with real servers on it.
+
+112
+00:06:55,494 --> 00:07:00,418
+So test everything shared before Hall
+A goes live, and agree in writing what
+
+113
+00:07:00,418 --> 00:07:02,400
+you can switch off after that.
+
+114
+00:07:06,233 --> 00:07:08,092
+Now the phone call nobody wants.
+
+115
+00:07:08,092 --> 00:07:10,233
+The utility will be eight weeks late.
+
+116
+00:07:11,167 --> 00:07:14,900
+It had four weeks of float. So
+both halls move by the other four.
+
+117
+00:07:15,900 --> 00:07:20,667
+Overtime won't help. Your crew isn't what
+the job is waiting for. The link is.
+
+118
+00:07:21,667 --> 00:07:23,965
+Start-up is waiting for the utility.
+
+119
+00:07:23,965 --> 00:07:27,506
+But does it have to? The
+generators are already on site.
+
+120
+00:07:27,506 --> 00:07:30,985
+If the engineer and the client
+agree, you can start up,
+
+121
+00:07:30,985 --> 00:07:33,967
+and run the load bank
+test, on generator power.
+
+122
+00:07:35,067 --> 00:07:39,591
+So move the utility link from
+start-up to the integrated test,
+
+123
+00:07:39,591 --> 00:07:42,248
+which really does need it. Press F9.
+
+124
+00:07:42,248 --> 00:07:45,767
+Both halls come back, to
+July 7th and July 21st.
+
+125
+00:07:46,867 --> 00:07:51,810
+It isn't free. There's fuel, there's
+noise, and permits often limit generator
+
+126
+00:07:51,810 --> 00:07:56,500
+hours. But now the client can compare
+that cost with four weeks of delay.
+
+127
+00:07:57,733 --> 00:08:01,235
+And send your notice anyway.
+Depending on your contract,
+
+128
+00:08:01,235 --> 00:08:05,780
+the utility's delay may not be yours
+to pay for, even if you win the time
+
+129
+00:08:05,780 --> 00:08:08,544
+back. The last video
+covers how to prove it.
+
+130
+00:08:08,544 --> 00:08:12,967
+Keep a copy of the schedule from
+before the change, and one from after.
+
+131
+00:08:16,767 --> 00:08:20,067
+Before you send out a data center
+schedule, check five things.
+
+132
+00:08:20,967 --> 00:08:23,882
+One. Every commissioning
+level has its own time.
+
+133
+00:08:23,882 --> 00:08:25,667
+No single bar called testing.
+
+134
+00:08:26,567 --> 00:08:30,967
+Two. Every load bank test has power,
+cables, and cooling in front of it.
+
+135
+00:08:31,867 --> 00:08:36,433
+Three. Every long lead item has an
+order-by date, and a person who owns it.
+
+136
+00:08:37,333 --> 00:08:39,900
+Four. Every hall has
+its own handover date.
+
+137
+00:08:40,833 --> 00:08:43,301
+And five. Everything
+that's shared is linked.
+
+138
+00:08:43,301 --> 00:08:45,500
+The crew, the load banks, and the power.
+
+139
+00:08:49,300 --> 00:08:52,299
+Quick check. Cooling in Hall
+A will be three weeks late.
+
+140
+00:08:52,299 --> 00:08:53,667
+What happens to handover?
+
+141
+00:08:57,467 --> 00:09:01,046
+Nothing, yet. It had four weeks
+of float, and now it has one.
+
+142
+00:09:01,046 --> 00:09:02,200
+So call them today.
+
+143
+00:09:03,500 --> 00:09:08,932
+Now build it in P6. The practice sheet
+lists all 27 activities and their
+
+144
+00:09:08,932 --> 00:09:14,067
+links. You should get July 7th for
+Hall A, and July 21st for Hall B.
+
+145
+00:09:15,167 --> 00:09:17,944
+Then make the client's
+generators four weeks late.
+
+146
+00:09:17,944 --> 00:09:19,033
+How late is Hall A?
+
+147
+00:09:22,867 --> 00:09:25,067
+Two weeks. The other
+two came out of float.
+
+148
+00:09:26,267 --> 00:09:30,697
+This was an overview, and on a real
+job each of these topics can fill a
+
+149
+00:09:30,697 --> 00:09:34,882
+schedule of its own. So find the
+next data center schedule you can,
+
+150
+00:09:34,882 --> 00:09:39,067
+and ask one question first. What
+is the load bank test waiting for?

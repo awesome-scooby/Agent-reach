@@ -1,0 +1,24 @@
+TITLE
+Primavera P6 for Data Centers: Commissioning, Long Lead, Phased Halls
+
+DESCRIPTION
+One bar called testing can hide five weeks. Plan a two-hall data center from the electrical contractor's side: commissioning levels built backwards, order-by dates for switchgear and UPS, halls that hand over one at a time, and a late utility connection you can win back by moving one link.
+
+Practice sheet with answer key: [add your link]
+
+CHAPTERS
+0:00 Five hidden weeks
+0:40 What you're building
+1:46 Commission backwards
+3:38 Equipment sets the date
+5:08 Two halls, one power system
+7:04 The power comes late
+8:14 Five checks
+8:47 Your turn
+
+The screens are simplified teaching recreations, not Oracle software. The example job, crew sizes and hours are made up for teaching. Contract terms vary, so get advice before you make a real delay claim.
+
+Narration uses an AI voice (Kokoro, Apache 2.0). Primavera P6 is a trademark of Oracle. This video is not affiliated with or endorsed by Oracle.
+
+TAGS
+primavera p6, primavera p6 tutorial, construction scheduling, electrical project planning, project controls, data center construction, commissioning schedule, load bank test, integrated systems test, long lead equipment, switchgear lead time, activity codes, phased handover, mission critical, owner furnished contractor installed

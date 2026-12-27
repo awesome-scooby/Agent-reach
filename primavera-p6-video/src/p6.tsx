@@ -3,20 +3,24 @@ import {C, HEAD, Row, S, UI, clamp, lerp, useT} from './lib';
 
 const MS = 864e5;
 const T0 = Date.parse(S.workdays[0]);
-const off = (S.workdays as string[]).map((d) => (Date.parse(d) - T0) / MS);
+const offs = (w: string[]) => w.map((d) => (Date.parse(d) - T0) / MS);
+const OFF = offs(S.workdays);
+const memo = new Map<string[], number[]>();
+/** Another job: its own calendar, WBS and name. Without one, the grid shows the Harbour Street office. */
+export type Job = {workdays: string[]; WBS: {code: string; name: string}[]; band: string; star: string[]};
 /** Calendar offset of a working-day index: starts sit on the morning, finishes on the evening before. */
-export const calS = (i: number) => { const k = Math.floor(clamp(i, 0, off.length - 2)); return i < 0 ? i * 1.4 : lerp(off[k], off[k + 1], i - k); };
-export const calE = (i: number) => (i <= 0 ? calS(i) : off[Math.ceil(i) - 1] + 1 - (Math.ceil(i) - i));
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
+export const calS = (i: number, off = OFF): number => { const k = Math.floor(clamp(i, 0, off.length - 2)); return i < 0 ? i * 1.4 : lerp(off[k], off[k + 1], i - k); };
+export const calE = (i: number, off = OFF) => (i <= 0 ? calS(i, off) : off[Math.ceil(i) - 1] + 1 - (Math.ceil(i) - i));
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmt = (d: string) => `${d.slice(8)}-${MON[+d.slice(5, 7) - 1]}-${d.slice(2, 4)}`;
 
 export const W = {x: 40, y: 26, w: 1840, h: 916};
 
 /** The P6 Professional frame: title, menus, toolbar, layout bar. Children fill the body. */
-export const P6Window: React.FC<{children: React.ReactNode; tab?: string; layout?: string; filter?: string; menu?: string}> = ({children, tab = 'Activities', layout = 'Classic Schedule Layout', filter = 'All Activities', menu}) => (
+export const P6Window: React.FC<{children: React.ReactNode; tab?: string; layout?: string; filter?: string; menu?: string; job?: string}> = ({children, tab = 'Activities', layout = 'Classic Schedule Layout', filter = 'All Activities', menu, job = 'HSO (Harbour Street Office)'}) => (
   <div style={{position: 'absolute', left: W.x, top: W.y, width: W.w, height: W.h, background: '#fff', fontFamily: UI, color: C.ink, borderRadius: 8, overflow: 'hidden', boxShadow: '0 18px 50px #0007'}}>
     <div style={{height: 32, background: '#2E4650', color: '#fff', display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 16}}>
-      <span style={{fontWeight: 600}}>Primavera P6 Professional: HSO (Harbour Street Office)</span>
+      <span style={{fontWeight: 600}}>Primavera P6 Professional: {job}</span>
       <span style={{marginLeft: 'auto', opacity: 0.85}}>Teaching recreation, not Oracle software</span>
     </div>
     <div style={{height: 32, background: '#F3F5F5', display: 'flex', alignItems: 'center', gap: 4, padding: '0 8px', fontSize: 17}}>
@@ -37,28 +41,30 @@ export const P6Window: React.FC<{children: React.ReactNode; tab?: string; layout
   </div>
 );
 
-export type Col = 'id' | 'name' | 'dur' | 'rd' | 'start' | 'finish' | 'tf' | 'bl' | 'ff' | 'hrs' | 'cost' | 'bl2';
+export type Col = 'id' | 'name' | 'dur' | 'rd' | 'start' | 'finish' | 'tf' | 'bl' | 'ff' | 'hrs' | 'cost' | 'bl2' | 'ls';
 const COL: Record<Col, {t: string; w: number; r?: boolean}> = {
   id: {t: 'Activity ID', w: 104}, name: {t: 'Activity Name', w: 350}, dur: {t: 'Original Duration', w: 92, r: true}, rd: {t: 'Remaining Duration', w: 98, r: true},
   start: {t: 'Start', w: 136}, finish: {t: 'Finish', w: 136}, tf: {t: 'Total Float', w: 76, r: true}, bl: {t: 'BL Project Finish', w: 126},
-  ff: {t: 'Free Float', w: 76, r: true}, hrs: {t: 'Budgeted Labor Units', w: 112, r: true}, cost: {t: 'Budgeted Labor Cost', w: 122, r: true}, bl2: {t: 'BL1 Finish', w: 126},
+  ff: {t: 'Free Float', w: 76, r: true}, hrs: {t: 'Budgeted Labor Units', w: 112, r: true}, cost: {t: 'Budgeted Labor Cost', w: 122, r: true}, bl2: {t: 'BL1 Finish', w: 126}, ls: {t: 'Late Start', w: 126},
 };
 
 type GridProps = {
   a: any; b?: any; p?: number; ids?: string[]; groups?: boolean; cols?: Col[]; reveal?: number; crit?: number; links?: number;
   bl?: any; bl2?: any; blp?: number; dd?: number | null; range?: [number, number]; hi?: string[]; hip?: number; h?: number; rowMax?: number;
-  stagger?: number; unlinked?: boolean; mark?: Partial<Record<Col, boolean>>; blank?: boolean; groupBy?: {name: string; ids: string[]}[]; focus?: string[]; focusP?: number; byIds?: boolean;
+  stagger?: number; unlinked?: boolean; mark?: Partial<Record<Col, boolean>>; blank?: boolean; groupBy?: {name: string; ids: string[]}[]; focus?: string[]; focusP?: number; byIds?: boolean; job?: Job;
 };
 export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, cols = ['id', 'name', 'dur', 'start', 'finish', 'tf'], reveal = 1e3, crit = 1, links = 1, bl, bl2, blp = 1, dd = null,
-  range = [-2, 137], hi = [], hip = 1, h = W.h - 132, rowMax = 33, stagger = 0.5, unlinked, mark = {}, blank, groupBy, focus, focusP = 1, byIds}) => {
+  range = [-2, 137], hi = [], hip = 1, h = W.h - 132, rowMax = 33, stagger = 0.5, unlinked, mark = {}, blank, groupBy, focus, focusP = 1, byIds, job}) => {
+  if (job && !memo.has(job.workdays)) memo.set(job.workdays, offs(job.workdays));
+  const cal = job ? memo.get(job.workdays)! : OFF, wd: string[] = job ? job.workdays : S.workdays;
   const A = new Map<string, Row>(a.rows.map((r: Row) => [r.id, r]));
   const all: Row[] = byIds && ids ? ids.map((i) => b.rows.find((r: Row) => r.id === i)).filter(Boolean) : b.rows.filter((r: Row) => !ids || ids.includes(r.id));
   const list: ({band: string; lvl: number; kids: Row[]} | Row)[] = [];
   if (groups) {
-    list.push({band: 'HSO  Harbour Street Office', lvl: 0, kids: all});
+    list.push({band: job ? job.band : 'HSO  Harbour Street Office', lvl: 0, kids: all});
     const gs = groupBy
       ? groupBy.map((g) => ({n: g.name, kids: all.filter((r) => g.ids.includes(r.id))}))
-      : S.WBS.map((w: any) => ({n: `${w.code}  ${w.name}`, kids: all.filter((r) => r.wbs === w.code)}));
+      : (job ? job.WBS : S.WBS).map((w: any) => ({n: `${w.code}  ${w.name}`, kids: all.filter((r) => r.wbs === w.code)}));
     for (const g of gs) if (g.kids.length) list.push({band: g.n, lvl: 1, kids: g.kids}, ...g.kids);
   } else list.push(...all);
   const HH = 50;
@@ -66,7 +72,7 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
   const fs = clamp(rh * 0.62, 13, 19);
   const tw = cols.reduce((s, c) => s + COL[c].w, 0);
   const gw = W.w - tw;
-  const c0 = calS(range[0]), c1 = calE(range[1]);
+  const c0 = calS(range[0], cal), c1 = calE(range[1], cal);
   const X = (c: number) => ((c - c0) / (c1 - c0)) * gw;
   const n = all.length;
   const order = [...all].sort((x, y) => x.es - y.es).map((r) => r.id);
@@ -79,13 +85,14 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
     const from = unlinked ? {rs: 0, ef: u.rd, es: 0} : {rs: u.rs ?? u.es, ef: u.ef, es: u.es};
     geo.set(r.id, {
       q, y: HH + i * rh, now: q > 0.5 ? r : u,
-      s: X(lerp(calS(from.rs), calS(r.rs ?? r.es), q)), e: X(lerp(calE(from.ef), calE(r.ef), q)),
-      es: X(lerp(calS(from.es), calS(r.es), q)),
+      s: X(lerp(calS(from.rs, cal), calS(r.rs ?? r.es, cal), q)), e: X(lerp(calE(from.ef, cal), calE(r.ef, cal), q)),
+      es: X(lerp(calS(from.es, cal), calS(r.es, cal), q)),
     });
   });
   const fade = (id: string) => (focus && !focus.includes(id) ? lerp(1, 0.22, focusP) : 1);
   const months: {l: string; x: number}[] = [];
-  for (let m = 1; m <= 8; m++) months.push({l: `${MON[m]} 2027`, x: X((Date.UTC(2027, m, 1) - T0) / MS)});
+  if (job) { const long = c1 - c0 > 300; for (let m = 1; m <= 20; m += 1) if (!long || m % 3 === 0) months.push({l: long ? `Q${((m / 3) % 4) + 1} ${2027 + Math.floor(m / 12)}` : `${MON[m % 12]} ${2027 + Math.floor(m / 12)}`, x: X((Date.UTC(2027, m, 1) - T0) / MS)}); }
+  else for (let m = 1; m <= 8; m++) months.push({l: `${MON[m]} 2027`, x: X((Date.UTC(2027, m, 1) - T0) / MS)});
   let seen = 0;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W.w, height: h, background: '#fff', overflow: 'hidden', fontFamily: UI, fontSize: fs, color: C.ink}}>
@@ -104,9 +111,10 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
         const val: Record<Col, React.ReactNode> = {
           id: r.id, name: r.name, dur: v.dur, rd: v.rd,
           start: blank && g.q < 0.5 ? '' : unlinked && g.q < 0.5 ? '01-Feb-27' : r.ms === 'finish' ? '' : fmt(v.start) + (v.started || v.done ? ' A' : ''),
-          finish: blank && g.q < 0.5 ? '' : r.ms === 'start' ? '' : unlinked && g.q < 0.5 ? fmt(S.workdays[Math.max(0, r.dur - 1)]) : fmt(v.finish) + (v.done ? ' A' : r.id === 'A9000' && !unlinked ? '*' : ''),
+          finish: blank && g.q < 0.5 ? '' : r.ms === 'start' ? '' : unlinked && g.q < 0.5 ? fmt(wd[Math.max(0, r.dur - 1)]) : fmt(v.finish) + (v.done ? ' A' : (job ? job.star : ['A9000']).includes(r.id) && !unlinked ? '*' : ''),
           tf: v.tf == null || ((blank || unlinked) && g.q < 0.5) ? '' : v.tf,
           ff: v.ff == null || !Number.isFinite(v.ff) ? '' : v.ff, hrs: r.hrs == null ? '' : `${r.hrs}h`, cost: r.cost == null ? '' : `$${r.cost.toLocaleString('en-US')}`,
+          ls: v.lrs == null || !wd[v.lrs] ? '' : fmt(wd[v.lrs]),
           bl2: bl2 ? fmt(bl2.rows.find((z: Row) => z.id === r.id)?.finish ?? v.finish) : '',
           bl: bl ? fmt(bl.rows.find((z: Row) => z.id === r.id)?.finish ?? v.finish) : '',
         };
@@ -152,18 +160,18 @@ export const Grid: React.FC<GridProps> = ({a, b = a, p = 1, ids, groups = true, 
           const B = bl?.rows.find((z: Row) => z.id === r.id);
           return (
             <g key={r.id} opacity={vis * fade(r.id)}>
-              {B && (r.ms ? <path d={dia(X(calE(B.ef)), g.y + rh * 0.5, rh * 0.36)} fill={C.base} opacity={blp} />
-                : <rect x={X(calS(B.es))} y={g.y + rh * 0.62} width={(X(calE(B.ef)) - X(calS(B.es))) * blp} height={rh * 0.24} fill={C.base} />)}
+              {B && (r.ms ? <path d={dia(X(calE(B.ef, cal)), g.y + rh * 0.5, rh * 0.36)} fill={C.base} opacity={blp} />
+                : <rect x={X(calS(B.es, cal))} y={g.y + rh * 0.62} width={(X(calE(B.ef, cal)) - X(calS(B.es, cal))) * blp} height={rh * 0.24} fill={C.base} />)}
               {r.ms ? <path d={dia(r.ms === 'start' ? g.s : g.e, g.y + rh / 2, rh * 0.36)} fill={v.crit && crit > 0.5 && v.tf < 0 ? C.crit : C.ink} />
                 : v.done ? <rect x={g.es} y={y} width={g.e - g.es} height={bh} fill={C.act} />
                 : <>
-                  {v.started && <rect x={g.es} y={y} width={Math.max(0, Math.min(g.s, dd == null ? 1e9 : X(calS(dd))) - g.es)} height={bh} fill={C.act} />}
+                  {v.started && <rect x={g.es} y={y} width={Math.max(0, Math.min(g.s, dd == null ? 1e9 : X(calS(dd, cal))) - g.es)} height={bh} fill={C.act} />}
                   <rect x={g.s} y={y} width={Math.max(0, g.e - g.s)} height={bh} fill={col} stroke={r.frag ? C.ink : undefined} strokeWidth={r.frag ? 2 : 0} />
                 </>}
             </g>
           );
         }); })()}
-        {dd != null && <line x1={X(calS(dd))} x2={X(calS(dd))} y1={HH - 12} y2={h} stroke="#123FBF" strokeWidth={4} />}
+        {dd != null && <line x1={X(calS(dd, cal))} x2={X(calS(dd, cal))} y1={HH - 12} y2={h} stroke="#123FBF" strokeWidth={4} />}
       </svg>
     </div>
   );

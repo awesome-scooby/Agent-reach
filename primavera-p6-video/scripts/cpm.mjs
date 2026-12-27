@@ -59,7 +59,7 @@ export const activities = () => [
 
 /**
  * status: {id: {as, af?, rd?}} actual start / actual finish / remaining duration
- * dd: data date (working-day index); finishBy: Finish On or Before on A9000
+ * dd: data date (working-day index); finishBy: Finish On or Before on the finish milestone, or {id: day} for several
  * Progressed work is scheduled with retained logic, or progress override when override is set.
  * mand: {id: finish} Mandatory Finish, which P6 honours even when the logic says otherwise.
  */
@@ -101,7 +101,8 @@ export function schedule(acts, {status = {}, dd = 0, finishBy = null, override =
   for (const id of [...order].reverse()) {
     const x = m.get(id);
     if (x.done) { x.tf = null; continue; }
-    let lf = x.ms === 'finish' && finishBy != null ? Math.min(finishBy, end) : end;
+    const by = finishBy != null && typeof finishBy === 'object' ? finishBy[id] : x.ms === 'finish' ? finishBy : null; // one date for every finish milestone, or a date per activity
+    let lf = by != null ? Math.min(by, end) : end;
     if (succ.get(id).length) {
       lf = Infinity;
       for (const s of succ.get(id)) {

@@ -1,0 +1,462 @@
+{
+ "fps": 30,
+ "frames": 17498,
+ "scenes": [
+  {
+   "id": "5hook",
+   "title": "Five hidden weeks",
+   "lines": [
+    {
+     "id": "5h1",
+     "pause": 1.01,
+     "text": "This plan hands over a data hall on June 2nd. The cables are in, the power is on, and testing gets one bar. Ten days.",
+     "at": 60,
+     "dur": 248
+    },
+    {
+     "id": "5h2",
+     "pause": 1.01,
+     "text": "The real date is July 7th. Five weeks were missing from that one bar.",
+     "at": 339,
+     "dur": 132
+    },
+    {
+     "id": "5h3",
+     "pause": 1.01,
+     "text": "In this video, we'll find them. You'll see the three things that make a data center different to plan: commissioning, long lead equipment, and halls that hand over one at a time.",
+     "at": 502,
+     "dur": 308
+    },
+    {
+     "id": "5h4",
+     "pause": 1.1099999999999999,
+     "text": "You're the electrical contractor. The job is made up, and the screens are teaching recreations. It has 27 activities, so you can build it yourself from the practice sheet.",
+     "at": 841,
+     "dur": 319
+    }
+   ],
+   "from": 0,
+   "frames": 1211
+  },
+  {
+   "id": "5job",
+   "title": "What you're building",
+   "lines": [
+    {
+     "id": "5j1",
+     "pause": 0.9099999999999999,
+     "text": "Start with the power. The utility feeds the main switchgear. If the utility fails, the generators take over. And until they're running, the UPS carries the load on batteries.",
+     "at": 60,
+     "dur": 330
+    },
+    {
+     "id": "5j2",
+     "pause": 0.9099999999999999,
+     "text": "All of that is shared. It feeds Hall A, where the servers go, and then Hall B.",
+     "at": 417,
+     "dur": 136
+    },
+    {
+     "id": "5j3",
+     "pause": 1.01,
+     "text": "So you're not finished when the lights come on. You're finished when someone cuts the power on purpose, and the servers never notice.",
+     "at": 580,
+     "dur": 209
+    },
+    {
+     "id": "5j4",
+     "pause": 1.21,
+     "text": "That test needs everybody. The utility, the builder, the cooling contractor, and the client. So their dates go in your schedule too, each with a name beside it.",
+     "at": 820,
+     "dur": 285
+    },
+    {
+     "id": "5j5",
+     "pause": 1.01,
+     "text": "Those are activities you don't control. So make an activity code called Responsible, and give every activity one company. Then filter by it. Before each update, that's your call list: who to ring, and which date to ask about.",
+     "at": 1142,
+     "dur": 408
+    },
+    {
+     "id": "5j6",
+     "pause": 1.21,
+     "text": "Plan the activity IDs as well. Here, everything in Hall A starts with D4, and everything in Hall B starts with D5. In a few minutes, that will save you a lot of typing.",
+     "at": 1580,
+     "dur": 351
+    }
+   ],
+   "from": 1211,
+   "frames": 1985
+  },
+  {
+   "id": "5cx",
+   "title": "Commission backwards",
+   "lines": [
+    {
+     "id": "5c1",
+     "pause": 0.9099999999999999,
+     "text": "Most teams split commissioning into five levels. The names vary, so check your specification.",
+     "at": 60,
+     "dur": 173
+    },
+    {
+     "id": "5c2",
+     "pause": 0.9099999999999999,
+     "text": "Level one is the factory test, before anything ships. Level two is the checks on site. Level three is start-up, one system at a time.",
+     "at": 261,
+     "dur": 262
+    },
+    {
+     "id": "5c3",
+     "pause": 1.01,
+     "text": "Level four is the load bank test. Load banks are big heaters that stand in for the servers, so you can push the power and the cooling to full load.",
+     "at": 550,
+     "dur": 271
+    },
+    {
+     "id": "5c4",
+     "pause": 1.01,
+     "text": "Level five is the integrated systems test. You pull the utility power, and watch everything respond together.",
+     "at": 851,
+     "dur": 206
+    },
+    {
+     "id": "5c5",
+     "pause": 1.01,
+     "text": "Now build it backwards. Start at Hall A handover, and keep asking one question. What has to be finished just before this?",
+     "at": 1087,
+     "dur": 220
+    },
+    {
+     "id": "5c6",
+     "pause": 1.01,
+     "text": "Stop at the load bank test. It has three predecessors: the power system started up, the hall cabled, and the cooling ready. Cooling isn't your work. But leave it out, and P6 will happily test a hall with no cooling.",
+     "at": 1337,
+     "dur": 401
+    },
+    {
+     "id": "5c7",
+     "pause": 1.01,
+     "text": "Then tag the testing with its level. Open Enterprise, Activity Codes, and make a code called Commissioning Level. Assign it, and group by it. Now everyone can see when each level starts, and what it's waiting for.",
+     "at": 1768,
+     "dur": 385
+    },
+    {
+     "id": "5c8",
+     "pause": 1.21,
+     "text": "Add up the time. Three weeks of start-up, two of load bank testing, and two of integrated testing. That's seven weeks. The first plan allowed two.",
+     "at": 2183,
+     "dur": 274
+    },
+    {
+     "id": "5c9",
+     "pause": 1.01,
+     "text": "And first tests often fail. A breaker trips, a sensor reads wrong, or a pump won't restart. If every bar assumes a pass, the plan is already late.",
+     "at": 2493,
+     "dur": 292
+    },
+    {
+     "id": "5c10",
+     "pause": 1.21,
+     "text": "So test it. Give each load bank test one more week, to fix things and run it again. Hall A moves one week, to July 14th. Hall B moves two, because it waits for Hall A, and then needs its own week. Show the client that now, while there's time to agree on it.",
+     "at": 2815,
+     "dur": 477
+    }
+   ],
+   "from": 3196,
+   "frames": 3346
+  },
+  {
+   "id": "5gear",
+   "title": "Equipment sets the date",
+   "lines": [
+    {
+     "id": "5g1",
+     "pause": 0.9099999999999999,
+     "text": "Now look at the front of the job. The critical path isn't cable, and it isn't people. It's the switchgear.",
+     "at": 60,
+     "dur": 177
+    },
+    {
+     "id": "5g2",
+     "pause": 1.01,
+     "text": "Published lead times for medium voltage switchgear in 2026 run from about 52 to 80 weeks. Ours takes 52. Get your own quote, in writing.",
+     "at": 264,
+     "dur": 326
+    },
+    {
+     "id": "5g3",
+     "pause": 1.01,
+     "text": "And don't give it one bar. Give it four: approval, build, factory test, and delivery. Each one has a different person to chase.",
+     "at": 621,
+     "dur": 234
+    },
+    {
+     "id": "5g4",
+     "pause": 1.1099999999999999,
+     "text": "Say approval takes nine weeks instead of six. Press F9. Both halls move three weeks. Nobody has touched a cable yet, and those weeks are already gone.",
+     "at": 885,
+     "dur": 307
+    },
+    {
+     "id": "5g8",
+     "pause": 1.1099999999999999,
+     "text": "The factory test works the same way. Book your place early, and send someone who can say no. A fault found in the factory gets fixed by the people who built it. The same fault on site stops everyone.",
+     "at": 1225,
+     "dur": 372
+    },
+    {
+     "id": "5g5",
+     "pause": 1.1099999999999999,
+     "text": "Now the UPS. It has float, so when do you really have to order it? Add the Late Start column. That's your order-by date: July 5th. Order later than that, and handover moves.",
+     "at": 1630,
+     "dur": 328
+    },
+    {
+     "id": "5g6",
+     "pause": 1.01,
+     "text": "Order it on the first possible day, and it arrives ten weeks before its room is ready. Someone has to store it.",
+     "at": 1992,
+     "dur": 191
+    },
+    {
+     "id": "5g7",
+     "pause": 1.21,
+     "text": "Then the generators. The client is buying those. It's common, and it's called owner furnished, contractor installed. So add a client activity, and agree its delivery date in writing. If it slips, the schedule shows whose delay it was.",
+     "at": 2214,
+     "dur": 440
+    }
+   ],
+   "from": 6542,
+   "frames": 2709
+  },
+  {
+   "id": "5halls",
+   "title": "Two halls, one power system",
+   "lines": [
+    {
+     "id": "5a1",
+     "pause": 0.9099999999999999,
+     "text": "Hall B looks like Hall A, so don't type it twice. Select the Hall A activities. Then Edit, Copy, and Edit, Paste.",
+     "at": 60,
+     "dur": 218
+    },
+    {
+     "id": "5a2",
+     "pause": 1.01,
+     "text": "P6 asks what to bring. Tick Relationships, and tick Only between copied activities. Otherwise, Hall B brings Hall A's outside links with it.",
+     "at": 305,
+     "dur": 288
+    },
+    {
+     "id": "5a9",
+     "pause": 1.1099999999999999,
+     "text": "Next, P6 asks about the new IDs. Choose Replace Beginning Characters. The number of characters is two, and replace with D5. That's why we numbered both halls the same way. Then change the names from Hall A to Hall B.",
+     "at": 623,
+     "dur": 451
+    },
+    {
+     "id": "5a3",
+     "pause": 1.01,
+     "text": "Then add the links that a copy can't know about. One crew cables Hall A, then Hall B. One set of load banks tests Hall A, then Hall B. And one commissioning team runs the integrated tests, one hall at a time.",
+     "at": 1107,
+     "dur": 420
+    },
+    {
+     "id": "5a4",
+     "pause": 1.1099999999999999,
+     "text": "Without those links, Hall B finishes on July 14th. That's a week too early, with one set of load banks in two halls at the same time.",
+     "at": 1557,
+     "dur": 257
+    },
+    {
+     "id": "5a7",
+     "pause": 1.1099999999999999,
+     "text": "So could you rent a second set of load banks, and finish Hall B sooner? Try it on a copy. Delete the link between the two load bank tests, and press F9.",
+     "at": 1848,
+     "dur": 276
+    },
+    {
+     "id": "5a8",
+     "pause": 1.1099999999999999,
+     "text": "Nothing. Hall B still finishes on July 21st, because its integrated test is waiting for Hall A's. That's a whole set of load banks you didn't need to rent.",
+     "at": 2158,
+     "dur": 306
+    },
+    {
+     "id": "5a5",
+     "pause": 1.1099999999999999,
+     "text": "Each hall has its own contract date, so give each one its own handover milestone, with a Finish On or Before constraint. If you only do it for the last one, Hall A's handover shows ten days of float. It has none.",
+     "at": 2497,
+     "dur": 398
+    },
+    {
+     "id": "5a6",
+     "pause": 1.21,
+     "text": "Here's one that P6 won't tell you. Hall B's integrated test starts after Hall A is live. You'd be cutting power to a system with real servers on it. So test everything shared before Hall A goes live, and agree in writing what you can switch off after that.",
+     "at": 2928,
+     "dur": 493
+    }
+   ],
+   "from": 9251,
+   "frames": 3476
+  },
+  {
+   "id": "5late",
+   "title": "The power comes late",
+   "lines": [
+    {
+     "id": "5p1",
+     "pause": 0.9099999999999999,
+     "text": "Now the phone call nobody wants. The utility will be eight weeks late.",
+     "at": 60,
+     "dur": 120
+    },
+    {
+     "id": "5p2",
+     "pause": 1.01,
+     "text": "It had four weeks of float. So both halls move by the other four.",
+     "at": 208,
+     "dur": 112
+    },
+    {
+     "id": "5p3",
+     "pause": 1.01,
+     "text": "Overtime won't help. Your crew isn't what the job is waiting for. The link is.",
+     "at": 350,
+     "dur": 143
+    },
+    {
+     "id": "5p4",
+     "pause": 1.1099999999999999,
+     "text": "Start-up is waiting for the utility. But does it have to? The generators are already on site. If the engineer and the client agree, you can start up, and run the load bank test, on generator power.",
+     "at": 523,
+     "dur": 369
+    },
+    {
+     "id": "5p5",
+     "pause": 1.1099999999999999,
+     "text": "So move the utility link from start-up to the integrated test, which really does need it. Press F9. Both halls come back, to July 7th and July 21st.",
+     "at": 925,
+     "dur": 321
+    },
+    {
+     "id": "5p6",
+     "pause": 1.21,
+     "text": "It isn't free. There's fuel, there's noise, and permits often limit generator hours. But now the client can compare that cost with four weeks of delay.",
+     "at": 1279,
+     "dur": 289
+    },
+    {
+     "id": "5p7",
+     "pause": 1.21,
+     "text": "And send your notice anyway. Depending on your contract, the utility's delay may not be yours to pay for, even if you win the time back. The last video covers how to prove it. Keep a copy of the schedule from before the change, and one from after.",
+     "at": 1605,
+     "dur": 457
+    }
+   ],
+   "from": 12727,
+   "frames": 2116
+  },
+  {
+   "id": "5check",
+   "title": "Five checks",
+   "lines": [
+    {
+     "id": "5k1",
+     "pause": 0.9099999999999999,
+     "text": "Before you send out a data center schedule, check five things.",
+     "at": 60,
+     "dur": 99
+    },
+    {
+     "id": "5k2",
+     "pause": 0.9099999999999999,
+     "text": "One. Every commissioning level has its own time. No single bar called testing.",
+     "at": 186,
+     "dur": 141
+    },
+    {
+     "id": "5k3",
+     "pause": 0.9099999999999999,
+     "text": "Two. Every load bank test has power, cables, and cooling in front of it.",
+     "at": 354,
+     "dur": 132
+    },
+    {
+     "id": "5k4",
+     "pause": 0.9099999999999999,
+     "text": "Three. Every long lead item has an order-by date, and a person who owns it.",
+     "at": 513,
+     "dur": 137
+    },
+    {
+     "id": "5k5",
+     "pause": 0.9099999999999999,
+     "text": "Four. Every hall has its own handover date.",
+     "at": 677,
+     "dur": 77
+    },
+    {
+     "id": "5k6",
+     "pause": 1.21,
+     "text": "And five. Everything that's shared is linked. The crew, the load banks, and the power.",
+     "at": 782,
+     "dur": 140
+    }
+   ],
+   "from": 14843,
+   "frames": 976
+  },
+  {
+   "id": "5try",
+   "title": "Your turn",
+   "lines": [
+    {
+     "id": "5t1",
+     "pause": 3.81,
+     "text": "Quick check. Cooling in Hall A will be three weeks late. What happens to handover?",
+     "at": 60,
+     "dur": 131
+    },
+    {
+     "id": "5t2",
+     "pause": 1.31,
+     "text": "Nothing, yet. It had four weeks of float, and now it has one. So call them today.",
+     "at": 305,
+     "dur": 142
+    },
+    {
+     "id": "5t3",
+     "pause": 1.1099999999999999,
+     "text": "Now build it in P6. The practice sheet lists all 27 activities and their links. You should get July 7th for Hall A, and July 21st for Hall B.",
+     "at": 486,
+     "dur": 317
+    },
+    {
+     "id": "5t4",
+     "pause": 3.81,
+     "text": "Then make the client's generators four weeks late. How late is Hall A?",
+     "at": 836,
+     "dur": 116
+    },
+    {
+     "id": "5t5",
+     "pause": 1.21,
+     "text": "Two weeks. The other two came out of float.",
+     "at": 1067,
+     "dur": 66
+    },
+    {
+     "id": "5t6",
+     "pause": 3.6100000000000003,
+     "text": "This was an overview, and on a real job each of these topics can fill a schedule of its own. So find the next data center schedule you can, and ask one question first. What is the load bank test waiting for?",
+     "at": 1169,
+     "dur": 384
+    }
+   ],
+   "from": 15819,
+   "frames": 1679
+  }
+ ]
+}

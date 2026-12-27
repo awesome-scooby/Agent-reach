@@ -3,7 +3,7 @@ import json, os, re
 EP = os.environ.get("EP", ""); T = json.load(open(f"src/data/timeline{'-' + EP if EP else ''}.json")); fps = T["fps"]
 O = f"youtube/{EP}" if EP else "youtube"; os.makedirs(O, exist_ok=True)
 M = json.load(open("youtube/episodes.json"))[EP] if EP else {"title": "Primavera P6 in 15 Minutes: Electrical and Construction, Start to Finish", "about": "Learn Primavera P6 by building one real job from start to finish: the electrical works for a two-storey office building. You'll set up the project, link the work, find the critical path, load the crews, save a baseline, update progress, and prove a delay.", "tags": "p6 for beginners, critical path method, total float, baseline, earned value, time impact analysis, delay analysis, planner, scheduler"}
-SHEET = "Drill sheet with answer key" if EP else "Practice exercise with answer key"
+SHEET = "Practice sheet with answer key" if EP == "ep5" else "Drill sheet with answer key" if EP else "Practice exercise with answer key"
 def ts(s): ms = round(s * 1000); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
 def wrap(t):
     if len(t) <= 42: return t
